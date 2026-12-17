@@ -358,17 +358,17 @@ function setup() {
   $("dl-breaks").onclick = () => download("seasc-breaks.csv", S.breaksCsv);
   $("country-select").onchange = drawCountry;
   const gaCodes = new Set(S.ga.map(r => r.c));
-  $("ga-country").innerHTML = S.cat.countries.filter(c => gaCodes.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join("");
+  $("ga-country").innerHTML = S.cat.countries.filter(c => gaCodes.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("ga-country").value = "IDN";
   $("ga-period").innerHTML = GA_PERIODS.map(p => `<option value="${p[0]}">${gaLabel(p)}</option>`).join("");
   $("ga-period").value = "2011";
   $("ga-country").onchange = drawGrowth; $("ga-period").onchange = drawGrowth;
   const dmCodes = new Set(S.dm.map(r => r.c));
-  $("dm-country").innerHTML = S.cat.countries.filter(c => dmCodes.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join("");
+  $("dm-country").innerHTML = S.cat.countries.filter(c => dmCodes.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("dm-country").value = "IDN";
   $("dm-country").onchange = drawGrowth; $("dm-mode").onchange = drawGrowth;
   $("dm-legend").innerHTML = DM_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("") + `<span><i style="background:none;border:0;border-top:2px solid var(--ga-mark);border-radius:0;height:0;vertical-align:3px"></i>GDP growth</span>`;
   $("ga-legend").innerHTML = GA_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("") +
     `<span><i style="background:none;border:0;border-top:2px solid var(--ga-mark);border-radius:0;height:0;vertical-align:3px"></i>GDP growth</span>`;
-  $("tr-country").innerHTML = opts;
+  $("tr-country").innerHTML = opts; $("tr-country").value = "IDN";
   $("tr-country").onchange = () => { S.blPair = null; drawTrade(); }; $("tr-flow").onchange = drawTrade;
   $("bl-period").innerHTML = blPeriods().map(([a, b]) => `<option value="${a}-${b}">${a}–${b}</option>`).join("");
   $("bl-measure").onchange = drawBilateral; $("bl-period").onchange = drawBilateral;
