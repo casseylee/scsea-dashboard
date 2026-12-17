@@ -1,0 +1,63 @@
+{
+ "release": "World Population Prospects 2024 (medium variant)",
+ "last_estimate": 2023,
+ "projection_end": 2050,
+ "licence": "CC BY 3.0 IGO",
+ "window": {
+  "BRN": {
+   "start": 2001,
+   "end": 2041,
+   "open_in_2050": false
+  },
+  "KHM": {
+   "start": 2024,
+   "end": null,
+   "open_in_2050": true
+  },
+  "IDN": {
+   "start": 2003,
+   "end": 2049,
+   "open_in_2050": false
+  },
+  "LAO": {
+   "start": 2025,
+   "end": null,
+   "open_in_2050": true
+  },
+  "MYS": {
+   "start": 2008,
+   "end": 2046,
+   "open_in_2050": false
+  },
+  "MMR": {
+   "start": 2006,
+   "end": null,
+   "open_in_2050": true
+  },
+  "PHL": {
+   "start": 2022,
+   "end": null,
+   "open_in_2050": true
+  },
+  "SGP": {
+   "start": 1977,
+   "end": 2026,
+   "open_in_2050": false
+  },
+  "THA": {
+   "start": 1990,
+   "end": 2023,
+   "open_in_2050": false
+  },
+  "TLS": {
+   "start": 2031,
+   "end": null,
+   "open_in_2050": true
+  },
+  "VNM": {
+   "start": 2002,
+   "end": 2037,
+   "open_in_2050": false
+  }
+ }
+}
