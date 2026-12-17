@@ -1,0 +1,171 @@
+{
+ "updated": "2026-12-17",
+ "source": "UN Comtrade (reported data, SITC Rev.2 and BEC Rev.4 conversions)",
+ "calls": 67,
+ "coverage": {
+  "BRN": {
+   "exports_by_product": [
+    1989,
+    1998,
+    8
+   ],
+   "partners_X": [
+    1989,
+    1998,
+    8
+   ],
+   "partners_M": [
+    1989,
+    1998,
+    8
+   ]
+  },
+  "KHM": {
+   "exports_by_product": [
+    2000,
+    2000,
+    1
+   ],
+   "partners_X": [
+    2000,
+    2000,
+    1
+   ],
+   "partners_M": [
+    2000,
+    2000,
+    1
+   ]
+  },
+  "IDN": {
+   "exports_by_product": [
+    1989,
+    2000,
+    12
+   ],
+   "partners_X": [
+    1989,
+    2000,
+    12
+   ],
+   "partners_M": [
+    1989,
+    2000,
+    12
+   ]
+  },
+  "LAO": {
+   "exports_by_product": null,
+   "partners_X": null,
+   "partners_M": null
+  },
+  "MYS": {
+   "exports_by_product": [
+    1989,
+    2000,
+    12
+   ],
+   "partners_X": [
+    1989,
+    2000,
+    12
+   ],
+   "partners_M": [
+    1989,
+    2000,
+    12
+   ]
+  },
+  "MMR": {
+   "exports_by_product": [
+    1992,
+    1992,
+    1
+   ],
+   "partners_X": [
+    1992,
+    1992,
+    1
+   ],
+   "partners_M": [
+    1992,
+    1992,
+    1
+   ]
+  },
+  "PHL": {
+   "exports_by_product": [
+    1989,
+    2000,
+    12
+   ],
+   "partners_X": [
+    1989,
+    2000,
+    12
+   ],
+   "partners_M": [
+    1989,
+    2000,
+    12
+   ]
+  },
+  "SGP": {
+   "exports_by_product": [
+    1989,
+    2000,
+    12
+   ],
+   "partners_X": [
+    1989,
+    2000,
+    12
+   ],
+   "partners_M": [
+    1989,
+    2000,
+    12
+   ]
+  },
+  "THA": {
+   "exports_by_product": [
+    1989,
+    2000,
+    12
+   ],
+   "partners_X": [
+    1989,
+    2000,
+    12
+   ],
+   "partners_M": [
+    1989,
+    2000,
+    12
+   ]
+  },
+  "TLS": {
+   "exports_by_product": null,
+   "partners_X": null,
+   "partners_M": null
+  },
+  "VNM": {
+   "exports_by_product": [
+    1997,
+    2000,
+    4
+   ],
+   "partners_X": [
+    1997,
+    2000,
+    4
+   ],
+   "partners_M": [
+    1997,
+    2000,
+    4
+   ]
+  }
+ },
+ "note": "Derived indicators only. Technology groups follow Lall (2000). RCA uses world exports summed over all reporters."
+}
