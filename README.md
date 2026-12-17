@@ -1,6 +1,6 @@
-# MASC-SEA Dashboard
+# SEASC: Southeast Asia Structural Change Observatory
 
-Public dashboard for **Monitoring and Assessing Structural Change in Southeast Asia** (ISEAS – Yusof Ishak Institute).
+Public dashboard at [seasc.org](https://seasc.org), part of the ISEAS – Yusof Ishak Institute project *Monitoring and Assessing Structural Change in Southeast Asia* (Regional Economic Studies Programme).
 A static site served by GitHub Pages: no server, no database, no build step.
 
 ## What is in this repository

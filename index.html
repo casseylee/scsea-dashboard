@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Structural Change in Southeast Asia</title>
+<title>SEASC: Southeast Asia Structural Change Observatory</title>
 <style>
   :root {
     color-scheme: light;
@@ -73,7 +73,7 @@
 </head>
 <body>
 <header>
-  <h1>Monitoring and Assessing Structural Change in Southeast Asia</h1>
+  <h1>SEASC: Southeast Asia Structural Change Observatory</h1>
   <p>Regional Economic Studies Programme · ISEAS – Yusof Ishak Institute</p>
   <nav role="tablist">
     <button role="tab" data-view="overview" aria-selected="true">Indicators</button>
@@ -234,14 +234,14 @@ function setup() {
   let cbW = 0;
   const cbRO = new ResizeObserver(() => { const w = $("cb-bars").parentElement.clientWidth; if (w !== cbW) { cbW = w; drawCommon(); } });
   cbRO.observe($("cb-bars").parentElement);
-  $("dl-breaks").onclick = () => download("masc-sea-breaks.csv", S.breaksCsv);
+  $("dl-breaks").onclick = () => download("seasc-breaks.csv", S.breaksCsv);
   $("country-select").onchange = drawCountry;
   ["ev-country", "ev-tag", "ev-type", "ev-decade"].forEach(id => $(id).onchange = drawEvents);
   $("ev-q").oninput = drawEvents;
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.view));
-  $("dl-all").onclick = () => download("masc-sea-all.csv", S.csv);
+  $("dl-all").onclick = () => download("seasc-all.csv", S.csv);
   $("dl-ind").onclick = () => { const id = $("ind-select").value;
-    download(`masc-sea-${id}.csv`, "country,indicator,year,value\n" + S.rows.filter(r => r.i === id).map(r => [r.c, r.i, r.y, r.v].join(",")).join("\n")); };
+    download(`seasc-${id}.csv`, "country,indicator,year,value\n" + S.rows.filter(r => r.i === id).map(r => [r.c, r.i, r.y, r.v].join(",")).join("\n")); };
 
   // deep links: #country=MYS or #indicator=NV.IND.MANF.ZS
   const h = new URLSearchParams(location.hash.slice(1));
