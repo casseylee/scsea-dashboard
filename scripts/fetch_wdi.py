@@ -19,14 +19,14 @@ for ind in cat["indicators"]:
     if ind.get("source") != "WDI":
         continue
     url = API.format(c=countries, i=ind["id"], s=START, e=END)
-    for attempt in range(3):
+    for attempt in range(4):
         try:
-            with urllib.request.urlopen(url, timeout=60) as r:
+            with urllib.request.urlopen(url, timeout=180) as r:
                 payload = json.load(r)
             break
         except Exception as exc:  # network hiccup: retry
             print(f"  retry {ind['id']}: {exc}")
-            time.sleep(5)
+            time.sleep(15 * (attempt + 1))
     else:
         failed.append(ind["id"]); continue
     if len(payload) < 2 or payload[1] is None:
@@ -39,6 +39,17 @@ for ind in cat["indicators"]:
         rows.append([obs["countryiso3code"], ind["id"], int(obs["date"]), round(float(obs["value"]), 4)])
         n += 1
     print(f"{ind['id']}: {n} observations")
+
+# Keep last month's rows for any indicator that failed this time (never for sample data).
+try:
+    prev_meta = json.load(open("data/meta.json"))
+    if failed and not prev_meta.get("sample"):
+        with open("data/series.csv") as f:
+            kept = [r for r in list(csv.reader(f))[1:] if r[1] in failed]
+        rows += [[r[0], r[1], int(r[2]), float(r[3])] for r in kept]
+        print(f"kept {len(kept)} previous rows for failed indicators")
+except (FileNotFoundError, ValueError):
+    pass
 
 try:
     with open("data/manual_series.csv") as f:
