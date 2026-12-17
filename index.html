@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MASC-SEA Dashboard</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e2e2de;
+    --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
+    --series-1: #257de0; --accent-soft: #e6f0fc; --warn-bg: #fff4d6; --warn-ink: #6b4a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface-0: #111111; --surface-1: #191919; --border: #303030;
+      --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+      --series-1: #338ced; --accent-soft: #16263b; --warn-bg: #3a2e0c; --warn-ink: #f5d68a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--surface-0); color: var(--text-primary); }
+  header { background: var(--surface-1); border-bottom: 1px solid var(--border); padding: 18px 24px 0; }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 2px 0 12px; color: var(--text-secondary); }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav button { border: 0; background: none; padding: 10px 14px; font: inherit; color: var(--text-secondary);
+               border-bottom: 2px solid transparent; cursor: pointer; }
+  nav button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--series-1); font-weight: 600; }
+  main { max-width: 1240px; margin: 0 auto; padding: 20px 24px 48px; }
+  .banner { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
+  .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 16px; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-secondary); }
+  select, input { font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px;
+                  background: var(--surface-1); color: var(--text-primary); min-width: 200px; }
+  .meta { color: var(--text-secondary); font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; position: relative; }
+  .card h3 { margin: 0; font-size: 13px; font-weight: 600; }
+  .card .sub { color: var(--text-secondary); font-size: 12px; }
+  .big { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  svg text { fill: var(--text-secondary); font-size: 10px; }
+  .tip { position: fixed; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+         border-radius: 6px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; z-index: 10; }
+  h2 { font-size: 16px; margin: 24px 0 10px; }
+  .event { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+  .event h3 { margin: 4px 0; font-size: 15px; }
+  .chip { display: inline-block; background: var(--accent-soft); border-radius: 10px; padding: 1px 8px; font-size: 11px; margin-right: 4px; }
+  table { border-collapse: collapse; width: 100%; background: var(--surface-1); }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  th { color: var(--text-secondary); font-weight: 600; }
+  a, .link { color: var(--series-1); }
+  button.dl { font: inherit; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--series-1);
+              background: var(--series-1); color: #fff; cursor: pointer; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MASC-SEA Dashboard</h1>
+  <p>Monitoring and Assessing Structural Change in Southeast Asia · ISEAS – Yusof Ishak Institute</p>
+  <nav role="tablist">
+    <button role="tab" data-view="overview" aria-selected="true">Indicators</button>
+    <button role="tab" data-view="country" aria-selected="false">Country profiles</button>
+    <button role="tab" data-view="events" aria-selected="false">Event annotations</button>
+    <button role="tab" data-view="data" aria-selected="false">Data &amp; download</button>
+  </nav>
+</header>
+
+<main>
+  <div id="banner" class="banner" hidden></div>
+
+  <section id="view-overview">
+    <div class="controls">
+      <label>Indicator <select id="ind-select"></select></label>
+      <label>From <select id="from-select"></select></label>
+      <span class="meta" id="ind-meta"></span>
+    </div>
+    <div class="grid" id="multiples"></div>
+  </section>
+
+  <section id="view-country" hidden>
+    <div class="controls">
+      <label>Economy <select id="country-select"></select></label>
+    </div>
+    <div id="profile"></div>
+  </section>
+
+  <section id="view-events" hidden>
+    <div class="controls">
+      <label>Economy <select id="ev-country"></select></label>
+      <label>Topic <select id="ev-tag"></select></label>
+    </div>
+    <div id="event-list"></div>
+  </section>
+
+  <section id="view-data" hidden>
+    <p>All series shown on this dashboard, in long format (<code>country, indicator, year, value</code>).</p>
+    <p><button class="dl" id="dl-all">Download all data (CSV)</button>
+       <button class="dl" id="dl-ind">Download selected indicator (CSV)</button></p>
+    <h2>Indicator catalogue</h2>
+    <table id="catalogue"><thead><tr><th>Code</th><th>Indicator</th><th>Unit</th><th>Module</th><th>Source</th></tr></thead><tbody></tbody></table>
+    <p class="meta" id="data-meta"></p>
+  </section>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const S = { cat: null, rows: [], events: [], meta: {}, byKey: new Map() };
+const $ = id => document.getElementById(id);
+const fmt = v => v == null ? "–" : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString() : (+v).toFixed(Math.abs(v) < 10 ? 2 : 1);
+const countryName = code => code === "ALL" ? "Regional" : (S.cat.countries.find(c => c.code === code) || {}).name || code;
+const indById = id => S.cat.indicators.find(i => i.id === id);
+
+async function load() {
+  const [cat, csv, events, meta] = await Promise.all([
+    fetch("data/indicators.json").then(r => r.json()),
+    fetch("data/series.csv").then(r => r.text()),
+    fetch("data/events.json").then(r => r.json()).catch(() => []),
+    fetch("data/meta.json").then(r => r.json()).catch(() => ({}))
+  ]);
+  S.cat = cat; S.events = events; S.meta = meta; S.csv = csv;
+  S.rows = csv.trim().split("\n").slice(1).map(l => { const [c, i, y, v] = l.split(","); return { c, i, y: +y, v: +v }; });
+  for (const r of S.rows) { const k = r.c + "|" + r.i; if (!S.byKey.has(k)) S.byKey.set(k, []); S.byKey.get(k).push(r); }
+  for (const a of S.byKey.values()) a.sort((p, q) => p.y - q.y);
+  if (meta.sample) { $("banner").hidden = false; $("banner").textContent = "Sample data, not real figures. " + (meta.note || ""); }
+  setup();
+}
+
+function setup() {
+  // indicator dropdown grouped by sub-module
+  const groups = {};
+  for (const i of S.cat.indicators) (groups[i.module + " · " + i.submodule] ||= []).push(i);
+  $("ind-select").innerHTML = Object.entries(groups).map(([g, list]) =>
+    `<optgroup label="${g}">${list.map(i => `<option value="${i.id}">${i.name}</option>`).join("")}</optgroup>`).join("");
+  const years = [...new Set(S.rows.map(r => r.y))].sort();
+  $("from-select").innerHTML = years.map(y => `<option${y === years[0] ? " selected" : ""}>${y}</option>`).join("");
+  const opts = S.cat.countries.map(c => `<option value="${c.code}">${c.name}</option>`).join("");
+  $("country-select").innerHTML = opts;
+  $("ev-country").innerHTML = `<option value="">All</option><option value="ALL">Regional</option>` + opts;
+  const tags = [...new Set(S.events.flatMap(e => e.tags))].sort();
+  $("ev-tag").innerHTML = `<option value="">All</option>` + tags.map(t => `<option>${t}</option>`).join("");
+
+  ["ind-select", "from-select"].forEach(id => $(id).onchange = drawOverview);
+  $("country-select").onchange = drawCountry;
+  ["ev-country", "ev-tag"].forEach(id => $(id).onchange = drawEvents);
+  document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.view));
+  $("dl-all").onclick = () => download("masc-sea-all.csv", S.csv);
+  $("dl-ind").onclick = () => { const id = $("ind-select").value;
+    download(`masc-sea-${id}.csv`, "country,indicator,year,value\n" + S.rows.filter(r => r.i === id).map(r => [r.c, r.i, r.y, r.v].join(",")).join("\n")); };
+
+  // deep links: #country=MYS or #indicator=NV.IND.MANF.ZS
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("indicator")) $("ind-select").value = h.get("indicator");
+  if (h.get("country")) { $("country-select").value = h.get("country"); show("country"); }
+  drawOverview(); drawCountry(); drawEvents(); drawCatalogue();
+}
+
+function show(view) {
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
+  document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "view-" + view);
+}
+
+// ---- line chart with crosshair tooltip ----
+function lineChart(el, series, { yMin, yMax, xMin, xMax, h = 120, unit = "", label = "" }) {
+  const w = 260, m = { t: 8, r: 8, b: 18, l: 34 };
+  const x = y => m.l + (y - xMin) / Math.max(1, xMax - xMin) * (w - m.l - m.r);
+  const y = v => h - m.b - (v - yMin) / ((yMax - yMin) || 1) * (h - m.t - m.b);
+  const ticks = [yMin, (yMin + yMax) / 2, yMax];
+  let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${label}">`;
+  svg += ticks.map(t => `<line x1="${m.l}" x2="${w - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${m.l - 4}" y="${y(t) + 3}" text-anchor="end">${fmt(t)}</text>`).join("");
+  svg += `<text x="${m.l}" y="${h - 4}">${xMin}</text><text x="${w - m.r}" y="${h - 4}" text-anchor="end">${xMax}</text>`;
+  if (series.length) {
+    const d = series.map((p, k) => (k && p.y - series[k - 1].y > 1 ? "M" : k ? "L" : "M") + x(p.y).toFixed(1) + "," + y(p.v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const last = series[series.length - 1];
+    svg += `<circle cx="${x(last.y)}" cy="${y(last.v)}" r="3.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/>`;
+  } else svg += `<text x="${w / 2}" y="${h / 2}" text-anchor="middle">No data</text>`;
+  svg += `<line class="xh" y1="${m.t}" y2="${h - m.b}" stroke="var(--text-secondary)" stroke-dasharray="2 2" visibility="hidden"/>`;
+  svg += `<rect x="${m.l}" y="0" width="${w - m.l - m.r}" height="${h}" fill="transparent"/></svg>`;
+  el.insertAdjacentHTML("beforeend", svg);
+  const s = el.querySelector("svg:last-of-type"), xh = s.querySelector(".xh"), tip = $("tip");
+  s.addEventListener("mousemove", ev => {
+    if (!series.length) return;
+    const r = s.getBoundingClientRect(), yr = xMin + ((ev.clientX - r.left) / r.width * w - m.l) / (w - m.l - m.r) * (xMax - xMin);
+    const p = series.reduce((a, b) => Math.abs(b.y - yr) < Math.abs(a.y - yr) ? b : a);
+    xh.setAttribute("x1", x(p.y)); xh.setAttribute("x2", x(p.y)); xh.setAttribute("visibility", "visible");
+    tip.style.display = "block"; tip.style.left = ev.clientX + 12 + "px"; tip.style.top = ev.clientY - 10 + "px";
+    tip.innerHTML = `<b>${label}</b><br>${p.y}: ${fmt(p.v)} ${unit}`;
+  });
+  s.addEventListener("mouseleave", () => { xh.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
+}
+
+function drawOverview() {
+  const id = $("ind-select").value, ind = indById(id), from = +$("from-select").value;
+  location.hash = "indicator=" + id;
+  $("ind-meta").textContent = `${ind.unit} · Source: ${ind.source} (${id})`;
+  const all = S.rows.filter(r => r.i === id && r.y >= from);
+  const vals = all.map(r => r.v);
+  const yMin = Math.min(0, ...vals), yMax = Math.max(...vals, 1);
+  const xMax = Math.max(...S.rows.map(r => r.y));
+  const box = $("multiples"); box.innerHTML = "";
+  for (const c of S.cat.countries) {
+    const ser = (S.byKey.get(c.code + "|" + id) || []).filter(p => p.y >= from);
+    const last = ser[ser.length - 1];
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = `<h3>${c.name}</h3><div><span class="big">${last ? fmt(last.v) : "–"}</span> <span class="sub">${last ? last.y : "no data"}</span></div>`;
+    box.appendChild(card);
+    lineChart(card, ser, { yMin, yMax, xMin: from, xMax, unit: ind.unit, label: c.name });
+  }
+}
+
+function drawCountry() {
+  const code = $("country-select").value;
+  const out = $("profile"); out.innerHTML = "";
+  const groups = {};
+  for (const i of S.cat.indicators) (groups[i.submodule] ||= []).push(i);
+  for (const [g, list] of Object.entries(groups)) {
+    out.insertAdjacentHTML("beforeend", `<h2>${g}</h2>`);
+    const grid = document.createElement("div"); grid.className = "grid"; out.appendChild(grid);
+    for (const ind of list) {
+      const ser = S.byKey.get(code + "|" + ind.id) || [];
+      const last = ser[ser.length - 1], ten = last && ser.find(p => p.y === last.y - 10);
+      const chg = last && ten ? last.v - ten.v : null;
+      const card = document.createElement("div"); card.className = "card";
+      card.innerHTML = `<h3>${ind.name}</h3><div class="sub">${ind.unit}</div>
+        <div><span class="big">${last ? fmt(last.v) : "–"}</span> <span class="sub">${last ? last.y : "no data"}${chg != null ? ` · ${chg >= 0 ? "+" : "−"}${fmt(Math.abs(chg))} over 10 yrs` : ""}</span></div>`;
+      grid.appendChild(card);
+      const v = ser.map(p => p.v);
+      lineChart(card, ser, { yMin: Math.min(0, ...v), yMax: Math.max(1, ...v), xMin: ser[0]?.y ?? 2000, xMax: last?.y ?? 2024, h: 90, unit: ind.unit, label: ind.name });
+    }
+  }
+  const evs = S.events.filter(e => e.country === code);
+  if (evs.length) { out.insertAdjacentHTML("beforeend", `<h2>Recent annotations</h2>`); out.insertAdjacentHTML("beforeend", evs.slice(0, 5).map(eventHTML).join("")); }
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const eventHTML = e => `<article class="event"><div class="meta">${esc(e.date)} · ${esc(countryName(e.country))}${e.author ? " · " + esc(e.author) : ""}</div>
+  <h3>${esc(e.title)}</h3><div>${e.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div><p>${esc(e.body)}</p></article>`;
+
+function drawEvents() {
+  const c = $("ev-country").value, t = $("ev-tag").value;
+  const list = S.events.filter(e => (!c || e.country === c) && (!t || e.tags.includes(t)));
+  $("event-list").innerHTML = list.length ? list.map(eventHTML).join("") : `<p class="meta">No annotations match.</p>`;
+}
+
+function drawCatalogue() {
+  $("catalogue").querySelector("tbody").innerHTML = S.cat.indicators.map(i =>
+    `<tr><td><code>${i.id}</code></td><td>${i.name}</td><td>${i.unit}</td><td>${i.module} · ${i.submodule}</td><td>${i.source}</td></tr>`).join("");
+  $("data-meta").textContent = `Last updated ${S.meta.updated || "unknown"}. ${S.meta.note || ""}`;
+}
+
+function download(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" })); a.download = name; a.click();
+}
+
+load().catch(err => { document.querySelector("main").innerHTML = `<p>Could not load data: ${err}</p>`; });
+</script>
+</body>
+</html>

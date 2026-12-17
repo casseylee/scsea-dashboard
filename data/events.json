@@ -1,0 +1,5 @@
+[
+  {"date": "2026-12-10", "country": "ALL", "tags": ["Trade policy"], "title": "EXAMPLE: Partner economy announces new tariff schedule", "body": "Placeholder annotation showing the format. A dated, signed paragraph interpreting what the event means for structural change in the region. Replace with real annotations from the master spreadsheet.", "author": "MASC-SEA team"},
+  {"date": "2026-11-28", "country": "IDN", "tags": ["Industrial policy"], "title": "EXAMPLE: New downstreaming incentive package", "body": "Placeholder annotation. Two to four sentences: what happened, which tracked indicators it touches, and what to watch next.", "author": "MASC-SEA team"},
+  {"date": "2026-11-15", "country": "THA", "tags": ["Election"], "title": "EXAMPLE: National election and early policy signals", "body": "Placeholder annotation comparing pre- and post-election stances on industrial policy, FDI screening and trade orientation.", "author": "MASC-SEA team"}
+]
