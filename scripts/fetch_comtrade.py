@@ -27,6 +27,7 @@ Writes:
   data/trade_partners.csv     country,year,flow,partner,share  (% of exports / imports)
   data/trade_bilateral.csv    country,year,partner,export_share,import_share,export_intensity,import_intensity
                               (major economies and the other Southeast Asian economies)
+  data/trade_top_partners.csv country,year,flow,rank,partner_code,partner,share  (top 10 partners, all partners ranked)
   data/trade_meta.json        coverage and notes
 """
 import csv, json, os, sys, time, urllib.parse, urllib.request
@@ -295,6 +296,27 @@ for c in M49:
             r3 = lambda v: "" if v is None else round(v, 3)
             bilat.append([c, y, key, r3(xs), r3(ms), r3(tix), r3(tim)])
 
+# ---- Top partners (all partners, ranked by share), each year ----
+names = {}
+try:
+    req = urllib.request.Request("https://comtradeapi.un.org/files/v1/app/reference/partnerAreas.json", headers={"User-Agent": "seasc-dashboard-bot"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        for d in json.load(r).get("results", []):
+            names[int(d["id"])] = d.get("text", "")
+except Exception as e:
+    print("  partner names not available:", e)
+names.update({490: "Taiwan*", 344: "Hong Kong", 410: "Korea", 842: "United States", 826: "United Kingdom", 699: "India",
+              156: "China", 704: "Viet Nam", 418: "Lao PDR", 96: "Brunei", 410: "Korea", 643: "Russia", 784: "United Arab Emirates"})
+SKIP = {0, 97, 899, 838, 839, 568, 577, 636, 637, 527, 473, 492, 290, 697}   # world, regions, areas nes, bunkers, free zones
+top = []
+for (c, y, f) in sorted({(c, y, f) for (c, y, f, _) in part}):
+    T = part.get((c, y, f, 0), 0)
+    if T <= 0:
+        continue
+    pv = sorted(((v, p) for (cc, yy, ff, p), v in part.items() if cc == c and yy == y and ff == f and p not in SKIP and v > 0), reverse=True)[:10]
+    for rank, (v, p) in enumerate(pv, 1):
+        top.append([c, y, f, rank, p, names.get(p, str(p)).replace(",", ""), round(100 * v / T, 3)])
+
 if not series:
     sys.exit("No Comtrade indicators produced; leaving files untouched.")
 
@@ -306,6 +328,7 @@ def write(path, header, rows):
 write("data/trade_series.csv", ["country", "indicator", "year", "value"], series)
 write("data/trade_composition.csv", ["country", "year", "group", "share"], comp)
 write("data/trade_partners.csv", ["country", "year", "flow", "partner", "share"], partners)
+write("data/trade_top_partners.csv", ["country", "year", "flow", "rank", "partner_code", "partner", "share"], top)
 write("data/trade_bilateral.csv", ["country", "year", "partner", "export_share", "import_share", "export_intensity", "import_intensity"], bilat)
 
 with open("data/series.csv") as f:

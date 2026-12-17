@@ -70,6 +70,7 @@
   .legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
   .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -3px; margin-right: 4px; }
   .scroll-x { overflow-x: auto; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; } .two-col h3 { margin: 4px 0 6px; font-size: 14px; }
   .sct-list { margin: 8px 0 14px; padding-left: 20px; } .sct-list li { margin: 6px 0; line-height: 1.5; }
   table.sct td, table.sct th { padding: 5px 10px; font-size: 13px; } td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .prose { max-width: 860px; } .prose h2 { margin-top: 28px; scroll-margin-top: 16px; } .prose li { margin: 6px 0; } .prose p, .prose li { line-height: 1.55; }
@@ -312,6 +313,8 @@
       <li><b>Reporting gaps:</b> years an economy did not report are left blank rather than estimated. Brunei did not report in 1995–96, 1999–2000 and 2005; Myanmar in most years from 1993 to 2009; Timor-Leste in most years from 2006 to 2019; Lao PDR reports from 2010 and Cambodia from 2000. Filling these from partners' records (mirror data) is possible but not done yet.</li>
     </ul>
 
+    <p><b>Major trading partners</b> (country profiles): all partners are ranked by their share of the economy's reported exports or imports, excluding Comtrade's regional "not elsewhere specified" areas, free zones and bunkers. Shares are compared with the reported year nearest 2000 (at least ten years earlier).</p>
+
     <h2 id="m-bilateral">Bilateral linkages</h2>
     <p>For each Southeast Asian economy i and partner j: export share = exports from i to j as % of i's total exports; import share likewise for imports. Both are from i's own reports.</p>
     <p><b>Trade intensity index</b> (export side) = (x<sub>ij</sub> / X<sub>i</sub>) ÷ (M<sub>j</sub> / (M<sub>w</sub> − M<sub>i</sub>)): the share of i's exports going to j divided by j's share of world imports, with the world excluding i. The import side uses j's share of world exports. A value above 1 means the pair trades more intensively than j's weight in world trade would suggest. World totals are summed over all Comtrade reporters; Taiwan's totals are mirrored from what other economies report trading with it. EU-27 totals include trade among members, which lowers EU intensity values. Values are averaged over five-year periods in the matrix.</p>
@@ -382,6 +385,8 @@ async function load() {
   S.trMeta = trMeta;
   const trBil = await fetch("data/trade_bilateral.csv").then(r => r.ok ? r.text() : "").catch(() => "");
   S.trBilCsv = trBil;
+  const trTop = await fetch("data/trade_top_partners.csv").then(r => r.ok ? r.text() : "").catch(() => "");
+  S.top = rowsOf(trTop).map(([c, y, f, rk, pc, pn, v]) => ({ c, y: +y, f, rk: +rk, pc: +pc, p: pn, v: +v }));
   S.bil = rowsOf(trBil).map(([c, y, p, xs, ms, xi, mi]) => ({ c, y: +y, p, xs: xs === "" ? null : +xs, ms: ms === "" ? null : +ms, xi: xi === "" ? null : +xi, mi: mi === "" ? null : +mi }));
   S.blPair = null;
   S.gaCsv = gaCsv; S.gaMeta = gaMeta.economies || {};
@@ -583,6 +588,8 @@ function drawCountry() {
     requestAnimationFrame(() => gaBars($("exp-chart"), expItems, 260, { parts: EXP_PARTS, mark: null, labelIf: a => +a.label % 10 === 0, unit: "% of GDP", aria: "GDP by expenditure, % of GDP",
       tip: a => `<b>${esc(countryName(code))}, ${a.label}</b>` + EXP_PARTS.map(([k, lab, col]) => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${a[k] == null ? "–" : a[k].toFixed(1) + "%"}`).join("") + `<br>Exports ${fmt(a.x)}%, imports ${fmt(a.m)}%` + (a.disc != null ? `<br><span class="sub">Statistical discrepancy ${a.disc.toFixed(1)}%</span>` : "") }));
   }
+  out.insertAdjacentHTML("beforeend", partnersHTML(code));
+  bindTips(out);
   const groups = {};
   for (const i of S.cat.indicators) (groups[i.submodule] ||= []).push(i);
   for (const [g, list] of Object.entries(groups)) {
@@ -603,6 +610,33 @@ function drawCountry() {
   }
   const evs = S.events.filter(e => e.countries.includes(code));
   if (evs.length) { out.insertAdjacentHTML("beforeend", `<h2>Recent annotations</h2>`); out.insertAdjacentHTML("beforeend", evs.slice(0, 5).map(eventHTML).join("")); }
+}
+
+// ---- Major trading partners (country profile) ----
+function topFor(code, f) {
+  const rows = (S.top || []).filter(r => r.c === code && r.f === f); if (!rows.length) return null;
+  const y1 = Math.max(...rows.map(r => r.y)), yrs = [...new Set(rows.map(r => r.y))];
+  const y0 = yrs.filter(y => y <= y1 - 10).sort((a, b) => Math.abs(a - 2000) - Math.abs(b - 2000))[0];
+  const share = (y, pc) => { const r = rows.find(r => r.y === y && r.pc === pc); return r ? r.v : null; };
+  return { y1, y0, list: rows.filter(r => r.y === y1).sort((a, b) => a.rk - b.rk).slice(0, 8), share, rows };
+}
+function partnersHTML(code) {
+  const X = topFor(code, "X"), M = topFor(code, "M"), name = countryName(code);
+  if (!X && !M) return `<div class="panel"><h2>Major trading partners</h2><p class="meta">Partner rankings appear after the next UN Comtrade refresh.</p></div>`;
+  const col = (T, lab) => {
+    if (!T) return `<div><h3>${lab}</h3><p class="meta">Not reported.</p></div>`;
+    const mx = Math.max(...T.list.map(r => r.v)), W = 340, rh = 24, lw = 130, h = T.list.length * rh + 6;
+    let g = "";
+    T.list.forEach((r, i) => { const y = i * rh + 3, bw = Math.max(2, (W - lw - 110) * r.v / mx), was = T.y0 != null ? T.share(T.y0, r.pc) : null;
+      const tip = `<b>${esc(r.p)}</b><br>${r.v.toFixed(1)}% of ${name}'s ${lab.toLowerCase().startsWith("export") ? "exports" : "imports"} in ${T.y1}` + (T.y0 != null ? `<br>${was != null ? was.toFixed(1) + "%" : "not in top 10"} in ${T.y0}` : "");
+      g += `<text x="${lw - 8}" y="${y + rh / 2 + 2}" text-anchor="end" style="fill:var(--text-primary)">${esc(r.p.length > 20 ? r.p.slice(0, 19) + "…" : r.p)}</text>`
+        + `<rect x="${lw}" y="${y + 3}" width="${bw}" height="${rh - 8}" rx="3" fill="var(--ga-1)"/>`
+        + `<text x="${lw + bw + 6}" y="${y + rh / 2 + 2}" style="fill:var(--text-primary)">${r.v.toFixed(1)}%</text>`
+        + (T.y0 != null ? `<text x="${W - 4}" y="${y + rh / 2 + 2}" text-anchor="end" style="fill:var(--text-secondary)">${was != null ? (r.v - was >= 0 ? "+" : "−") + Math.abs(r.v - was).toFixed(1) + " pp" : "new"}</text>` : "")
+        + `<rect class="hit" data-tip="${esc(tip)}" x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>`; });
+    return `<div><h3>${lab}, ${T.y1}</h3><svg viewBox="0 0 ${W} ${h}" width="100%" style="max-width:${W}px" role="img" aria-label="${lab}, ${name}, ${T.y1}">${g}</svg>${T.y0 != null ? `<p class="meta">Right column: change in share since ${T.y0}, percentage points.</p>` : ""}</div>`;
+  };
+  return `<div class="panel"><h2>Major trading partners</h2><p class="meta">Top partners by share of ${esc(name)}'s merchandise trade, latest reported year (UN Comtrade, as reported by ${esc(name)}). Taiwan* is Comtrade's "Other Asia, nes". The Bilateral linkages matrix on the Trade linkages tab has trade intensity and trends for each pair.</p><div class="two-col">${col(X, "Export destinations")}${col(M, "Import sources")}</div></div>`;
 }
 
 // ---- Structural Change Trends: summary generated from the data, so it updates with each refresh ----
@@ -644,6 +678,9 @@ function trendsHTML(code) {
     if (w && w.start) t += ` The demographic window ${w.start <= 1950 ? "was already open in 1950" : w.start > le ? `opens in ${w.start}` : `opened in ${w.start}`} and ${w.open_in_2050 ? "is still open in 2050" : w.end > le ? `is projected to close in ${w.end}` : `closed in ${w.end}`}.`;
     lines.push(t);
   }
+  const TX = topFor(code, "X"), TM = topFor(code, "M");
+  if (TX && TX.list.length) { const t1 = TX.list[0], w0 = TX.y0 != null ? TX.rows.filter(r => r.y === TX.y0).sort((a, b) => a.rk - b.rk)[0] : null;
+    lines.push(`<b>Trading partners.</b> ${esc(t1.p)} is the largest export market (${p1(t1.v)} of goods exports in ${TX.y1})` + (w0 ? (w0.pc === t1.pc ? `, as it was in ${TX.y0} (${p1(w0.v)})` : `; in ${TX.y0} it was ${esc(w0.p)} (${p1(w0.v)})`) : "") + (TM && TM.list.length ? `. The largest import source is ${esc(TM.list[0].p)} (${p1(TM.list[0].v)}).` : ".")); }
   const U0 = first("SP.URB.TOTL.IN.ZS"), U1 = last("SP.URB.TOTL.IN.ZS"), T1 = last("TRD.X.MHT"), T0 = first("TRD.X.MHT");
   const ex = [];
   if (U0 && U1 && Math.abs(U1.v - U0.v) >= 2) ex.push(`the urban share of the population went from ${p1(U0.v)} (${U0.y}) to ${p1(U1.v)} (${U1.y})`);
