@@ -277,7 +277,7 @@
     </ul>
 
     <h2 id="m-trends">Structural Change Trends (country profiles)</h2>
-    <p>The summary at the top of each country profile is generated automatically from the series on this site, so it changes when the data are refreshed. It compares the first and latest available years for each indicator (start years differ by indicator and economy, and are stated in each sentence). Manufacturing is described as having peaked when its share of GDP is at least 3 points below its highest value and the peak was at least 5 years ago. The labour-reallocation remark appears when agriculture's share of employment is more than twice its share of GDP. Income growth is the compound annual growth of PPP GDP per capita from 1990 (or the first available year). The table shows values for 1970, 1990 and 2010, using the nearest year within two years where the exact year is missing (shown in brackets). Medium- and high-tech export shares for small exporters (such as Timor-Leste) can swing widely because a few shipments dominate.</p>
+    <p>The summary at the top of each country profile is generated automatically from the series on this site, so it changes when the data are refreshed. It compares the first and latest available years for each indicator (start years differ by indicator and economy, and are stated in each sentence). Manufacturing is described as having peaked when its share of GDP is at least 3 points below its highest value and the peak was at least 5 years ago. The labour-reallocation remark appears when agriculture still employs at least 5% of workers and its share of employment is more than twice its share of GDP. Income growth is the compound annual growth of PPP GDP per capita from 1990 (or the first available year). The table shows values for 1970, 1990 and 2010, using the nearest year within two years where the exact year is missing (shown in brackets). Medium- and high-tech export shares for small exporters (such as Timor-Leste) can swing widely because a few shipments dominate.</p>
 
     <h2 id="m-expenditure">GDP by expenditure</h2>
     <p>Y = C + G + I + (X − M), each as % of GDP at current prices (WDI NE.CON.PRVT.ZS, NE.CON.GOVT.ZS, NE.GDI.TOTL.ZS, NE.EXP.GNFS.ZS, NE.IMP.GNFS.ZS, NE.RSB.GNFS.ZS). Exports and imports are kept as separate series as well as netted. The statistical discrepancy shown on hover is 100 minus the sum of the components; it is large for some economies (about 8% of GDP for Brunei). WDI has no expenditure breakdown for Myanmar.</p>
@@ -625,12 +625,12 @@ function trendsHTML(code) {
       : `<b>Manufacturing</b> went from ${p1(M0.v)} of GDP in ${M0.y} to ${p1(M1.v)} in ${M1.y}, ${pk.y >= M1.y - 4 ? "at or near its highest level" : `below its ${pk.y} peak of ${p1(pk.v)}`}.`); }
   const E0 = first("SL.AGR.EMPL.ZS"), E1 = last("SL.AGR.EMPL.ZS"), SE1 = last("SL.SRV.EMPL.ZS");
   if (E0 && E1) lines.push(`<b>Jobs.</b> Agriculture's share of employment went from ${p1(E0.v)} in ${E0.y} to ${p1(E1.v)} in ${E1.y}` + (SE1 ? `; services now employ ${p1(SE1.v)} of workers.` : ".") +
-    (A1 && E1 && E1.v > 2 * A1.v ? ` Agriculture still employs a much larger share of workers than its share of output, a sign of low farm productivity and room for further labour reallocation.` : ""));
+    (A1 && E1 && E1.v >= 5 && E1.v > 2 * A1.v ? ` Agriculture still employs a much larger share of workers than its share of output, a sign of low farm productivity and room for further labour reallocation.` : ""));
   const Y0 = near("NY.GDP.PCAP.PP.KD", 1990) || first("NY.GDP.PCAP.PP.KD"), Y1 = last("NY.GDP.PCAP.PP.KD");
   if (Y0 && Y1 && Y1.y > Y0.y) lines.push(`<b>Income.</b> GDP per capita (PPP) rose ${(Y1.v / Y0.v).toFixed(1)}-fold from ${Y0.y} to ${Y1.y}, about ${(100 * (Math.pow(Y1.v / Y0.v, 1 / (Y1.y - Y0.y)) - 1)).toFixed(1)}% a year.`);
   const U0 = first("SP.URB.TOTL.IN.ZS"), U1 = last("SP.URB.TOTL.IN.ZS"), T1 = last("TRD.X.MHT"), T0 = first("TRD.X.MHT");
   const ex = [];
-  if (U0 && U1) ex.push(`the urban share of the population went from ${p1(U0.v)} (${U0.y}) to ${p1(U1.v)} (${U1.y})`);
+  if (U0 && U1 && Math.abs(U1.v - U0.v) >= 2) ex.push(`the urban share of the population went from ${p1(U0.v)} (${U0.y}) to ${p1(U1.v)} (${U1.y})`);
   if (T0 && T1 && T1.y - T0.y >= 5) ex.push(`medium- and high-tech goods went from ${p1(T0.v)} to ${p1(T1.v)} of merchandise exports (${T0.y}–${T1.y})`);
   if (ex.length) lines.push(`<b>Cities and exports.</b> ${ex.join("; ").replace(/^./, c => c.toUpperCase())}.`);
   const yrs = [...new Set(SCT_ROWS.flatMap(([id]) => ser(id).map(p => p.y)))];
