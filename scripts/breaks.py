@@ -9,9 +9,9 @@ Tests (model in every case: intercept + linear trend, y_t = a + b*t + e_t):
   F statistics (Bai-Perron supF, Chow) are divided by an AR(1) long-run
   variance factor to temper over-rejection from serial correlation.
   * Bai-Perron: least-squares dating of up to M breaks in intercept and trend
-    by dynamic programming; number of breaks chosen by BIC; supF(1|0) reported
+    by dynamic programming (2 breaks max below 36 obs, 3 below 50, else 4); number of breaks chosen by BIC; supF(1|0) reported
     against the Bai-Perron (2003) 5% critical value for q=2, trimming 0.15.
-  * Chow: F-test for a break at known crisis years (1998, 2009, 2020).
+  * Chow: F-test for a break at known shock years (1974, 1980, 1986, 1998, 2009, 2020).
   * Zivot-Andrews: unit-root test allowing one break in intercept and trend.
   * OLS-CUSUM (Ploberger-Kramer): parameter stability of the full-sample trend.
 """
@@ -30,7 +30,8 @@ MIN_OBS_ZA = 20         # Zivot-Andrews needs a bit more
 TRIM = 0.15             # minimum segment length as a share of the sample
 MIN_SEG = 5             # ... and never fewer than 5 years
 SUPF_CV_5 = 11.47       # Bai & Perron (2003), q=2 regressors, eps=0.15, 1 break, 5%
-KNOWN = {1998: "Asian Financial Crisis", 2009: "Global Financial Crisis", 2020: "COVID-19"}
+KNOWN = {1974: "First oil shock", 1980: "Second oil shock", 1986: "Plaza Accord / commodity slump",
+         1998: "Asian Financial Crisis", 2009: "Global Financial Crisis", 2020: "COVID-19"}
 ALPHA = 0.05
 
 
@@ -96,7 +97,7 @@ def analyse(years, values):
     k = 2  # parameters per regime
 
     # --- Bai-Perron -------------------------------------------------------
-    max_b = 3 if n >= 36 else 2
+    max_b = 2 if n < 36 else 3 if n < 50 else 4
     res = bai_perron(t, y, max_b)
     bic = {m: n * math.log(max(s, 1e-12) / n) + (k * (m + 1) + m) * math.log(n) for m, (s, _) in res.items()}
     m_bic = min(bic, key=bic.get)

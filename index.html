@@ -108,7 +108,7 @@
     <p class="lead">Automated structural-break tests, re-run after every data refresh. They are <b>flags for analysts to review, not findings</b>: annual series are short and serially correlated, so the tests have limited power and can over-detect. Analysts confirm or reject each Bai–Perron flag in <code>data/breaks_review.csv</code>.</p>
     <div class="panel">
       <h2 id="cb-title">Common break years across economies</h2>
-      <p class="meta">Significant Bai–Perron breaks only (rejected breaks excluded). Years when many economies break together point to shared external shocks. Shaded bands: Asian Financial Crisis (1997–98), Global Financial Crisis (2008–09), COVID-19 (2020). A break year is the first year of the new regime, and annual break dates are imprecise by a year or so. Breaks cannot be dated in the first or last five years of a series, so the ends of the timeline are always empty.</p>
+      <p class="meta">Significant Bai–Perron breaks only (rejected breaks excluded). Years when many economies break together point to shared external shocks. Shaded bands: oil shocks (1973–74, 1979–80), Plaza Accord and commodity slump (1985–86), Asian Financial Crisis (1997–98), Global Financial Crisis (2008–09), COVID-19 (2020). A break year is the first year of the new regime, and annual break dates are imprecise by a year or so. Breaks cannot be dated in the first or last five years of a series, so the ends of the timeline are always empty.</p>
       <div class="controls">
         <label>Sub-module <select id="cb-mod"></select></label>
         <label>Indicator <select id="cb-ind"></select></label>
@@ -132,8 +132,8 @@
     <details class="method"><summary>How the tests work</summary>
       <p>Every test uses the same model for each series: an intercept and a linear trend.</p>
       <ul>
-        <li><b>Bai–Perron</b>: finds the least-squares dates of up to two breaks (three for long series) in the intercept and trend, with each regime at least 5 years long. The number of breaks is chosen by BIC. A flag counts as significant when supF(1|0) exceeds the 5% critical value of 11.47 (Bai and Perron 2003). Years shown are the first year of the new regime.</li>
-        <li><b>Chow</b>: F-test for a break at known dates: 1998 (Asian Financial Crisis), 2009 (Global Financial Crisis), 2020 (COVID-19). Shown as p-values; <b>bold</b> = significant at 5%.</li>
+        <li><b>Bai–Perron</b>: finds the least-squares dates of up to two breaks (three for series of 36+ years, four for 50+) in the intercept and trend, with each regime at least 5 years long. The number of breaks is chosen by BIC. A flag counts as significant when supF(1|0) exceeds the 5% critical value of 11.47 (Bai and Perron 2003). Years shown are the first year of the new regime.</li>
+        <li><b>Chow</b>: F-test for a break at known dates. The table shows 1998 (Asian Financial Crisis), 2009 (Global Financial Crisis), 2020 (COVID-19); 1974, 1980 and 1986 are in the CSV download. Shown as p-values; <b>bold</b> = significant at 5%.</li>
         <li><b>Zivot–Andrews</b>: unit-root test allowing one endogenous break in intercept and trend. Shown as break year and p-value; a low p-value rejects a unit root in favour of trend-stationarity with a break.</li>
         <li><b>CUSUM</b>: OLS-residual CUSUM test of parameter stability over the whole sample (p-value).</li>
       </ul>
@@ -329,7 +329,7 @@ function drawCountry() {
   if (evs.length) { out.insertAdjacentHTML("beforeend", `<h2>Recent annotations</h2>`); out.insertAdjacentHTML("beforeend", evs.slice(0, 5).map(eventHTML).join("")); }
 }
 
-const SHOCKS = [[1997, 1998, "AFC"], [2008, 2009, "GFC"], [2020, 2020, "COVID-19"]];
+const SHOCKS = [[1973, 1974, "Oil"], [1979, 1980, "Oil"], [1985, 1986, "Plaza"], [1997, 1998, "AFC"], [2008, 2009, "GFC"], [2020, 2020, "COVID-19"]];
 
 function drawCommon() {
   if (!S.breaks || $("view-breaks").hidden) return;

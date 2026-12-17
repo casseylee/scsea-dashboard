@@ -8,7 +8,7 @@ through their own scripts. Runs on GitHub Actions; standard library only.
 import csv, json, sys, time, urllib.request
 from datetime import date
 
-START, END = 1990, date.today().year  # from 1990 so break tests can see the Asian Financial Crisis
+START, END = 1960, date.today().year  # earliest year WDI offers
 API = "https://api.worldbank.org/v2/country/{c}/indicator/{i}?format=json&date={s}:{e}&per_page=20000"
 
 cat = json.load(open("data/indicators.json"))
