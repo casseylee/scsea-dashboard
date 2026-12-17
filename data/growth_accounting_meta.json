@@ -1,0 +1,59 @@
+{
+ "source": "Penn World Table 11.0 (Feenstra, Inklaar & Timmer 2015), CC BY 4.0",
+ "economies": {
+  "BRN": {
+   "labour": "persons employed",
+   "first": null,
+   "last": null
+  },
+  "IDN": {
+   "labour": "persons employed",
+   "first": 1961,
+   "last": 2023
+  },
+  "KHM": {
+   "labour": "hours worked",
+   "first": null,
+   "last": null
+  },
+  "LAO": {
+   "labour": "persons employed",
+   "first": 1981,
+   "last": 2023
+  },
+  "MMR": {
+   "labour": "persons employed",
+   "first": null,
+   "last": null
+  },
+  "MYS": {
+   "labour": "persons employed",
+   "first": 1956,
+   "last": 2023
+  },
+  "PHL": {
+   "labour": "persons employed",
+   "first": 1951,
+   "last": 2023
+  },
+  "SGP": {
+   "labour": "hours worked",
+   "first": 1961,
+   "last": 2023
+  },
+  "THA": {
+   "labour": "persons employed",
+   "first": 1951,
+   "last": 2023
+  },
+  "VNM": {
+   "labour": "hours worked",
+   "first": null,
+   "last": null
+  },
+  "TLS": {
+   "first": null,
+   "last": null
+  }
+ }
+}
