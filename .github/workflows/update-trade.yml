@@ -1,0 +1,40 @@
+# Trade-linkage indicators from UN Comtrade. Needs the repository secret
+# COMTRADE_API_KEY (Settings > Secrets and variables > Actions). Runs monthly,
+# on demand, or when the script changes; re-runs the break tests afterwards.
+name: Update trade linkages (UN Comtrade)
+
+on:
+  schedule:
+    - cron: "0 5 3 * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/fetch_comtrade.py
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet numpy scipy statsmodels
+      - name: Build trade indicators
+        run: python scripts/fetch_comtrade.py
+        env:
+          COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+      - name: Re-run break tests
+        run: python scripts/breaks.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/series.csv data/breaks.json data/breaks.csv
+          git add data/trade_series.csv data/trade_composition.csv data/trade_partners.csv data/trade_meta.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Update trade linkages from UN Comtrade" && git pull --rebase && git push)

@@ -10,7 +10,7 @@
     --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e2e2de;
     --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
     --seq-0: #f0f0ee; --seq-1: #b6d5f8; --seq-2: #6aabf1; --seq-3: #2370cd; --seq-4: #0e3d7e; --band: rgba(0,0,0,.06);
-    --series-1: #257de0; --ga-1: #257de0; --ga-2: #f47230; --ga-3: #00b894; --ga-4: #f2a600; --ga-mark: #191919; --accent-soft: #e6f0fc; --warn-bg: #fff4d6; --warn-ink: #6b4a00;
+    --series-1: #257de0; --ga-1: #257de0; --ga-2: #f47230; --ga-3: #00b894; --ga-4: #f2a600; --ga-mark: #191919; --ga-5: #ee7fac; --ga-6: #9a9a96; --accent-soft: #e6f0fc; --warn-bg: #fff4d6; --warn-ink: #6b4a00;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -18,7 +18,7 @@
       --surface-0: #111111; --surface-1: #191919; --border: #303030;
       --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
       --seq-0: #242424; --seq-1: #1757ac; --seq-2: #2370cd; --seq-3: #519ced; --seq-4: #b6d5f8; --band: rgba(255,255,255,.08);
-      --series-1: #338ced; --ga-1: #338ced; --ga-2: #e76624; --ga-3: #00a888; --ga-4: #d28e05; --ga-mark: #efefef; --accent-soft: #16263b; --warn-bg: #3a2e0c; --warn-ink: #f5d68a;
+      --series-1: #338ced; --ga-1: #338ced; --ga-2: #e76624; --ga-3: #00a888; --ga-4: #d28e05; --ga-mark: #efefef; --ga-5: #e24d8b; --ga-6: #6e6e6a; --accent-soft: #16263b; --warn-bg: #3a2e0c; --warn-ink: #f5d68a;
     }
   }
   * { box-sizing: border-box; }
@@ -79,6 +79,7 @@
     <button role="tab" data-view="overview" aria-selected="true">Indicators</button>
     <button role="tab" data-view="country" aria-selected="false">Country profiles</button>
     <button role="tab" data-view="growth" aria-selected="false">Growth accounting</button>
+    <button role="tab" data-view="trade" aria-selected="false">Trade linkages</button>
     <button role="tab" data-view="breaks" aria-selected="false">Structural breaks</button>
     <button role="tab" data-view="events" aria-selected="false">Event annotations</button>
     <button role="tab" data-view="data" aria-selected="false">Data &amp; download</button>
@@ -131,6 +132,41 @@
       <p>Standard growth accounting with a Cobb–Douglas production function: g<sub>Y</sub> = (1−α)·g<sub>K</sub> + α·g<sub>L</sub> + α·g<sub>H</sub> + g<sub>TFP</sub>. Y is real GDP at constant national prices (<code>rgdpna</code>), K the real capital stock (<code>rnna</code>), L hours worked (employment × average hours) where PWT has hours for every year, otherwise persons employed, H the PWT human-capital index (<code>hc</code>, from years of schooling and returns to education), and α the labour share (<code>labsh</code>), averaged over adjacent years. PWT 11.0 has no labour share for Brunei, Cambodia, Myanmar and Viet Nam; for these a constant α = 0.65 is assumed (the convention in Bosworth and Collins), so their split between capital, labour and TFP is less reliable. TFP is the residual. Growth rates are log differences, so contributions add up exactly to GDP growth.</p>
       <p>Penn World Table does not cover every economy: those missing are listed under the comparison chart. Figures for low-income economies rely on imputed labour shares and capital stocks and should be read with care. APO Productivity Database figures are not shown because APO's terms do not allow republication without written permission.</p>
       <p>Citation: Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), "The Next Generation of the Penn World Table", <i>American Economic Review</i> 105(10), 3150–3182, <a href="https://www.ggdc.net/pwt">www.ggdc.net/pwt</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; contributions computed by SEASC.</p>
+    </details>
+  </section>
+
+  <section id="view-trade" hidden>
+    <p class="lead">How trade links have reshaped each economy: what it exports by technology level, who it trades with, and how much of its trade is intermediate goods moving through supply chains. Shaded bands mark the shocks used in the break tests; ◆ marks event annotations. Source: UN Comtrade (derived indicators).</p>
+    <div id="tr-empty" class="banner" hidden>Trade data has not been loaded yet. It appears after the "Update trade linkages (UN Comtrade)" workflow runs with the COMTRADE_API_KEY secret.</div>
+    <div class="controls">
+      <label>Economy <select id="tr-country"></select></label>
+      <label>Partner shares of <select id="tr-flow"><option value="X">Exports</option><option value="M">Imports</option></select></label>
+    </div>
+    <div class="panel">
+      <h2>Export structure by technology level</h2>
+      <p class="meta">Share of merchandise exports, Lall (2000) classification of SITC Rev.2 products.</p>
+      <div id="tr-comp"></div>
+      <div class="legend" id="tr-comp-legend"></div>
+    </div>
+    <div class="panel">
+      <h2 id="tr-part-title">Main partners</h2>
+      <div id="tr-part"></div>
+      <div class="legend" id="tr-part-legend"></div>
+    </div>
+    <h2>Trade-linkage indicators</h2>
+    <p class="meta">These series also feed the structural-break tests; dashed vertical lines are break flags.</p>
+    <div class="grid" id="tr-cards"></div>
+    <p class="meta" id="tr-cover"></p>
+    <details class="method"><summary>How these are calculated</summary>
+      <p>All figures are computed from annual data reported to UN Comtrade, converted to SITC Rev.2 (products) and BEC Rev.4 (end use). Only derived shares and indices are published, not the underlying Comtrade records.</p>
+      <ul>
+        <li><b>Technology level</b>: Lall (2000) groups SITC 3-digit products into primary, resource-based, low-, medium- and high-technology manufactures.</li>
+        <li><b>Comparative advantage</b>: the number of SITC 3-digit products whose share in the economy's exports is at least their share in world exports (Balassa RCA ≥ 1). World exports are summed over all reporting economies.</li>
+        <li><b>Export concentration</b>: Herfindahl–Hirschman index of SITC 3-digit export shares (0 to 10,000; higher means more concentrated).</li>
+        <li><b>Partners</b>: shares of total exports or imports. "Other ASEAN" excludes the economy itself; EU-27 uses today's membership for all years.</li>
+        <li><b>Intermediate goods</b>: BEC Rev.4 categories 111, 121, 21, 22, 31, 322, 42 and 53, as a share of goods classified as intermediate, capital or consumption.</li>
+      </ul>
+      <p>Reported data have gaps, especially for Brunei, Cambodia, Laos, Myanmar and Timor-Leste in earlier years; years an economy did not report are left blank rather than estimated. Source: UN Comtrade.</p>
     </details>
   </section>
 
@@ -225,6 +261,15 @@ async function load() {
   ]);
   S.wppMeta = wppMeta; S.proj = new Map();
   for (const l of wppProj.trim().split("\n").slice(1)) { if (!l) continue; const [c, i, y, v] = l.split(","); const k = c + "|" + i; if (!S.proj.has(k)) S.proj.set(k, []); S.proj.get(k).push({ y: +y, v: +v }); }
+  const [trComp, trPart, trMeta] = await Promise.all([
+    fetch("data/trade_composition.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
+    fetch("data/trade_partners.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
+    fetch("data/trade_meta.json").then(r => r.ok ? r.json() : null).catch(() => null)
+  ]);
+  const rowsOf = t => t.trim().split("\n").slice(1).filter(Boolean).map(l => l.split(","));
+  S.trComp = rowsOf(trComp).map(([c, y, g, v]) => ({ c, y: +y, g, v: +v }));
+  S.trPart = rowsOf(trPart).map(([c, y, f, p, v]) => ({ c, y: +y, f, p, v: +v }));
+  S.trMeta = trMeta;
   S.gaCsv = gaCsv; S.gaMeta = gaMeta.economies || {};
   S.ga = gaCsv.trim().split("\n").slice(1).filter(Boolean).map(l => { const f = l.split(","); return { c: f[0], y: +f[1], g: +f[2], k: +f[3], l: +f[4], h: +f[5], t: +f[6] }; });
   S.breaks = breaks; S.breaksCsv = breaksCsv;
@@ -286,6 +331,11 @@ function setup() {
   $("ga-country").onchange = drawGrowth; $("ga-period").onchange = drawGrowth;
   $("ga-legend").innerHTML = GA_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("") +
     `<span><i style="background:none;border:0;border-top:2px solid var(--ga-mark);border-radius:0;height:0;vertical-align:3px"></i>GDP growth</span>`;
+  $("tr-country").innerHTML = opts;
+  $("tr-country").onchange = drawTrade; $("tr-flow").onchange = drawTrade;
+  $("tr-comp-legend").innerHTML = TR_GROUPS.map(g => `<span><i style="background:var(${g[2]})"></i>${g[1]}</span>`).join("") + `<span><i style="background:var(--band)"></i>shock years</span><span>◆ event</span>`;
+  let trW = 0;
+  new ResizeObserver(() => { const w = $("tr-comp").parentElement.clientWidth; if (w !== trW) { trW = w; drawTrade(); } }).observe($("tr-comp").parentElement);
   $("dl-ga").onclick = () => download("seasc-growth-accounting.csv", S.gaCsv);
   let gaW = 0;
   new ResizeObserver(() => { const w = $("ga-chart").parentElement.clientWidth; if (w !== gaW) { gaW = w; drawGrowth(); } }).observe($("ga-chart").parentElement);
@@ -308,6 +358,7 @@ function show(view) {
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "view-" + view);
   if (view === "breaks") drawCommon();
   if (view === "growth") drawGrowth();
+  if (view === "trade") drawTrade();
 }
 
 // ---- line chart with crosshair tooltip ----
@@ -528,6 +579,101 @@ function drawEvents() {
     && (!d || Math.floor(+e.date.slice(0, 4) / 10) * 10 === +d) && (!q || (e.title + " " + e.body).toLowerCase().includes(q)));
   $("ev-count").textContent = `${list.length} of ${S.events.length} annotations`;
   $("event-list").innerHTML = list.length ? list.map(eventHTML).join("") : `<p class="meta">No annotations match.</p>`;
+}
+
+// ---- trade linkages ----
+const TR_GROUPS = [["PP", "Primary products", "--ga-1"], ["RB", "Resource-based", "--ga-2"], ["LT", "Low tech", "--ga-3"], ["MT", "Medium tech", "--ga-4"], ["HT", "High tech", "--ga-5"], ["OT", "Unclassified", "--ga-6"]];
+const TR_PARTNERS = [["CHN", "China", "--ga-1"], ["ASEAN", "Other ASEAN", "--ga-2"], ["USA", "United States", "--ga-3"], ["JPN", "Japan", "--ga-4"], ["EU", "EU-27", "--ga-5"]];
+function trFrame(el, years, h, yMax, unit) {
+  const W = Math.max(320, el.parentElement.clientWidth - 32), m = { t: 22, r: 96, b: 40, l: 40 };
+  const y0 = years[0], y1 = years[years.length - 1], cw = (W - m.l - m.r) / Math.max(1, y1 - y0);
+  const x = y => m.l + (y - y0) * cw, y = v => m.t + (1 - v / yMax) * (h - m.t - m.b);
+  let g = SHOCKS.map(([a, b, lab]) => a > y1 || b < y0 ? "" : `<rect x="${x(Math.max(a, y0) - 0.5)}" y="${m.t}" width="${(Math.min(b, y1) - Math.max(a, y0) + 1) * cw}" height="${h - m.t - m.b}" fill="var(--band)"/><text x="${x((a + b) / 2)}" y="${m.t - 6}" text-anchor="middle">${lab}</text>`).join("");
+  for (let v = 0; v <= yMax + 1e-9; v += yMax / 4) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(v) + 3}" text-anchor="end">${Math.round(v)}</text>`;
+  const step = (y1 - y0) > 20 ? 5 : 2;
+  for (let yr = Math.ceil(y0 / step) * step; yr <= y1; yr += step) g += `<text x="${x(yr)}" y="${h - m.b + 14}" text-anchor="middle">${yr}</text>`;
+  g += `<text x="4" y="10">${unit}</text>`;
+  return { W, m, x, y, g, cw, y0, y1 };
+}
+function trEvents(f, h, code) {
+  const evs = S.events.filter(e => e.countries.includes(code) || e.countries.includes("ALL")).filter(e => { const yr = +e.date.slice(0, 4); return yr >= f.y0 && yr <= f.y1; });
+  let g = "";
+  for (const e of evs) { const cx = f.x(+e.date.slice(0, 4)), cy = h - f.m.b + 26;
+    g += `<path d="M${cx},${cy - 5} l5,5 l-5,5 l-5,-5 Z" fill="var(--text-primary)"/><rect class="hit" data-tip="${esc(`<b>${esc(e.date.slice(0, 4))}</b> ${esc(e.title)}`)}" x="${cx - 6}" y="${cy - 7}" width="12" height="14" fill="transparent"/>`; }
+  return g;
+}
+function trHover(el, f, h, html) {
+  let g = "";
+  for (let yr = f.y0; yr <= f.y1; yr++) g += `<rect class="hit col" data-tip="${esc(html(yr))}" x="${f.x(yr - 0.5)}" y="${f.m.t}" width="${f.cw}" height="${h - f.m.t - f.m.b}" fill="transparent"/>`;
+  return g;
+}
+function bindTips(el) {
+  const tip = $("tip");
+  for (const r of el.querySelectorAll(".hit")) {
+    r.onmousemove = ev => { if (!r.dataset.tip) return; tip.style.display = "block"; tip.innerHTML = r.dataset.tip; const tw = tip.offsetWidth; tip.style.left = Math.min(ev.clientX + 12, innerWidth - tw - 8) + "px"; tip.style.top = ev.clientY + 12 + "px"; if (r.classList.contains("col")) r.setAttribute("fill", "var(--band)"); };
+    r.onmouseleave = () => { tip.style.display = "none"; if (r.classList.contains("col")) r.setAttribute("fill", "transparent"); };
+  }
+}
+function drawTrade() {
+  if ($("view-trade").hidden) return;
+  const code = $("tr-country").value, flow = $("tr-flow").value, name = countryName(code);
+  $("tr-empty").hidden = S.trComp.length > 0;
+  // composition: stacked areas
+  const comp = S.trComp.filter(r => r.c === code), years = [...new Set(comp.map(r => r.y))].sort((a, b) => a - b);
+  const el = $("tr-comp"), h = 280;
+  if (years.length < 2) el.innerHTML = `<p class="meta">${esc(name)} has not reported enough product-level exports to Comtrade for this chart.</p>`;
+  else {
+    const f = trFrame(el, years, h, 100, "% of exports"), get = (yr, g) => (comp.find(r => r.y === yr && r.g === g) || {}).v;
+    let g = f.g, base = Object.fromEntries(years.map(yr => [yr, 0]));
+    for (const [k, lab, col] of TR_GROUPS) {
+      // split into runs of consecutive reported years
+      let runs = [], run = [];
+      years.forEach((yr, i) => { if (i && yr - years[i - 1] > 1) { runs.push(run); run = []; } run.push(yr); }); runs.push(run);
+      for (const rn of runs) { if (rn.length < 2) continue;
+        const top = rn.map(yr => [f.x(yr), f.y(base[yr] + (get(yr, k) || 0))]), bot = rn.map(yr => [f.x(yr), f.y(base[yr])]).reverse();
+        g += `<path d="M${top.map(p => p.join(",")).join("L")}L${bot.map(p => p.join(",")).join("L")}Z" fill="var(${col})" stroke="var(--surface-1)" stroke-width="1"/>`; }
+      for (const yr of years) base[yr] += get(yr, k) || 0;
+      const last = years[years.length - 1], v = get(last, k) || 0;
+      if (v >= 6) g += `<text x="${f.W - f.m.r + 6}" y="${f.y(base[last] - v / 2) + 3}" style="fill:var(--text-primary)">${lab} ${Math.round(v)}%</text>`;
+    }
+    g += trEvents(f, h, code) + trHover(el, f, h, yr => !years.includes(yr) ? `<b>${yr}</b>: not reported` : `<b>${esc(name)}, ${yr}</b>` + TR_GROUPS.map(([k, lab, col]) => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${(get(yr, k) || 0).toFixed(1)}%`).join(""));
+    el.innerHTML = `<svg viewBox="0 0 ${f.W} ${h}" width="${f.W}" height="${h}" role="img" aria-label="Export structure by technology level, ${esc(name)}">${g}</svg>`;
+    bindTips(el);
+  }
+  // partners: lines
+  $("tr-part-title").textContent = `Main partners: share of ${name}'s ${flow === "X" ? "exports" : "imports"}`;
+  const part = S.trPart.filter(r => r.c === code && r.f === flow), py = [...new Set(part.map(r => r.y))].sort((a, b) => a - b);
+  const pel = $("tr-part"), ph = 260;
+  if (py.length < 2) pel.innerHTML = `<p class="meta">${esc(name)} has not reported enough partner data to Comtrade for this chart.</p>`;
+  else {
+    const pv = (yr, k) => (part.find(r => r.y === yr && r.p === k) || {}).v;
+    const mx = Math.max(10, ...part.filter(r => TR_PARTNERS.some(p => p[0] === r.p)).map(r => r.v));
+    const f = trFrame(pel, py, ph, Math.ceil(mx / 10) * 10, "% of " + (flow === "X" ? "exports" : "imports"));
+    let g = f.g; const ends = [];
+    for (const [k, lab, col] of TR_PARTNERS) {
+      let d = ""; py.forEach((yr, i) => { const v = pv(yr, k); if (v == null) return; d += (i && py[i - 1] === yr - 1 && pv(py[i - 1], k) != null ? "L" : "M") + f.x(yr).toFixed(1) + "," + f.y(v).toFixed(1); });
+      g += `<path d="${d}" fill="none" stroke="var(${col})" stroke-width="2" stroke-linejoin="round"/>`;
+      const lv = pv(py[py.length - 1], k); if (lv != null) ends.push([f.y(lv), lab, col]);
+    }
+    ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) ends[i][0] = Math.max(ends[i][0], ends[i - 1][0] + 12);
+    for (const [yy, lab] of ends) g += `<text x="${f.W - f.m.r + 6}" y="${yy + 3}" style="fill:var(--text-primary)">${lab}</text>`;
+    g += trEvents(f, ph, code) + trHover(pel, f, ph, yr => !py.includes(yr) ? `<b>${yr}</b>: not reported` : `<b>${esc(name)}, ${yr}</b>` + TR_PARTNERS.concat([["ROW", "Rest of world", "--ga-6"]]).map(([k, lab, col]) => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${pv(yr, k) != null ? pv(yr, k).toFixed(1) + "%" : "–"}`).join(""));
+    pel.innerHTML = `<svg viewBox="0 0 ${f.W} ${ph}" width="${f.W}" height="${ph}" role="img" aria-label="Partner shares, ${esc(name)}">${g}</svg>`;
+    bindTips(pel);
+  }
+  $("tr-part-legend").innerHTML = TR_PARTNERS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("");
+  // indicator cards with break flags
+  const grid = $("tr-cards"); grid.innerHTML = "";
+  for (const ind of S.cat.indicators.filter(i => i.id.startsWith("TRD."))) {
+    const ser = S.byKey.get(code + "|" + ind.id) || [], last = ser[ser.length - 1];
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = `<h3>${esc(ind.name)}</h3><div class="sub">${esc(ind.unit)}</div><div><span class="big">${last ? fmt(last.v) : "–"}</span> <span class="sub">${last ? last.y : "no data"}</span></div>`;
+    grid.appendChild(card);
+    const v = ser.map(p => p.v);
+    lineChart(card, ser, { yMin: Math.min(0, ...v), yMax: Math.max(1, ...v), xMin: ser[0]?.y ?? 1990, xMax: last?.y ?? 2024, h: 90, unit: ind.unit, label: ind.name, marks: breakMarks(code, ind.id) });
+  }
+  const cv = S.trMeta && S.trMeta.coverage && S.trMeta.coverage[code];
+  $("tr-cover").textContent = cv && cv.exports_by_product ? `${name} reported product-level exports for ${cv.exports_by_product[2]} years between ${cv.exports_by_product[0]} and ${cv.exports_by_product[1]}. Last updated ${S.trMeta.updated}.` : "";
 }
 
 // ---- growth accounting ----

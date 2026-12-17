@@ -76,14 +76,15 @@ try:
 except FileNotFoundError:
     pass
 
-# UN World Population Prospects estimates, refreshed by fetch_wpp.py
-try:
-    with open("data/wpp_series.csv") as f:
-        wpp = [r for r in csv.reader(f)][1:]
-    rows += [[r[0], r[1], int(r[2]), float(r[3])] for r in wpp if len(r) >= 4 and r[3] != ""]
-    print(f"wpp_series.csv: {len(wpp)} rows kept")
-except FileNotFoundError:
-    pass
+# Series from other pipelines: UN WPP (fetch_wpp.py) and UN Comtrade (fetch_comtrade.py)
+for extra in ("data/wpp_series.csv", "data/trade_series.csv"):
+    try:
+        with open(extra) as f:
+            ext = [r for r in csv.reader(f)][1:]
+        rows += [[r[0], r[1], int(r[2]), float(r[3])] for r in ext if len(r) >= 4 and r[3] != ""]
+        print(f"{extra}: {len(ext)} rows kept")
+    except FileNotFoundError:
+        pass
 
 if not rows:
     sys.exit("No data fetched; leaving series.csv untouched.")

@@ -285,6 +285,110 @@
    "module": "Internal",
    "submodule": "Demographic backdrop (6.5)",
    "source": "UN WPP"
+  },
+  {
+   "id": "TRD.X.HT",
+   "name": "High-tech exports (Lall)",
+   "unit": "% of merchandise exports",
+   "module": "External",
+   "submodule": "Trade linkages (5.2)",
+   "source": "UN Comtrade (derived)"
+  },
+  {
+   "id": "TRD.X.MHT",
+   "name": "Medium- and high-tech exports (Lall)",
+   "unit": "% of merchandise exports",
+   "module": "External",
+   "submodule": "Trade linkages (5.2)",
+   "source": "UN Comtrade (derived)"
+  },
+  {
+   "id": "TRD.X.PPRB",
+   "name": "Primary and resource-based exports",
+   "unit": "% of merchandise exports",
+   "module": "External",
+   "submodule": "Trade linkages (5.2)",
+   "source": "UN Comtrade (derived)"
+  },
+  {
+   "id": "TRD.RCA.N",
+   "name": "Products with comparative advantage",
+   "unit": "count of SITC 3-digit products with RCA ≥ 1",
+   "module": "External",
+   "submodule": "Trade linkages (5.2)",
+   "source": "UN Comtrade (derived)"
+  },
+  {
+   "id": "TRD.HHI",
+   "name": "Export concentration (HHI)",
+   "unit": "0–10,000, SITC 3-digit",
+   "module": "External",
+   "submodule": "Trade linkages (5.2)",
+   "source": "UN Comtrade (derived)"
+  },
+  {
+   "id": "TRD.X.CHN",
+   "name": "Exports to China",
+   "unit": "% of exports",
+   "module": "External",
+   "submodule": "Trade linkages (5.2)",
+   "source": "UN Comtrade (derived)"
+  },
+  {
+   "id": "TRD.X.ASEAN",
+   "name": "Exports to other ASEAN",
+   "unit": "% of exports",
+   "module": "External",
+   "submodule": "Trade linkages (5.2)",
+   "source": "UN Comtrade (derived)"
+  },
+  {
+   "id": "TRD.X.USA",
+   "name": "Exports to United States",
+   "unit": "% of exports",
+   "module": "External",
+   "submodule": "Trade linkages (5.2)",
+   "source": "UN Comtrade (derived)"
+  },
+  {
+   "id": "TRD.M.CHN",
+   "name": "Imports from China",
+   "unit": "% of imports",
+   "module": "External",
+   "submodule": "Trade linkages (5.2)",
+   "source": "UN Comtrade (derived)"
+  },
+  {
+   "id": "TRD.M.ASEAN",
+   "name": "Imports from other ASEAN",
+   "unit": "% of imports",
+   "module": "External",
+   "submodule": "Trade linkages (5.2)",
+   "source": "UN Comtrade (derived)"
+  },
+  {
+   "id": "TRD.M.USA",
+   "name": "Imports from United States",
+   "unit": "% of imports",
+   "module": "External",
+   "submodule": "Trade linkages (5.2)",
+   "source": "UN Comtrade (derived)"
+  },
+  {
+   "id": "TRD.X.INT",
+   "name": "Intermediate goods in exports",
+   "unit": "% of exports (BEC)",
+   "module": "External",
+   "submodule": "Trade linkages (5.2)",
+   "source": "UN Comtrade (derived)"
+  },
+  {
+   "id": "TRD.M.INT",
+   "name": "Intermediate goods in imports",
+   "unit": "% of imports (BEC)",
+   "module": "External",
+   "submodule": "Trade linkages (5.2)",
+   "source": "UN Comtrade (derived)"
   }
  ]
 }
