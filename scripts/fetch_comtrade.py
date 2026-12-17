@@ -47,9 +47,16 @@ PARTNERS = [("CHN", "China", {156}), ("ASEAN", "Other ASEAN", None), ("USA", "Un
             ("JPN", "Japan", {392}), ("EU", "EU-27", EU27), ("KOR", "Korea", {410}),
             ("HKG", "Hong Kong", {344}), ("TWN", "Taiwan (Other Asia nes)", {490}), ("IND", "India", {699})]
 
+# Optional private copy of the raw records (set RAW_DIR); never committed.
+RAW_DIR = os.environ.get("RAW_DIR", "").strip()
+RAW_COLS = ["classificationCode", "period", "reporterCode", "flowCode", "partnerCode", "cmdCode",
+            "primaryValue", "fobvalue", "cifvalue", "netWgt", "qty", "qtyUnitAbbr", "isReported", "isAggregate"]
+raw = defaultdict(list)
+
 calls = 0
 def get(cl, **params):
     global calls
+    params = dict(params); block = params.pop("_block", None)
     q = {"partner2Code": 0, "customsCode": "C00", "motCode": 0, "includeDesc": "false", **params}
     url = BASE + cl + "?" + urllib.parse.urlencode(q)
     req = urllib.request.Request(url, headers={"Ocp-Apim-Subscription-Key": KEY, "User-Agent": "seasc-dashboard-bot"})
@@ -60,6 +67,8 @@ def get(cl, **params):
                 js = json.load(r)
             time.sleep(1.5)
             data = js.get("data") or []
+            if RAW_DIR and params.get("reporterCode"):
+                raw[block or cl].extend([[d.get(k) for k in RAW_COLS] for d in data])
             if js.get("error"):
                 print("  API error:", str(js["error"])[:200])
             if len(data) >= 100000:
@@ -91,7 +100,7 @@ own = defaultdict(float)          # (iso, year, sitc3) -> value
 early, late = [y for y in YEARS if y < SWITCH], [y for y in YEARS if y >= SWITCH]
 for ys in list(chunks(early, 4)) + list(chunks(late, 4)):
     print("A exports by product", sitc(ys[0]), ys[0], "-", ys[-1])
-    for r in get(sitc(ys[0]), reporterCode=rep, period=",".join(map(str, ys)), partnerCode=0, flowCode="X", cmdCode="AG3"):
+    for r in get(sitc(ys[0]), _block="exports_by_product", reporterCode=rep, period=",".join(map(str, ys)), partnerCode=0, flowCode="X", cmdCode="AG3"):
         c = ISO.get(r.get("reporterCode"))
         if c and len(str(r.get("cmdCode"))) == 3:
             own[(c, int(r["period"]), str(r["cmdCode"]))] += val(r)
@@ -109,7 +118,7 @@ for y in YEARS:
 part = defaultdict(float)         # (iso, year, flow, partnerCode) -> value
 for ys in chunks(YEARS, 3):
     print("C trade by partner", ys[0], "-", ys[-1])
-    for r in get("HS", reporterCode=rep, period=",".join(map(str, ys)), flowCode="X,M", cmdCode="TOTAL"):
+    for r in get("HS", _block="trade_by_partner", reporterCode=rep, period=",".join(map(str, ys)), flowCode="X,M", cmdCode="TOTAL"):
         c = ISO.get(r.get("reporterCode"))
         if c:
             part[(c, int(r["period"]), r["flowCode"], r.get("partnerCode"))] += val(r)
@@ -121,7 +130,7 @@ CONSUMPTION = {"112", "122", "51", "522", "61", "62", "63"}
 bec = defaultdict(float)          # (iso, year, flow, class) -> value
 for ys in chunks(YEARS, 6):
     print("D BEC categories", ys[0], "-", ys[-1])
-    for r in get("B4", reporterCode=rep, period=",".join(map(str, ys)), partnerCode=0, flowCode="X,M", cmdCode="ALL"):
+    for r in get("B4", _block="trade_by_BEC", reporterCode=rep, period=",".join(map(str, ys)), partnerCode=0, flowCode="X,M", cmdCode="ALL"):
         c = ISO.get(r.get("reporterCode")); code = str(r.get("cmdCode"))
         if not c:
             continue
@@ -129,6 +138,15 @@ for ys in chunks(YEARS, 6):
         if cls:
             bec[(c, int(r["period"]), r["flowCode"], cls)] += val(r)
 print(f"{calls} API calls")
+if RAW_DIR:
+    os.makedirs(RAW_DIR, exist_ok=True)
+    for name, rows_ in raw.items():
+        with open(os.path.join(RAW_DIR, name + ".csv"), "w", newline="") as f:
+            w = csv.writer(f); w.writerow(RAW_COLS); w.writerows(rows_)
+        print(f"raw {name}: {len(rows_)} records")
+    with open(os.path.join(RAW_DIR, "world_exports_by_product.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["year", "sitc3", "world_exports_usd"])
+        w.writerows([[y, k, round(v)] for (y, k), v in sorted(world.items())])
 
 # ---- Lall (2000) technology classification of SITC Rev.2 3-digit ----
 LALL = {

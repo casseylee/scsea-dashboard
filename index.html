@@ -10,7 +10,7 @@
     --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e2e2de;
     --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
     --seq-0: #f0f0ee; --seq-1: #b6d5f8; --seq-2: #6aabf1; --seq-3: #2370cd; --seq-4: #0e3d7e; --band: rgba(0,0,0,.06);
-    --series-1: #257de0; --ga-1: #257de0; --ga-2: #f47230; --ga-3: #00b894; --ga-4: #f2a600; --ga-mark: #191919; --ga-5: #ee7fac; --ga-6: #9a9a96; --accent-soft: #e6f0fc; --warn-bg: #fff4d6; --warn-ink: #6b4a00;
+    --series-1: #257de0; --ga-1: #257de0; --ga-2: #f47230; --ga-3: #00b894; --ga-4: #f2a600; --ga-mark: #191919; --ga-5: #ee7fac; --ga-6: #9a9a96; --ga-7: #008a17; --accent-soft: #e6f0fc; --warn-bg: #fff4d6; --warn-ink: #6b4a00;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -18,7 +18,7 @@
       --surface-0: #111111; --surface-1: #191919; --border: #303030;
       --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
       --seq-0: #242424; --seq-1: #1757ac; --seq-2: #2370cd; --seq-3: #519ced; --seq-4: #b6d5f8; --band: rgba(255,255,255,.08);
-      --series-1: #338ced; --ga-1: #338ced; --ga-2: #e76624; --ga-3: #00a888; --ga-4: #d28e05; --ga-mark: #efefef; --ga-5: #e24d8b; --ga-6: #6e6e6a; --accent-soft: #16263b; --warn-bg: #3a2e0c; --warn-ink: #f5d68a;
+      --series-1: #338ced; --ga-1: #338ced; --ga-2: #e76624; --ga-3: #00a888; --ga-4: #d28e05; --ga-mark: #efefef; --ga-5: #e24d8b; --ga-6: #6e6e6a; --ga-7: #0aac23; --accent-soft: #16263b; --warn-bg: #3a2e0c; --warn-ink: #f5d68a;
     }
   }
   * { box-sizing: border-box; }
@@ -152,6 +152,7 @@
       <h2 id="tr-part-title">Main partners</h2>
       <div id="tr-part"></div>
       <div class="legend" id="tr-part-legend"></div>
+      <p class="meta">* Taiwan does not report to UN Comtrade. Trade with Taiwan is recorded by the Southeast Asian reporters under the partner "Other Asia, not elsewhere specified" (code 490), which is shown here as Taiwan.</p>
     </div>
     <h2>Trade-linkage indicators</h2>
     <p class="meta">These series also feed the structural-break tests; dashed vertical lines are break flags.</p>
@@ -161,9 +162,9 @@
       <p>All figures are computed from annual data reported to UN Comtrade, converted by Comtrade to SITC (Rev.3 up to 2006, Rev.4 from 2007) for products and BEC Rev.4 for end use. The switch of SITC revision in 2007 can shift the technology shares slightly, so treat a break flagged exactly at 2007 with care. Only derived shares and indices are published, not the underlying Comtrade records.</p>
       <ul>
         <li><b>Technology level</b>: Lall (2000) groups SITC 3-digit products into primary, resource-based, low-, medium- and high-technology manufactures.</li>
-        <li><b>Comparative advantage</b>: the number of SITC 3-digit products whose share in the economy's exports is at least their share in world exports (Balassa RCA ≥ 1). World exports are summed over all reporting economies.</li>
+        <li><b>Comparative advantage</b>: the number of SITC 3-digit products whose share in the economy's exports is at least their share in world exports (Balassa RCA ≥ 1). World exports are summed over all reporting economies, so they leave out Taiwan, which does not report to Comtrade.</li>
         <li><b>Export concentration</b>: Herfindahl–Hirschman index of SITC 3-digit export shares (0 to 10,000; higher means more concentrated).</li>
-        <li><b>Partners</b>: shares of total exports or imports. "Other ASEAN" excludes the economy itself; EU-27 uses today's membership for all years.</li>
+        <li><b>Partners</b>: shares of total exports or imports. "Other ASEAN" excludes the economy itself; EU-27 uses today's membership for all years; Taiwan is Comtrade's "Other Asia, nes" (code 490).</li>
         <li><b>Intermediate goods</b>: BEC Rev.4 categories 111, 121, 21, 22, 31, 322, 42 and 53, as a share of goods classified as intermediate, capital or consumption.</li>
       </ul>
       <p>Reported data have gaps, especially for Brunei, Cambodia, Laos, Myanmar and Timor-Leste in earlier years; years an economy did not report are left blank rather than estimated. Source: UN Comtrade.</p>
@@ -583,7 +584,7 @@ function drawEvents() {
 
 // ---- trade linkages ----
 const TR_GROUPS = [["PP", "Primary products", "--ga-1"], ["RB", "Resource-based", "--ga-2"], ["LT", "Low tech", "--ga-3"], ["MT", "Medium tech", "--ga-4"], ["HT", "High tech", "--ga-5"], ["OT", "Unclassified", "--ga-6"]];
-const TR_PARTNERS = [["CHN", "China", "--ga-1"], ["ASEAN", "Other ASEAN", "--ga-2"], ["USA", "United States", "--ga-3"], ["JPN", "Japan", "--ga-4"], ["EU", "EU-27", "--ga-5"]];
+const TR_PARTNERS = [["CHN", "China", "--ga-1"], ["ASEAN", "Other ASEAN", "--ga-2"], ["USA", "United States", "--ga-3"], ["JPN", "Japan", "--ga-4"], ["EU", "EU-27", "--ga-5"], ["TWN", "Taiwan*", "--ga-7"]];
 function trFrame(el, years, h, yMax, unit) {
   const W = Math.max(320, el.parentElement.clientWidth - 32), m = { t: 22, r: 96, b: 40, l: 40 };
   const y0 = years[0], y1 = years[years.length - 1], cw = (W - m.l - m.r) / Math.max(1, y1 - y0);

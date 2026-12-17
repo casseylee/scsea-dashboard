@@ -7,12 +7,21 @@ on:
   schedule:
     - cron: "0 5 3 * *"
   workflow_dispatch:
+    inputs:
+      pubkey:
+        description: "Optional base64 RSA public key: also save the raw records, encrypted, as a 1-day artifact"
+        required: false
+        default: ""
   push:
     paths:
       - scripts/fetch_comtrade.py
 
 permissions:
   contents: write
+
+concurrency:
+  group: trade-update
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -29,6 +38,27 @@ jobs:
         env:
           COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
           PYTHONUNBUFFERED: "1"
+          RAW_DIR: ${{ inputs.pubkey != '' && 'raw' || '' }}
+      - name: Encrypt raw records (only when a public key was given)
+        if: ${{ inputs.pubkey != '' }}
+        env:
+          PUBKEY: ${{ inputs.pubkey }}
+        run: |
+          echo "$PUBKEY" | base64 -d > /tmp/pub.pem
+          openssl rand -hex 32 > /tmp/k
+          tar czf /tmp/raw.tgz raw
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/raw.tgz -out raw.tgz.enc -pass file:/tmp/k
+          openssl pkeyutl -encrypt -pubin -inkey /tmp/pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k -out key.enc
+          rm -rf raw /tmp/k /tmp/raw.tgz
+      - name: Upload encrypted raw records
+        if: ${{ inputs.pubkey != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: comtrade-raw-encrypted
+          path: |
+            raw.tgz.enc
+            key.enc
+          retention-days: 1
       - name: Re-run break tests
         run: python scripts/breaks.py
       - name: Commit if changed
