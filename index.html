@@ -55,6 +55,12 @@
   button.dl { font: inherit; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--series-1);
               background: var(--series-1); color: #fff; cursor: pointer; }
   [hidden] { display: none !important; }
+  label.check { flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--text-primary); }
+  label.check input { min-width: 0; width: 16px; height: 16px; }
+  .scroll { overflow-x: auto; }
+  .lead { max-width: 75ch; }
+  .method { margin-top: 16px; max-width: 80ch; }
+  td.num { font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -64,6 +70,7 @@
   <nav role="tablist">
     <button role="tab" data-view="overview" aria-selected="true">Indicators</button>
     <button role="tab" data-view="country" aria-selected="false">Country profiles</button>
+    <button role="tab" data-view="breaks" aria-selected="false">Structural breaks</button>
     <button role="tab" data-view="events" aria-selected="false">Event annotations</button>
     <button role="tab" data-view="data" aria-selected="false">Data &amp; download</button>
   </nav>
@@ -76,6 +83,7 @@
     <div class="controls">
       <label>Indicator <select id="ind-select"></select></label>
       <label>From <select id="from-select"></select></label>
+      <label class="check"><input type="checkbox" id="show-breaks" checked> Show break flags <span class="meta">(dashed = flagged, solid = confirmed)</span></label>
       <span class="meta" id="ind-meta"></span>
     </div>
     <div class="grid" id="multiples"></div>
@@ -86,6 +94,29 @@
       <label>Economy <select id="country-select"></select></label>
     </div>
     <div id="profile"></div>
+  </section>
+
+  <section id="view-breaks" hidden>
+    <p class="lead">Automated structural-break tests, re-run after every data refresh. They are <b>flags for analysts to review, not findings</b>: annual series are short and serially correlated, so the tests have limited power and can over-detect. Analysts confirm or reject each Bai–Perron flag in <code>data/breaks_review.csv</code>.</p>
+    <div class="controls">
+      <label>Economy <select id="br-country"></select></label>
+      <label>Indicator <select id="br-ind"></select></label>
+      <label class="check"><input type="checkbox" id="br-sig" checked> Only series with a significant Bai–Perron break</label>
+    </div>
+    <div class="scroll"><table id="breaks-table"><thead><tr>
+      <th>Economy</th><th>Indicator</th><th>Years</th><th>Bai–Perron breaks</th><th>supF</th>
+      <th>Chow 1998</th><th>Chow 2009</th><th>Chow 2020</th><th>Zivot–Andrews</th><th>CUSUM</th>
+    </tr></thead><tbody></tbody></table></div>
+    <details class="method"><summary>How the tests work</summary>
+      <p>Every test uses the same model for each series: an intercept and a linear trend.</p>
+      <ul>
+        <li><b>Bai–Perron</b>: finds the least-squares dates of up to two breaks (three for long series) in the intercept and trend, with each regime at least 5 years long. The number of breaks is chosen by BIC. A flag counts as significant when supF(1|0) exceeds the 5% critical value of 11.47 (Bai and Perron 2003). Years shown are the first year of the new regime.</li>
+        <li><b>Chow</b>: F-test for a break at known dates: 1998 (Asian Financial Crisis), 2009 (Global Financial Crisis), 2020 (COVID-19). Shown as p-values; <b>bold</b> = significant at 5%.</li>
+        <li><b>Zivot–Andrews</b>: unit-root test allowing one endogenous break in intercept and trend. Shown as break year and p-value; a low p-value rejects a unit root in favour of trend-stationarity with a break.</li>
+        <li><b>CUSUM</b>: OLS-residual CUSUM test of parameter stability over the whole sample (p-value).</li>
+      </ul>
+      <p>F statistics are divided by an AR(1) long-run variance factor to temper over-rejection from serial correlation. Confidence intervals for break dates are not yet computed.</p>
+    </details>
   </section>
 
   <section id="view-events" hidden>
@@ -99,7 +130,8 @@
   <section id="view-data" hidden>
     <p>All series shown on this dashboard, in long format (<code>country, indicator, year, value</code>).</p>
     <p><button class="dl" id="dl-all">Download all data (CSV)</button>
-       <button class="dl" id="dl-ind">Download selected indicator (CSV)</button></p>
+       <button class="dl" id="dl-ind">Download selected indicator (CSV)</button>
+       <button class="dl" id="dl-breaks">Download break-test results (CSV)</button></p>
     <h2>Indicator catalogue</h2>
     <table id="catalogue"><thead><tr><th>Code</th><th>Indicator</th><th>Unit</th><th>Module</th><th>Source</th></tr></thead><tbody></tbody></table>
     <p class="meta" id="data-meta"></p>
@@ -108,7 +140,7 @@
 <div class="tip" id="tip"></div>
 
 <script>
-const S = { cat: null, rows: [], events: [], meta: {}, byKey: new Map() };
+const S = { cat: null, rows: [], events: [], meta: {}, byKey: new Map(), breaks: null, breakBy: new Map(), review: new Map(), breaksCsv: "" };
 const $ = id => document.getElementById(id);
 const fmt = v => v == null ? "–" : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString() : (+v).toFixed(Math.abs(v) < 10 ? 2 : 1);
 const countryName = code => code === "ALL" ? "Regional" : (S.cat.countries.find(c => c.code === code) || {}).name || code;
@@ -121,6 +153,16 @@ async function load() {
     fetch("data/events.json").then(r => r.json()).catch(() => []),
     fetch("data/meta.json").then(r => r.json()).catch(() => ({}))
   ]);
+  const [breaks, review, breaksCsv] = await Promise.all([
+    fetch("data/breaks.json").then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch("data/breaks_review.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
+    fetch("data/breaks.csv").then(r => r.ok ? r.text() : "").catch(() => "")
+  ]);
+  S.breaks = breaks; S.breaksCsv = breaksCsv;
+  if (breaks) for (const b of breaks.results) S.breakBy.set(b.country + "|" + b.indicator, b);
+  for (const l of review.trim().split("\n").slice(1)) {
+    const [c, i, y, st] = l.split(","); if (c && y) S.review.set(`${c}|${i}|${y}`, (st || "").trim().toLowerCase());
+  }
   S.cat = cat; S.events = events; S.meta = meta; S.csv = csv;
   S.rows = csv.trim().split("\n").slice(1).map(l => { const [c, i, y, v] = l.split(","); return { c, i, y: +y, v: +v }; });
   for (const r of S.rows) { const k = r.c + "|" + r.i; if (!S.byKey.has(k)) S.byKey.set(k, []); S.byKey.get(k).push(r); }
@@ -144,6 +186,11 @@ function setup() {
   $("ev-tag").innerHTML = `<option value="">All</option>` + tags.map(t => `<option>${t}</option>`).join("");
 
   ["ind-select", "from-select"].forEach(id => $(id).onchange = drawOverview);
+  $("show-breaks").onchange = () => { drawOverview(); drawCountry(); };
+  $("br-country").innerHTML = `<option value="">All</option>` + opts;
+  $("br-ind").innerHTML = `<option value="">All</option>` + S.cat.indicators.map(i => `<option value="${i.id}">${i.name}</option>`).join("");
+  ["br-country", "br-ind", "br-sig"].forEach(id => $(id).onchange = drawBreaks);
+  $("dl-breaks").onclick = () => download("masc-sea-breaks.csv", S.breaksCsv);
   $("country-select").onchange = drawCountry;
   ["ev-country", "ev-tag"].forEach(id => $(id).onchange = drawEvents);
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.view));
@@ -155,7 +202,7 @@ function setup() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get("indicator")) $("ind-select").value = h.get("indicator");
   if (h.get("country")) { $("country-select").value = h.get("country"); show("country"); }
-  drawOverview(); drawCountry(); drawEvents(); drawCatalogue();
+  drawOverview(); drawCountry(); drawBreaks(); drawEvents(); drawCatalogue();
 }
 
 function show(view) {
@@ -164,7 +211,7 @@ function show(view) {
 }
 
 // ---- line chart with crosshair tooltip ----
-function lineChart(el, series, { yMin, yMax, xMin, xMax, h = 120, unit = "", label = "" }) {
+function lineChart(el, series, { yMin, yMax, xMin, xMax, h = 120, unit = "", label = "", marks = [] }) {
   const w = 260, m = { t: 8, r: 8, b: 18, l: 34 };
   const x = y => m.l + (y - xMin) / Math.max(1, xMax - xMin) * (w - m.l - m.r);
   const y = v => h - m.b - (v - yMin) / ((yMax - yMin) || 1) * (h - m.t - m.b);
@@ -178,6 +225,11 @@ function lineChart(el, series, { yMin, yMax, xMin, xMax, h = 120, unit = "", lab
     const last = series[series.length - 1];
     svg += `<circle cx="${x(last.y)}" cy="${y(last.v)}" r="3.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/>`;
   } else svg += `<text x="${w / 2}" y="${h / 2}" text-anchor="middle">No data</text>`;
+  for (const mk of marks) {
+    if (mk.year < xMin || mk.year > xMax) continue;
+    const confirmed = mk.status === "confirmed";
+    svg += `<line x1="${x(mk.year - 0.5)}" x2="${x(mk.year - 0.5)}" y1="${m.t}" y2="${h - m.b}" stroke="var(--text-${confirmed ? "primary" : "secondary"})" stroke-width="${confirmed ? 1.5 : 1}"${confirmed ? "" : ' stroke-dasharray="4 3"'}/>`;
+  }
   svg += `<line class="xh" y1="${m.t}" y2="${h - m.b}" stroke="var(--text-secondary)" stroke-dasharray="2 2" visibility="hidden"/>`;
   svg += `<rect x="${m.l}" y="0" width="${w - m.l - m.r}" height="${h}" fill="transparent"/></svg>`;
   el.insertAdjacentHTML("beforeend", svg);
@@ -188,9 +240,17 @@ function lineChart(el, series, { yMin, yMax, xMin, xMax, h = 120, unit = "", lab
     const p = series.reduce((a, b) => Math.abs(b.y - yr) < Math.abs(a.y - yr) ? b : a);
     xh.setAttribute("x1", x(p.y)); xh.setAttribute("x2", x(p.y)); xh.setAttribute("visibility", "visible");
     tip.style.display = "block"; tip.style.left = ev.clientX + 12 + "px"; tip.style.top = ev.clientY - 10 + "px";
-    tip.innerHTML = `<b>${label}</b><br>${p.y}: ${fmt(p.v)} ${unit}`;
+    const mk = marks.find(q => q.year === p.y);
+    tip.innerHTML = `<b>${label}</b><br>${p.y}: ${fmt(p.v)} ${unit}` + (mk ? `<br>Break flag from ${mk.year} (${mk.status === "confirmed" ? "confirmed" : "not yet reviewed"})` : "");
   });
   s.addEventListener("mouseleave", () => { xh.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
+}
+
+function breakMarks(code, id) {
+  if (!$("show-breaks").checked) return [];
+  const b = S.breakBy.get(code + "|" + id);
+  if (!b || !b.bp.significant) return [];
+  return b.bp.breaks.map(y => ({ year: y, status: S.review.get(`${code}|${id}|${y}`) || "flag" })).filter(mk => mk.status !== "rejected");
 }
 
 function drawOverview() {
@@ -208,7 +268,7 @@ function drawOverview() {
     const card = document.createElement("div"); card.className = "card";
     card.innerHTML = `<h3>${c.name}</h3><div><span class="big">${last ? fmt(last.v) : "–"}</span> <span class="sub">${last ? last.y : "no data"}</span></div>`;
     box.appendChild(card);
-    lineChart(card, ser, { yMin, yMax, xMin: from, xMax, unit: ind.unit, label: c.name });
+    lineChart(card, ser, { yMin, yMax, xMin: from, xMax, unit: ind.unit, label: c.name, marks: breakMarks(c.code, id) });
   }
 }
 
@@ -229,11 +289,28 @@ function drawCountry() {
         <div><span class="big">${last ? fmt(last.v) : "–"}</span> <span class="sub">${last ? last.y : "no data"}${chg != null ? ` · ${chg >= 0 ? "+" : "−"}${fmt(Math.abs(chg))} over 10 yrs` : ""}</span></div>`;
       grid.appendChild(card);
       const v = ser.map(p => p.v);
-      lineChart(card, ser, { yMin: Math.min(0, ...v), yMax: Math.max(1, ...v), xMin: ser[0]?.y ?? 2000, xMax: last?.y ?? 2024, h: 90, unit: ind.unit, label: ind.name });
+      lineChart(card, ser, { yMin: Math.min(0, ...v), yMax: Math.max(1, ...v), xMin: ser[0]?.y ?? 2000, xMax: last?.y ?? 2024, h: 90, unit: ind.unit, label: ind.name, marks: breakMarks(code, ind.id) });
     }
   }
   const evs = S.events.filter(e => e.country === code);
   if (evs.length) { out.insertAdjacentHTML("beforeend", `<h2>Recent annotations</h2>`); out.insertAdjacentHTML("beforeend", evs.slice(0, 5).map(eventHTML).join("")); }
+}
+
+function drawBreaks() {
+  const tb = $("breaks-table").querySelector("tbody");
+  if (!S.breaks) { tb.innerHTML = `<tr><td colspan="10">Break-test results have not been generated yet.</td></tr>`; return; }
+  const c = $("br-country").value, id = $("br-ind").value, sig = $("br-sig").checked;
+  const p = v => v == null ? "–" : v < 0.05 ? `<b>${v < 0.001 ? "<0.001" : v.toFixed(3)}</b>` : v.toFixed(3);
+  const list = S.breaks.results.filter(b => (!c || b.country === c) && (!id || b.indicator === id) && (!sig || b.bp.significant))
+    .sort((a, b) => countryName(a.country).localeCompare(countryName(b.country)));
+  tb.innerHTML = list.map(b => {
+    const ch = y => p((b.chow.find(q => q.year === y) || {}).p);
+    const bp = b.bp.breaks.map(y => { const st = S.review.get(`${b.country}|${b.indicator}|${y}`); return y + (st ? ` (${esc(st)})` : ""); }).join(", ") || "none";
+    const za = b.za && b.za.year ? `${b.za.year}, p ${p(b.za.p)}` : "–";
+    return `<tr><td>${esc(countryName(b.country))}</td><td>${esc((indById(b.indicator) || {}).name || b.indicator)}</td><td class="num">${b.first}–${b.last}</td>
+      <td class="num">${b.bp.significant ? `<b>${bp}</b>` : bp}</td><td class="num">${b.bp.supF ?? "–"}</td>
+      <td class="num">${ch(1998)}</td><td class="num">${ch(2009)}</td><td class="num">${ch(2020)}</td><td class="num">${za}</td><td class="num">${p(b.cusum && b.cusum.p)}</td></tr>`;
+  }).join("") || `<tr><td colspan="10">No series match.</td></tr>`;
 }
 
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));

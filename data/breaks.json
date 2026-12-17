@@ -1,0 +1,6351 @@
+{
+ "generated": "2026-12-17",
+ "alpha": 0.05,
+ "known_dates": {
+  "1998": "Asian Financial Crisis",
+  "2009": "Global Financial Crisis",
+  "2020": "COVID-19"
+ },
+ "note": "Automated flags for analyst review. Model: intercept + trend. Short annual series: low power, possible over-detection.",
+ "results": [
+  {
+   "country": "BRN",
+   "indicator": "BX.KLT.DINV.WD.GD.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 3.49,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.49,
+     "p": 0.0483
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.15,
+     "p": 0.3356
+    }
+   ],
+   "za": {
+    "stat": -6.14,
+    "p": 0.0018,
+    "year": 2021
+   },
+   "cusum": {
+    "stat": 0.6,
+    "p": 0.8665
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "EG.FEC.RNEW.ZS",
+   "n": 22,
+   "first": 2000,
+   "last": 2021,
+   "bp": {
+    "breaks": [],
+    "supF": null,
+    "significant": false
+   },
+   "chow": [],
+   "cusum": {
+    "stat": null,
+    "p": null
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "IT.NET.USER.ZS",
+   "n": 25,
+   "first": 2000,
+   "last": 2024,
+   "bp": {
+    "breaks": [
+     2005,
+     2016
+    ],
+    "supF": 8.8,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.31,
+     "p": 0.7372
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 4.79,
+     "p": 0.0193
+    }
+   ],
+   "za": {
+    "stat": -5.32,
+    "p": 0.024,
+    "year": 2015
+   },
+   "cusum": {
+    "stat": 0.89,
+    "p": 0.4082
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "NE.TRD.GNFS.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2015,
+     2021
+    ],
+    "supF": 5.81,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.52,
+     "p": 0.6008
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 6.75,
+     "p": 0.0052
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.09,
+    "p": 0.1888
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "NV.AGR.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2014
+    ],
+    "supF": 21.72,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 6.27,
+     "p": 0.007
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.47,
+     "p": 0.6301
+    }
+   ],
+   "za": {
+    "stat": -3.86,
+    "p": 0.5982,
+    "year": 2013
+   },
+   "cusum": {
+    "stat": 1.11,
+    "p": 0.1716
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "NV.IND.MANF.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2006,
+     2020
+    ],
+    "supF": 71.18,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.4,
+     "p": 0.114
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 71.18,
+     "p": 0.0
+    }
+   ],
+   "za": {
+    "stat": -3.48,
+    "p": 0.819,
+    "year": 2014
+   },
+   "cusum": {
+    "stat": 1.33,
+    "p": 0.059
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "NV.IND.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2015
+    ],
+    "supF": 5.83,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.79,
+     "p": 0.0385
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.02,
+     "p": 0.9846
+    }
+   ],
+   "za": {
+    "stat": -3.28,
+    "p": 0.901,
+    "year": 2008
+   },
+   "cusum": {
+    "stat": 0.93,
+    "p": 0.3566
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "NV.SRV.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2015
+    ],
+    "supF": 5.44,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.82,
+     "p": 0.0376
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.01,
+     "p": 0.988
+    }
+   ],
+   "za": {
+    "stat": -3.33,
+    "p": 0.8843,
+    "year": 2008
+   },
+   "cusum": {
+    "stat": 0.92,
+    "p": 0.3649
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "NY.GDP.PCAP.PP.KD",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2016
+    ],
+    "supF": 4.83,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.96,
+     "p": 0.1641
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.88,
+     "p": 0.1769
+    }
+   ],
+   "za": {
+    "stat": -4.88,
+    "p": 0.0871,
+    "year": 2015
+   },
+   "cusum": {
+    "stat": 0.93,
+    "p": 0.3521
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "SL.AGR.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2019
+    ],
+    "supF": 16.25,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.79,
+     "p": 0.4651
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.26,
+     "p": 0.7765
+    }
+   ],
+   "za": {
+    "stat": -16.06,
+    "p": 0.0007,
+    "year": 2018
+   },
+   "cusum": {
+    "stat": 0.91,
+    "p": 0.3752
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "SL.IND.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2016,
+     2021
+    ],
+    "supF": 35.07,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.95,
+     "p": 0.4028
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 12.64,
+     "p": 0.0002
+    }
+   ],
+   "za": {
+    "stat": -5.38,
+    "p": 0.0207,
+    "year": 2019
+   },
+   "cusum": {
+    "stat": 1.19,
+    "p": 0.1158
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "SL.SRV.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2016,
+     2021
+    ],
+    "supF": 48.99,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.83,
+     "p": 0.4476
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 11.96,
+     "p": 0.0003
+    }
+   ],
+   "za": {
+    "stat": -7.04,
+    "p": 0.001,
+    "year": 2017
+   },
+   "cusum": {
+    "stat": 1.23,
+    "p": 0.0971
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "SP.POP.65UP.TO.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2013,
+     2018
+    ],
+    "supF": 264.55,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 8.14,
+     "p": 0.0023
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 4.71,
+     "p": 0.0199
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.12,
+    "p": 0.1653
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "SP.POP.DPND",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2006,
+     2020
+    ],
+    "supF": 9.79,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 7.2,
+     "p": 0.0039
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.42,
+     "p": 0.2637
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.14,
+    "p": 0.1468
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "SP.URB.TOTL.IN.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2010,
+     2020
+    ],
+    "supF": 91.74,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 91.74,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.67,
+     "p": 0.5207
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.19,
+    "p": 0.1203
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "TX.VAL.TECH.MF.ZS",
+   "n": 17,
+   "first": 2009,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 4.2,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.73,
+     "p": 0.5007
+    }
+   ],
+   "cusum": {
+    "stat": 0.6,
+    "p": 0.862
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "BX.KLT.DINV.WD.GD.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2006,
+     2016
+    ],
+    "supF": 36.21,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 12.64,
+     "p": 0.0002
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.0,
+     "p": 0.3855
+    }
+   ],
+   "za": {
+    "stat": -5.53,
+    "p": 0.0124,
+    "year": 2004
+   },
+   "cusum": {
+    "stat": 1.05,
+    "p": 0.2228
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "EG.FEC.RNEW.ZS",
+   "n": 22,
+   "first": 2000,
+   "last": 2021,
+   "bp": {
+    "breaks": [
+     2011
+    ],
+    "supF": 12.51,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 6.11,
+     "p": 0.0095
+    }
+   ],
+   "za": {
+    "stat": -4.07,
+    "p": 0.4561,
+    "year": 2010
+   },
+   "cusum": {
+    "stat": 0.72,
+    "p": 0.6731
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "IT.NET.USER.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2015,
+     2021
+    ],
+    "supF": 51.74,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 5.81,
+     "p": 0.0094
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 6.21,
+     "p": 0.0073
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.18,
+    "p": 0.126
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "NE.TRD.GNFS.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2021
+    ],
+    "supF": 8.83,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.5,
+     "p": 0.1052
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 7.36,
+     "p": 0.0036
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.95,
+    "p": 0.3283
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "NV.AGR.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2005,
+     2010
+    ],
+    "supF": 7.17,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.58,
+     "p": 0.2294
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.36,
+     "p": 0.6987
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.9,
+    "p": 0.3914
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "NV.IND.MANF.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2010
+    ],
+    "supF": 8.85,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 5.28,
+     "p": 0.0134
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.87,
+     "p": 0.4336
+    }
+   ],
+   "za": {
+    "stat": -11.87,
+    "p": 0.0008,
+    "year": 2009
+   },
+   "cusum": {
+    "stat": 0.84,
+    "p": 0.4764
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "NV.IND.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2010
+    ],
+    "supF": 6.43,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.44,
+     "p": 0.05
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.25,
+     "p": 0.7843
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.64,
+    "p": 0.8009
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "NV.SRV.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2005,
+     2010
+    ],
+    "supF": 2.4,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.01,
+     "p": 0.9921
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.42,
+     "p": 0.6607
+    }
+   ],
+   "za": {
+    "stat": -4.28,
+    "p": 0.3261,
+    "year": 2009
+   },
+   "cusum": {
+    "stat": 0.55,
+    "p": 0.918
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "NY.GDP.PCAP.PP.KD",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2020
+    ],
+    "supF": 4.83,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.24,
+     "p": 0.0278
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.65,
+     "p": 0.5316
+    }
+   ],
+   "za": {
+    "stat": -4.5,
+    "p": 0.2145,
+    "year": 2019
+   },
+   "cusum": {
+    "stat": 0.87,
+    "p": 0.4284
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "SI.POV.GINI",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2006,
+     2011
+    ],
+    "supF": 31.27,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 6.74,
+     "p": 0.0052
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.01,
+     "p": 0.1574
+    }
+   ],
+   "za": {
+    "stat": -4.54,
+    "p": 0.1952,
+    "year": 2010
+   },
+   "cusum": {
+    "stat": 0.98,
+    "p": 0.287
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "SL.AGR.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2006,
+     2020
+    ],
+    "supF": 4.19,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.13,
+     "p": 0.3402
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.91,
+     "p": 0.0757
+    }
+   ],
+   "za": {
+    "stat": -3.11,
+    "p": 0.9459,
+    "year": 2015
+   },
+   "cusum": {
+    "stat": 0.87,
+    "p": 0.435
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "SL.IND.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2016
+    ],
+    "supF": 21.3,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.79,
+     "p": 0.468
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.66,
+     "p": 0.2127
+    }
+   ],
+   "za": {
+    "stat": -4.29,
+    "p": 0.3194,
+    "year": 2010
+   },
+   "cusum": {
+    "stat": 1.02,
+    "p": 0.2474
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "SL.SRV.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2006,
+     2018
+    ],
+    "supF": 5.67,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.76,
+     "p": 0.4794
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.49,
+     "p": 0.1057
+    }
+   ],
+   "za": {
+    "stat": -4.7,
+    "p": 0.1357,
+    "year": 2017
+   },
+   "cusum": {
+    "stat": 0.69,
+    "p": 0.7329
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "SP.POP.65UP.TO.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2019
+    ],
+    "supF": 5.66,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.46,
+     "p": 0.6376
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 5.88,
+     "p": 0.009
+    }
+   ],
+   "za": {
+    "stat": -4.43,
+    "p": 0.2463,
+    "year": 2021
+   },
+   "cusum": {
+    "stat": 1.07,
+    "p": 0.205
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "SP.POP.DPND",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2005,
+     2016
+    ],
+    "supF": 16.41,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 15.1,
+     "p": 0.0001
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.8,
+     "p": 0.4621
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.16,
+    "p": 0.1385
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "SP.URB.TOTL.IN.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2006,
+     2016
+    ],
+    "supF": 17.09,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 17.27,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.48,
+     "p": 0.2502
+    }
+   ],
+   "za": {
+    "stat": -9.86,
+    "p": 0.0009,
+    "year": 2019
+   },
+   "cusum": {
+    "stat": 1.12,
+    "p": 0.1604
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "TX.VAL.TECH.MF.ZS",
+   "n": 16,
+   "first": 2010,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2016,
+     2021
+    ],
+    "supF": 15.58,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 17.83,
+     "p": 0.0003
+    }
+   ],
+   "cusum": {
+    "stat": 0.8,
+    "p": 0.548
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "BX.KLT.DINV.WD.GD.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2005,
+     2014
+    ],
+    "supF": 13.29,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 8.79,
+     "p": 0.0016
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.32,
+     "p": 0.2881
+    }
+   ],
+   "za": {
+    "stat": -4.14,
+    "p": 0.4104,
+    "year": 2013
+   },
+   "cusum": {
+    "stat": 1.06,
+    "p": 0.2138
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "EG.FEC.RNEW.ZS",
+   "n": 22,
+   "first": 2000,
+   "last": 2021,
+   "bp": {
+    "breaks": [
+     2006,
+     2012
+    ],
+    "supF": 6.09,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 6.09,
+     "p": 0.0096
+    }
+   ],
+   "za": {
+    "stat": -3.76,
+    "p": 0.6599,
+    "year": 2008
+   },
+   "cusum": {
+    "stat": 0.77,
+    "p": 0.5999
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "IT.NET.USER.ZS",
+   "n": 25,
+   "first": 2000,
+   "last": 2024,
+   "bp": {
+    "breaks": [
+     2013,
+     2018
+    ],
+    "supF": 62.45,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 16.29,
+     "p": 0.0001
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.87,
+     "p": 0.4329
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.17,
+    "p": 0.1305
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "NE.TRD.GNFS.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2021
+    ],
+    "supF": 6.29,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 6.29,
+     "p": 0.0069
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.89,
+     "p": 0.4248
+    }
+   ],
+   "za": {
+    "stat": -5.26,
+    "p": 0.0293,
+    "year": 2008
+   },
+   "cusum": {
+    "stat": 0.98,
+    "p": 0.2897
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "NV.AGR.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2020
+    ],
+    "supF": 2.03,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.32,
+     "p": 0.7267
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.25,
+     "p": 0.7843
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.71,
+    "p": 0.6896
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "NV.IND.MANF.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008
+    ],
+    "supF": 30.47,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 8.9,
+     "p": 0.0015
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.24,
+     "p": 0.3096
+    }
+   ],
+   "za": {
+    "stat": -4.18,
+    "p": 0.3847,
+    "year": 2007
+   },
+   "cusum": {
+    "stat": 1.11,
+    "p": 0.1728
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "NV.IND.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2018
+    ],
+    "supF": 29.48,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 18.75,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.61,
+     "p": 0.5527
+    }
+   ],
+   "za": {
+    "stat": -4.36,
+    "p": 0.2849,
+    "year": 2007
+   },
+   "cusum": {
+    "stat": 1.21,
+    "p": 0.1089
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "NV.SRV.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2016
+    ],
+    "supF": 69.19,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.09,
+     "p": 0.355
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 25.54,
+     "p": 0.0
+    }
+   ],
+   "za": {
+    "stat": -5.61,
+    "p": 0.0089,
+    "year": 2013
+   },
+   "cusum": {
+    "stat": 1.21,
+    "p": 0.1045
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "NY.GDP.PCAP.PP.KD",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2014,
+     2020
+    ],
+    "supF": 4.11,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.38,
+     "p": 0.685
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.15,
+     "p": 0.8606
+    }
+   ],
+   "za": {
+    "stat": -4.09,
+    "p": 0.4435,
+    "year": 2016
+   },
+   "cusum": {
+    "stat": 0.78,
+    "p": 0.5692
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "SL.AGR.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2017
+    ],
+    "supF": 20.12,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.15,
+     "p": 0.864
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.3,
+     "p": 0.124
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.82,
+    "p": 0.5126
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "SL.IND.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2014,
+     2019
+    ],
+    "supF": 19.02,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.01,
+     "p": 0.9918
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.55,
+     "p": 0.5867
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.98,
+    "p": 0.288
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "SL.SRV.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2016
+    ],
+    "supF": 15.71,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.28,
+     "p": 0.2974
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 5.49,
+     "p": 0.0116
+    }
+   ],
+   "za": {
+    "stat": -5.92,
+    "p": 0.0034,
+    "year": 2015
+   },
+   "cusum": {
+    "stat": 0.88,
+    "p": 0.4276
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "SP.POP.65UP.TO.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2013,
+     2021
+    ],
+    "supF": 139.58,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 13.18,
+     "p": 0.0002
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.99,
+     "p": 0.0712
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.04,
+    "p": 0.2262
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "SP.POP.DPND",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2014
+    ],
+    "supF": 174.81,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 151.92,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.93,
+     "p": 0.4081
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.15,
+    "p": 0.1399
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "SP.URB.TOTL.IN.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2019
+    ],
+    "supF": 6.57,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.22,
+     "p": 0.1326
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.18,
+     "p": 0.8326
+    }
+   ],
+   "za": {
+    "stat": -9.69,
+    "p": 0.0009,
+    "year": 2020
+   },
+   "cusum": {
+    "stat": 1.03,
+    "p": 0.2373
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "TX.VAL.TECH.MF.ZS",
+   "n": 19,
+   "first": 2007,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 2.19,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.7,
+     "p": 0.5117
+    }
+   ],
+   "cusum": {
+    "stat": 0.6,
+    "p": 0.8694
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "BX.KLT.DINV.WD.GD.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 5.01,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.21,
+     "p": 0.3184
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.53,
+     "p": 0.2391
+    }
+   ],
+   "za": {
+    "stat": -4.99,
+    "p": 0.0641,
+    "year": 2018
+   },
+   "cusum": {
+    "stat": 0.76,
+    "p": 0.6107
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "EG.FEC.RNEW.ZS",
+   "n": 23,
+   "first": 2000,
+   "last": 2022,
+   "bp": {
+    "breaks": [
+     2015
+    ],
+    "supF": 34.63,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.52,
+     "p": 0.6
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 16.24,
+     "p": 0.0001
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.99,
+    "p": 0.2763
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "IT.NET.USER.ZS",
+   "n": 25,
+   "first": 2000,
+   "last": 2024,
+   "bp": {
+    "breaks": [
+     2015,
+     2020
+    ],
+    "supF": 17.01,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.31,
+     "p": 0.027
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 6.22,
+     "p": 0.0076
+    }
+   ],
+   "za": {
+    "stat": -3.7,
+    "p": 0.7006,
+    "year": 2012
+   },
+   "cusum": {
+    "stat": 1.23,
+    "p": 0.098
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "NE.TRD.GNFS.ZS",
+   "n": 17,
+   "first": 2000,
+   "last": 2016,
+   "bp": {
+    "breaks": [
+     2012
+    ],
+    "supF": 9.37,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.41,
+     "p": 0.6697
+    }
+   ],
+   "cusum": {
+    "stat": 0.79,
+    "p": 0.5563
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "NV.AGR.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2012,
+     2017
+    ],
+    "supF": 42.27,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 6.02,
+     "p": 0.0082
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 7.41,
+     "p": 0.0035
+    }
+   ],
+   "za": {
+    "stat": -3.53,
+    "p": 0.7981,
+    "year": 2011
+   },
+   "cusum": {
+    "stat": 1.08,
+    "p": 0.1976
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "NV.IND.MANF.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2017
+    ],
+    "supF": 9.51,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.22,
+     "p": 0.8067
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.34,
+     "p": 0.7122
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.98,
+    "p": 0.2973
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "NV.IND.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2013,
+     2021
+    ],
+    "supF": 11.1,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 7.92,
+     "p": 0.0026
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.09,
+     "p": 0.148
+    }
+   ],
+   "za": {
+    "stat": -2.98,
+    "p": 0.9678,
+    "year": 2009
+   },
+   "cusum": {
+    "stat": 1.01,
+    "p": 0.2564
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "NV.SRV.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 1.81,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.21,
+     "p": 0.8084
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.82,
+     "p": 0.1851
+    }
+   ],
+   "za": {
+    "stat": -5.49,
+    "p": 0.0146,
+    "year": 2020
+   },
+   "cusum": {
+    "stat": 0.5,
+    "p": 0.9611
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "NY.GDP.PCAP.PP.KD",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2020
+    ],
+    "supF": 3.82,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.42,
+     "p": 0.6605
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.52,
+     "p": 0.6012
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.86,
+    "p": 0.4439
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "SL.AGR.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2018
+    ],
+    "supF": 11.25,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.41,
+     "p": 0.6694
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 5.76,
+     "p": 0.0097
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.15,
+    "p": 0.1445
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "SL.IND.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2006,
+     2013
+    ],
+    "supF": 15.34,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 18.26,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 3.4,
+     "p": 0.0515
+    }
+   ],
+   "za": {
+    "stat": -2.67,
+    "p": 0.9908,
+    "year": 2012
+   },
+   "cusum": {
+    "stat": 1.12,
+    "p": 0.1621
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "SL.SRV.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2010,
+     2017
+    ],
+    "supF": 16.16,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.21,
+     "p": 0.8118
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.65,
+     "p": 0.0932
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.05,
+    "p": 0.2198
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "SP.POP.65UP.TO.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2017
+    ],
+    "supF": 1.25,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.53,
+     "p": 0.5983
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.76,
+     "p": 0.4797
+    }
+   ],
+   "za": {
+    "stat": -4.38,
+    "p": 0.2706,
+    "year": 2022
+   },
+   "cusum": {
+    "stat": 0.71,
+    "p": 0.6972
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "SP.POP.DPND",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2014
+    ],
+    "supF": 24.21,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 19.04,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 3.16,
+     "p": 0.0623
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.15,
+    "p": 0.1416
+   }
+  },
+  {
+   "country": "LAO",
+   "indicator": "SP.URB.TOTL.IN.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2005,
+     2014
+    ],
+    "supF": 3.79,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.2,
+     "p": 0.0284
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.03,
+     "p": 0.9739
+    }
+   ],
+   "za": {
+    "stat": -6.48,
+    "p": 0.001,
+    "year": 2015
+   },
+   "cusum": {
+    "stat": 1.02,
+    "p": 0.2463
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "BX.KLT.DINV.WD.GD.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2012,
+     2018
+    ],
+    "supF": 18.36,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.0,
+     "p": 0.3848
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 4.66,
+     "p": 0.0205
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.89,
+    "p": 0.4031
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "EG.FEC.RNEW.ZS",
+   "n": 22,
+   "first": 2000,
+   "last": 2021,
+   "bp": {
+    "breaks": [
+     2008,
+     2017
+    ],
+    "supF": 14.83,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 14.2,
+     "p": 0.0002
+    }
+   ],
+   "za": {
+    "stat": -3.02,
+    "p": 0.9613,
+    "year": 2007
+   },
+   "cusum": {
+    "stat": 0.93,
+    "p": 0.3577
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "IT.NET.USER.ZS",
+   "n": 20,
+   "first": 2001,
+   "last": 2020,
+   "bp": {
+    "breaks": [
+     2014
+    ],
+    "supF": 369.26,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.84,
+     "p": 0.0227
+    }
+   ],
+   "za": {
+    "stat": -2.77,
+    "p": 0.9859,
+    "year": 2012
+   },
+   "cusum": {
+    "stat": 1.03,
+    "p": 0.2439
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "NV.AGR.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2020
+    ],
+    "supF": 63.49,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.46,
+     "p": 0.1088
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 33.36,
+     "p": 0.0
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.14,
+    "p": 0.1481
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "NV.IND.MANF.ZS",
+   "n": 16,
+   "first": 2010,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2016,
+     2021
+    ],
+    "supF": 14.53,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.1,
+     "p": 0.1654
+    }
+   ],
+   "cusum": {
+    "stat": 0.83,
+    "p": 0.4996
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "NV.IND.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2019
+    ],
+    "supF": 38.65,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 5.76,
+     "p": 0.0097
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 11.63,
+     "p": 0.0004
+    }
+   ],
+   "za": {
+    "stat": -3.06,
+    "p": 0.9551,
+    "year": 2010
+   },
+   "cusum": {
+    "stat": 1.1,
+    "p": 0.175
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "NV.SRV.TOTL.ZS",
+   "n": 18,
+   "first": 2008,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2013,
+     2018
+    ],
+    "supF": 13.6,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 9.21,
+     "p": 0.0028
+    }
+   ],
+   "cusum": {
+    "stat": 0.78,
+    "p": 0.5721
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "NY.GDP.PCAP.PP.KD",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2005,
+     2020
+    ],
+    "supF": 179.04,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.9,
+     "p": 0.4213
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 179.04,
+     "p": 0.0
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.31,
+    "p": 0.0662
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "SL.AGR.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2018
+    ],
+    "supF": 10.02,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.67,
+     "p": 0.0916
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.19,
+     "p": 0.8275
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.86,
+    "p": 0.4439
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "SL.IND.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2020
+    ],
+    "supF": 9.51,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.01,
+     "p": 0.0698
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.03,
+     "p": 0.9659
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.92,
+    "p": 0.3707
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "SL.SRV.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2018
+    ],
+    "supF": 31.61,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 30.23,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.88,
+     "p": 0.4293
+    }
+   ],
+   "za": {
+    "stat": -3.07,
+    "p": 0.9536,
+    "year": 2009
+   },
+   "cusum": {
+    "stat": 1.03,
+    "p": 0.2367
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "SP.POP.65UP.TO.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2013,
+     2018
+    ],
+    "supF": 148.59,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 7.95,
+     "p": 0.0025
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 4.35,
+     "p": 0.0257
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.11,
+    "p": 0.1724
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "SP.POP.DPND",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2014,
+     2019
+    ],
+    "supF": 137.12,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 5.52,
+     "p": 0.0114
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 7.21,
+     "p": 0.0039
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.13,
+    "p": 0.1571
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "SP.URB.TOTL.IN.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2015
+    ],
+    "supF": 46.97,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 17.66,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.38,
+     "p": 0.1156
+    }
+   ],
+   "za": {
+    "stat": -3.19,
+    "p": 0.9275,
+    "year": 2015
+   },
+   "cusum": {
+    "stat": 1.09,
+    "p": 0.1832
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "TX.VAL.TECH.MF.ZS",
+   "n": 16,
+   "first": 2010,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2016,
+     2021
+    ],
+    "supF": 3.14,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.02,
+     "p": 0.3907
+    }
+   ],
+   "cusum": {
+    "stat": 0.69,
+    "p": 0.7275
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "BX.KLT.DINV.WD.GD.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 1.22,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.82,
+     "p": 0.4531
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.54,
+     "p": 0.5895
+    }
+   ],
+   "za": {
+    "stat": -5.42,
+    "p": 0.0182,
+    "year": 2017
+   },
+   "cusum": {
+    "stat": 0.39,
+    "p": 0.9979
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "EG.FEC.RNEW.ZS",
+   "n": 22,
+   "first": 2000,
+   "last": 2021,
+   "bp": {
+    "breaks": [
+     2010,
+     2016
+    ],
+    "supF": 135.36,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 22.57,
+     "p": 0.0
+    }
+   ],
+   "za": {
+    "stat": -3.47,
+    "p": 0.8232,
+    "year": 2008
+   },
+   "cusum": {
+    "stat": 1.02,
+    "p": 0.2482
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "GB.XPD.RSDV.GD.ZS",
+   "n": 15,
+   "first": 2000,
+   "last": 2022,
+   "bp": {
+    "breaks": [
+     2015
+    ],
+    "supF": 18.38,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.88,
+     "p": 0.0985
+    }
+   ],
+   "cusum": {
+    "stat": 0.91,
+    "p": 0.3831
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "IT.NET.USER.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2015
+    ],
+    "supF": 4.35,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.35,
+     "p": 0.0256
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.43,
+     "p": 0.6531
+    }
+   ],
+   "za": {
+    "stat": -2.95,
+    "p": 0.9713,
+    "year": 2007
+   },
+   "cusum": {
+    "stat": 0.64,
+    "p": 0.8056
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "NE.TRD.GNFS.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2021
+    ],
+    "supF": 8.09,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 6.22,
+     "p": 0.0072
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 8.33,
+     "p": 0.002
+    }
+   ],
+   "za": {
+    "stat": -2.72,
+    "p": 0.9895,
+    "year": 2007
+   },
+   "cusum": {
+    "stat": 1.14,
+    "p": 0.1462
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "NV.AGR.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2012,
+     2021
+    ],
+    "supF": 9.88,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.42,
+     "p": 0.1121
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.04,
+     "p": 0.9656
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.79,
+    "p": 0.5564
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "NV.IND.MANF.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2021
+    ],
+    "supF": 13.21,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 14.72,
+     "p": 0.0001
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 6.89,
+     "p": 0.0048
+    }
+   ],
+   "za": {
+    "stat": -3.81,
+    "p": 0.6325,
+    "year": 2004
+   },
+   "cusum": {
+    "stat": 1.13,
+    "p": 0.1523
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "NV.IND.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009
+    ],
+    "supF": 13.26,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 13.26,
+     "p": 0.0002
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.05,
+     "p": 0.1531
+    }
+   ],
+   "za": {
+    "stat": -5.17,
+    "p": 0.0391,
+    "year": 2008
+   },
+   "cusum": {
+    "stat": 1.05,
+    "p": 0.2178
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "NV.SRV.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2021
+    ],
+    "supF": 8.63,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 8.63,
+     "p": 0.0017
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.03,
+     "p": 0.974
+    }
+   ],
+   "za": {
+    "stat": -4.64,
+    "p": 0.1579,
+    "year": 2008
+   },
+   "cusum": {
+    "stat": 0.93,
+    "p": 0.356
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "NY.GDP.PCAP.PP.KD",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2020
+    ],
+    "supF": 3.07,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.02,
+     "p": 0.3755
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 3.07,
+     "p": 0.0668
+    }
+   ],
+   "za": {
+    "stat": -4.05,
+    "p": 0.4719,
+    "year": 2019
+   },
+   "cusum": {
+    "stat": 0.47,
+    "p": 0.9813
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "SL.AGR.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2012
+    ],
+    "supF": 4.72,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.65,
+     "p": 0.0206
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.06,
+     "p": 0.9386
+    }
+   ],
+   "za": {
+    "stat": -4.43,
+    "p": 0.2469,
+    "year": 2004
+   },
+   "cusum": {
+    "stat": 0.77,
+    "p": 0.5914
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "SL.IND.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2010,
+     2020
+    ],
+    "supF": 37.88,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 27.39,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.31,
+     "p": 0.7388
+    }
+   ],
+   "za": {
+    "stat": -4.02,
+    "p": 0.487,
+    "year": 2010
+   },
+   "cusum": {
+    "stat": 1.09,
+    "p": 0.1823
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "SL.SRV.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2012
+    ],
+    "supF": 26.09,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 10.35,
+     "p": 0.0007
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.4,
+     "p": 0.6725
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.92,
+    "p": 0.3674
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "SP.POP.65UP.TO.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2018
+    ],
+    "supF": 16.61,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.68,
+     "p": 0.0202
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 5.86,
+     "p": 0.0091
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.1,
+    "p": 0.1773
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "SP.POP.DPND",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2017
+    ],
+    "supF": 81.02,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 97.63,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.08,
+     "p": 0.3555
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.15,
+    "p": 0.1452
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "SP.URB.TOTL.IN.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2013
+    ],
+    "supF": 39.0,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 34.18,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.35,
+     "p": 0.2792
+    }
+   ],
+   "za": {
+    "stat": -2.96,
+    "p": 0.97,
+    "year": 2022
+   },
+   "cusum": {
+    "stat": 1.15,
+    "p": 0.1414
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "TX.VAL.TECH.MF.ZS",
+   "n": 17,
+   "first": 2009,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2014
+    ],
+    "supF": 6.77,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.02,
+     "p": 0.1726
+    }
+   ],
+   "cusum": {
+    "stat": 0.81,
+    "p": 0.5209
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "BX.KLT.DINV.WD.GD.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2016
+    ],
+    "supF": 6.84,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.46,
+     "p": 0.6397
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.48,
+     "p": 0.627
+    }
+   ],
+   "za": {
+    "stat": -4.27,
+    "p": 0.33,
+    "year": 2015
+   },
+   "cusum": {
+    "stat": 0.73,
+    "p": 0.6577
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "EG.FEC.RNEW.ZS",
+   "n": 22,
+   "first": 2000,
+   "last": 2021,
+   "bp": {
+    "breaks": [
+     2006,
+     2016
+    ],
+    "supF": 9.1,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.98,
+     "p": 0.037
+    }
+   ],
+   "za": {
+    "stat": -2.95,
+    "p": 0.9706,
+    "year": 2014
+   },
+   "cusum": {
+    "stat": 1.0,
+    "p": 0.273
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "IT.NET.USER.ZS",
+   "n": 25,
+   "first": 2000,
+   "last": 2024,
+   "bp": {
+    "breaks": [
+     2010,
+     2020
+    ],
+    "supF": 3.38,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.95,
+     "p": 0.035
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.1,
+     "p": 0.1471
+    }
+   ],
+   "za": {
+    "stat": -4.34,
+    "p": 0.2947,
+    "year": 2009
+   },
+   "cusum": {
+    "stat": 0.92,
+    "p": 0.364
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "NE.TRD.GNFS.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2016
+    ],
+    "supF": 13.33,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 11.79,
+     "p": 0.0003
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.77,
+     "p": 0.4771
+    }
+   ],
+   "za": {
+    "stat": -3.3,
+    "p": 0.8957,
+    "year": 2006
+   },
+   "cusum": {
+    "stat": 1.12,
+    "p": 0.1626
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "NV.AGR.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2020
+    ],
+    "supF": 13.85,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.75,
+     "p": 0.0397
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.01,
+     "p": 0.9877
+    }
+   ],
+   "za": {
+    "stat": -3.16,
+    "p": 0.934,
+    "year": 2011
+   },
+   "cusum": {
+    "stat": 0.98,
+    "p": 0.2938
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "NV.IND.MANF.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2017
+    ],
+    "supF": 7.09,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.04,
+     "p": 0.0683
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 6.57,
+     "p": 0.0058
+    }
+   ],
+   "za": {
+    "stat": -6.07,
+    "p": 0.0021,
+    "year": 2016
+   },
+   "cusum": {
+    "stat": 0.8,
+    "p": 0.5395
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "NV.IND.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 4.17,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.59,
+     "p": 0.5645
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.8,
+     "p": 0.4602
+    }
+   ],
+   "za": {
+    "stat": -5.93,
+    "p": 0.0033,
+    "year": 2017
+   },
+   "cusum": {
+    "stat": 0.48,
+    "p": 0.9774
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "NV.SRV.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2021
+    ],
+    "supF": 16.83,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 7.02,
+     "p": 0.0044
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.12,
+     "p": 0.8907
+    }
+   ],
+   "za": {
+    "stat": -3.47,
+    "p": 0.8257,
+    "year": 2011
+   },
+   "cusum": {
+    "stat": 0.93,
+    "p": 0.3575
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "NY.GDP.PCAP.PP.KD",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2013,
+     2020
+    ],
+    "supF": 4.32,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.64,
+     "p": 0.043
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.6,
+     "p": 0.5585
+    }
+   ],
+   "za": {
+    "stat": -3.2,
+    "p": 0.9251,
+    "year": 2019
+   },
+   "cusum": {
+    "stat": 0.73,
+    "p": 0.6618
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "SL.AGR.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2014,
+     2020
+    ],
+    "supF": 10.55,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.53,
+     "p": 0.1026
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.06,
+     "p": 0.9384
+    }
+   ],
+   "za": {
+    "stat": -3.15,
+    "p": 0.9351,
+    "year": 2014
+   },
+   "cusum": {
+    "stat": 0.96,
+    "p": 0.3191
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "SL.IND.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2014,
+     2020
+    ],
+    "supF": 15.59,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.64,
+     "p": 0.0942
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.08,
+     "p": 0.922
+    }
+   ],
+   "za": {
+    "stat": -3.87,
+    "p": 0.5885,
+    "year": 2015
+   },
+   "cusum": {
+    "stat": 1.06,
+    "p": 0.2146
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "SL.SRV.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2012,
+     2020
+    ],
+    "supF": 2.81,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.59,
+     "p": 0.5627
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.81,
+     "p": 0.0817
+    }
+   ],
+   "za": {
+    "stat": -5.01,
+    "p": 0.0619,
+    "year": 2014
+   },
+   "cusum": {
+    "stat": 0.62,
+    "p": 0.8396
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "SP.POP.65UP.TO.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2014,
+     2021
+    ],
+    "supF": 511.36,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 9.4,
+     "p": 0.0011
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 3.73,
+     "p": 0.0403
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.1,
+    "p": 0.177
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "SP.POP.DPND",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2021
+    ],
+    "supF": 7.16,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.79,
+     "p": 0.1905
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 7.1,
+     "p": 0.0042
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.13,
+    "p": 0.154
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "SP.URB.TOTL.IN.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2016
+    ],
+    "supF": 6.36,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.88,
+     "p": 0.43
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.14,
+     "p": 0.3371
+    }
+   ],
+   "za": {
+    "stat": -4.7,
+    "p": 0.1364,
+    "year": 2016
+   },
+   "cusum": {
+    "stat": 0.97,
+    "p": 0.2993
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "BX.KLT.DINV.WD.GD.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 3.51,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.22,
+     "p": 0.8024
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.23,
+     "p": 0.799
+    }
+   ],
+   "za": {
+    "stat": -7.48,
+    "p": 0.001,
+    "year": 2007
+   },
+   "cusum": {
+    "stat": 0.61,
+    "p": 0.8498
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "EG.FEC.RNEW.ZS",
+   "n": 22,
+   "first": 2000,
+   "last": 2021,
+   "bp": {
+    "breaks": [
+     2012
+    ],
+    "supF": 16.07,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 11.3,
+     "p": 0.0007
+    }
+   ],
+   "za": {
+    "stat": -2.41,
+    "p": 0.9965,
+    "year": 2011
+   },
+   "cusum": {
+    "stat": 0.84,
+    "p": 0.479
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "GB.XPD.RSDV.GD.ZS",
+   "n": 23,
+   "first": 2000,
+   "last": 2022,
+   "bp": {
+    "breaks": [
+     2009
+    ],
+    "supF": 10.61,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 10.61,
+     "p": 0.0008
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.32,
+     "p": 0.7267
+    }
+   ],
+   "za": {
+    "stat": -5.59,
+    "p": 0.0094,
+    "year": 2008
+   },
+   "cusum": {
+    "stat": 0.67,
+    "p": 0.7567
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "IT.NET.USER.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2005,
+     2021
+    ],
+    "supF": 21.46,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 10.97,
+     "p": 0.0005
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.32,
+     "p": 0.287
+    }
+   ],
+   "za": {
+    "stat": -4.53,
+    "p": 0.1988,
+    "year": 2003
+   },
+   "cusum": {
+    "stat": 1.01,
+    "p": 0.26
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "NE.TRD.GNFS.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2015
+    ],
+    "supF": 9.02,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 9.02,
+     "p": 0.0014
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.01,
+     "p": 0.9939
+    }
+   ],
+   "za": {
+    "stat": -4.67,
+    "p": 0.1454,
+    "year": 2008
+   },
+   "cusum": {
+    "stat": 0.95,
+    "p": 0.3273
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "NV.AGR.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2005,
+     2010
+    ],
+    "supF": 43.2,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 34.87,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.61,
+     "p": 0.5538
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.1,
+    "p": 0.1749
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "NV.IND.MANF.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2018
+    ],
+    "supF": 6.93,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.85,
+     "p": 0.079
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.79,
+     "p": 0.4673
+    }
+   ],
+   "za": {
+    "stat": -4.25,
+    "p": 0.3448,
+    "year": 2016
+   },
+   "cusum": {
+    "stat": 1.0,
+    "p": 0.2695
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "NV.IND.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2018
+    ],
+    "supF": 10.15,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.59,
+     "p": 0.0216
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.5,
+     "p": 0.2448
+    }
+   ],
+   "za": {
+    "stat": -4.59,
+    "p": 0.1753,
+    "year": 2006
+   },
+   "cusum": {
+    "stat": 1.02,
+    "p": 0.2461
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "NV.SRV.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008
+    ],
+    "supF": 14.53,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 9.61,
+     "p": 0.001
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.82,
+     "p": 0.1852
+    }
+   ],
+   "za": {
+    "stat": -5.43,
+    "p": 0.0179,
+    "year": 2007
+   },
+   "cusum": {
+    "stat": 0.96,
+    "p": 0.3201
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "NY.GDP.PCAP.PP.KD",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 1.54,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.46,
+     "p": 0.6367
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.16,
+     "p": 0.8533
+    }
+   ],
+   "za": {
+    "stat": -6.66,
+    "p": 0.001,
+    "year": 2007
+   },
+   "cusum": {
+    "stat": 0.35,
+    "p": 0.9997
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "SL.AGR.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 1.6,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.6,
+     "p": 0.2239
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.04,
+     "p": 0.9606
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.56,
+    "p": 0.9096
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "SL.IND.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2014
+    ],
+    "supF": 13.12,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.18,
+     "p": 0.8388
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.68,
+     "p": 0.2098
+    }
+   ],
+   "za": {
+    "stat": -4.17,
+    "p": 0.392,
+    "year": 2013
+   },
+   "cusum": {
+    "stat": 0.9,
+    "p": 0.3911
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "SL.SRV.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2014
+    ],
+    "supF": 13.15,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.18,
+     "p": 0.8387
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.7,
+     "p": 0.2058
+    }
+   ],
+   "za": {
+    "stat": -4.17,
+    "p": 0.3936,
+    "year": 2013
+   },
+   "cusum": {
+    "stat": 0.9,
+    "p": 0.3934
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "SP.POP.65UP.TO.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2013
+    ],
+    "supF": 168.09,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 30.85,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.89,
+     "p": 0.0767
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.1,
+    "p": 0.1781
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "SP.POP.DPND",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2013
+    ],
+    "supF": 47.84,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 29.69,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.77,
+     "p": 0.0843
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.15,
+    "p": 0.1422
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "SP.URB.TOTL.IN.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 60.5,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": -3.77,
+     "p": 1.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": -2.77,
+     "p": 1.0
+    }
+   ],
+   "cusum": {
+    "stat": 4.8,
+    "p": 0.0
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "TX.VAL.TECH.MF.ZS",
+   "n": 19,
+   "first": 2007,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2019
+    ],
+    "supF": 7.92,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 7.97,
+     "p": 0.0044
+    }
+   ],
+   "cusum": {
+    "stat": 0.87,
+    "p": 0.4356
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "BX.KLT.DINV.WD.GD.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 3.18,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.74,
+     "p": 0.4892
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.31,
+     "p": 0.1227
+    }
+   ],
+   "za": {
+    "stat": -6.9,
+    "p": 0.001,
+    "year": 2019
+   },
+   "cusum": {
+    "stat": 0.67,
+    "p": 0.7645
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "EG.FEC.RNEW.ZS",
+   "n": 22,
+   "first": 2000,
+   "last": 2021,
+   "bp": {
+    "breaks": [
+     2014
+    ],
+    "supF": 4.42,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.85,
+     "p": 0.0406
+    }
+   ],
+   "za": {
+    "stat": -3.29,
+    "p": 0.8975,
+    "year": 2018
+   },
+   "cusum": {
+    "stat": 0.86,
+    "p": 0.4568
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "GB.XPD.RSDV.GD.ZS",
+   "n": 22,
+   "first": 2000,
+   "last": 2023,
+   "bp": {
+    "breaks": [
+     2013,
+     2019
+    ],
+    "supF": 7.33,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.1,
+     "p": 0.1511
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.39,
+     "p": 0.682
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.97,
+    "p": 0.3012
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "IT.NET.USER.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2014,
+     2020
+    ],
+    "supF": 12.74,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 8.64,
+     "p": 0.0017
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 5.27,
+     "p": 0.0135
+    }
+   ],
+   "za": {
+    "stat": -3.22,
+    "p": 0.9174,
+    "year": 2007
+   },
+   "cusum": {
+    "stat": 1.19,
+    "p": 0.1192
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "NE.TRD.GNFS.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2021
+    ],
+    "supF": 4.89,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.63,
+     "p": 0.5424
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.03,
+     "p": 0.155
+    }
+   ],
+   "za": {
+    "stat": -3.38,
+    "p": 0.8645,
+    "year": 2018
+   },
+   "cusum": {
+    "stat": 0.72,
+    "p": 0.6815
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "NV.AGR.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2017
+    ],
+    "supF": 46.31,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.25,
+     "p": 0.1287
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.07,
+     "p": 0.9304
+    }
+   ],
+   "za": {
+    "stat": -4.02,
+    "p": 0.489,
+    "year": 2013
+   },
+   "cusum": {
+    "stat": 1.07,
+    "p": 0.2035
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "NV.IND.MANF.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2021
+    ],
+    "supF": 17.62,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 13.95,
+     "p": 0.0001
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.36,
+     "p": 0.6989
+    }
+   ],
+   "za": {
+    "stat": -3.95,
+    "p": 0.5379,
+    "year": 2010
+   },
+   "cusum": {
+    "stat": 0.99,
+    "p": 0.2839
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "NV.IND.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2021
+    ],
+    "supF": 23.68,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 26.14,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.37,
+     "p": 0.694
+    }
+   ],
+   "za": {
+    "stat": -3.5,
+    "p": 0.8112,
+    "year": 2010
+   },
+   "cusum": {
+    "stat": 1.11,
+    "p": 0.172
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "NV.SRV.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2010,
+     2021
+    ],
+    "supF": 20.55,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 14.11,
+     "p": 0.0001
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.22,
+     "p": 0.8074
+    }
+   ],
+   "za": {
+    "stat": -2.72,
+    "p": 0.9893,
+    "year": 2005
+   },
+   "cusum": {
+    "stat": 1.05,
+    "p": 0.2172
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "NY.GDP.PCAP.PP.KD",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2020
+    ],
+    "supF": 20.56,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.78,
+     "p": 0.1928
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 20.56,
+     "p": 0.0
+    }
+   ],
+   "za": {
+    "stat": -5.17,
+    "p": 0.0396,
+    "year": 2019
+   },
+   "cusum": {
+    "stat": 1.26,
+    "p": 0.0854
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "SI.POV.GINI",
+   "n": 22,
+   "first": 2000,
+   "last": 2024,
+   "bp": {
+    "breaks": [],
+    "supF": 0.95,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.71,
+     "p": 0.5027
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.11,
+     "p": 0.8938
+    }
+   ],
+   "za": {
+    "stat": -6.57,
+    "p": 0.001,
+    "year": 2006
+   },
+   "cusum": {
+    "stat": 0.36,
+    "p": 0.9996
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "SL.AGR.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2014
+    ],
+    "supF": 6.48,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.32,
+     "p": 0.7275
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.02,
+     "p": 0.9826
+    }
+   ],
+   "za": {
+    "stat": -5.54,
+    "p": 0.0121,
+    "year": 2013
+   },
+   "cusum": {
+    "stat": 0.99,
+    "p": 0.2846
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "SL.IND.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2016
+    ],
+    "supF": 15.96,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.12,
+     "p": 0.8914
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.54,
+     "p": 0.2363
+    }
+   ],
+   "za": {
+    "stat": -6.14,
+    "p": 0.0018,
+    "year": 2013
+   },
+   "cusum": {
+    "stat": 0.84,
+    "p": 0.4874
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "SL.SRV.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2014
+    ],
+    "supF": 7.53,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.19,
+     "p": 0.136
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.3,
+     "p": 0.7432
+    }
+   ],
+   "za": {
+    "stat": -4.87,
+    "p": 0.0886,
+    "year": 2010
+   },
+   "cusum": {
+    "stat": 0.8,
+    "p": 0.5477
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "SP.POP.65UP.TO.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2013,
+     2019
+    ],
+    "supF": 65.04,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 7.09,
+     "p": 0.0042
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 5.91,
+     "p": 0.0088
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.12,
+    "p": 0.1634
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "SP.POP.DPND",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2013,
+     2020
+    ],
+    "supF": 66.04,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 6.25,
+     "p": 0.0071
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 5.51,
+     "p": 0.0115
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.11,
+    "p": 0.1704
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "SP.URB.TOTL.IN.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2018
+    ],
+    "supF": 3.55,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.63,
+     "p": 0.5409
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.87,
+     "p": 0.1779
+    }
+   ],
+   "za": {
+    "stat": -4.38,
+    "p": 0.2699,
+    "year": 2017
+   },
+   "cusum": {
+    "stat": 1.15,
+    "p": 0.1403
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "TX.VAL.TECH.MF.ZS",
+   "n": 19,
+   "first": 2007,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2013,
+     2021
+    ],
+    "supF": 13.35,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 3.52,
+     "p": 0.0557
+    }
+   ],
+   "cusum": {
+    "stat": 0.94,
+    "p": 0.3425
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "BX.KLT.DINV.WD.GD.ZS",
+   "n": 22,
+   "first": 2003,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2019
+    ],
+    "supF": 36.27,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.03,
+     "p": 0.9746
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 17.46,
+     "p": 0.0001
+    }
+   ],
+   "za": {
+    "stat": -7.09,
+    "p": 0.001,
+    "year": 2018
+   },
+   "cusum": {
+    "stat": 0.84,
+    "p": 0.4853
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "EG.FEC.RNEW.ZS",
+   "n": 21,
+   "first": 2002,
+   "last": 2022,
+   "bp": {
+    "breaks": [
+     2012,
+     2017
+    ],
+    "supF": 9.33,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.23,
+     "p": 0.7956
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.73,
+     "p": 0.2072
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.89,
+    "p": 0.4011
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "IT.NET.USER.ZS",
+   "n": 18,
+   "first": 2002,
+   "last": 2021,
+   "bp": {
+    "breaks": [
+     2009,
+     2014
+    ],
+    "supF": 78.4,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 35.18,
+     "p": 0.0
+    }
+   ],
+   "cusum": {
+    "stat": 0.81,
+    "p": 0.5332
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "NE.TRD.GNFS.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2013
+    ],
+    "supF": 1.56,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.17,
+     "p": 0.8482
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.0,
+     "p": 0.3846
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.71,
+    "p": 0.7019
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "NV.AGR.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2021
+    ],
+    "supF": 2.2,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.92,
+     "p": 0.1705
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.49,
+     "p": 0.1055
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.71,
+    "p": 0.6901
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "NV.IND.MANF.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2010,
+     2021
+    ],
+    "supF": 12.55,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 14.15,
+     "p": 0.0001
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.76,
+     "p": 0.4804
+    }
+   ],
+   "za": {
+    "stat": -3.52,
+    "p": 0.8042,
+    "year": 2014
+   },
+   "cusum": {
+    "stat": 1.08,
+    "p": 0.1923
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "NV.IND.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2006,
+     2021
+    ],
+    "supF": 14.24,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.3,
+     "p": 0.7462
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 15.77,
+     "p": 0.0001
+    }
+   ],
+   "za": {
+    "stat": -6.74,
+    "p": 0.001,
+    "year": 2020
+   },
+   "cusum": {
+    "stat": 0.7,
+    "p": 0.711
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "NV.SRV.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2016,
+     2021
+    ],
+    "supF": 12.64,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.34,
+     "p": 0.7156
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 19.15,
+     "p": 0.0
+    }
+   ],
+   "za": {
+    "stat": -5.36,
+    "p": 0.0216,
+    "year": 2020
+   },
+   "cusum": {
+    "stat": 0.8,
+    "p": 0.5411
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "NY.GDP.PCAP.PP.KD",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2020
+    ],
+    "supF": 13.48,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.39,
+     "p": 0.6817
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 13.48,
+     "p": 0.0002
+    }
+   ],
+   "za": {
+    "stat": -8.6,
+    "p": 0.0009,
+    "year": 2019
+   },
+   "cusum": {
+    "stat": 0.78,
+    "p": 0.5764
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "SL.AGR.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2019
+    ],
+    "supF": 9.4,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.45,
+     "p": 0.6442
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 7.18,
+     "p": 0.004
+    }
+   ],
+   "za": {
+    "stat": -4.36,
+    "p": 0.2824,
+    "year": 2021
+   },
+   "cusum": {
+    "stat": 1.19,
+    "p": 0.117
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "SL.IND.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2021
+    ],
+    "supF": 25.84,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.1,
+     "p": 0.3497
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 17.59,
+     "p": 0.0
+    }
+   ],
+   "za": {
+    "stat": -4.3,
+    "p": 0.3162,
+    "year": 2021
+   },
+   "cusum": {
+    "stat": 1.3,
+    "p": 0.0687
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "SL.SRV.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2015,
+     2021
+    ],
+    "supF": 18.54,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.14,
+     "p": 0.0298
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 3.19,
+     "p": 0.061
+    }
+   ],
+   "za": {
+    "stat": -3.35,
+    "p": 0.8758,
+    "year": 2016
+   },
+   "cusum": {
+    "stat": 1.13,
+    "p": 0.1583
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "SP.POP.65UP.TO.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009,
+     2017
+    ],
+    "supF": 7.15,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 7.31,
+     "p": 0.0037
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 4.61,
+     "p": 0.0213
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.1,
+    "p": 0.1756
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "SP.POP.DPND",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2006,
+     2012
+    ],
+    "supF": 88.41,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 55.32,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.94,
+     "p": 0.1675
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.16,
+    "p": 0.1358
+   }
+  },
+  {
+   "country": "TLS",
+   "indicator": "SP.URB.TOTL.IN.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2005,
+     2010
+    ],
+    "supF": 84.44,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 156.85,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.35,
+     "p": 0.2804
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.2,
+    "p": 0.1099
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "BX.KLT.DINV.WD.GD.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007,
+     2012
+    ],
+    "supF": 2.07,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.21,
+     "p": 0.1335
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.11,
+     "p": 0.8968
+    }
+   ],
+   "za": {
+    "stat": -6.25,
+    "p": 0.0015,
+    "year": 2006
+   },
+   "cusum": {
+    "stat": 1.01,
+    "p": 0.2581
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "EG.FEC.RNEW.ZS",
+   "n": 22,
+   "first": 2000,
+   "last": 2021,
+   "bp": {
+    "breaks": [
+     2010,
+     2015
+    ],
+    "supF": 5.7,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.07,
+     "p": 0.3635
+    }
+   ],
+   "za": {
+    "stat": -4.14,
+    "p": 0.4134,
+    "year": 2010
+   },
+   "cusum": {
+    "stat": 0.68,
+    "p": 0.7439
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "IT.NET.USER.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2014,
+     2019
+    ],
+    "supF": 5.63,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.81,
+     "p": 0.4571
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.11,
+     "p": 0.8931
+    }
+   ],
+   "za": {
+    "stat": -4.44,
+    "p": 0.2426,
+    "year": 2017
+   },
+   "cusum": {
+    "stat": 0.98,
+    "p": 0.289
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "NE.TRD.GNFS.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2009
+    ],
+    "supF": 19.17,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 19.17,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.44,
+     "p": 0.6481
+    }
+   ],
+   "za": {
+    "stat": -4.96,
+    "p": 0.0699,
+    "year": 2008
+   },
+   "cusum": {
+    "stat": 1.04,
+    "p": 0.2255
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "NV.AGR.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2005,
+     2010
+    ],
+    "supF": 11.17,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.69,
+     "p": 0.0415
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 11.17,
+     "p": 0.0004
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.97,
+    "p": 0.3091
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "NV.IND.MANF.ZS",
+   "n": 21,
+   "first": 2005,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2021
+    ],
+    "supF": 6.02,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.1,
+     "p": 0.1532
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.25,
+     "p": 0.7851
+    }
+   ],
+   "za": {
+    "stat": -3.2,
+    "p": 0.9235,
+    "year": 2022
+   },
+   "cusum": {
+    "stat": 0.79,
+    "p": 0.5575
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "NV.IND.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2005,
+     2010
+    ],
+    "supF": 11.43,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 15.73,
+     "p": 0.0001
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.87,
+     "p": 0.078
+    }
+   ],
+   "za": {
+    "stat": -5.52,
+    "p": 0.0128,
+    "year": 2009
+   },
+   "cusum": {
+    "stat": 1.02,
+    "p": 0.2476
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "NV.SRV.TOTL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2005,
+     2010
+    ],
+    "supF": 4.73,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.11,
+     "p": 0.0648
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.21,
+     "p": 0.8096
+    }
+   ],
+   "za": {
+    "stat": -4.97,
+    "p": 0.0677,
+    "year": 2009
+   },
+   "cusum": {
+    "stat": 0.94,
+    "p": 0.3349
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "NY.GDP.PCAP.PP.KD",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2014,
+     2021
+    ],
+    "supF": 30.48,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 7.59,
+     "p": 0.0031
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 4.44,
+     "p": 0.024
+    }
+   ],
+   "za": {
+    "stat": -1.44,
+    "p": 0.999,
+    "year": 2021
+   },
+   "cusum": {
+    "stat": 1.01,
+    "p": 0.2579
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "SL.AGR.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2006,
+     2015
+    ],
+    "supF": 15.6,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 6.15,
+     "p": 0.0075
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.81,
+     "p": 0.457
+    }
+   ],
+   "za": {
+    "stat": -4.08,
+    "p": 0.4515,
+    "year": 2009
+   },
+   "cusum": {
+    "stat": 0.96,
+    "p": 0.3173
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "SL.IND.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2016
+    ],
+    "supF": 13.88,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 2.06,
+     "p": 0.1509
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.56,
+     "p": 0.2326
+    }
+   ],
+   "za": {
+    "stat": -3.37,
+    "p": 0.8682,
+    "year": 2010
+   },
+   "cusum": {
+    "stat": 0.99,
+    "p": 0.286
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "SL.SRV.EMPL.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2010
+    ],
+    "supF": 11.45,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 9.79,
+     "p": 0.0009
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.2,
+     "p": 0.821
+    }
+   ],
+   "za": {
+    "stat": -5.57,
+    "p": 0.0101,
+    "year": 2009
+   },
+   "cusum": {
+    "stat": 0.74,
+    "p": 0.6411
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "SP.POP.65UP.TO.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2014,
+     2020
+    ],
+    "supF": 39.06,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.56,
+     "p": 0.022
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 8.73,
+     "p": 0.0016
+    }
+   ],
+   "za": {
+    "stat": -2.72,
+    "p": 0.9895,
+    "year": 2015
+   },
+   "cusum": {
+    "stat": 1.14,
+    "p": 0.1503
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "SP.POP.DPND",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2011,
+     2017
+    ],
+    "supF": 136.03,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 66.04,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.26,
+     "p": 0.3037
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.14,
+    "p": 0.1491
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "SP.URB.TOTL.IN.ZS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2008,
+     2020
+    ],
+    "supF": 5.05,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.28,
+     "p": 0.7579
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 3.15,
+     "p": 0.0627
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 1.17,
+    "p": 0.1322
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "TX.VAL.TECH.MF.ZS",
+   "n": 16,
+   "first": 2008,
+   "last": 2023,
+   "bp": {
+    "breaks": [
+     2013
+    ],
+    "supF": 26.56,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.7,
+     "p": 0.1077
+    }
+   ],
+   "cusum": {
+    "stat": 0.95,
+    "p": 0.3241
+   }
+  }
+ ]
+}

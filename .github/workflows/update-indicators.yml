@@ -1,11 +1,17 @@
 # Pulls the headline indicators from the World Bank on the 1st of each month.
 # Can also be run by hand: Actions tab -> Update indicators -> Run workflow.
+# Also runs when manual_series.csv or the break-test script is changed.
+# After each data refresh it re-runs the structural-break tests.
 name: Update indicators
 
 on:
   schedule:
     - cron: "0 2 1 * *"
   workflow_dispatch:
+  push:
+    paths:
+      - data/manual_series.csv
+      - scripts/breaks.py
 
 permissions:
   contents: write
@@ -15,11 +21,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Fetch World Bank data
-        run: python3 scripts/fetch_wdi.py
+        run: python scripts/fetch_wdi.py
+        env:
+          PYTHONUNBUFFERED: "1"
+      - name: Install test libraries
+        run: pip install --quiet numpy scipy statsmodels
+      - name: Run structural-break tests
+        run: python scripts/breaks.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/series.csv data/meta.json
-          git diff --cached --quiet || (git commit -m "Update indicators from World Bank" && git push)
+          git add data/series.csv data/meta.json data/breaks.json data/breaks.csv
+          git diff --cached --quiet || (git commit -m "Update indicators and break tests" && git push)

@@ -8,32 +8,49 @@ through their own scripts. Runs on GitHub Actions; standard library only.
 import csv, json, sys, time, urllib.request
 from datetime import date
 
-START, END = 2000, date.today().year
+START, END = 1990, date.today().year  # from 1990 so break tests can see the Asian Financial Crisis
 API = "https://api.worldbank.org/v2/country/{c}/indicator/{i}?format=json&date={s}:{e}&per_page=20000"
 
 cat = json.load(open("data/indicators.json"))
-countries = ";".join(c["code"] for c in cat["countries"])
+codes = [c["code"] for c in cat["countries"]]
 rows, failed = [], []
+
+
+def get(country_list, ind_id, tries=4):
+    """One API call with retries; returns the list of observations or None."""
+    url = API.format(c=";".join(country_list), i=ind_id, s=START, e=END)
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=120) as r:
+                payload = json.load(r)
+            if len(payload) < 2:
+                print(f"  API message for {ind_id}: {payload[0]}")
+                return None
+            return payload[1] or []
+        except Exception as exc:  # network hiccup or 5xx: retry
+            print(f"  retry {ind_id} {','.join(country_list) if len(country_list) < 3 else 'all'}: {exc}")
+            time.sleep(10 * (attempt + 1))
+    return None
+
 
 for ind in cat["indicators"]:
     if ind.get("source") != "WDI":
         continue
-    url = API.format(c=countries, i=ind["id"], s=START, e=END)
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(url, timeout=180) as r:
-                payload = json.load(r)
-            break
-        except Exception as exc:  # network hiccup: retry
-            print(f"  retry {ind['id']}: {exc}")
-            time.sleep(15 * (attempt + 1))
-    else:
-        failed.append(ind["id"]); continue
-    if len(payload) < 2 or payload[1] is None:
-        print(f"  no data for {ind['id']}: {payload[0]}")
-        failed.append(ind["id"]); continue
+    obs_list = get(codes, ind["id"])
+    if obs_list is None:  # the big request keeps failing: try one economy at a time
+        obs_list = []
+        for c in codes:
+            part = get([c], ind["id"], tries=3)
+            if part is None:
+                failed.append(ind["id"])
+                break
+            obs_list += part
+        else:
+            print(f"  {ind['id']}: recovered one economy at a time")
+        if ind["id"] in failed:
+            continue
     n = 0
-    for obs in payload[1]:
+    for obs in obs_list:
         if obs["value"] is None:
             continue
         rows.append([obs["countryiso3code"], ind["id"], int(obs["date"]), round(float(obs["value"]), 4)])

@@ -14,13 +14,15 @@ A static site served by GitHub Pages: no server, no database, no build step.
 | `data/events.json` | Event annotations. Overwritten by the *Update events* workflow. |
 | `data/meta.json` | Last-updated date and a flag for sample data. |
 | `scripts/fetch_wdi.py` | Pulls every indicator whose `source` is `WDI` from the World Bank API. |
+| `scripts/breaks.py` | Structural-break tests (Bai–Perron, Chow at 1998/2009/2020, Zivot–Andrews, CUSUM) on every series; writes `data/breaks.json` and `data/breaks.csv`. |
+| `data/breaks_review.csv` | Analysts' verdicts on Bai–Perron flags: `confirmed` (solid line on charts) or `rejected` (hidden). |
 | `scripts/write_events.py` | Turns the spreadsheet's Events table into `events.json` (approved rows only). |
 | `.github/workflows/update-indicators.yml` | Runs the fetch on the 1st of each month, or by hand. |
 | `.github/workflows/update-events.yml` | Runs when Power Automate sends the `update-events` signal. |
 
 ## Two update paths
 
-1. **Headline indicators** (monthly, automatic): GitHub Action → World Bank API → `series.csv` → site.
+1. **Headline indicators** (monthly, automatic): GitHub Action → World Bank API → `series.csv` → break tests → site.
 2. **Event annotations** (hourly, from the spreadsheet): Excel `Events` table in SharePoint → Power Automate →
    `update-events` signal → GitHub Action → `events.json` → site.
 
@@ -29,6 +31,18 @@ A static site served by GitHub Pages: no server, no database, no build step.
 * **World Bank indicator:** add a row to `data/indicators.json` with its WDI code and `"source": "WDI"`, then run
   *Actions → Update indicators → Run workflow*.
 * **Other source:** add the row with your own `id` and source name, and add its values to `data/manual_series.csv`.
+
+## Reviewing structural-break flags
+
+The break tests are automated flags, not findings. To record a verdict, edit `data/breaks_review.csv` on GitHub
+(pencil icon) and add a row, for example:
+
+```
+MYS,NV.IND.MANF.ZS,2008,confirmed,C. Lee,2026-12-17,GFC; matches export collapse
+```
+
+`break_year` is the first year of the new regime, as shown on the *Structural breaks* tab. Confirmed breaks are drawn
+as solid lines, unreviewed ones dashed, rejected ones hidden. Avoid commas inside the note.
 
 ## Previewing locally
 
