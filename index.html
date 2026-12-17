@@ -329,7 +329,7 @@ function setup() {
   const years = [...new Set(S.rows.map(r => r.y))].sort();
   $("from-select").innerHTML = years.map(y => `<option${y === years[0] ? " selected" : ""}>${y}</option>`).join("");
   const opts = S.cat.countries.map(c => `<option value="${c.code}">${c.name}</option>`).join("");
-  $("country-select").innerHTML = opts;
+  $("country-select").innerHTML = opts; $("country-select").value = "IDN";
   $("ev-country").innerHTML = `<option value="">All</option><option value="ALL">Regional</option>` + opts;
   const tags = [...new Set(S.events.flatMap(e => e.tags))].sort();
   $("ev-tag").innerHTML = `<option value="">All</option>` + tags.map(t => `<option>${esc(t)}</option>`).join("");
