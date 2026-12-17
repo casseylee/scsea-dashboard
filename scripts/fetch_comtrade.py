@@ -13,6 +13,8 @@ Calls (well inside the free tier of 500 calls a day):
   B  world exports by SITC 3-digit product (sum over all reporters), for RCA
      Comtrade converts HS data to SITC Rev.3 up to 2006 and SITC Rev.4 from 2007,
      so products use Rev.3 for 1989-2006 and Rev.4 from 2007 (one switch, in 2007).
+     Where a reporter has no Rev.4 conversion after 2007 (still reporting in HS2002),
+     its Rev.3 data fill the gap, both for its own exports and in the world totals.
   C  each economy's exports and imports by partner (all products)
   D  each economy's exports and imports by BEC Rev.4 category, for intermediate goods
   E  every reporter's total exports and imports, plus everyone's trade with Taiwan (490),
@@ -109,12 +111,42 @@ for ys in list(chunks(early, 4)) + list(chunks(late, 4)):
         if c and len(str(r.get("cmdCode"))) == 3:
             own[(c, int(r["period"]), str(r["cmdCode"]))] += val(r)
 
-# ---- B: world exports by SITC Rev.2 3-digit (all reporters) ----
+# Some economies kept reporting in older HS versions after 2007 (e.g. Indonesia, Malaysia and
+# the Philippines for a few years), and Comtrade has no SITC Rev.4 conversion for those
+# reports. Where Rev.4 is missing for a reporter-year, fall back to SITC Rev.3.
+gaps = defaultdict(list)          # year -> [iso]
+have = {(c, y) for (c, y, _) in own}
+for y in late:
+    for c in M49:
+        if (c, y) not in have:
+            gaps[y].append(c)
+fb_years = sorted(gaps)
+for ys in chunks(fb_years, 4):
+    print("A2 exports by product, S3 fallback", ys[0], "-", ys[-1])
+    for r in get("S3", _block="exports_by_product", reporterCode=rep, period=",".join(map(str, ys)), partnerCode=0, flowCode="X", cmdCode="AG3"):
+        c, y = ISO.get(r.get("reporterCode")), int(r["period"])
+        if c and c in gaps.get(y, []) and len(str(r.get("cmdCode"))) == 3:
+            own[(c, y, str(r["cmdCode"]))] += val(r)
+filled = {(c, y) for (c, y, _) in own if y in gaps and c in gaps[y]}
+print("  filled from S3:", sorted(filled))
+
+# ---- B: world exports by SITC 3-digit (all reporters), for RCA ----
+# Each reporter counts once per year: Rev.4 where it exists, otherwise Rev.3 (same as above).
 world = defaultdict(float)        # (year, sitc3) -> value
 for y in YEARS:
     print("B world exports by product", sitc(y), y)
-    for r in get(sitc(y), period=str(y), partnerCode=0, flowCode="X", cmdCode="AG3"):
-        if r.get("reporterCode") in (0, 97, 492, 899) or len(str(r.get("cmdCode"))) != 3:
+    seen = set(); rows = get(sitc(y), period=str(y), partnerCode=0, flowCode="X", cmdCode="AG3")
+    if y in fb_years:
+        rows = [("p", r) for r in rows] + [("f", r) for r in get("S3", period=str(y), partnerCode=0, flowCode="X", cmdCode="AG3")]
+    else:
+        rows = [("p", r) for r in rows]
+    for src, r in rows:
+        rc = r.get("reporterCode")
+        if rc in (0, 97, 492, 899) or len(str(r.get("cmdCode"))) != 3:
+            continue
+        if src == "p":
+            seen.add(rc)
+        elif rc in seen:
             continue
         world[(y, str(r["cmdCode"]))] += val(r)
 
