@@ -360,8 +360,9 @@ function projFor(code, id) {
 function windowText(code) {
   const w = ((S.wppMeta || {}).window || {})[code];
   if (!w || !w.start) return "UN demographic window (under-15s below 30% and 65+ below 15% of the population): not open by 2050.";
-  const from = w.start <= 1950 ? "already open in 1950" : `opened in ${w.start}`;
-  const to = w.open_in_2050 ? "still open in 2050" : `closes in ${w.end}${w.end > (S.wppMeta.last_estimate || 2023) ? " (projected)" : ""}`;
+  const le = S.wppMeta.last_estimate || 2023;
+  const from = w.start <= 1950 ? "already open in 1950" : w.start > le ? `opens in ${w.start} (projected)` : `opened in ${w.start}`;
+  const to = w.open_in_2050 ? "still open in 2050" : w.end > le ? `closes in ${w.end} (projected)` : `closed in ${w.end}`;
   return `UN demographic window (under-15s below 30% and 65+ below 15% of the population): ${from}; ${to}.`;
 }
 
