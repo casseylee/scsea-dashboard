@@ -1,169 +1,193 @@
 {
  "updated": "2026-12-17",
- "source": "UN Comtrade (reported data, SITC Rev.2 and BEC Rev.4 conversions)",
+ "source": "UN Comtrade (reported data; SITC Rev.3 to 2006, SITC Rev.4 from 2007, HS totals for partners, BEC Rev.4)",
  "calls": 67,
  "coverage": {
   "BRN": {
    "exports_by_product": [
-    1989,
-    1998,
-    8
+    1992,
+    2025,
+    27
    ],
    "partners_X": [
-    1989,
-    1998,
-    8
+    1992,
+    2025,
+    29
    ],
    "partners_M": [
-    1989,
-    1998,
-    8
+    1992,
+    2025,
+    29
    ]
   },
   "KHM": {
    "exports_by_product": [
     2000,
-    2000,
-    1
+    2025,
+    26
    ],
    "partners_X": [
     2000,
-    2000,
-    1
+    2025,
+    26
    ],
    "partners_M": [
     2000,
-    2000,
-    1
+    2025,
+    26
    ]
   },
   "IDN": {
    "exports_by_product": [
     1989,
-    2000,
-    12
+    2025,
+    34
    ],
    "partners_X": [
     1989,
-    2000,
-    12
+    2025,
+    37
    ],
    "partners_M": [
     1989,
-    2000,
-    12
+    2025,
+    37
    ]
   },
   "LAO": {
-   "exports_by_product": null,
-   "partners_X": null,
-   "partners_M": null
+   "exports_by_product": [
+    2010,
+    2023,
+    14
+   ],
+   "partners_X": [
+    2010,
+    2023,
+    14
+   ],
+   "partners_M": [
+    2010,
+    2023,
+    14
+   ]
   },
   "MYS": {
    "exports_by_product": [
     1989,
-    2000,
-    12
+    2025,
+    35
    ],
    "partners_X": [
     1989,
-    2000,
-    12
+    2025,
+    37
    ],
    "partners_M": [
     1989,
-    2000,
-    12
+    2025,
+    37
    ]
   },
   "MMR": {
    "exports_by_product": [
     1992,
-    1992,
-    1
+    2025,
+    17
    ],
    "partners_X": [
     1992,
-    1992,
-    1
+    2025,
+    17
    ],
    "partners_M": [
     1992,
-    1992,
-    1
+    2025,
+    18
    ]
   },
   "PHL": {
    "exports_by_product": [
-    1989,
-    2000,
-    12
+    1991,
+    2025,
+    25
    ],
    "partners_X": [
-    1989,
-    2000,
-    12
+    1996,
+    2025,
+    30
    ],
    "partners_M": [
-    1989,
-    2000,
-    12
+    1996,
+    2025,
+    30
    ]
   },
   "SGP": {
    "exports_by_product": [
     1989,
-    2000,
-    12
+    2025,
+    37
    ],
    "partners_X": [
     1989,
-    2000,
-    12
+    2025,
+    37
    ],
    "partners_M": [
     1989,
-    2000,
-    12
+    2025,
+    37
    ]
   },
   "THA": {
    "exports_by_product": [
     1989,
-    2000,
-    12
+    2025,
+    37
    ],
    "partners_X": [
     1989,
-    2000,
-    12
+    2025,
+    37
    ],
    "partners_M": [
     1989,
-    2000,
-    12
+    2025,
+    37
    ]
   },
   "TLS": {
-   "exports_by_product": null,
-   "partners_X": null,
-   "partners_M": null
+   "exports_by_product": [
+    2004,
+    2023,
+    6
+   ],
+   "partners_X": [
+    2004,
+    2023,
+    10
+   ],
+   "partners_M": [
+    2004,
+    2023,
+    10
+   ]
   },
   "VNM": {
    "exports_by_product": [
     1997,
-    2000,
-    4
+    2023,
+    26
    ],
    "partners_X": [
-    1997,
     2000,
-    4
+    2023,
+    24
    ],
    "partners_M": [
-    1997,
     2000,
-    4
+    2023,
+    24
    ]
   }
  },
