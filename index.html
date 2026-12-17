@@ -586,10 +586,10 @@ function drawEvents() {
 const TR_GROUPS = [["PP", "Primary products", "--ga-1"], ["RB", "Resource-based", "--ga-2"], ["LT", "Low tech", "--ga-3"], ["MT", "Medium tech", "--ga-4"], ["HT", "High tech", "--ga-5"], ["OT", "Unclassified", "--ga-6"]];
 const TR_PARTNERS = [["CHN", "China", "--ga-1"], ["ASEAN", "Other ASEAN", "--ga-2"], ["USA", "United States", "--ga-3"], ["JPN", "Japan", "--ga-4"], ["EU", "EU-27", "--ga-5"], ["TWN", "Taiwan*", "--ga-7"]];
 function trFrame(el, years, h, yMax, unit) {
-  const W = Math.max(320, el.parentElement.clientWidth - 32), m = { t: 22, r: 96, b: 40, l: 40 };
+  const W = Math.max(320, el.parentElement.clientWidth - 32), m = { t: 32, r: 130, b: 40, l: 40 };
   const y0 = years[0], y1 = years[years.length - 1], cw = (W - m.l - m.r) / Math.max(1, y1 - y0);
   const x = y => m.l + (y - y0) * cw, y = v => m.t + (1 - v / yMax) * (h - m.t - m.b);
-  let g = SHOCKS.map(([a, b, lab]) => a > y1 || b < y0 ? "" : `<rect x="${x(Math.max(a, y0) - 0.5)}" y="${m.t}" width="${(Math.min(b, y1) - Math.max(a, y0) + 1) * cw}" height="${h - m.t - m.b}" fill="var(--band)"/><text x="${x((a + b) / 2)}" y="${m.t - 6}" text-anchor="middle">${lab}</text>`).join("");
+  let g = SHOCKS.map(([a, b, lab]) => a > y1 || b < y0 ? "" : `<rect x="${x(Math.max(a, y0) - 0.5)}" y="${m.t}" width="${(Math.min(b, y1) - Math.max(a, y0) + 1) * cw}" height="${h - m.t - m.b}" fill="var(--band)"/><text x="${x((a + b) / 2)}" y="${m.t - 4}" text-anchor="middle">${lab}</text>`).join("");
   for (let v = 0; v <= yMax + 1e-9; v += yMax / 4) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(v) + 3}" text-anchor="end">${Math.round(v)}</text>`;
   const step = (y1 - y0) > 20 ? 5 : 2;
   for (let yr = Math.ceil(y0 / step) * step; yr <= y1; yr += step) g += `<text x="${x(yr)}" y="${h - m.b + 14}" text-anchor="middle">${yr}</text>`;
