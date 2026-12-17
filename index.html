@@ -126,8 +126,19 @@
       <div id="ga-compare"></div>
       <p class="meta" id="ga-missing"></p>
     </div>
+    <div class="panel">
+      <h2>Demand-side sources of growth</h2>
+      <p class="meta">Contributions of household consumption, government consumption, investment and net exports to real GDP growth, in percentage points (World Bank WDI). Each contribution is the component's share of GDP in the previous year times its real growth. The residual comes from chain-linked national accounts and statistical discrepancies.</p>
+      <div class="controls" style="margin:8px 0 4px">
+        <label>Economy <select id="dm-country"></select></label>
+        <label>Show <select id="dm-mode"><option value="dec">Period averages</option><option value="year">Each year</option></select></label>
+      </div>
+      <div id="dm-chart"></div>
+      <div class="legend" id="dm-legend"></div>
+      <p class="meta" id="dm-note"></p>
+    </div>
     <details><summary>Table view</summary><div class="scroll"><table id="ga-table"><thead><tr><th>Period</th><th>GDP growth</th><th>Capital</th><th>Labour</th><th>Human capital</th><th>TFP</th><th>Years</th></tr></thead><tbody></tbody></table></div></details>
-    <p><button class="dl" id="dl-ga">Download growth-accounting data (CSV)</button></p>
+    <p><button class="dl" id="dl-ga">Download growth-accounting data (CSV)</button> <button class="dl" id="dl-dm">Download demand-side contributions (CSV)</button></p>
     <details class="method"><summary>How this is calculated</summary>
       <p>Standard growth accounting with a Cobb–Douglas production function: g<sub>Y</sub> = (1−α)·g<sub>K</sub> + α·g<sub>L</sub> + α·g<sub>H</sub> + g<sub>TFP</sub>. Y is real GDP at constant national prices (<code>rgdpna</code>), K the real capital stock (<code>rnna</code>), L hours worked (employment × average hours) where PWT has hours for every year, otherwise persons employed, H the PWT human-capital index (<code>hc</code>, from years of schooling and returns to education), and α the labour share (<code>labsh</code>), averaged over adjacent years. PWT 11.0 has no labour share for Brunei, Cambodia, Myanmar and Viet Nam; for these a constant α = 0.65 is assumed (the convention in Bosworth and Collins), so their split between capital, labour and TFP is less reliable. TFP is the residual. Growth rates are log differences, so contributions add up exactly to GDP growth.</p>
       <p>Penn World Table does not cover every economy: those missing are listed under the comparison chart. Figures for low-income economies rely on imputed labour shares and capital stocks and should be read with care. APO Productivity Database figures are not shown because APO's terms do not allow republication without written permission.</p>
@@ -262,6 +273,9 @@ async function load() {
   ]);
   S.wppMeta = wppMeta; S.proj = new Map();
   for (const l of wppProj.trim().split("\n").slice(1)) { if (!l) continue; const [c, i, y, v] = l.split(","); const k = c + "|" + i; if (!S.proj.has(k)) S.proj.set(k, []); S.proj.get(k).push({ y: +y, v: +v }); }
+  const dmCsv = await fetch("data/demand_contrib.csv").then(r => r.ok ? r.text() : "").catch(() => "");
+  S.dmCsv = dmCsv;
+  S.dm = dmCsv.trim().split("\n").slice(1).filter(Boolean).map(l => { const f = l.split(",").map((v, i) => i ? +v : v); return { c: f[0], y: f[1], g: f[2], c_: f[3], gv: f[4], i: f[5], x: f[6], m: f[7], nx: f[8], r: f[9] }; });
   const [trComp, trPart, trMeta] = await Promise.all([
     fetch("data/trade_composition.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
     fetch("data/trade_partners.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
@@ -330,6 +344,10 @@ function setup() {
   $("ga-period").innerHTML = GA_PERIODS.map(p => `<option value="${p[0]}">${gaLabel(p)}</option>`).join("");
   $("ga-period").value = "2011";
   $("ga-country").onchange = drawGrowth; $("ga-period").onchange = drawGrowth;
+  const dmCodes = new Set(S.dm.map(r => r.c));
+  $("dm-country").innerHTML = S.cat.countries.filter(c => dmCodes.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join("");
+  $("dm-country").onchange = drawGrowth; $("dm-mode").onchange = drawGrowth;
+  $("dm-legend").innerHTML = DM_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("") + `<span><i style="background:none;border:0;border-top:2px solid var(--ga-mark);border-radius:0;height:0;vertical-align:3px"></i>GDP growth</span>`;
   $("ga-legend").innerHTML = GA_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("") +
     `<span><i style="background:none;border:0;border-top:2px solid var(--ga-mark);border-radius:0;height:0;vertical-align:3px"></i>GDP growth</span>`;
   $("tr-country").innerHTML = opts;
@@ -337,6 +355,7 @@ function setup() {
   $("tr-comp-legend").innerHTML = TR_GROUPS.map(g => `<span><i style="background:var(${g[2]})"></i>${g[1]}</span>`).join("") + `<span><i style="background:var(--band)"></i>shock years</span><span>◆ event</span>`;
   let trW = 0;
   new ResizeObserver(() => { const w = $("tr-comp").parentElement.clientWidth; if (w !== trW) { trW = w; drawTrade(); } }).observe($("tr-comp").parentElement);
+  $("dl-dm").onclick = () => download("seasc-demand-contributions.csv", S.dmCsv);
   $("dl-ga").onclick = () => download("seasc-growth-accounting.csv", S.gaCsv);
   let gaW = 0;
   new ResizeObserver(() => { const w = $("ga-chart").parentElement.clientWidth; if (w !== gaW) { gaW = w; drawGrowth(); } }).observe($("ga-chart").parentElement);
@@ -453,7 +472,7 @@ function drawCountry() {
   const expItems = expSeries(code);
   if (expItems.length) {
     out.insertAdjacentHTML("beforeend", `<div class="panel"><h2>GDP by expenditure</h2><p class="meta">Y = C + G + I + (X − M), each as % of GDP (World Bank WDI). Bars above zero add up to roughly 100% of GDP; net exports below zero mean a trade deficit. Hover a year for values.</p><div id="exp-chart"></div><div class="legend">${EXP_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("")}</div></div>`);
-    requestAnimationFrame(() => gaBars($("exp-chart"), expItems, 260, { parts: EXP_PARTS, mark: null, every: 10, unit: "% of GDP", aria: "GDP by expenditure, % of GDP",
+    requestAnimationFrame(() => gaBars($("exp-chart"), expItems, 260, { parts: EXP_PARTS, mark: null, labelIf: a => +a.label % 10 === 0, unit: "% of GDP", aria: "GDP by expenditure, % of GDP",
       tip: a => `<b>${esc(countryName(code))}, ${a.label}</b>` + EXP_PARTS.map(([k, lab, col]) => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${a[k] == null ? "–" : a[k].toFixed(1) + "%"}`).join("") + `<br>Exports ${fmt(a.x)}%, imports ${fmt(a.m)}%` + (a.disc != null ? `<br><span class="sub">Statistical discrepancy ${a.disc.toFixed(1)}%</span>` : "") }));
   }
   const groups = {};
@@ -733,7 +752,7 @@ function gaBars(el, items, h = 260, o = {}) {
       if (hh > 0) g += `<rect x="${x}" y="${y0 + gap / 2}" width="${bar}" height="${hh}" rx="${bw < 12 ? 1 : 2}" fill="var(${c})"/>`;
     }
     if (a[mk] != null) { const ex = bw < 12 ? 1 : 5; g += `<line x1="${x - ex}" x2="${x + bar + ex}" y1="${y(a[mk])}" y2="${y(a[mk])}" stroke="var(--surface-1)" stroke-width="5"/><line x1="${x - ex}" x2="${x + bar + ex}" y1="${y(a[mk])}" y2="${y(a[mk])}" stroke="var(--ga-mark)" stroke-width="2.5"/>`; }
-    if (i % every === 0) g += `<text x="${x + bar / 2}" y="${h - m.b + 16}" text-anchor="middle">${esc(a.label)}</text>`;
+    if (o.labelIf ? o.labelIf(a) : i % every === 0) g += `<text x="${x + bar / 2}" y="${h - m.b + 16}" text-anchor="middle">${esc(a.label)}</text>`;
     g += `<rect class="hit" data-i="${i}" x="${m.l + i * bw}" y="${m.t}" width="${bw}" height="${h - m.t - m.b + 20}" fill="transparent"/>`;
   });
   el.innerHTML = `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="${o.aria || "Contributions to GDP growth, percentage points"}">${g}<text x="4" y="10">${o.unit || "percentage points a year"}</text></svg>`;
@@ -743,7 +762,25 @@ function gaBars(el, items, h = 260, o = {}) {
     r.onmouseleave = () => { tip.style.display = "none"; r.setAttribute("fill", "transparent"); };
   });
 }
+const DM_PARTS = [["c_", "Household consumption", "--ga-1"], ["gv", "Government consumption", "--ga-2"], ["i", "Investment", "--ga-3"], ["nx", "Net exports", "--ga-4"], ["r", "Residual", "--ga-6"]];
+function dmTip(name, a) {
+  return `<b>${esc(name)}, ${esc(a.label)}</b>${a.n > 1 ? ` <span class="sub">(${a.first}–${a.last} average)</span>` : ""}<br>GDP growth <b>${a.g.toFixed(2)}%</b>` +
+    DM_PARTS.map(([k, lab, col]) => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${a[k] >= 0 ? "+" : "−"}${Math.abs(a[k]).toFixed(2)} pp`).join("") +
+    `<br><span class="sub">of which exports ${a.x >= 0 ? "+" : "−"}${Math.abs(a.x).toFixed(2)}, imports ${a.m >= 0 ? "−" : "+"}${Math.abs(a.m).toFixed(2)} pp</span>`;
+}
+function drawDemand() {
+  const code = $("dm-country").value, rows = S.dm.filter(r => r.c === code), name = countryName(code);
+  if (!rows.length) { $("dm-chart").innerHTML = `<p class="meta">No data.</p>`; return; }
+  let items;
+  if ($("dm-mode").value === "year") items = rows.map(r => ({ ...r, label: String(r.y), n: 1, first: r.y, last: r.y }));
+  else items = GA_PERIODS.map(p => { const rr = rows.filter(r => r.y >= p[0] && r.y <= p[1]); if (rr.length < Math.min(3, p[1] - p[0] + 1)) return null;
+    const avg = k => rr.reduce((s, r) => s + r[k], 0) / rr.length;
+    return { label: gaLabel(p), n: rr.length, first: rr[0].y, last: rr[rr.length - 1].y, g: avg("g"), c_: avg("c_"), gv: avg("gv"), i: avg("i"), x: avg("x"), m: avg("m"), nx: avg("nx"), r: avg("r") }; }).filter(Boolean);
+  gaBars($("dm-chart"), items, 280, { parts: DM_PARTS, mark: "g", labelIf: $("dm-mode").value === "year" ? (a => +a.label % 10 === 0) : null, tip: a => dmTip(name, a), aria: "Demand-side contributions to GDP growth" });
+  $("dm-note").textContent = `${name}: data ${rows[0].y}–${rows[rows.length - 1].y}. Imports are subtracted in full, so this standard method understates the role of exports in very open economies.`;
+}
 function drawGrowth() {
+  if (!$("view-growth").hidden && S.dm && S.dm.length) drawDemand();
   if (!S.ga || !S.ga.length) { $("ga-chart").innerHTML = `<p class="meta">Growth-accounting data not loaded yet.</p>`; return; }
   if ($("view-growth").hidden) return;
   const code = $("ga-country").value;

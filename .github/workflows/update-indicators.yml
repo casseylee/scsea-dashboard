@@ -11,6 +11,7 @@ on:
   push:
     paths:
       - data/manual_series.csv
+      - scripts/demand_contrib.py
       - scripts/breaks.py
 
 permissions:
@@ -28,6 +29,10 @@ jobs:
         run: python scripts/fetch_wdi.py
         env:
           PYTHONUNBUFFERED: "1"
+      - name: Demand-side contributions to growth
+        run: python scripts/demand_contrib.py
+        env:
+          PYTHONUNBUFFERED: "1"
       - name: Install test libraries
         run: pip install --quiet numpy scipy statsmodels
       - name: Run structural-break tests
@@ -36,5 +41,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/series.csv data/meta.json data/breaks.json data/breaks.csv
+          git add data/series.csv data/meta.json data/breaks.json data/breaks.csv data/demand_contrib.csv
           git diff --cached --quiet || (git commit -m "Update indicators and break tests" && git push)
