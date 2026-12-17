@@ -450,6 +450,12 @@ function drawOverview() {
 function drawCountry() {
   const code = $("country-select").value;
   const out = $("profile"); out.innerHTML = "";
+  const expItems = expSeries(code);
+  if (expItems.length) {
+    out.insertAdjacentHTML("beforeend", `<div class="panel"><h2>GDP by expenditure</h2><p class="meta">Y = C + G + I + (X − M), each as % of GDP (World Bank WDI). Bars above zero add up to roughly 100% of GDP; net exports below zero mean a trade deficit. Hover a year for values.</p><div id="exp-chart"></div><div class="legend">${EXP_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("")}</div></div>`);
+    requestAnimationFrame(() => gaBars($("exp-chart"), expItems, 260, { parts: EXP_PARTS, mark: null, every: 10, unit: "% of GDP", aria: "GDP by expenditure, % of GDP",
+      tip: a => `<b>${esc(countryName(code))}, ${a.label}</b>` + EXP_PARTS.map(([k, lab, col]) => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${a[k] == null ? "–" : a[k].toFixed(1) + "%"}`).join("") + `<br>Exports ${fmt(a.x)}%, imports ${fmt(a.m)}%` + (a.disc != null ? `<br><span class="sub">Statistical discrepancy ${a.disc.toFixed(1)}%</span>` : "") }));
+  }
   const groups = {};
   for (const i of S.cat.indicators) (groups[i.submodule] ||= []).push(i);
   for (const [g, list] of Object.entries(groups)) {
@@ -470,6 +476,18 @@ function drawCountry() {
   }
   const evs = S.events.filter(e => e.countries.includes(code));
   if (evs.length) { out.insertAdjacentHTML("beforeend", `<h2>Recent annotations</h2>`); out.insertAdjacentHTML("beforeend", evs.slice(0, 5).map(eventHTML).join("")); }
+}
+
+const EXP_PARTS = [["c", "Household consumption", "--ga-1"], ["gv", "Government consumption", "--ga-2"], ["i", "Investment", "--ga-3"], ["nx", "Net exports", "--ga-4"]];
+function expSeries(code) {
+  const get = id => new Map((S.byKey.get(code + "|" + id) || []).map(p => [p.y, p.v]));
+  const C = get("NE.CON.PRVT.ZS"), G = get("NE.CON.GOVT.ZS"), I = get("NE.GDI.TOTL.ZS"), X = get("NE.EXP.GNFS.ZS"), M = get("NE.IMP.GNFS.ZS"), NX = get("NE.RSB.GNFS.ZS");
+  const years = [...new Set([...C.keys(), ...I.keys()])].sort((a, b) => a - b);
+  return years.filter(y => C.has(y) && I.has(y) && G.has(y)).map(y => {
+    const nx = NX.has(y) ? NX.get(y) : (X.has(y) && M.has(y) ? X.get(y) - M.get(y) : null);
+    const sum = C.get(y) + G.get(y) + I.get(y) + (nx ?? 0);
+    return { label: String(y), c: C.get(y), gv: G.get(y), i: I.get(y), nx, x: X.get(y), m: M.get(y), disc: nx == null ? null : 100 - sum };
+  });
 }
 
 const SHOCKS = [[1973, 1974, "Oil"], [1979, 1980, "Oil"], [1985, 1986, "Plaza"], [1997, 1998, "AFC"], [2008, 2009, "GFC"], [2020, 2020, "COVID-19"]];
@@ -692,35 +710,36 @@ function gaTipHTML(title, a) {
     GA_PARTS.map(p => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${p[2]})"></i> ${p[1]} ${a[p[0]] >= 0 ? "+" : "−"}${Math.abs(a[p[0]]).toFixed(2)} pp`).join("");
 }
 // diverging stacked bars: positives stack up from 0, negatives down; GDP growth as a tick
-function gaBars(el, items, h = 260) {
+function gaBars(el, items, h = 260, o = {}) {
+  const parts = o.parts || GA_PARTS, mk = o.mark || "g", tipF = o.tip || ((a) => gaTipHTML(a.title || a.label, a)), every = o.every || 1;
   el.innerHTML = "";
   if (!items.length) { el.innerHTML = `<p class="meta">No data.</p>`; return; }
   const W = Math.max(320, el.parentElement.clientWidth - 32), m = { t: 24, r: 8, b: 26, l: 38 };
   let lo = 0, hi = 0;
-  for (const a of items) { let p = 0, n = 0; for (const [k] of GA_PARTS) a[k] >= 0 ? p += a[k] : n += a[k]; hi = Math.max(hi, p, a.g); lo = Math.min(lo, n, a.g); }
-  const step = (hi - lo) > 12 ? 4 : (hi - lo) > 5 ? 2 : 1;
+  for (const a of items) { let p = 0, n = 0; for (const [k] of parts) a[k] >= 0 ? p += a[k] : n += a[k]; if (a[mk] != null) { hi = Math.max(hi, p, a[mk]); lo = Math.min(lo, n, a[mk]); } else { hi = Math.max(hi, p); lo = Math.min(lo, n); } }
+  const step = (hi - lo) > 120 ? 40 : (hi - lo) > 60 ? 20 : (hi - lo) > 24 ? 10 : (hi - lo) > 12 ? 4 : (hi - lo) > 5 ? 2 : 1;
   hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step;
   const y = v => m.t + (hi - v) / (hi - lo) * (h - m.t - m.b);
-  const bw = (W - m.l - m.r) / items.length, bar = Math.min(56, bw * 0.6);
+  const bw = (W - m.l - m.r) / items.length, bar = Math.min(56, bw * (bw < 12 ? 0.8 : 0.6));
   let g = "";
   for (let v = lo; v <= hi + 1e-9; v += step) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(${v === 0 ? "--text-secondary" : "--grid"})" stroke-width="1"/><text x="${m.l - 6}" y="${y(v) + 3}" text-anchor="end">${v}</text>`;
   items.forEach((a, i) => {
     const x = m.l + i * bw + (bw - bar) / 2; let up = 0, dn = 0;
-    for (const [k, , c] of GA_PARTS) {
+    for (const [k, , c] of parts) {
       const v = a[k]; if (!v) continue;
       const y0 = v >= 0 ? y(up + v) : y(dn), y1 = v >= 0 ? y(up) : y(dn + v);
       v >= 0 ? up += v : dn += v;
-      const hh = Math.max(0, y1 - y0 - 2);
-      if (hh > 0) g += `<rect x="${x}" y="${y0 + 1}" width="${bar}" height="${hh}" rx="2" fill="var(${c})"/>`;
+      const gap = bw < 12 ? 1 : 2, hh = Math.max(0, y1 - y0 - gap);
+      if (hh > 0) g += `<rect x="${x}" y="${y0 + gap / 2}" width="${bar}" height="${hh}" rx="${bw < 12 ? 1 : 2}" fill="var(${c})"/>`;
     }
-    g += `<line x1="${x - 5}" x2="${x + bar + 5}" y1="${y(a.g)}" y2="${y(a.g)}" stroke="var(--surface-1)" stroke-width="5"/><line x1="${x - 5}" x2="${x + bar + 5}" y1="${y(a.g)}" y2="${y(a.g)}" stroke="var(--ga-mark)" stroke-width="2.5"/>`;
-    g += `<text x="${x + bar / 2}" y="${h - m.b + 16}" text-anchor="middle">${esc(a.label)}</text>`;
+    if (a[mk] != null) { const ex = bw < 12 ? 1 : 5; g += `<line x1="${x - ex}" x2="${x + bar + ex}" y1="${y(a[mk])}" y2="${y(a[mk])}" stroke="var(--surface-1)" stroke-width="5"/><line x1="${x - ex}" x2="${x + bar + ex}" y1="${y(a[mk])}" y2="${y(a[mk])}" stroke="var(--ga-mark)" stroke-width="2.5"/>`; }
+    if (i % every === 0) g += `<text x="${x + bar / 2}" y="${h - m.b + 16}" text-anchor="middle">${esc(a.label)}</text>`;
     g += `<rect class="hit" data-i="${i}" x="${m.l + i * bw}" y="${m.t}" width="${bw}" height="${h - m.t - m.b + 20}" fill="transparent"/>`;
   });
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="Contributions to GDP growth, percentage points">${g}<text x="4" y="10">percentage points a year</text></svg>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="${o.aria || "Contributions to GDP growth, percentage points"}">${g}<text x="4" y="10">${o.unit || "percentage points a year"}</text></svg>`;
   const tip = $("tip");
   el.querySelectorAll(".hit").forEach(r => {
-    r.onmousemove = e => { const a = items[+r.dataset.i]; tip.innerHTML = gaTipHTML(a.title || a.label, a); tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 12, innerWidth - 220) + "px"; tip.style.top = (e.clientY + 12) + "px"; r.setAttribute("fill", "var(--band)"); };
+    r.onmousemove = e => { const a = items[+r.dataset.i]; tip.innerHTML = tipF(a); tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 12, innerWidth - 220) + "px"; tip.style.top = (e.clientY + 12) + "px"; r.setAttribute("fill", "var(--band)"); };
     r.onmouseleave = () => { tip.style.display = "none"; r.setAttribute("fill", "transparent"); };
   });
 }

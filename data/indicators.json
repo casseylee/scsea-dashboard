@@ -183,6 +183,54 @@
    "source": "WDI"
   },
   {
+   "id": "NE.CON.PRVT.ZS",
+   "name": "Household consumption",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Expenditure structure (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "NE.CON.GOVT.ZS",
+   "name": "Government consumption",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Expenditure structure (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "NE.GDI.TOTL.ZS",
+   "name": "Investment (gross capital formation)",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Expenditure structure (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "NE.EXP.GNFS.ZS",
+   "name": "Exports of goods and services",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Expenditure structure (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "NE.IMP.GNFS.ZS",
+   "name": "Imports of goods and services",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Expenditure structure (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "NE.RSB.GNFS.ZS",
+   "name": "Net exports (external balance)",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Expenditure structure (6.6)",
+   "source": "WDI"
+  },
+  {
    "id": "SI.POV.GINI",
    "name": "Gini index",
    "unit": "index (0-100)",
