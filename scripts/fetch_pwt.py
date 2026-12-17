@@ -8,7 +8,7 @@ Decomposition (standard PWT-style, Törnqvist weights):
   g_Y = alpha * g_L + alpha * g_H + (1 - alpha) * g_K + g_TFP
   Y = rgdpna (real GDP, national-accounts growth rates)
   K = rnna (real capital stock at constant national prices)
-  L = emp * avh (hours worked; emp alone where avh is missing)
+  L = emp * avh (hours worked) where avh covers every year, else emp
   H = hc (human capital index, from years of schooling and returns to education)
   alpha = labsh (labour share), averaged over t-1 and t
 Growth rates are log differences x 100, so contributions are in percentage points.
@@ -45,10 +45,21 @@ c_avh = "avh" if "avh" in df.columns else None
 c_tfp = "rtfpna" if "rtfpna" in df.columns else None
 
 d = df[df[c_code].isin(CODES)].copy().sort_values([c_code, c_year])
-out = []
+used = [c for c in [c_y, c_k, c_emp, c_avh, c_hc, c_ls, c_tfp] if c]
+print("non-missing years per economy:")
+print(d.groupby(c_code)[used].count().to_string())
+out, meta = [], {}
 for code, g in d.groupby(c_code):
     g = g.set_index(c_year)
-    hours = g[c_emp] * (g[c_avh] if c_avh and g[c_avh].notna().any() else 1.0)
+    # Hours worked only where avh covers every year that has employment;
+    # otherwise persons employed, so the series is not cut short.
+    emp_ok = g[c_emp].notna()
+    use_h = bool(c_avh) and emp_ok.any() and g.loc[emp_ok, c_avh].notna().all()
+    hours = g[c_emp] * (g[c_avh] if use_h else 1.0)
+    # Labour share: fill gaps inside a country's own series (PWT imputes it
+    # for many low-income economies; this only bridges missing years).
+    g[c_ls] = g[c_ls].ffill().bfill()
+    meta[code] = {"labour": "hours worked" if use_h else "persons employed"}
     lg = lambda s: 100 * np.log(s.astype(float)).diff()
     gy, gk, gl, gh = lg(g[c_y]), lg(g[c_k]), lg(hours), lg(g[c_hc])
     a = (g[c_ls] + g[c_ls].shift(1)) / 2
@@ -65,6 +76,11 @@ res = pd.DataFrame(out, columns=["country", "year", "gdp_growth", "capital", "la
 if res.empty:
     sys.exit("no growth-accounting rows produced; leaving files untouched")
 res.to_csv("data/growth_accounting.csv", index=False)
+import json
 for code in CODES:
     s = res[res.country == code]
     print(code, f"{s.year.min()}-{s.year.max()} ({len(s)} yrs)" if len(s) else "no data")
+    m = meta.setdefault(code, {})
+    m["first"], m["last"] = (int(s.year.min()), int(s.year.max())) if len(s) else (None, None)
+json.dump({"source": "Penn World Table 11.0 (Feenstra, Inklaar & Timmer 2015), CC BY 4.0",
+           "economies": meta}, open("data/growth_accounting_meta.json", "w"), indent=1)
