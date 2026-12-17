@@ -1,5 +1,5 @@
 {
-  "sample": true,
+  "sample": false,
   "updated": "2026-12-17",
-  "note": "Synthetic sample data for layout only. Run the 'Update indicators' workflow to replace with World Bank data."
+  "note": "World Bank WDI via API; failed: NY.GDP.PCAP.PP.KD, NY.GDP.MKTP.KD.ZG, SI.POV.GINI, EG.FEC.RNEW.ZS"
 }
