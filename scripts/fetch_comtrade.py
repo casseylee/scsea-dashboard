@@ -9,8 +9,10 @@ Comtrade records. UN Comtrade treats aggregations, shares and new indicators as
 transformed data that may be re-disseminated freely; attribution: "Source: UN Comtrade".
 
 Calls (well inside the free tier of 500 calls a day):
-  A  each economy's exports to the world by SITC Rev.2 3-digit product
-  B  world exports by SITC Rev.2 3-digit product (sum over all reporters), for RCA
+  A  each economy's exports to the world by SITC 3-digit product
+  B  world exports by SITC 3-digit product (sum over all reporters), for RCA
+     Comtrade converts HS data to SITC Rev.3 up to 2006 and SITC Rev.4 from 2007,
+     so products use Rev.3 for 1989-2006 and Rev.4 from 2007 (one switch, in 2007).
   C  each economy's exports and imports by partner (all products)
   D  each economy's exports and imports by BEC Rev.4 category, for intermediate goods
 
@@ -80,13 +82,16 @@ def chunks(seq, n):
         yield seq[i:i + n]
 
 rep = ",".join(str(v) for v in M49.values())
+SWITCH = 2007
+sitc = lambda y: "S3" if y < SWITCH else "S4"
 val = lambda r: r.get("primaryValue") or r.get("fobvalue") or r.get("cifvalue") or 0
 
 # ---- A: own exports by SITC Rev.2 3-digit ----
 own = defaultdict(float)          # (iso, year, sitc3) -> value
-for ys in chunks(YEARS, 4):
-    print("A exports by product", ys[0], "-", ys[-1])
-    for r in get("S2", reporterCode=rep, period=",".join(map(str, ys)), partnerCode=0, flowCode="X", cmdCode="AG3"):
+early, late = [y for y in YEARS if y < SWITCH], [y for y in YEARS if y >= SWITCH]
+for ys in list(chunks(early, 4)) + list(chunks(late, 4)):
+    print("A exports by product", sitc(ys[0]), ys[0], "-", ys[-1])
+    for r in get(sitc(ys[0]), reporterCode=rep, period=",".join(map(str, ys)), partnerCode=0, flowCode="X", cmdCode="AG3"):
         c = ISO.get(r.get("reporterCode"))
         if c and len(str(r.get("cmdCode"))) == 3:
             own[(c, int(r["period"]), str(r["cmdCode"]))] += val(r)
@@ -94,8 +99,8 @@ for ys in chunks(YEARS, 4):
 # ---- B: world exports by SITC Rev.2 3-digit (all reporters) ----
 world = defaultdict(float)        # (year, sitc3) -> value
 for y in YEARS:
-    print("B world exports by product", y)
-    for r in get("S2", period=str(y), partnerCode=0, flowCode="X", cmdCode="AG3"):
+    print("B world exports by product", sitc(y), y)
+    for r in get(sitc(y), period=str(y), partnerCode=0, flowCode="X", cmdCode="AG3"):
         if r.get("reporterCode") in (0, 97, 492, 899) or len(str(r.get("cmdCode"))) != 3:
             continue
         world[(y, str(r["cmdCode"]))] += val(r)
@@ -104,7 +109,7 @@ for y in YEARS:
 part = defaultdict(float)         # (iso, year, flow, partnerCode) -> value
 for ys in chunks(YEARS, 3):
     print("C trade by partner", ys[0], "-", ys[-1])
-    for r in get("S2", reporterCode=rep, period=",".join(map(str, ys)), flowCode="X,M", cmdCode="TOTAL"):
+    for r in get("HS", reporterCode=rep, period=",".join(map(str, ys)), flowCode="X,M", cmdCode="TOTAL"):
         c = ISO.get(r.get("reporterCode"))
         if c:
             part[(c, int(r["period"]), r["flowCode"], r.get("partnerCode"))] += val(r)
@@ -137,6 +142,10 @@ LALL = {
  "HT": "716 718 751 752 759 761 764 771 774 776 778 524 541 712 792 871 874 881",
 }
 grp = {code: g for g, s in LALL.items() for code in s.split()}
+# SITC Rev.3/Rev.4 3-digit codes that do not exist in Rev.2 (following UNCTAD's Rev.3 version of Lall)
+grp.update({"016": "RB", "017": "RB", "342": "PP", "343": "PP", "344": "RB", "345": "RB", "525": "MT",
+            "571": "MT", "572": "MT", "573": "MT", "574": "MT", "575": "MT", "579": "RB", "581": "MT",
+            "593": "MT", "597": "MT", "811": "LT", "813": "LT", "891": "HT"})
 GROUPS = ["PP", "RB", "LT", "MT", "HT", "OT"]
 
 series, comp, partners, cover = [], [], [], {}
@@ -205,7 +214,7 @@ rows.sort(key=lambda r: (r[0], r[1], int(r[2])))
 with open("data/series.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["country", "indicator", "year", "value"]); w.writerows(rows)
 
-json.dump({"updated": date.today().isoformat(), "source": "UN Comtrade (reported data, SITC Rev.2 and BEC Rev.4 conversions)",
+json.dump({"updated": date.today().isoformat(), "source": "UN Comtrade (reported data; SITC Rev.3 to 2006, SITC Rev.4 from 2007, HS totals for partners, BEC Rev.4)",
            "calls": calls, "coverage": cover,
            "note": "Derived indicators only. Technology groups follow Lall (2000). RCA uses world exports summed over all reporters."},
           open("data/trade_meta.json", "w"), indent=1)
