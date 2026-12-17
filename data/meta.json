@@ -1,5 +1,5 @@
 {
   "sample": false,
   "updated": "2026-12-17",
-  "note": "World Bank WDI via API; failed: NV.IND.MANF.ZS"
+  "note": "World Bank WDI via API; failed: TX.VAL.TECH.MF.ZS"
 }
