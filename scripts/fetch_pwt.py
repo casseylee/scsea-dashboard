@@ -10,7 +10,7 @@ Decomposition (standard PWT-style, Törnqvist weights):
   K = rnna (real capital stock at constant national prices)
   L = emp * avh (hours worked) where avh covers every year, else emp
   H = hc (human capital index, from years of schooling and returns to education)
-  alpha = labsh (labour share), averaged over t-1 and t
+  alpha = labsh (labour share), averaged over t-1 and t; 0.65 where PWT has none
 Growth rates are log differences x 100, so contributions are in percentage points.
 Writes data/growth_accounting.csv (annual) and prints coverage.
 """
@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 
 URL = "https://dataverse.nl/api/access/datafile/554105"   # PWT 11.0 Excel
+ALPHA_DEFAULT = 0.65
 CODES = ["BRN", "KHM", "IDN", "LAO", "MYS", "MMR", "PHL", "SGP", "THA", "TLS", "VNM"]
 
 req = urllib.request.Request(URL, headers={"User-Agent": "seasc-dashboard-bot"})
@@ -58,8 +59,13 @@ for code, g in d.groupby(c_code):
     hours = g[c_emp] * (g[c_avh] if use_h else 1.0)
     # Labour share: fill gaps inside a country's own series (PWT imputes it
     # for many low-income economies; this only bridges missing years).
-    g[c_ls] = g[c_ls].ffill().bfill()
-    meta[code] = {"labour": "hours worked" if use_h else "persons employed"}
+    # PWT 11.0 has no labour share at all for some economies (Brunei, Cambodia,
+    # Myanmar, Viet Nam). There we assume alpha = 0.65 (capital share 0.35, the
+    # Bosworth-Collins convention) and flag it in the metadata.
+    assumed = g[c_ls].notna().sum() == 0
+    g[c_ls] = ALPHA_DEFAULT if assumed else g[c_ls].ffill().bfill()
+    meta[code] = {"labour": "hours worked" if use_h else "persons employed",
+                  "labour_share": f"assumed {ALPHA_DEFAULT}" if assumed else "PWT labsh"}
     lg = lambda s: 100 * np.log(s.astype(float)).diff()
     gy, gk, gl, gh = lg(g[c_y]), lg(g[c_k]), lg(hours), lg(g[c_hc])
     a = (g[c_ls] + g[c_ls].shift(1)) / 2
