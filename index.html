@@ -10,7 +10,7 @@
     --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e2e2de;
     --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
     --seq-0: #f0f0ee; --seq-1: #b6d5f8; --seq-2: #6aabf1; --seq-3: #2370cd; --seq-4: #0e3d7e; --band: rgba(0,0,0,.06);
-    --series-1: #257de0; --ga-1: #257de0; --ga-2: #f47230; --ga-3: #00b894; --ga-4: #f2a600; --ga-mark: #191919; --ga-5: #ee7fac; --ga-6: #9a9a96; --ga-7: #008a17; --accent-soft: #e6f0fc; --warn-bg: #fff4d6; --warn-ink: #6b4a00;
+    --series-1: #257de0; --ga-1: #257de0; --ga-2: #f47230; --ga-3: #00b894; --ga-4: #f2a600; --ga-mark: #191919; --ga-5: #ee7fac; --ga-6: #9a9a96; --ga-7: #008a17; --accent-soft: #e6f0fc; --warn-bg: #fff4d6; --warn-ink: #6b4a00; --div-o1: #fbd3bd; --div-o2: #f47230; --ink-s3: #ffffff; --ink-s4: #ffffff; --ink-o2: #191919;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -18,7 +18,7 @@
       --surface-0: #111111; --surface-1: #191919; --border: #303030;
       --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
       --seq-0: #242424; --seq-1: #1757ac; --seq-2: #2370cd; --seq-3: #519ced; --seq-4: #b6d5f8; --band: rgba(255,255,255,.08);
-      --series-1: #338ced; --ga-1: #338ced; --ga-2: #e76624; --ga-3: #00a888; --ga-4: #d28e05; --ga-mark: #efefef; --ga-5: #e24d8b; --ga-6: #6e6e6a; --ga-7: #0aac23; --accent-soft: #16263b; --warn-bg: #3a2e0c; --warn-ink: #f5d68a;
+      --series-1: #338ced; --ga-1: #338ced; --ga-2: #e76624; --ga-3: #00a888; --ga-4: #d28e05; --ga-mark: #efefef; --ga-5: #e24d8b; --ga-6: #6e6e6a; --ga-7: #0aac23; --accent-soft: #16263b; --warn-bg: #3a2e0c; --warn-ink: #f5d68a; --div-o1: #5a2c12; --div-o2: #e76624; --ink-s3: #111111; --ink-s4: #111111; --ink-o2: #111111;
     }
   }
   * { box-sizing: border-box; }
@@ -69,6 +69,7 @@
   .panel svg { display: block; width: 100%; }
   .legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
   .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -3px; margin-right: 4px; }
+  .scroll-x { overflow-x: auto; }
 </style>
 </head>
 <body>
@@ -164,6 +165,19 @@
       <div id="tr-part"></div>
       <div class="legend" id="tr-part-legend"></div>
       <p class="meta">* Taiwan does not report to UN Comtrade. Trade with Taiwan is recorded by the Southeast Asian reporters under the partner "Other Asia, not elsewhere specified" (code 490), which is shown here as Taiwan.</p>
+    </div>
+    <div class="panel" id="bl-panel">
+      <h2>Bilateral linkages</h2>
+      <p class="meta">Each row is a Southeast Asian economy and each column a partner: major economies first, then the other Southeast Asian economies. Pick a measure and a period; click a cell to see how that pair has changed over time. Shares are % of the row economy's total merchandise exports or imports. Trade intensity compares that share with the partner's share of world trade: above 1 means the two trade more with each other than the partner's size in world trade would suggest, below 1 means less.</p>
+      <div class="controls">
+        <label>Measure <select id="bl-measure"><option value="xs">Export share (% of exports)</option><option value="ms">Import share (% of imports)</option><option value="xi">Export intensity index</option><option value="mi">Import intensity index</option></select></label>
+        <label>Period <select id="bl-period"></select></label>
+      </div>
+      <div id="bl-matrix" class="scroll-x"></div>
+      <div class="legend" id="bl-legend"></div>
+      <h3 id="bl-pair-title" style="margin-top:16px"></h3>
+      <div class="grid" id="bl-pair"></div>
+      <p class="meta">* Taiwan: see note above. EU-27 intensity uses the members' combined imports and exports, including trade among themselves. Gray cells: not reported for that period. Figures come from the row economy's own reports, so Myanmar, Lao PDR and Timor-Leste have shorter coverage. <a href="data/trade_bilateral.csv" download>Download all bilateral shares and intensities (CSV)</a>.</p>
     </div>
     <h2>Trade-linkage indicators</h2>
     <p class="meta">These series also feed the structural-break tests; dashed vertical lines are break flags.</p>
@@ -285,6 +299,10 @@ async function load() {
   S.trComp = rowsOf(trComp).map(([c, y, g, v]) => ({ c, y: +y, g, v: +v }));
   S.trPart = rowsOf(trPart).map(([c, y, f, p, v]) => ({ c, y: +y, f, p, v: +v }));
   S.trMeta = trMeta;
+  const trBil = await fetch("data/trade_bilateral.csv").then(r => r.ok ? r.text() : "").catch(() => "");
+  S.trBilCsv = trBil;
+  S.bil = rowsOf(trBil).map(([c, y, p, xs, ms, xi, mi]) => ({ c, y: +y, p, xs: xs === "" ? null : +xs, ms: ms === "" ? null : +ms, xi: xi === "" ? null : +xi, mi: mi === "" ? null : +mi }));
+  S.blPair = null;
   S.gaCsv = gaCsv; S.gaMeta = gaMeta.economies || {};
   S.ga = gaCsv.trim().split("\n").slice(1).filter(Boolean).map(l => { const f = l.split(","); return { c: f[0], y: +f[1], g: +f[2], k: +f[3], l: +f[4], h: +f[5], t: +f[6] }; });
   S.breaks = breaks; S.breaksCsv = breaksCsv;
@@ -351,7 +369,9 @@ function setup() {
   $("ga-legend").innerHTML = GA_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("") +
     `<span><i style="background:none;border:0;border-top:2px solid var(--ga-mark);border-radius:0;height:0;vertical-align:3px"></i>GDP growth</span>`;
   $("tr-country").innerHTML = opts;
-  $("tr-country").onchange = drawTrade; $("tr-flow").onchange = drawTrade;
+  $("tr-country").onchange = () => { S.blPair = null; drawTrade(); }; $("tr-flow").onchange = drawTrade;
+  $("bl-period").innerHTML = blPeriods().map(([a, b]) => `<option value="${a}-${b}">${a}–${b}</option>`).join("");
+  $("bl-measure").onchange = drawBilateral; $("bl-period").onchange = drawBilateral;
   $("tr-comp-legend").innerHTML = TR_GROUPS.map(g => `<span><i style="background:var(${g[2]})"></i>${g[1]}</span>`).join("") + `<span><i style="background:var(--band)"></i>shock years</span><span>◆ event</span>`;
   let trW = 0;
   new ResizeObserver(() => { const w = $("tr-comp").parentElement.clientWidth; if (w !== trW) { trW = w; drawTrade(); } }).observe($("tr-comp").parentElement);
@@ -716,6 +736,7 @@ function drawTrade() {
     bindTips(pel);
   }
   $("tr-part-legend").innerHTML = TR_PARTNERS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("");
+  drawBilateral();
   // indicator cards with break flags
   const grid = $("tr-cards"); grid.innerHTML = "";
   for (const ind of S.cat.indicators.filter(i => i.id.startsWith("TRD."))) {
@@ -728,6 +749,70 @@ function drawTrade() {
   }
   const cv = S.trMeta && S.trMeta.coverage && S.trMeta.coverage[code];
   $("tr-cover").textContent = cv && cv.exports_by_product ? `${name} reported product-level exports for ${cv.exports_by_product[2]} years between ${cv.exports_by_product[0]} and ${cv.exports_by_product[1]}. Last updated ${S.trMeta.updated}.` : "";
+}
+
+// ---- bilateral linkages ----
+const BL_MAJOR = [["CHN", "China"], ["USA", "United States"], ["JPN", "Japan"], ["KOR", "Korea"], ["TWN", "Taiwan*"], ["HKG", "Hong Kong"], ["IND", "India"], ["AUS", "Australia"], ["EU", "EU-27"], ["DEU", "Germany"], ["FRA", "France"], ["GBR", "United Kingdom"], ["NLD", "Netherlands"]];
+const BL_SEA = ["BRN", "KHM", "IDN", "LAO", "MYS", "MMR", "PHL", "SGP", "THA", "TLS", "VNM"];
+const BL_MEAS = { xs: ["Export share", "% of exports"], ms: ["Import share", "% of imports"], xi: ["Export intensity", "index, 1 = neutral"], mi: ["Import intensity", "index, 1 = neutral"] };
+function blPeriods() {
+  const ys = [...new Set(S.bil.map(r => r.y))]; if (!ys.length) return [];
+  const last = Math.max(...ys), out = [];
+  for (let a = 1990; a <= last; a += 5) out.push([a, Math.min(a + 4, last)]);
+  return out.reverse();
+}
+function blBin(meas, v) {
+  if (v == null) return ["--seq-0", "--text-secondary", true];
+  if (meas[1] === "s") { const b = v < 1 ? 0 : v < 3 ? 1 : v < 8 ? 2 : v < 20 ? 3 : 4; return [`--seq-${b}`, b >= 3 ? `--ink-s${b}` : "--text-primary"]; }
+  if (v < 0.5) return ["--div-o2", "--ink-o2"]; if (v < 0.9) return ["--div-o1", "--text-primary"]; if (v <= 1.1) return ["--seq-0", "--text-primary"];
+  const b = v < 2 ? 1 : v < 4 ? 2 : v < 8 ? 3 : 4; return [`--seq-${b}`, b >= 3 ? `--ink-s${b}` : "--text-primary"];
+}
+function drawBilateral() {
+  const panel = $("bl-panel"); if (!S.bil.length) { panel.hidden = true; return; } panel.hidden = false;
+  const meas = $("bl-measure").value, [a, b] = $("bl-period").value.split("-").map(Number);
+  const cols = BL_MAJOR.concat(BL_SEA.map(c => [c, countryName(c)]));
+  const avg = new Map();
+  for (const r of S.bil) if (r.y >= a && r.y <= b && r[meas] != null) { const k = r.c + "|" + r.p, e = avg.get(k) || [0, 0]; e[0] += r[meas]; e[1]++; avg.set(k, e); }
+  const avail = Math.max(700, $("bl-matrix").parentElement.clientWidth - 34), lw = 96, sep = 12, rh = 26, th = 100;
+  const cw = Math.max(34, Math.min(52, Math.floor((avail - lw - sep) / cols.length))), W = lw + cols.length * cw + sep, H = th + BL_SEA.length * rh + 4;
+  const cx = j => lw + j * cw + (j >= BL_MAJOR.length ? sep : 0);
+  let g = "";
+  cols.forEach(([k, lab], j) => { g += `<text transform="translate(${cx(j) + cw / 2 + 4},${th - 6}) rotate(-50)" style="fill:var(--text-primary)">${esc(lab)}</text>`; });
+  BL_SEA.forEach((rc, i) => {
+    const y = th + i * rh;
+    g += `<text x="${lw - 8}" y="${y + rh / 2 + 4}" text-anchor="end" style="fill:var(--text-primary)">${esc(countryName(rc))}</text>`;
+    cols.forEach(([k, lab], j) => {
+      if (k === rc) { g += `<rect x="${cx(j) + 1}" y="${y + 1}" width="${cw - 2}" height="${rh - 2}" rx="2" fill="none" stroke="var(--grid)"/>`; return; }
+      const e = avg.get(rc + "|" + k), v = e ? e[0] / e[1] : null, [fill, ink] = blBin(meas, v);
+      const txt = v == null ? "" : meas[1] === "s" ? (v < 0.1 ? "<0.1" : v < 10 ? v.toFixed(1) : v.toFixed(0)) : (v < 10 ? v.toFixed(1) : v.toFixed(0));
+      const sel = S.blPair && S.blPair[0] === rc && S.blPair[1] === k;
+      const tipT = `<b>${esc(countryName(rc))} – ${esc(lab)}</b><br>${BL_MEAS[meas][0]}, ${a}–${b} average: ${v == null ? "not reported" : v.toFixed(2) + (meas[1] === "s" ? "%" : "")}${e ? ` <span class=sub>(${e[1]} yr${e[1] > 1 ? "s" : ""})</span>` : ""}<br><span class=sub>Click for the trend</span>`;
+      g += `<rect class="hit cell" data-r="${rc}" data-p="${k}" data-tip="${esc(tipT)}" x="${cx(j) + 1}" y="${y + 1}" width="${cw - 2}" height="${rh - 2}" rx="2" fill="var(${fill})" ${sel ? 'stroke="var(--text-primary)" stroke-width="2"' : ""} style="cursor:pointer"/>`;
+      if (txt) g += `<text x="${cx(j) + cw / 2}" y="${y + rh / 2 + 4}" text-anchor="middle" style="fill:var(${ink});pointer-events:none;font-size:10.5px">${txt}</text>`;
+    });
+  });
+  g += `<text x="${lw}" y="12" style="fill:var(--text-secondary)">Major economies</text><text x="${cx(BL_MAJOR.length)}" y="12" style="fill:var(--text-secondary)">Southeast Asia</text>`;
+  $("bl-matrix").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${BL_MEAS[meas][0]} matrix, ${a}–${b}">${g}</svg>`;
+  bindTips($("bl-matrix"));
+  for (const r of $("bl-matrix").querySelectorAll(".cell")) r.onclick = () => { S.blPair = [r.dataset.r, r.dataset.p]; drawBilateral(); };
+  const sw = c => `<i style="background:var(${c});outline:1px solid var(--border)"></i>`;
+  $("bl-legend").innerHTML = meas[1] === "s"
+    ? [["--seq-0", "under 1%"], ["--seq-1", "1–3%"], ["--seq-2", "3–8%"], ["--seq-3", "8–20%"], ["--seq-4", "20% or more"]].map(([c, l]) => `<span>${sw(c)}${l}</span>`).join("")
+    : [["--div-o2", "under 0.5"], ["--div-o1", "0.5–0.9"], ["--seq-0", "0.9–1.1 (neutral)"], ["--seq-1", "1.1–2"], ["--seq-2", "2–4"], ["--seq-3", "4–8"], ["--seq-4", "8 or more"]].map(([c, l]) => `<span>${sw(c)}${l}</span>`).join("");
+  // pair trend
+  const box = $("bl-pair"); box.innerHTML = "";
+  if (!S.blPair) { S.blPair = [$("tr-country").value, $("tr-country").value === "CHN" ? "USA" : "CHN"]; }
+  const [rc, pc] = S.blPair, plab = (cols.find(c => c[0] === pc) || [pc, pc])[1];
+  $("bl-pair-title").textContent = `${countryName(rc)} and ${plab}: trend`;
+  const rows = S.bil.filter(r => r.c === rc && r.p === pc).sort((p, q) => p.y - q.y);
+  for (const [k, [lab, unit]] of Object.entries(BL_MEAS)) {
+    const ser = rows.filter(r => r[k] != null).map(r => ({ y: r.y, v: r[k] })), last = ser[ser.length - 1];
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = `<h3>${lab}</h3><div class="sub">${unit}</div><div><span class="big">${last ? fmt(last.v) : "–"}</span> <span class="sub">${last ? last.y : "no data"}</span></div>`;
+    box.appendChild(card);
+    const v = ser.map(p => p.v);
+    lineChart(card, ser, { yMin: 0, yMax: Math.max(k[1] === "i" ? 2 : 1, ...v), xMin: 1989, xMax: last?.y ?? 2024, h: 90, unit, label: lab });
+  }
 }
 
 // ---- growth accounting ----

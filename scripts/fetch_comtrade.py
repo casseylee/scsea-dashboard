@@ -15,12 +15,16 @@ Calls (well inside the free tier of 500 calls a day):
      so products use Rev.3 for 1989-2006 and Rev.4 from 2007 (one switch, in 2007).
   C  each economy's exports and imports by partner (all products)
   D  each economy's exports and imports by BEC Rev.4 category, for intermediate goods
+  E  every reporter's total exports and imports, plus everyone's trade with Taiwan (490),
+     for trade intensity indices
 
 Writes:
   data/trade_series.csv       country,indicator,year,value (merged into series.csv,
                               so the break tests and common-break chart use it)
   data/trade_composition.csv  country,year,group,share  (Lall technology groups, % of exports)
   data/trade_partners.csv     country,year,flow,partner,share  (% of exports / imports)
+  data/trade_bilateral.csv    country,year,partner,export_share,import_share,export_intensity,import_intensity
+                              (major economies and the other Southeast Asian economies)
   data/trade_meta.json        coverage and notes
 """
 import csv, json, os, sys, time, urllib.parse, urllib.request
@@ -123,6 +127,22 @@ for ys in chunks(YEARS, 3):
         if c:
             part[(c, int(r["period"]), r["flowCode"], r.get("partnerCode"))] += val(r)
 
+# ---- E: every reporter's total exports and imports (for trade intensity) ----
+# Taiwan does not report, so its totals are mirrored from what others report with partner 490.
+tot = defaultdict(float)          # (m49, year, flow) -> value
+NOT_COUNTRY = {0, 97, 492, 899}
+for ys in chunks(YEARS, 4):
+    print("E world totals", ys[0], "-", ys[-1])
+    for r in get("HS", period=",".join(map(str, ys)), partnerCode=0, flowCode="X,M", cmdCode="TOTAL"):
+        rc = r.get("reporterCode")
+        if rc not in NOT_COUNTRY and r.get("flowCode") in ("X", "M"):
+            tot[(rc, int(r["period"]), r["flowCode"])] += val(r)
+    for r in get("HS", period=",".join(map(str, ys)), partnerCode=490, flowCode="X,M", cmdCode="TOTAL"):
+        rc = r.get("reporterCode")
+        if rc not in NOT_COUNTRY and rc != 490 and r.get("flowCode") in ("X", "M"):
+            # others' exports to Taiwan = Taiwan's imports; others' imports from Taiwan = Taiwan's exports
+            tot[(490, int(r["period"]), "M" if r["flowCode"] == "X" else "X")] += val(r)
+
 # ---- D: BEC Rev.4 (intermediate goods) ----
 INTERMEDIATE = {"111", "121", "21", "22", "31", "322", "42", "53"}
 CAPITAL = {"41", "521"}
@@ -213,6 +233,36 @@ for c in M49:
             if t > 0:
                 add(c, iid, y, 100 * bec.get((c, y, flow, "int"), 0) / t)
 
+# ---- Bilateral linkages: shares and trade intensity with major and Southeast Asian partners ----
+BILAT = [("CHN", {156}), ("USA", {842}), ("JPN", {392}), ("KOR", {410}), ("TWN", {490}), ("HKG", {344}),
+         ("IND", {699}), ("AUS", {36}), ("GBR", {826}), ("FRA", {251}), ("DEU", {276}), ("NLD", {528}),
+         ("EU", EU27)] + [(k, {v}) for k, v in M49.items()]
+bilat = []
+for c in M49:
+    me = M49[c]
+    for y in sorted({y for (cc, y, f, _) in part if cc == c}):
+        X, M = part.get((c, y, "X", 0), 0), part.get((c, y, "M", 0), 0)
+        WX = sum(v for (r, yy, f), v in tot.items() if yy == y and f == "X" and r != 490)
+        WM = sum(v for (r, yy, f), v in tot.items() if yy == y and f == "M" and r != 490)
+        WX += tot.get((490, y, "X"), 0); WM += tot.get((490, y, "M"), 0)
+        WXo, WMo = WX - tot.get((me, y, "X"), X), WM - tot.get((me, y, "M"), M)
+        for key, codes in BILAT:
+            if codes == {me}:
+                continue
+            x = sum(part.get((c, y, "X", p), 0) for p in codes)
+            m = sum(part.get((c, y, "M", p), 0) for p in codes)
+            pm = sum(tot.get((p, y, "M"), 0) for p in codes)   # partner's total imports
+            px = sum(tot.get((p, y, "X"), 0) for p in codes)   # partner's total exports
+            xs = 100 * x / X if X > 0 else None
+            ms = 100 * m / M if M > 0 else None
+            # Trade intensity: share of i's exports going to j / j's share of world imports (world excl. i); same for imports.
+            tix = (x / X) / (pm / WMo) if X > 0 and pm > 0 and WMo > 0 else None
+            tim = (m / M) / (px / WXo) if M > 0 and px > 0 and WXo > 0 else None
+            if xs is None and ms is None:
+                continue
+            r3 = lambda v: "" if v is None else round(v, 3)
+            bilat.append([c, y, key, r3(xs), r3(ms), r3(tix), r3(tim)])
+
 if not series:
     sys.exit("No Comtrade indicators produced; leaving files untouched.")
 
@@ -224,6 +274,7 @@ def write(path, header, rows):
 write("data/trade_series.csv", ["country", "indicator", "year", "value"], series)
 write("data/trade_composition.csv", ["country", "year", "group", "share"], comp)
 write("data/trade_partners.csv", ["country", "year", "flow", "partner", "share"], partners)
+write("data/trade_bilateral.csv", ["country", "year", "partner", "export_share", "import_share", "export_intensity", "import_intensity"], bilat)
 
 with open("data/series.csv") as f:
     rows = [r for r in list(csv.reader(f))[1:] if not r[1].startswith("TRD.")]
@@ -233,8 +284,8 @@ with open("data/series.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["country", "indicator", "year", "value"]); w.writerows(rows)
 
 json.dump({"updated": date.today().isoformat(), "source": "UN Comtrade (reported data; SITC Rev.3 to 2006, SITC Rev.4 from 2007, HS totals for partners, BEC Rev.4)",
-           "calls": calls, "coverage": cover,
-           "note": "Derived indicators only. Technology groups follow Lall (2000). RCA uses world exports summed over all reporters."},
+           "calls": calls, "coverage": cover, "reporters_with_totals": len({r for (r, _, _) in tot}),
+           "note": "Derived indicators only. Trade intensity = share of exports (imports) going to (coming from) a partner divided by that partner's share of world imports (exports), world excluding the reporter; Taiwan totals mirrored from partner reports. Technology groups follow Lall (2000). RCA uses world exports summed over all reporters."},
           open("data/trade_meta.json", "w"), indent=1)
 for c, v in cover.items():
     print(c, v)

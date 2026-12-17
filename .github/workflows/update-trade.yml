@@ -79,5 +79,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/series.csv data/breaks.json data/breaks.csv
-          git add data/trade_series.csv data/trade_composition.csv data/trade_partners.csv data/trade_meta.json 2>/dev/null || true
+          git add data/trade_series.csv data/trade_composition.csv data/trade_partners.csv data/trade_bilateral.csv data/trade_meta.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Update trade linkages from UN Comtrade" && git pull --rebase && git push)
