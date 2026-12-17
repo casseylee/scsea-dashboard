@@ -3,53 +3,63 @@
  "economies": {
   "BRN": {
    "labour": "persons employed",
-   "first": null,
-   "last": null
+   "labour_share": "assumed 0.65",
+   "first": 1981,
+   "last": 2023
   },
   "IDN": {
    "labour": "persons employed",
+   "labour_share": "PWT labsh",
    "first": 1961,
    "last": 2023
   },
   "KHM": {
    "labour": "hours worked",
-   "first": null,
-   "last": null
+   "labour_share": "assumed 0.65",
+   "first": 1971,
+   "last": 2023
   },
   "LAO": {
    "labour": "persons employed",
+   "labour_share": "PWT labsh",
    "first": 1981,
    "last": 2023
   },
   "MMR": {
    "labour": "persons employed",
-   "first": null,
-   "last": null
+   "labour_share": "assumed 0.65",
+   "first": 1963,
+   "last": 2023
   },
   "MYS": {
    "labour": "persons employed",
+   "labour_share": "PWT labsh",
    "first": 1956,
    "last": 2023
   },
   "PHL": {
    "labour": "persons employed",
+   "labour_share": "PWT labsh",
    "first": 1951,
    "last": 2023
   },
   "SGP": {
    "labour": "hours worked",
+   "labour_share": "PWT labsh",
    "first": 1961,
    "last": 2023
   },
   "THA": {
    "labour": "persons employed",
+   "labour_share": "PWT labsh",
    "first": 1951,
    "last": 2023
   },
   "VNM": {
    "labour": "hours worked",
-   "first": null,
-   "last": null
+   "labour_share": "assumed 0.65",
+   "first": 1971,
+   "last": 2023
   },
   "TLS": {
    "first": null,
