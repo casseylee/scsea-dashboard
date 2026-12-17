@@ -34,7 +34,7 @@ def get(country_list, ind_id, tries=4):
 
 
 for ind in cat["indicators"]:
-    if ind.get("source") != "WDI":
+    if not str(ind.get("source", "")).startswith("WDI"):
         continue
     obs_list = get(codes, ind["id"])
     if obs_list is None:  # the big request keeps failing: try one economy at a time
@@ -73,6 +73,15 @@ try:
         manual = [r for r in csv.reader(f)][1:]
     rows += [[r[0], r[1], int(r[2]), float(r[3])] for r in manual if len(r) >= 4 and r[3] != ""]
     print(f"manual_series.csv: {len(manual)} rows kept")
+except FileNotFoundError:
+    pass
+
+# UN World Population Prospects estimates, refreshed by fetch_wpp.py
+try:
+    with open("data/wpp_series.csv") as f:
+        wpp = [r for r in csv.reader(f)][1:]
+    rows += [[r[0], r[1], int(r[2]), float(r[3])] for r in wpp if len(r) >= 4 and r[3] != ""]
+    print(f"wpp_series.csv: {len(wpp)} rows kept")
 except FileNotFoundError:
     pass
 

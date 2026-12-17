@@ -93,6 +93,7 @@
       <label>Indicator <select id="ind-select"></select></label>
       <label>From <select id="from-select"></select></label>
       <label class="check"><input type="checkbox" id="show-breaks" checked> Show break flags <span class="meta">(dashed = flagged, solid = confirmed)</span></label>
+      <label class="check"><input type="checkbox" id="show-proj" checked> Show UN population projections to 2050 <span class="meta">(shaded)</span></label>
       <span class="meta" id="ind-meta"></span>
     </div>
     <div class="grid" id="multiples"></div>
@@ -184,7 +185,7 @@
   </section>
 
   <section id="view-data" hidden>
-    <p>All series shown on this dashboard, in long format (<code>country, indicator, year, value</code>).</p>
+    <p>All series shown on this dashboard, in long format (<code>country, indicator, year, value</code>). Population indicators marked UN WPP come from United Nations, DESA, Population Division (2024), <i>World Population Prospects 2024</i>, CC BY 3.0 IGO; their projections to 2050 are in <a href="data/wpp_projections.csv">wpp_projections.csv</a>. Labour force participation rates are ILO modelled estimates via the World Bank (from 1990).</p>
     <p><button class="dl" id="dl-all">Download all data (CSV)</button>
        <button class="dl" id="dl-ind">Download selected indicator (CSV)</button>
        <button class="dl" id="dl-breaks">Download break-test results (CSV)</button></p>
@@ -218,6 +219,12 @@ async function load() {
     fetch("data/growth_accounting.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
     fetch("data/growth_accounting_meta.json").then(r => r.ok ? r.json() : {}).catch(() => ({}))
   ]);
+  const [wppProj, wppMeta] = await Promise.all([
+    fetch("data/wpp_projections.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
+    fetch("data/wpp_meta.json").then(r => r.ok ? r.json() : {}).catch(() => ({}))
+  ]);
+  S.wppMeta = wppMeta; S.proj = new Map();
+  for (const l of wppProj.trim().split("\n").slice(1)) { if (!l) continue; const [c, i, y, v] = l.split(","); const k = c + "|" + i; if (!S.proj.has(k)) S.proj.set(k, []); S.proj.get(k).push({ y: +y, v: +v }); }
   S.gaCsv = gaCsv; S.gaMeta = gaMeta.economies || {};
   S.ga = gaCsv.trim().split("\n").slice(1).filter(Boolean).map(l => { const f = l.split(","); return { c: f[0], y: +f[1], g: +f[2], k: +f[3], l: +f[4], h: +f[5], t: +f[6] }; });
   S.breaks = breaks; S.breaksCsv = breaksCsv;
@@ -255,6 +262,7 @@ function setup() {
 
   ["ind-select", "from-select"].forEach(id => $(id).onchange = drawOverview);
   $("show-breaks").onchange = () => { drawOverview(); drawCountry(); };
+  $("show-proj").onchange = () => { drawOverview(); drawCountry(); };
   $("br-country").innerHTML = `<option value="">All</option>` + opts;
   $("br-ind").innerHTML = `<option value="">All</option>` + S.cat.indicators.map(i => `<option value="${i.id}">${i.name}</option>`).join("");
   ["br-country", "br-ind", "br-sig"].forEach(id => $(id).onchange = drawBreaks);
@@ -303,7 +311,7 @@ function show(view) {
 }
 
 // ---- line chart with crosshair tooltip ----
-function lineChart(el, series, { yMin, yMax, xMin, xMax, h = 120, unit = "", label = "", marks = [] }) {
+function lineChart(el, series, { yMin, yMax, xMin, xMax, h = 120, unit = "", label = "", marks = [], proj = [] }) {
   const w = 260, m = { t: 8, r: 8, b: 18, l: 34 };
   const x = y => m.l + (y - xMin) / Math.max(1, xMax - xMin) * (w - m.l - m.r);
   const y = v => h - m.b - (v - yMin) / ((yMax - yMin) || 1) * (h - m.t - m.b);
@@ -315,6 +323,11 @@ function lineChart(el, series, { yMin, yMax, xMin, xMax, h = 120, unit = "", lab
     const d = series.map((p, k) => (k && p.y - series[k - 1].y > 1 ? "M" : k ? "L" : "M") + x(p.y).toFixed(1) + "," + y(p.v).toFixed(1)).join("");
     svg += `<path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
     const last = series[series.length - 1];
+    if (proj.length) {
+      const pd = [last, ...proj].map((p, k) => (k ? "L" : "M") + x(p.y).toFixed(1) + "," + y(p.v).toFixed(1)).join("");
+      svg += `<rect x="${x(last.y)}" y="${m.t}" width="${x(xMax) - x(last.y)}" height="${h - m.t - m.b}" fill="var(--band)"/>`;
+      svg += `<path d="${pd}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>`;
+    }
     svg += `<circle cx="${x(last.y)}" cy="${y(last.v)}" r="3.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/>`;
   } else svg += `<text x="${w / 2}" y="${h / 2}" text-anchor="middle">No data</text>`;
   for (const mk of marks) {
@@ -329,13 +342,27 @@ function lineChart(el, series, { yMin, yMax, xMin, xMax, h = 120, unit = "", lab
   s.addEventListener("mousemove", ev => {
     if (!series.length) return;
     const r = s.getBoundingClientRect(), yr = xMin + ((ev.clientX - r.left) / r.width * w - m.l) / (w - m.l - m.r) * (xMax - xMin);
-    const p = series.reduce((a, b) => Math.abs(b.y - yr) < Math.abs(a.y - yr) ? b : a);
+    const all = series.concat(proj);
+    const p = all.reduce((a, b) => Math.abs(b.y - yr) < Math.abs(a.y - yr) ? b : a);
+    const isProj = proj.includes(p);
     xh.setAttribute("x1", x(p.y)); xh.setAttribute("x2", x(p.y)); xh.setAttribute("visibility", "visible");
     tip.style.display = "block"; tip.style.left = ev.clientX + 12 + "px"; tip.style.top = ev.clientY - 10 + "px";
     const mk = marks.find(q => q.year === p.y);
-    tip.innerHTML = `<b>${label}</b><br>${p.y}: ${fmt(p.v)} ${unit}` + (mk ? `<br>Break flag from ${mk.year} (${mk.status === "confirmed" ? "confirmed" : "not yet reviewed"})` : "");
+    tip.innerHTML = `<b>${label}</b><br>${p.y}: ${fmt(p.v)} ${unit}${isProj ? " <i>(UN projection, medium variant)</i>" : ""}` + (mk ? `<br>Break flag from ${mk.year} (${mk.status === "confirmed" ? "confirmed" : "not yet reviewed"})` : "");
   });
   s.addEventListener("mouseleave", () => { xh.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
+}
+
+function projFor(code, id) {
+  const cb = $("show-proj");
+  return cb && cb.checked ? (S.proj.get(code + "|" + id) || []) : [];
+}
+function windowText(code) {
+  const w = ((S.wppMeta || {}).window || {})[code];
+  if (!w || !w.start) return "UN demographic window (under-15s below 30% and 65+ below 15% of the population): not open by 2050.";
+  const from = w.start <= 1950 ? "already open in 1950" : `opened in ${w.start}`;
+  const to = w.open_in_2050 ? "still open in 2050" : `closes in ${w.end}${w.end > (S.wppMeta.last_estimate || 2023) ? " (projected)" : ""}`;
+  return `UN demographic window (under-15s below 30% and 65+ below 15% of the population): ${from}; ${to}.`;
 }
 
 function breakMarks(code, id) {
@@ -351,8 +378,11 @@ function drawOverview() {
   $("ind-meta").textContent = `${ind.unit} · Source: ${ind.source} (${id})`;
   const all = S.rows.filter(r => r.i === id && r.y >= from);
   const vals = all.map(r => r.v);
-  const yMin = Math.min(0, ...vals), yMax = Math.max(...vals, 1);
-  const xMax = Math.max(...S.rows.map(r => r.y));
+  const anyProj = S.cat.countries.some(c => projFor(c.code, id).length);
+  const projVals = anyProj ? S.cat.countries.flatMap(c => projFor(c.code, id).map(p => p.v)) : [];
+  const yMin = Math.min(0, ...vals, ...projVals), yMax = Math.max(...vals, ...projVals, 1);
+  const xMax = anyProj ? (S.wppMeta.projection_end || 2050) : Math.max(...S.rows.map(r => r.y));
+  if (anyProj) $("ind-meta").textContent += " · shaded and dashed = UN projection";
   const box = $("multiples"); box.innerHTML = "";
   for (const c of S.cat.countries) {
     const ser = (S.byKey.get(c.code + "|" + id) || []).filter(p => p.y >= from);
@@ -360,7 +390,7 @@ function drawOverview() {
     const card = document.createElement("div"); card.className = "card";
     card.innerHTML = `<h3>${c.name}</h3><div><span class="big">${last ? fmt(last.v) : "–"}</span> <span class="sub">${last ? last.y : "no data"}</span></div>`;
     box.appendChild(card);
-    lineChart(card, ser, { yMin, yMax, xMin: from, xMax, unit: ind.unit, label: c.name, marks: breakMarks(c.code, id) });
+    lineChart(card, ser, { yMin, yMax, xMin: from, xMax, unit: ind.unit, label: c.name, marks: breakMarks(c.code, id), proj: projFor(c.code, id) });
   }
 }
 
@@ -371,6 +401,7 @@ function drawCountry() {
   for (const i of S.cat.indicators) (groups[i.submodule] ||= []).push(i);
   for (const [g, list] of Object.entries(groups)) {
     out.insertAdjacentHTML("beforeend", `<h2>${g}</h2>`);
+    if (list.some(i => i.id.startsWith("WPP."))) out.insertAdjacentHTML("beforeend", `<p class="meta">${esc(windowText(code))} Shaded, dashed segments are UN World Population Prospects 2024 projections (medium variant).</p>`);
     const grid = document.createElement("div"); grid.className = "grid"; out.appendChild(grid);
     for (const ind of list) {
       const ser = S.byKey.get(code + "|" + ind.id) || [];
@@ -380,8 +411,8 @@ function drawCountry() {
       card.innerHTML = `<h3>${ind.name}</h3><div class="sub">${ind.unit}</div>
         <div><span class="big">${last ? fmt(last.v) : "–"}</span> <span class="sub">${last ? last.y : "no data"}${chg != null ? ` · ${chg >= 0 ? "+" : "−"}${fmt(Math.abs(chg))} over 10 yrs` : ""}</span></div>`;
       grid.appendChild(card);
-      const v = ser.map(p => p.v);
-      lineChart(card, ser, { yMin: Math.min(0, ...v), yMax: Math.max(1, ...v), xMin: ser[0]?.y ?? 2000, xMax: last?.y ?? 2024, h: 90, unit: ind.unit, label: ind.name, marks: breakMarks(code, ind.id) });
+      const pr = projFor(code, ind.id), v = ser.map(p => p.v).concat(pr.map(p => p.v));
+      lineChart(card, ser, { yMin: Math.min(0, ...v), yMax: Math.max(1, ...v), xMin: ser[0]?.y ?? 2000, xMax: pr.length ? pr[pr.length - 1].y : (last?.y ?? 2024), h: 90, unit: ind.unit, label: ind.name, marks: breakMarks(code, ind.id), proj: pr });
     }
   }
   const evs = S.events.filter(e => e.countries.includes(code));

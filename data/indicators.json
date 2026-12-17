@@ -1,36 +1,290 @@
 {
-  "countries": [
-    {"code": "BRN", "name": "Brunei"},
-    {"code": "KHM", "name": "Cambodia"},
-    {"code": "IDN", "name": "Indonesia"},
-    {"code": "LAO", "name": "Laos"},
-    {"code": "MYS", "name": "Malaysia"},
-    {"code": "MMR", "name": "Myanmar"},
-    {"code": "PHL", "name": "Philippines"},
-    {"code": "SGP", "name": "Singapore"},
-    {"code": "THA", "name": "Thailand"},
-    {"code": "TLS", "name": "Timor-Leste"},
-    {"code": "VNM", "name": "Vietnam"}
-  ],
-  "indicators": [
-    {"id": "NV.AGR.TOTL.ZS", "name": "Agriculture, value added", "unit": "% of GDP", "module": "Internal", "submodule": "Industry structure (6.2)", "source": "WDI"},
-    {"id": "NV.IND.TOTL.ZS", "name": "Industry, value added", "unit": "% of GDP", "module": "Internal", "submodule": "Industry structure (6.2)", "source": "WDI"},
-    {"id": "NV.IND.MANF.ZS", "name": "Manufacturing, value added", "unit": "% of GDP", "module": "Internal", "submodule": "Industry structure (6.2)", "source": "WDI"},
-    {"id": "NV.SRV.TOTL.ZS", "name": "Services, value added", "unit": "% of GDP", "module": "Internal", "submodule": "Industry structure (6.2)", "source": "WDI"},
-    {"id": "SL.AGR.EMPL.ZS", "name": "Employment in agriculture", "unit": "% of employment", "module": "Internal", "submodule": "Industry structure (6.2)", "source": "WDI"},
-    {"id": "SL.IND.EMPL.ZS", "name": "Employment in industry", "unit": "% of employment", "module": "Internal", "submodule": "Industry structure (6.2)", "source": "WDI"},
-    {"id": "SL.SRV.EMPL.ZS", "name": "Employment in services", "unit": "% of employment", "module": "Internal", "submodule": "Industry structure (6.2)", "source": "WDI"},
-    {"id": "NE.TRD.GNFS.ZS", "name": "Trade (exports + imports)", "unit": "% of GDP", "module": "External", "submodule": "Trade flows (5.2)", "source": "WDI"},
-    {"id": "BX.KLT.DINV.WD.GD.ZS", "name": "FDI, net inflows", "unit": "% of GDP", "module": "External", "submodule": "Investment flows (5.2)", "source": "WDI"},
-    {"id": "TX.VAL.TECH.MF.ZS", "name": "High-technology exports", "unit": "% of manufactured exports", "module": "Internal", "submodule": "Domestic innovation (6.10)", "source": "WDI"},
-    {"id": "GB.XPD.RSDV.GD.ZS", "name": "R&D expenditure", "unit": "% of GDP", "module": "Internal", "submodule": "Domestic innovation (6.10)", "source": "WDI"},
-    {"id": "IT.NET.USER.ZS", "name": "Internet users", "unit": "% of population", "module": "Internal", "submodule": "Technology adoption (6.7)", "source": "WDI"},
-    {"id": "SP.POP.DPND", "name": "Age dependency ratio", "unit": "% of working-age pop.", "module": "Internal", "submodule": "Demographic backdrop (6.5)", "source": "WDI"},
-    {"id": "SP.POP.65UP.TO.ZS", "name": "Population aged 65+", "unit": "% of population", "module": "Internal", "submodule": "Demographic backdrop (6.5)", "source": "WDI"},
-    {"id": "SP.URB.TOTL.IN.ZS", "name": "Urban population", "unit": "% of population", "module": "Internal", "submodule": "Demographic backdrop (6.5)", "source": "WDI"},
-    {"id": "NY.GDP.PCAP.PP.KD", "name": "GDP per capita, PPP", "unit": "constant international $", "module": "Internal", "submodule": "Macro-fiscal (6.6)", "source": "WDI"},
-    {"id": "NY.GDP.MKTP.KD.ZG", "name": "Real GDP growth", "unit": "% per year", "module": "Internal", "submodule": "Macro-fiscal (6.6)", "source": "WDI"},
-    {"id": "SI.POV.GINI", "name": "Gini index", "unit": "index (0-100)", "module": "Internal", "submodule": "Distributional outcomes (6.11)", "source": "WDI"},
-    {"id": "EG.FEC.RNEW.ZS", "name": "Renewable energy consumption", "unit": "% of final energy", "module": "Internal", "submodule": "Environment & transition (6.12)", "source": "WDI"}
-  ]
+ "countries": [
+  {
+   "code": "BRN",
+   "name": "Brunei"
+  },
+  {
+   "code": "KHM",
+   "name": "Cambodia"
+  },
+  {
+   "code": "IDN",
+   "name": "Indonesia"
+  },
+  {
+   "code": "LAO",
+   "name": "Laos"
+  },
+  {
+   "code": "MYS",
+   "name": "Malaysia"
+  },
+  {
+   "code": "MMR",
+   "name": "Myanmar"
+  },
+  {
+   "code": "PHL",
+   "name": "Philippines"
+  },
+  {
+   "code": "SGP",
+   "name": "Singapore"
+  },
+  {
+   "code": "THA",
+   "name": "Thailand"
+  },
+  {
+   "code": "TLS",
+   "name": "Timor-Leste"
+  },
+  {
+   "code": "VNM",
+   "name": "Vietnam"
+  }
+ ],
+ "indicators": [
+  {
+   "id": "NV.AGR.TOTL.ZS",
+   "name": "Agriculture, value added",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Industry structure (6.2)",
+   "source": "WDI"
+  },
+  {
+   "id": "NV.IND.TOTL.ZS",
+   "name": "Industry, value added",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Industry structure (6.2)",
+   "source": "WDI"
+  },
+  {
+   "id": "NV.IND.MANF.ZS",
+   "name": "Manufacturing, value added",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Industry structure (6.2)",
+   "source": "WDI"
+  },
+  {
+   "id": "NV.SRV.TOTL.ZS",
+   "name": "Services, value added",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Industry structure (6.2)",
+   "source": "WDI"
+  },
+  {
+   "id": "SL.AGR.EMPL.ZS",
+   "name": "Employment in agriculture",
+   "unit": "% of employment",
+   "module": "Internal",
+   "submodule": "Industry structure (6.2)",
+   "source": "WDI"
+  },
+  {
+   "id": "SL.IND.EMPL.ZS",
+   "name": "Employment in industry",
+   "unit": "% of employment",
+   "module": "Internal",
+   "submodule": "Industry structure (6.2)",
+   "source": "WDI"
+  },
+  {
+   "id": "SL.SRV.EMPL.ZS",
+   "name": "Employment in services",
+   "unit": "% of employment",
+   "module": "Internal",
+   "submodule": "Industry structure (6.2)",
+   "source": "WDI"
+  },
+  {
+   "id": "NE.TRD.GNFS.ZS",
+   "name": "Trade (exports + imports)",
+   "unit": "% of GDP",
+   "module": "External",
+   "submodule": "Trade flows (5.2)",
+   "source": "WDI"
+  },
+  {
+   "id": "BX.KLT.DINV.WD.GD.ZS",
+   "name": "FDI, net inflows",
+   "unit": "% of GDP",
+   "module": "External",
+   "submodule": "Investment flows (5.2)",
+   "source": "WDI"
+  },
+  {
+   "id": "TX.VAL.TECH.MF.ZS",
+   "name": "High-technology exports",
+   "unit": "% of manufactured exports",
+   "module": "Internal",
+   "submodule": "Domestic innovation (6.10)",
+   "source": "WDI"
+  },
+  {
+   "id": "GB.XPD.RSDV.GD.ZS",
+   "name": "R&D expenditure",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Domestic innovation (6.10)",
+   "source": "WDI"
+  },
+  {
+   "id": "IT.NET.USER.ZS",
+   "name": "Internet users",
+   "unit": "% of population",
+   "module": "Internal",
+   "submodule": "Technology adoption (6.7)",
+   "source": "WDI"
+  },
+  {
+   "id": "SP.POP.DPND",
+   "name": "Age dependency ratio",
+   "unit": "% of working-age pop.",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "WDI"
+  },
+  {
+   "id": "SP.POP.65UP.TO.ZS",
+   "name": "Population aged 65+",
+   "unit": "% of population",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "WDI"
+  },
+  {
+   "id": "SP.URB.TOTL.IN.ZS",
+   "name": "Urban population",
+   "unit": "% of population",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "WDI"
+  },
+  {
+   "id": "NY.GDP.PCAP.PP.KD",
+   "name": "GDP per capita, PPP",
+   "unit": "constant international $",
+   "module": "Internal",
+   "submodule": "Macro-fiscal (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "NY.GDP.MKTP.KD.ZG",
+   "name": "Real GDP growth",
+   "unit": "% per year",
+   "module": "Internal",
+   "submodule": "Macro-fiscal (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "SI.POV.GINI",
+   "name": "Gini index",
+   "unit": "index (0-100)",
+   "module": "Internal",
+   "submodule": "Distributional outcomes (6.11)",
+   "source": "WDI"
+  },
+  {
+   "id": "EG.FEC.RNEW.ZS",
+   "name": "Renewable energy consumption",
+   "unit": "% of final energy",
+   "module": "Internal",
+   "submodule": "Environment & transition (6.12)",
+   "source": "WDI"
+  },
+  {
+   "id": "SL.TLF.CACT.ZS",
+   "name": "Labour force participation rate",
+   "unit": "% of population 15+",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "WDI (ILO modelled)"
+  },
+  {
+   "id": "SL.TLF.CACT.FE.ZS",
+   "name": "Female labour force participation",
+   "unit": "% of female population 15+",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "WDI (ILO modelled)"
+  },
+  {
+   "id": "SL.TLF.CACT.MA.ZS",
+   "name": "Male labour force participation",
+   "unit": "% of male population 15+",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "WDI (ILO modelled)"
+  },
+  {
+   "id": "WPP.POP.1564.ZS",
+   "name": "Working-age population (15–64)",
+   "unit": "% of population",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "UN WPP"
+  },
+  {
+   "id": "WPP.DEP.CHILD",
+   "name": "Child dependency ratio",
+   "unit": "under-15s per 100 aged 15–64",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "UN WPP"
+  },
+  {
+   "id": "WPP.DEP.OLD",
+   "name": "Old-age dependency ratio",
+   "unit": "65+ per 100 aged 15–64",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "UN WPP"
+  },
+  {
+   "id": "WPP.DIVIDEND",
+   "name": "Demographic dividend proxy",
+   "unit": "working-age minus total pop. growth, pp",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "UN WPP"
+  },
+  {
+   "id": "WPP.MEDAGE",
+   "name": "Median age",
+   "unit": "years",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "UN WPP"
+  },
+  {
+   "id": "WPP.TFR",
+   "name": "Total fertility rate",
+   "unit": "births per woman",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "UN WPP"
+  },
+  {
+   "id": "WPP.LEX",
+   "name": "Life expectancy at birth",
+   "unit": "years",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "UN WPP"
+  },
+  {
+   "id": "WPP.NETMIG",
+   "name": "Net migration rate",
+   "unit": "per 1,000 population",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "UN WPP"
+  }
+ ]
 }

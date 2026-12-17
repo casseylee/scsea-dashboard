@@ -1,0 +1,37 @@
+# Population indicators from UN World Population Prospects. WPP is revised
+# every two years, so this runs quarterly, on demand, or when the script changes.
+# It re-runs the break tests because it adds series to data/series.csv.
+name: Update population (UN WPP)
+
+on:
+  schedule:
+    - cron: "0 4 1 */3 *"
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/fetch_wpp.py
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pandas numpy scipy statsmodels
+      - name: Build population indicators
+        run: python scripts/fetch_wpp.py
+        env:
+          PYTHONUNBUFFERED: "1"
+      - name: Re-run break tests
+        run: python scripts/breaks.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/wpp_series.csv data/wpp_projections.csv data/wpp_meta.json data/series.csv data/breaks.json data/breaks.csv
+          git diff --cached --quiet || (git commit -m "Update population indicators from UN WPP" && git pull --rebase && git push)
