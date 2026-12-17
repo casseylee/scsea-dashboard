@@ -490,11 +490,9 @@ function drawCountry() {
   const code = $("country-select").value;
   const out = $("profile"); out.innerHTML = "";
   const secItems = secSeries(code);
-  if (secItems.length) {
-    const parts = SEC_PARTS.filter(([k]) => secItems.some(a => a[k] != null));
-    out.insertAdjacentHTML("beforeend", `<div class="panel"><h2>Sectoral composition of GDP</h2><p class="meta">Value added by sector, % of GDP (World Bank WDI). Other industry is mining, utilities and construction (industry minus manufacturing). Shares can add up to slightly less than 100% where GDP is measured at market prices, because GDP then also includes net taxes on products. Gray bars mark years where manufacturing is not reported separately; where services are not reported they are taken as 100 minus agriculture and industry (noted on hover). Hover a year for values.</p><div id="sec-chart"></div><div class="legend">${parts.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("")}</div></div>`);
-    requestAnimationFrame(() => gaBars($("sec-chart"), secItems, 260, { parts, mark: null, labelIf: a => +a.label % 10 === 0, unit: "% of GDP", aria: "Sectoral composition of GDP, % of GDP",
-      tip: a => `<b>${esc(countryName(code))}, ${a.label}</b>` + parts.filter(([k]) => a[k] != null).map(([k, lab, col]) => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${a[k].toFixed(1)}%${k === "s" && a.sDerived ? " (derived)" : ""}`).join("") + `<br>Industry total ${a.ind.toFixed(1)}%` + (a.rest != null ? `<br><span class="sub">Net taxes and discrepancy ${a.rest.toFixed(1)}%</span>` : "") }));
+  if (secItems.length > 1) {
+    out.insertAdjacentHTML("beforeend", `<div class="panel"><h2>Sectoral composition of GDP</h2><p class="meta">Value added by sector, % of GDP (World Bank WDI). Industry includes manufacturing, mining, utilities and construction; manufacturing is also shown on its own. Where services are not reported, they are taken as 100 minus agriculture and industry and drawn dashed. Shaded bands mark the shocks used in the break tests; ◆ marks event annotations. Hover a year for values.</p><div id="sec-chart"></div><div class="legend">${SEC_LINES.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("")}${secItems.some(a => a.sDerived) ? `<span><i style="background:none;border-top:2px dashed var(--ga-4);height:0;border-radius:0"></i>Services, derived</span>` : ""}</div></div>`);
+    requestAnimationFrame(() => drawSectorLines($("sec-chart"), secItems, code));
   }
   const expItems = expSeries(code);
   if (expItems.length) {
@@ -524,6 +522,29 @@ function drawCountry() {
   if (evs.length) { out.insertAdjacentHTML("beforeend", `<h2>Recent annotations</h2>`); out.insertAdjacentHTML("beforeend", evs.slice(0, 5).map(eventHTML).join("")); }
 }
 
+const SEC_LINES = [["a", "Agriculture", "--ga-1"], ["ind", "Industry", "--ga-2"], ["mf", "Manufacturing", "--ga-3"], ["s", "Services", "--ga-4"]];
+function drawSectorLines(el, items, code) {
+  const years = items.map(a => +a.label), by = new Map(items.map(a => [+a.label, a])), h = 300, name = countryName(code);
+  const mx = Math.max(...items.flatMap(a => SEC_LINES.map(([k]) => a[k] ?? 0)));
+  const f = trFrame(el, years, h, Math.min(100, Math.ceil(mx / 20) * 20), "% of GDP");
+  let g = f.g; const ends = [];
+  for (const [k, lab, col] of SEC_LINES) {
+    // one path per run of consecutive years; services split into reported (solid) and derived (dashed)
+    const segs = []; let cur = null;
+    years.forEach((yr, i) => { const a = by.get(yr), v = a[k]; if (v == null) { cur = null; return; }
+      const dash = k === "s" && a.sDerived;
+      if (!cur || cur.dash !== dash || years[i - 1] !== yr - 1) { const prev = cur && years[i - 1] === yr - 1 ? cur.pts[cur.pts.length - 1] : null; cur = { dash, pts: prev ? [prev] : [] }; segs.push(cur); }
+      cur.pts.push([f.x(yr), f.y(v)]); });
+    for (const sg of segs) if (sg.pts.length > 1) g += `<path d="M${sg.pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L")}" fill="none" stroke="var(${col})" stroke-width="2" stroke-linejoin="round" ${sg.dash ? 'stroke-dasharray="5 4"' : ""}/>`;
+    const last = [...items].reverse().find(a => a[k] != null); if (last) ends.push([f.y(last[k]), `${lab} ${last[k].toFixed(0)}%`]);
+  }
+  ends.sort((p, q) => p[0] - q[0]); for (let i = 1; i < ends.length; i++) ends[i][0] = Math.max(ends[i][0], ends[i - 1][0] + 12);
+  for (const [yy, lab] of ends) g += `<text x="${f.W - f.m.r + 6}" y="${yy + 3}" style="fill:var(--text-primary)">${esc(lab)}</text>`;
+  g += trEvents(f, h, code) + trHover(el, f, h, yr => { const a = by.get(yr); if (!a) return `<b>${yr}</b>: not reported`;
+    return `<b>${esc(name)}, ${yr}</b>` + SEC_LINES.map(([k, lab, col]) => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${a[k] == null ? "–" : a[k].toFixed(1) + "%"}${k === "s" && a.sDerived ? " (derived)" : ""}`).join("") + (a.rest != null ? `<br><span class="sub">Net taxes and discrepancy ${a.rest.toFixed(1)}%</span>` : ""); });
+  el.innerHTML = `<svg viewBox="0 0 ${f.W} ${h}" width="${f.W}" height="${h}" role="img" aria-label="Sectoral composition of GDP, ${esc(name)}">${g}</svg>`;
+  bindTips(el);
+}
 const SEC_PARTS = [["a", "Agriculture", "--ga-1"], ["mf", "Manufacturing", "--ga-2"], ["oi", "Other industry", "--ga-3"], ["ix", "Industry (manufacturing not split)", "--ga-6"], ["s", "Services", "--ga-4"]];
 function secSeries(code) {
   const get = id => new Map((S.byKey.get(code + "|" + id) || []).map(p => [p.y, p.v]));
