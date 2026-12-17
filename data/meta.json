@@ -1,5 +1,5 @@
 {
   "sample": false,
   "updated": "2026-12-17",
-  "note": "World Bank WDI via API; failed: NY.GDP.PCAP.PP.KD, NY.GDP.MKTP.KD.ZG, SI.POV.GINI, EG.FEC.RNEW.ZS"
+  "note": "World Bank WDI via API; failed: NY.GDP.MKTP.KD.ZG"
 }
