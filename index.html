@@ -112,6 +112,7 @@
       <div class="controls">
         <label>Sub-module <select id="cb-mod"></select></label>
         <label>Indicator <select id="cb-ind"></select></label>
+        <label class="check"><input type="checkbox" id="cb-ev" checked> Show event annotations</label>
       </div>
       <h3 class="sub">Number of economies with a break, by year</h3>
       <svg id="cb-bars" role="img" aria-label="Economies with a structural break by year"></svg>
@@ -143,9 +144,13 @@
 
   <section id="view-events" hidden>
     <div class="controls">
+      <label>Search <input id="ev-q" type="search" placeholder="Words in title or text"></label>
       <label>Economy <select id="ev-country"></select></label>
+      <label>Type <select id="ev-type"></select></label>
+      <label>Decade <select id="ev-decade"></select></label>
       <label>Topic <select id="ev-tag"></select></label>
     </div>
+    <p class="meta" id="ev-count"></p>
     <div id="event-list"></div>
   </section>
 
@@ -185,7 +190,9 @@ async function load() {
   for (const l of review.trim().split("\n").slice(1)) {
     const [c, i, y, st] = l.split(","); if (c && y) S.review.set(`${c}|${i}|${y}`, (st || "").trim().toLowerCase());
   }
-  S.cat = cat; S.events = events; S.meta = meta; S.csv = csv;
+  // normalise events: older files used a single "country"
+  S.events = (events || []).map(e => ({ ...e, countries: e.countries || [e.country || "ALL"], tags: e.tags || [], type: e.type || "", source: /^https?:\/\//.test(e.source || "") ? e.source : "" }));
+  S.cat = cat; S.meta = meta; S.csv = csv;
   S.rows = csv.trim().split("\n").slice(1).map(l => { const [c, i, y, v] = l.split(","); return { c, i, y: +y, v: +v }; });
   for (const r of S.rows) { const k = r.c + "|" + r.i; if (!S.byKey.has(k)) S.byKey.set(k, []); S.byKey.get(k).push(r); }
   for (const a of S.byKey.values()) a.sort((p, q) => p.y - q.y);
@@ -205,7 +212,11 @@ function setup() {
   $("country-select").innerHTML = opts;
   $("ev-country").innerHTML = `<option value="">All</option><option value="ALL">Regional</option>` + opts;
   const tags = [...new Set(S.events.flatMap(e => e.tags))].sort();
-  $("ev-tag").innerHTML = `<option value="">All</option>` + tags.map(t => `<option>${t}</option>`).join("");
+  $("ev-tag").innerHTML = `<option value="">All</option>` + tags.map(t => `<option>${esc(t)}</option>`).join("");
+  const types = [...new Set(S.events.map(e => e.type).filter(Boolean))].sort();
+  $("ev-type").innerHTML = `<option value="">All</option>` + types.map(t => `<option>${esc(t)}</option>`).join("");
+  const decades = [...new Set(S.events.map(e => Math.floor(+e.date.slice(0, 4) / 10) * 10))].sort((a, b) => b - a);
+  $("ev-decade").innerHTML = `<option value="">All</option>` + decades.map(d => `<option value="${d}">${d}s</option>`).join("");
 
   ["ind-select", "from-select"].forEach(id => $(id).onchange = drawOverview);
   $("show-breaks").onchange = () => { drawOverview(); drawCountry(); };
@@ -219,12 +230,14 @@ function setup() {
   fillInd();
   $("cb-mod").onchange = () => { fillInd(); drawCommon(); };
   $("cb-ind").onchange = drawCommon;
+  $("cb-ev").onchange = drawCommon;
   let cbW = 0;
   const cbRO = new ResizeObserver(() => { const w = $("cb-bars").parentElement.clientWidth; if (w !== cbW) { cbW = w; drawCommon(); } });
   cbRO.observe($("cb-bars").parentElement);
   $("dl-breaks").onclick = () => download("masc-sea-breaks.csv", S.breaksCsv);
   $("country-select").onchange = drawCountry;
-  ["ev-country", "ev-tag"].forEach(id => $(id).onchange = drawEvents);
+  ["ev-country", "ev-tag", "ev-type", "ev-decade"].forEach(id => $(id).onchange = drawEvents);
+  $("ev-q").oninput = drawEvents;
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.view));
   $("dl-all").onclick = () => download("masc-sea-all.csv", S.csv);
   $("dl-ind").onclick = () => { const id = $("ind-select").value;
@@ -325,7 +338,7 @@ function drawCountry() {
       lineChart(card, ser, { yMin: Math.min(0, ...v), yMax: Math.max(1, ...v), xMin: ser[0]?.y ?? 2000, xMax: last?.y ?? 2024, h: 90, unit: ind.unit, label: ind.name, marks: breakMarks(code, ind.id) });
     }
   }
-  const evs = S.events.filter(e => e.country === code);
+  const evs = S.events.filter(e => e.countries.includes(code));
   if (evs.length) { out.insertAdjacentHTML("beforeend", `<h2>Recent annotations</h2>`); out.insertAdjacentHTML("beforeend", evs.slice(0, 5).map(eventHTML).join("")); }
 }
 
@@ -349,6 +362,14 @@ function drawCommon() {
   const countries = S.cat.countries;
   const years = []; for (let y = y0; y <= y1; y++) years.push(y);
   const byYear = years.map(y => countries.filter(c => cells.has(c.code + "|" + y)).map(c => c.name));
+  // event annotations by year (all) and by economy-year (economy-specific only)
+  const showEv = $("cb-ev").checked, evYear = new Map(), evCell = new Map();
+  if (showEv) for (const e of S.events) {
+    const y = +e.date.slice(0, 4); if (y < y0 || y > y1) continue;
+    if (!evYear.has(y)) evYear.set(y, []); evYear.get(y).push(e);
+    for (const c of e.countries) if (c !== "ALL") { const k = c + "|" + y; if (!evCell.has(k)) evCell.set(k, []); evCell.get(k).push(e); }
+  }
+  const evLine = e => `${esc(e.title)} <span style="opacity:.7">(${esc(e.countries.map(countryName).join(", "))})</span>`;
   const W = $("cb-bars").clientWidth || 900, L = 92, R = 8, cw = (W - L - R) / years.length;
   const xs = y => L + (y - y0) * cw;
   const band = (h, top) => SHOCKS.map(([a, b, lab]) => a > y1 || b < y0 ? "" :
@@ -357,7 +378,7 @@ function drawCommon() {
   const axis = (yy) => years.filter(y => y % step === 0).map(y => `<text x="${xs(y) + cw / 2}" y="${yy}" text-anchor="middle">${y}</text>`).join("");
 
   // bars
-  const H = 164, top = 28, bot = 18, maxN = Math.max(1, ...byYear.map(a => a.length)), ph = H - top - bot;
+  const H = showEv ? 182 : 164, top = 28, bot = showEv ? 36 : 18, maxN = Math.max(1, ...byYear.map(a => a.length)), ph = H - top - bot;
   const yv = v => top + ph - v / maxN * ph;
   let sb = `<svg viewBox="0 0 ${W} ${H}">` + band(ph + top, 0);
   for (const t of [0, Math.ceil(maxN / 2), maxN]) sb += `<line x1="${L}" x2="${W - R}" y1="${yv(t)}" y2="${yv(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${yv(t) + 3}" text-anchor="end">${t}</text>`;
@@ -365,7 +386,11 @@ function drawCommon() {
     const x = xs(years[i]) + 1, w = Math.max(2, cw - 2), yT = yv(a.length);
     sb += `<path d="M${x},${top + ph} V${yT + 3} q0,-3 3,-3 h${w - 6} q3,0 3,3 V${top + ph} Z" fill="var(--series-1)"/>`;
     if (cw >= 18 && a.length >= Math.max(3, maxN * 0.6)) sb += `<text x="${x + w / 2}" y="${yT - 3}" text-anchor="middle" style="fill:var(--text-primary)">${a.length}</text>`; });
-  byYear.forEach((a, i) => sb += `<rect class="hit" data-tip="${esc(`<b>${years[i]}</b>: ${a.length} of ${countries.length} economies` + (a.length ? `<br>${a.join(", ")}` : ""))}" x="${xs(years[i])}" y="0" width="${cw}" height="${H}" fill="transparent"/>`);
+  if (showEv) { sb += `<text x="${L - 6}" y="${top + ph + 13}" text-anchor="end">events</text>`;
+    for (const [y, list] of evYear) { const cx = xs(y) + cw / 2, cy = top + ph + 10;
+      sb += `<path d="M${cx},${cy - 5} l5,5 l-5,5 l-5,-5 Z" fill="var(--text-primary)"/>`;
+      if (list.length > 1 && cw >= 16) sb += `<text x="${cx + 7}" y="${cy + 4}" style="font-size:9px">${list.length}</text>`; } }
+  byYear.forEach((a, i) => sb += `<rect class="hit" data-tip="${esc(`<b>${years[i]}</b>: ${a.length} of ${countries.length} economies` + (a.length ? `<br>${a.join(", ")}` : "") + ((evYear.get(years[i]) || []).length ? `<br><br><b>Events</b><br>${evYear.get(years[i]).map(evLine).join("<br>")}` : ""))}" x="${xs(years[i])}" y="0" width="${cw}" height="${H}" fill="transparent"/>`);
   sb += axis(H - 4) + `<text x="4" y="${top + 8}">economies</text></svg>`;
   $("cb-bars").outerHTML = sb.replace("<svg ", `<svg id="cb-bars" role="img" aria-label="Economies with a structural break by year" `);
 
@@ -377,12 +402,15 @@ function drawCommon() {
     const yy = 14 + r * rh;
     sh += `<text x="${L - 6}" y="${yy + rh / 2 + 3}" text-anchor="end" style="fill:var(--text-primary);font-size:11px">${esc(c.name)}</text>`;
     years.forEach(y => { const list = cells.get(c.code + "|" + y) || [];
-      sh += `<rect class="hit" data-tip="${esc(`<b>${c.name}, ${y}</b>: ${list.length} indicator${list.length === 1 ? "" : "s"}` + (list.length ? `<br>${list.join("<br>")}` : ""))}" x="${xs(y) + 1}" y="${yy + 1}" width="${Math.max(1, cw - 2)}" height="${rh - 2}" rx="2" fill="${shade(list.length)}"/>`; });
+      const ev = evCell.get(c.code + "|" + y) || [];
+      sh += `<rect class="hit" data-tip="${esc(`<b>${c.name}, ${y}</b>: ${list.length} indicator${list.length === 1 ? "" : "s"}` + (list.length ? `<br>${list.join("<br>")}` : "") + (ev.length ? `<br><br><b>Events</b><br>${ev.map(evLine).join("<br>")}` : ""))}" x="${xs(y) + 1}" y="${yy + 1}" width="${Math.max(1, cw - 2)}" height="${rh - 2}" rx="2" fill="${shade(list.length)}"/>`;
+      if (ev.length) sh += `<circle cx="${xs(y) + cw / 2}" cy="${yy + rh / 2}" r="3.5" fill="var(--surface-1)" stroke="var(--text-primary)" stroke-width="1.5" pointer-events="none"/>`; });
   });
   sh += SHOCKS.map(([a, b]) => a > y1 || b < y0 ? "" : `<rect x="${xs(a)}" y="12" width="${(b - a + 1) * cw}" height="${countries.length * rh + 4}" rx="3" fill="none" stroke="var(--text-secondary)" stroke-dasharray="3 2"/>`).join("");
   sh += axis(HT - 6) + `</svg>`;
   $("cb-heat").outerHTML = sh.replace("<svg ", `<svg id="cb-heat" role="img" aria-label="Heatmap of indicator breaks by economy and year" `);
-  $("cb-legend").innerHTML = "Indicators breaking: " + [["0", "var(--seq-0)"], ["1", "var(--seq-1)"], ["2", "var(--seq-2)"], ["3–4", "var(--seq-3)"], ["5+", "var(--seq-4)"]].map(([l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("");
+  $("cb-legend").innerHTML = "Indicators breaking: " + [["0", "var(--seq-0)"], ["1", "var(--seq-1)"], ["2", "var(--seq-2)"], ["3–4", "var(--seq-3)"], ["5+", "var(--seq-4)"]].map(([l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")
+    + (showEv ? `<span>◆ event annotation (timeline, all events)</span><span>○ event in that economy (heatmap)</span>` : "");
 
   // shared tooltip for both
   const tip = $("tip");
@@ -411,12 +439,16 @@ function drawBreaks() {
 }
 
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
-const eventHTML = e => `<article class="event"><div class="meta">${esc(e.date)} · ${esc(countryName(e.country))}${e.author ? " · " + esc(e.author) : ""}</div>
-  <h3>${esc(e.title)}</h3><div>${e.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div><p>${esc(e.body)}</p></article>`;
+const eventHTML = e => `<article class="event"><div class="meta">${esc(e.date)} · ${esc(e.countries.map(countryName).join(", "))}${e.author ? " · " + esc(e.author) : ""}</div>
+  <h3>${esc(e.title)}</h3><div>${e.type ? `<span class="chip"><b>${esc(e.type)}</b></span>` : ""}${e.submodule ? `<span class="chip">${esc(e.submodule)}</span>` : ""}${e.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+  <p>${esc(e.body)}</p>${e.source ? `<p class="meta"><a href="${esc(e.source)}" target="_blank" rel="noopener">Source</a></p>` : ""}</article>`;
 
 function drawEvents() {
-  const c = $("ev-country").value, t = $("ev-tag").value;
-  const list = S.events.filter(e => (!c || e.country === c) && (!t || e.tags.includes(t)));
+  const c = $("ev-country").value, t = $("ev-tag").value, ty = $("ev-type").value, d = $("ev-decade").value;
+  const q = $("ev-q").value.trim().toLowerCase();
+  const list = S.events.filter(e => (!c || e.countries.includes(c)) && (!t || e.tags.includes(t)) && (!ty || e.type === ty)
+    && (!d || Math.floor(+e.date.slice(0, 4) / 10) * 10 === +d) && (!q || (e.title + " " + e.body).toLowerCase().includes(q)));
+  $("ev-count").textContent = `${list.length} of ${S.events.length} annotations`;
   $("event-list").innerHTML = list.length ? list.map(eventHTML).join("") : `<p class="meta">No annotations match.</p>`;
 }
 

@@ -3,6 +3,8 @@
 Reads the JSON array from stdin. Only rows with approved = Yes are published,
 so the Programme Director's sign-off (proposal section 10) is built in.
 Excel dates may arrive as ISO text or as serial numbers; both are handled.
+Columns: Date, Countries (codes separated by ;, ALL = regional), Type, Submodule,
+Tags, Title, Body, Source (URL), Author, Approved.
 """
 import json, sys
 from datetime import date, timedelta
@@ -26,12 +28,17 @@ for r in rows:
         continue
     if not r.get("title") or not r.get("date"):
         continue
+    countries = [c.strip().upper() for c in str(r.get("countries") or r.get("country") or "ALL").replace(",", ";").split(";") if c.strip()]
+    source = str(r.get("source") or "").strip()
     events.append({
         "date": to_iso(r["date"]),
-        "country": str(r.get("country") or "ALL").strip().upper(),
+        "countries": countries or ["ALL"],
+        "type": str(r.get("type") or "").strip(),
+        "submodule": str(r.get("submodule") or r.get("sub-module") or "").strip(),
         "tags": [t.strip() for t in str(r.get("tags") or "").split(";") if t.strip()],
         "title": str(r["title"]).strip(),
         "body": str(r.get("body") or "").strip(),
+        "source": source if source.startswith(("https://", "http://")) else "",
         "author": str(r.get("author") or "").strip(),
     })
 

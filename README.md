@@ -11,7 +11,7 @@ A static site served by GitHub Pages: no server, no database, no build step.
 | `data/indicators.json` | Catalogue of countries and indicators. Add a row here to add an indicator. |
 | `data/series.csv` | All time series, long format `country,indicator,year,value`. Rebuilt by the *Update indicators* workflow. |
 | `data/manual_series.csv` | Series from non-World Bank sources (Comtrade, V-Dem, IFR, hand-coded). Kept on every rebuild. |
-| `data/events.json` | Event annotations. Overwritten by the *Update events* workflow. |
+| `data/events.json` | Event annotations (date, countries, type, sub-module, tags, title, body, source, author). Overwritten by the *Update events* workflow. |
 | `data/meta.json` | Last-updated date and a flag for sample data. |
 | `scripts/fetch_wdi.py` | Pulls every indicator whose `source` is `WDI` from the World Bank API. |
 | `scripts/breaks.py` | Structural-break tests (Bai–Perron, Chow at 1998/2009/2020, Zivot–Andrews, CUSUM) on every series; writes `data/breaks.json` and `data/breaks.csv`. |
