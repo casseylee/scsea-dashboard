@@ -70,6 +70,8 @@
   .legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
   .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -3px; margin-right: 4px; }
   .scroll-x { overflow-x: auto; }
+  .prose { max-width: 860px; } .prose h2 { margin-top: 28px; scroll-margin-top: 16px; } .prose li { margin: 6px 0; } .prose p, .prose li { line-height: 1.55; }
+  .toc { font-size: 14px; line-height: 1.8; color: var(--text-secondary); margin: 8px 0 8px; }
 </style>
 </head>
 <body>
@@ -83,6 +85,7 @@
     <button role="tab" data-view="trade" aria-selected="false">Trade linkages</button>
     <button role="tab" data-view="breaks" aria-selected="false">Structural breaks</button>
     <button role="tab" data-view="events" aria-selected="false">Event annotations</button>
+    <button role="tab" data-view="methods" aria-selected="false">Methods &amp; sources</button>
     <button role="tab" data-view="data" aria-selected="false">Data &amp; download</button>
   </nav>
 </header>
@@ -246,6 +249,79 @@
     <div id="event-list"></div>
   </section>
 
+  <section id="view-methods" hidden>
+    <div class="prose">
+    <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, Penn World Table and UN population data quarterly.</p>
+    <p class="toc"><a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-events">Event annotations</a></p>
+
+    <h2 id="m-sources">Sources and licences</h2>
+    <ul>
+      <li><b>World Bank, World Development Indicators</b> (WDI), via the World Bank API. CC BY 4.0. Labour force participation rates are ILO modelled estimates published in WDI.</li>
+      <li><b>Penn World Table 11.0</b> (Feenstra, Inklaar and Timmer 2015, <i>American Economic Review</i> 105(10)), <a href="https://www.ggdc.net/pwt">www.ggdc.net/pwt</a>. CC BY 4.0.</li>
+      <li><b>United Nations, DESA, Population Division (2024)</b>, <i>World Population Prospects 2024</i>. CC BY 3.0 IGO.</li>
+      <li><b>UN Comtrade</b> (United Nations Statistics Division), annual reported merchandise trade. Only derived shares and indices are published; the underlying records are not redistributed. Source: UN Comtrade.</li>
+      <li>Event annotations are written by the SEASC team (AI-assisted drafts, reviewed and approved before publication).</li>
+    </ul>
+    <p>APO Productivity Database figures are not shown because APO's terms do not allow republication without written permission.</p>
+
+    <h2 id="m-indicators">Indicators</h2>
+    <p>All indicator series are stored in long format (country, indicator, year, value) and shown from 1960 where the source has data. Coverage varies a lot: sector value-added shares, trade, FDI, GDP growth and demographics often start in the 1960s or 1970s; employment shares start in 1991; PPP income, renewable energy and internet use in 1990. Years without data are left blank, never interpolated. If the World Bank API fails for an indicator during a refresh, the previous values are kept.</p>
+
+    <h2 id="m-sector">Sectoral composition of GDP</h2>
+    <p>Value added by sector as % of GDP (WDI: agriculture NV.AGR.TOTL.ZS, industry NV.IND.TOTL.ZS, manufacturing NV.IND.MANF.ZS, services NV.SRV.TOTL.ZS). Industry includes manufacturing, mining, utilities and construction, so manufacturing is shown as its own line within industry. Where GDP is measured at market prices, the three sectors add up to slightly less than 100% because GDP also includes net taxes on products.</p>
+    <ul>
+      <li>Where WDI has no services share (Thailand before 1993, Malaysia before 1987), services are taken as 100 minus agriculture and industry and drawn as a dashed line. In those years the derived figure also includes net product taxes.</li>
+      <li>Manufacturing is not reported separately for some earlier years (Philippines before 2000, Viet Nam before 2005, Myanmar before 2010), so its line starts later.</li>
+    </ul>
+
+    <h2 id="m-expenditure">GDP by expenditure</h2>
+    <p>Y = C + G + I + (X − M), each as % of GDP at current prices (WDI NE.CON.PRVT.ZS, NE.CON.GOVT.ZS, NE.GDI.TOTL.ZS, NE.EXP.GNFS.ZS, NE.IMP.GNFS.ZS, NE.RSB.GNFS.ZS). Exports and imports are kept as separate series as well as netted. The statistical discrepancy shown on hover is 100 minus the sum of the components; it is large for some economies (about 8% of GDP for Brunei). WDI has no expenditure breakdown for Myanmar.</p>
+
+    <h2 id="m-demand">Demand-side sources of growth</h2>
+    <p>Standard demand-side decomposition: the contribution of component k to real GDP growth in year t is its nominal share of GDP in t−1 multiplied by its real growth in t. Nominal shares come from the WDI % of GDP series; real growth from the WDI constant-price levels (*.KD). Net exports = exports − imports, with imports subtracted in full.</p>
+    <ul>
+      <li>The <b>residual</b> is GDP growth minus the sum of the contributions. It comes from chain-linking (constant-price components do not add up to constant-price GDP) and statistical discrepancies. Over 2011–19 it averages within about ±0.5 percentage points except for Timor-Leste.</li>
+      <li><b>Thailand</b> (and Brunei in one year): the World Bank has no constant-price series for total investment, so gross fixed capital formation (NE.GDI.FTOT) is used and changes in inventories fall into the residual. These years are flagged on hover and in the CSV.</li>
+      <li>Because imports are subtracted in full rather than allocated to the demand components that use them, this method understates the role of exports in very open economies such as Singapore and Malaysia. An import-adjusted decomposition is a possible later addition.</li>
+      <li>Coverage ends where the World Bank's constant-price expenditure data end (for example 2016 for Lao PDR); Myanmar has none.</li>
+    </ul>
+
+    <h2 id="m-ga">Growth accounting</h2>
+    <p>Cobb–Douglas growth accounting from Penn World Table 11.0: g<sub>Y</sub> = (1−α)·g<sub>K</sub> + α·g<sub>L</sub> + α·g<sub>H</sub> + g<sub>TFP</sub>. Y is real GDP at constant national prices (rgdpna), K the real capital stock (rnna), L hours worked where PWT has hours for every year and otherwise persons employed, H the human-capital index (hc), and α the labour share (labsh), averaged over adjacent years. Growth rates are log differences, so the parts add up exactly; TFP is the residual.</p>
+    <ul>
+      <li>PWT has no labour share for Brunei, Cambodia, Myanmar and Viet Nam, so α = 0.65 is assumed for them (following Bosworth and Collins). Their split between capital, labour and TFP is less reliable, and this is flagged on the chart.</li>
+      <li>PWT 11.0 does not cover Timor-Leste.</li>
+      <li>Estimates for lower-income economies rely on imputed labour shares and capital stocks. TFP, as the residual, is the most sensitive to these assumptions and can differ by around a percentage point a year from other databases.</li>
+    </ul>
+
+    <h2 id="m-trade">Trade linkages</h2>
+    <p>Computed from annual merchandise trade reported to UN Comtrade by each Southeast Asian economy. Products use Comtrade's SITC conversions; partners use HS totals; end use uses BEC Rev.4.</p>
+    <ul>
+      <li><b>Classification:</b> SITC Rev.3 for 1989–2006 and SITC Rev.4 from 2007 (Comtrade's Rev.2 conversions stop around 2000). Some economies kept reporting in HS2002 after 2007 (Indonesia, Malaysia, the Philippines and Viet Nam for some years), and Comtrade has no Rev.4 conversion of those reports; for these reporter-years SITC Rev.3 is used instead, both for the economy's own exports and for world totals. The change of revision can shift technology shares slightly, so treat a break flagged exactly at 2007 with care.</li>
+      <li><b>Technology level:</b> Lall (2000) groups of SITC 3-digit products (primary, resource-based, low-, medium- and high-technology), extended to the Rev.3/Rev.4 codes that do not exist in Rev.2.</li>
+      <li><b>Comparative advantage:</b> number of SITC 3-digit products with Balassa RCA ≥ 1; world exports are summed over all reporting economies.</li>
+      <li><b>Export concentration:</b> Herfindahl–Hirschman index of SITC 3-digit export shares (0–10,000).</li>
+      <li><b>Intermediate goods:</b> BEC Rev.4 categories 111, 121, 21, 22, 31, 322, 42 and 53, as a share of goods classified as intermediate, capital or consumption.</li>
+      <li><b>Taiwan</b> does not report to UN Comtrade. Trade with Taiwan is recorded by other reporters under "Other Asia, not elsewhere specified" (code 490), which is shown as Taiwan. It may include small amounts of trade with other unspecified Asian partners.</li>
+      <li><b>EU-27</b> uses today's membership for all years.</li>
+      <li><b>Reporting gaps:</b> years an economy did not report are left blank rather than estimated. Brunei did not report in 1995–96, 1999–2000 and 2005; Myanmar in most years from 1993 to 2009; Timor-Leste in most years from 2006 to 2019; Lao PDR reports from 2010 and Cambodia from 2000. Filling these from partners' records (mirror data) is possible but not done yet.</li>
+    </ul>
+
+    <h2 id="m-bilateral">Bilateral linkages</h2>
+    <p>For each Southeast Asian economy i and partner j: export share = exports from i to j as % of i's total exports; import share likewise for imports. Both are from i's own reports.</p>
+    <p><b>Trade intensity index</b> (export side) = (x<sub>ij</sub> / X<sub>i</sub>) ÷ (M<sub>j</sub> / (M<sub>w</sub> − M<sub>i</sub>)): the share of i's exports going to j divided by j's share of world imports, with the world excluding i. The import side uses j's share of world exports. A value above 1 means the pair trades more intensively than j's weight in world trade would suggest. World totals are summed over all Comtrade reporters; Taiwan's totals are mirrored from what other economies report trading with it. EU-27 totals include trade among members, which lowers EU intensity values. Values are averaged over five-year periods in the matrix.</p>
+
+    <h2 id="m-pop">Population</h2>
+    <p>UN World Population Prospects 2024: estimates to 2023 are merged with the other indicators; medium-variant projections to 2050 are shown shaded and dashed. The demographic window is the period when children under 15 are below 30% of the population and people aged 65+ below 15% (UN definition).</p>
+
+    <h2 id="m-breaks">Structural breaks</h2>
+    <p>Each series is tested with an intercept-and-trend model: Bai–Perron multiple breaks (number chosen by BIC, minimum regime 5 years, significance from supF against the 5% critical value), Chow tests at known shock years (1974, 1980, 1986, 1998, 2009, 2020), Zivot–Andrews unit-root test with one break, and CUSUM stability tests. F statistics are adjusted for AR(1) serial correlation. Results are statistical flags, not verdicts: analysts confirm or reject them in a review file, and the "How the tests work" note on the Structural breaks tab has the details.</p>
+
+    <h2 id="m-events">Event annotations</h2>
+    <p>Policy, crisis and institutional events are drafted with AI assistance from public sources, checked by the SEASC team, and published only once approved. Each annotation links to its source where available.</p>
+    </div>
+  </section>
+
   <section id="view-data" hidden>
     <p>All series shown on this dashboard, in long format (<code>country, indicator, year, value</code>). Population indicators marked UN WPP come from United Nations, DESA, Population Division (2024), <i>World Population Prospects 2024</i>, CC BY 3.0 IGO; their projections to 2050 are in <a href="data/wpp_projections.csv">wpp_projections.csv</a>. Labour force participation rates are ILO modelled estimates via the World Bank (from 1990).</p>
     <p><button class="dl" id="dl-all">Download all data (CSV)</button>
@@ -382,6 +458,7 @@ function setup() {
   ["ev-country", "ev-tag", "ev-type", "ev-decade"].forEach(id => $(id).onchange = drawEvents);
   $("ev-q").oninput = drawEvents;
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.view));
+  document.querySelectorAll(".toc a").forEach(a => a.onclick = e => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); });
   $("dl-all").onclick = () => download("seasc-all.csv", S.csv);
   $("dl-ind").onclick = () => { const id = $("ind-select").value;
     download(`seasc-${id}.csv`, "country,indicator,year,value\n" + S.rows.filter(r => r.i === id).map(r => [r.c, r.i, r.y, r.v].join(",")).join("\n")); };
