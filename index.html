@@ -289,7 +289,7 @@ async function load() {
   for (const l of wppProj.trim().split("\n").slice(1)) { if (!l) continue; const [c, i, y, v] = l.split(","); const k = c + "|" + i; if (!S.proj.has(k)) S.proj.set(k, []); S.proj.get(k).push({ y: +y, v: +v }); }
   const dmCsv = await fetch("data/demand_contrib.csv").then(r => r.ok ? r.text() : "").catch(() => "");
   S.dmCsv = dmCsv;
-  S.dm = dmCsv.trim().split("\n").slice(1).filter(Boolean).map(l => { const f = l.split(",").map((v, i) => i ? +v : v); return { c: f[0], y: f[1], g: f[2], c_: f[3], gv: f[4], i: f[5], x: f[6], m: f[7], nx: f[8], r: f[9] }; });
+  S.dm = dmCsv.trim().split("\n").slice(1).filter(Boolean).map(l => { const f = l.split(",").map((v, i) => i ? +v : v); return { c: f[0], y: f[1], g: f[2], c_: f[3], gv: f[4], i: f[5], x: f[6], m: f[7], nx: f[8], r: f[9], gf: f[10] || 0 }; });
   const [trComp, trPart, trMeta] = await Promise.all([
     fetch("data/trade_composition.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
     fetch("data/trade_partners.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
@@ -888,7 +888,7 @@ const DM_PARTS = [["c_", "Household consumption", "--ga-1"], ["gv", "Government 
 function dmTip(name, a) {
   return `<b>${esc(name)}, ${esc(a.label)}</b>${a.n > 1 ? ` <span class="sub">(${a.first}–${a.last} average)</span>` : ""}<br>GDP growth <b>${a.g.toFixed(2)}%</b>` +
     DM_PARTS.map(([k, lab, col]) => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${a[k] >= 0 ? "+" : "−"}${Math.abs(a[k]).toFixed(2)} pp`).join("") +
-    `<br><span class="sub">of which exports ${a.x >= 0 ? "+" : "−"}${Math.abs(a.x).toFixed(2)}, imports ${a.m >= 0 ? "−" : "+"}${Math.abs(a.m).toFixed(2)} pp</span>`;
+    `<br><span class="sub">of which exports ${a.x >= 0 ? "+" : "−"}${Math.abs(a.x).toFixed(2)}, imports ${a.m >= 0 ? "−" : "+"}${Math.abs(a.m).toFixed(2)} pp</span>` + (a.gf ? `<br><span class="sub">Investment is fixed investment only here; inventory changes are in the residual</span>` : "");
 }
 function drawDemand() {
   const code = $("dm-country").value, rows = S.dm.filter(r => r.c === code), name = countryName(code);
@@ -897,9 +897,9 @@ function drawDemand() {
   if ($("dm-mode").value === "year") items = rows.map(r => ({ ...r, label: String(r.y), n: 1, first: r.y, last: r.y }));
   else items = GA_PERIODS.map(p => { const rr = rows.filter(r => r.y >= p[0] && r.y <= p[1]); if (rr.length < Math.min(3, p[1] - p[0] + 1)) return null;
     const avg = k => rr.reduce((s, r) => s + r[k], 0) / rr.length;
-    return { label: gaLabel(p), n: rr.length, first: rr[0].y, last: rr[rr.length - 1].y, g: avg("g"), c_: avg("c_"), gv: avg("gv"), i: avg("i"), x: avg("x"), m: avg("m"), nx: avg("nx"), r: avg("r") }; }).filter(Boolean);
+    return { label: gaLabel(p), n: rr.length, first: rr[0].y, last: rr[rr.length - 1].y, g: avg("g"), c_: avg("c_"), gv: avg("gv"), i: avg("i"), x: avg("x"), m: avg("m"), nx: avg("nx"), r: avg("r"), gf: rr.some(r => r.gf) ? 1 : 0 }; }).filter(Boolean);
   gaBars($("dm-chart"), items, 280, { parts: DM_PARTS, mark: "g", labelIf: $("dm-mode").value === "year" ? (a => +a.label % 10 === 0) : null, tip: a => dmTip(name, a), aria: "Demand-side contributions to GDP growth" });
-  $("dm-note").textContent = `${name}: data ${rows[0].y}–${rows[rows.length - 1].y}. Imports are subtracted in full, so this standard method understates the role of exports in very open economies.`;
+  $("dm-note").textContent = `${name}: data ${rows[0].y}–${rows[rows.length - 1].y}. Imports are subtracted in full, so this standard method understates the role of exports in very open economies.` + (rows.some(r => r.gf) ? ` For some years the World Bank has no constant-price total investment for ${name}, so fixed investment is used and inventory changes fall into the residual (see hover).` : "");
 }
 function drawGrowth() {
   if (!$("view-growth").hidden && S.dm && S.dm.length) drawDemand();
