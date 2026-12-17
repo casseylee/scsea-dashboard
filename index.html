@@ -70,6 +70,8 @@
   .legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
   .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -3px; margin-right: 4px; }
   .scroll-x { overflow-x: auto; }
+  .sct-list { margin: 8px 0 14px; padding-left: 20px; } .sct-list li { margin: 6px 0; line-height: 1.5; }
+  table.sct td, table.sct th { padding: 5px 10px; font-size: 13px; } td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .prose { max-width: 860px; } .prose h2 { margin-top: 28px; scroll-margin-top: 16px; } .prose li { margin: 6px 0; } .prose p, .prose li { line-height: 1.55; }
   .toc { font-size: 14px; line-height: 1.8; color: var(--text-secondary); margin: 8px 0 8px; }
 </style>
@@ -252,7 +254,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, Penn World Table and UN population data quarterly.</p>
-    <p class="toc"><a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-sources">Sources and licences</h2>
     <ul>
@@ -273,6 +275,9 @@
       <li>Where WDI has no services share (Thailand before 1993, Malaysia before 1987), services are taken as 100 minus agriculture and industry and drawn as a dashed line. In those years the derived figure also includes net product taxes.</li>
       <li>Manufacturing is not reported separately for some earlier years (Philippines before 2000, Viet Nam before 2005, Myanmar before 2010), so its line starts later.</li>
     </ul>
+
+    <h2 id="m-trends">Structural Change Trends (country profiles)</h2>
+    <p>The summary at the top of each country profile is generated automatically from the series on this site, so it changes when the data are refreshed. It compares the first and latest available years for each indicator (start years differ by indicator and economy, and are stated in each sentence). Manufacturing is described as having peaked when its share of GDP is at least 3 points below its highest value and the peak was at least 5 years ago. The labour-reallocation remark appears when agriculture's share of employment is more than twice its share of GDP. Income growth is the compound annual growth of PPP GDP per capita from 1990 (or the first available year). The table shows values for 1970, 1990 and 2010, using the nearest year within two years where the exact year is missing (shown in brackets). Medium- and high-tech export shares for small exporters (such as Timor-Leste) can swing widely because a few shipments dominate.</p>
 
     <h2 id="m-expenditure">GDP by expenditure</h2>
     <p>Y = C + G + I + (X − M), each as % of GDP at current prices (WDI NE.CON.PRVT.ZS, NE.CON.GOVT.ZS, NE.GDI.TOTL.ZS, NE.EXP.GNFS.ZS, NE.IMP.GNFS.ZS, NE.RSB.GNFS.ZS). Exports and imports are kept as separate series as well as netted. The statistical discrepancy shown on hover is 100 minus the sum of the components; it is large for some economies (about 8% of GDP for Brunei). WDI has no expenditure breakdown for Myanmar.</p>
@@ -566,6 +571,7 @@ function drawOverview() {
 function drawCountry() {
   const code = $("country-select").value;
   const out = $("profile"); out.innerHTML = "";
+  out.insertAdjacentHTML("beforeend", trendsHTML(code));
   const secItems = secSeries(code);
   if (secItems.length > 1) {
     out.insertAdjacentHTML("beforeend", `<div class="panel"><h2>Sectoral composition of GDP</h2><p class="meta">Value added by sector, % of GDP (World Bank WDI). Industry includes manufacturing, mining, utilities and construction; manufacturing is also shown on its own. Where services are not reported, they are taken as 100 minus agriculture and industry and drawn dashed. Shaded bands mark the shocks used in the break tests; ◆ marks event annotations. Hover a year for values.</p><div id="sec-chart"></div><div class="legend">${SEC_LINES.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("")}${secItems.some(a => a.sDerived) ? `<span><i style="background:none;border-top:2px dashed var(--ga-4);height:0;border-radius:0"></i>Services, derived</span>` : ""}</div></div>`);
@@ -599,6 +605,42 @@ function drawCountry() {
   if (evs.length) { out.insertAdjacentHTML("beforeend", `<h2>Recent annotations</h2>`); out.insertAdjacentHTML("beforeend", evs.slice(0, 5).map(eventHTML).join("")); }
 }
 
+// ---- Structural Change Trends: summary generated from the data, so it updates with each refresh ----
+const SCT_ROWS = [["NV.AGR.TOTL.ZS", "Agriculture, % of GDP"], ["NV.IND.MANF.ZS", "Manufacturing, % of GDP"], ["NV.SRV.TOTL.ZS", "Services, % of GDP"],
+  ["SL.AGR.EMPL.ZS", "Agriculture, % of employment"], ["SL.IND.EMPL.ZS", "Industry, % of employment"], ["SL.SRV.EMPL.ZS", "Services, % of employment"],
+  ["SP.URB.TOTL.IN.ZS", "Urban population, %"], ["NE.TRD.GNFS.ZS", "Trade, % of GDP"], ["TRD.X.MHT", "Medium/high-tech, % of goods exports"], ["NY.GDP.PCAP.PP.KD", "GDP per capita, PPP (const. int. $)"]];
+function trendsHTML(code) {
+  const ser = id => S.byKey.get(code + "|" + id) || [];
+  const near = (id, y) => { let best = null; for (const p of ser(id)) if (Math.abs(p.y - y) <= 2 && (!best || Math.abs(p.y - y) < Math.abs(best.y - y))) best = p; return best; };
+  const first = id => ser(id)[0], last = id => { const a = ser(id); return a[a.length - 1]; };
+  const p1 = v => v.toFixed(v < 10 ? 1 : 0) + "%", name = countryName(code);
+  const lines = [];
+  const A0 = first("NV.AGR.TOTL.ZS"), A1 = last("NV.AGR.TOTL.ZS"), V0 = first("NV.SRV.TOTL.ZS"), V1 = last("NV.SRV.TOTL.ZS");
+  if (A0 && A1 && A1.y - A0.y >= 10) lines.push(`<b>${A1.v < A0.v - 2 && V1 && V0 && V1.v > V0.v ? "From farm to services." : "Output structure."}</b> Agriculture's share of GDP went from ${p1(A0.v)} in ${A0.y} to ${p1(A1.v)} in ${A1.y}` + (V0 && V1 && V1.y - V0.y >= 10 ? `, while services went from ${p1(V0.v)} (${V0.y}) to ${p1(V1.v)} (${V1.y}).` : "."));
+  const M = ser("NV.IND.MANF.ZS");
+  if (M.length >= 10) { const pk = M.reduce((a, b) => b.v > a.v ? b : a), M0 = M[0], M1 = M[M.length - 1];
+    lines.push(M1.y - pk.y >= 5 && pk.v - M1.v >= 3
+      ? `<b>Manufacturing has peaked.</b> Its share of GDP rose from ${p1(M0.v)} in ${M0.y} to a peak of ${p1(pk.v)} in ${pk.y} and was ${p1(M1.v)} in ${M1.y}, ${(pk.v - M1.v).toFixed(1)} points below the peak.`
+      : Math.abs(M1.v - M0.v) < 1.5 && pk.v - M1.v < 1.5 ? `<b>Manufacturing</b> has stayed small and broadly flat: ${p1(M0.v)} of GDP in ${M0.y} and ${p1(M1.v)} in ${M1.y}.`
+      : `<b>Manufacturing</b> went from ${p1(M0.v)} of GDP in ${M0.y} to ${p1(M1.v)} in ${M1.y}, ${pk.y >= M1.y - 4 ? "at or near its highest level" : `below its ${pk.y} peak of ${p1(pk.v)}`}.`); }
+  const E0 = first("SL.AGR.EMPL.ZS"), E1 = last("SL.AGR.EMPL.ZS"), SE1 = last("SL.SRV.EMPL.ZS");
+  if (E0 && E1) lines.push(`<b>Jobs.</b> Agriculture's share of employment went from ${p1(E0.v)} in ${E0.y} to ${p1(E1.v)} in ${E1.y}` + (SE1 ? `; services now employ ${p1(SE1.v)} of workers.` : ".") +
+    (A1 && E1 && E1.v > 2 * A1.v ? ` Agriculture still employs a much larger share of workers than its share of output, a sign of low farm productivity and room for further labour reallocation.` : ""));
+  const Y0 = near("NY.GDP.PCAP.PP.KD", 1990) || first("NY.GDP.PCAP.PP.KD"), Y1 = last("NY.GDP.PCAP.PP.KD");
+  if (Y0 && Y1 && Y1.y > Y0.y) lines.push(`<b>Income.</b> GDP per capita (PPP) rose ${(Y1.v / Y0.v).toFixed(1)}-fold from ${Y0.y} to ${Y1.y}, about ${(100 * (Math.pow(Y1.v / Y0.v, 1 / (Y1.y - Y0.y)) - 1)).toFixed(1)}% a year.`);
+  const U0 = first("SP.URB.TOTL.IN.ZS"), U1 = last("SP.URB.TOTL.IN.ZS"), T1 = last("TRD.X.MHT"), T0 = first("TRD.X.MHT");
+  const ex = [];
+  if (U0 && U1) ex.push(`the urban share of the population went from ${p1(U0.v)} (${U0.y}) to ${p1(U1.v)} (${U1.y})`);
+  if (T0 && T1 && T1.y - T0.y >= 5) ex.push(`medium- and high-tech goods went from ${p1(T0.v)} to ${p1(T1.v)} of merchandise exports (${T0.y}–${T1.y})`);
+  if (ex.length) lines.push(`<b>Cities and exports.</b> ${ex.join("; ").replace(/^./, c => c.toUpperCase())}.`);
+  const yrs = [...new Set(SCT_ROWS.flatMap(([id]) => ser(id).map(p => p.y)))];
+  const lastY = yrs.length ? Math.max(...yrs) : 2024, cols = [1970, 1990, 2010].filter(y => y < lastY - 3);
+  const cell = (id, y) => { const p = y === "last" ? last(id) : near(id, y); if (!p) return `<td class="num">–</td>`;
+    const v = id === "NY.GDP.PCAP.PP.KD" ? Math.round(p.v).toLocaleString() : p.v.toFixed(1); return `<td class="num">${v}${(y !== "last" && p.y !== y) ? `<span class="sub"> (${p.y})</span>` : y === "last" ? `<span class="sub"> (${p.y})</span>` : ""}</td>`; };
+  const table = `<table class="sct"><thead><tr><th></th>${cols.map(y => `<th class="num">${y}</th>`).join("")}<th class="num">Latest</th></tr></thead><tbody>${SCT_ROWS.filter(([id]) => ser(id).length).map(([id, lab]) => `<tr><td>${lab}</td>${cols.map(y => cell(id, y)).join("")}${cell(id, "last")}</tr>`).join("")}</tbody></table>`;
+  if (!lines.length) return "";
+  return `<div class="panel"><h2>Structural Change Trends</h2><p class="meta">${esc(name)} at a glance, generated from the latest data on this site (World Bank WDI, UN Comtrade). The sentences and figures update automatically with each data refresh.</p><ul class="sct-list">${lines.map(l => `<li>${l}</li>`).join("")}</ul>${table}</div>`;
+}
 const SEC_LINES = [["a", "Agriculture", "--ga-1"], ["ind", "Industry", "--ga-2"], ["mf", "Manufacturing", "--ga-3"], ["s", "Services", "--ga-4"]];
 function drawSectorLines(el, items, code) {
   const years = items.map(a => +a.label), by = new Map(items.map(a => [+a.label, a])), h = 300, name = countryName(code);
