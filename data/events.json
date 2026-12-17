@@ -1,47 +1,595 @@
 [
   {
-    "date": "2026-12-10",
+    "date": "2025-10-26",
+    "countries": [
+      "TLS"
+    ],
+    "type": "Regional integration",
+    "submodule": "Geoeconomic posture (5.2)",
+    "tags": [
+      "ASEAN"
+    ],
+    "title": "Timor-Leste joins ASEAN",
+    "body": "Admitted as the eleventh member at the 47th ASEAN Summit in Kuala Lumpur.",
+    "source": "https://en.wikipedia.org/wiki/Enlargement_of_ASEAN",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2025-04-02",
     "countries": [
       "ALL"
     ],
-    "type": "",
-    "submodule": "",
+    "type": "External shock",
+    "submodule": "Geoeconomic posture (5.2)",
     "tags": [
-      "Trade policy"
+      "US tariffs"
     ],
-    "title": "EXAMPLE: Partner economy announces new tariff schedule",
-    "body": "Placeholder annotation showing the format. A dated, signed paragraph interpreting what the event means for structural change in the region. Replace with real annotations from the master spreadsheet.",
-    "source": "",
-    "author": "MASC-SEA team"
+    "title": "US announces 'reciprocal' tariffs",
+    "body": "High announced rates on several ASEAN economies, followed by negotiations.",
+    "source": "https://en.wikipedia.org/wiki/Liberation_Day_tariffs",
+    "author": "MASC-SEA team (AI-assisted draft)"
   },
   {
-    "date": "2026-11-28",
+    "date": "2022-02-24",
+    "countries": [
+      "ALL"
+    ],
+    "type": "External shock",
+    "submodule": "Energy and climate (5.2)",
+    "tags": [
+      "Commodity prices"
+    ],
+    "title": "Russia invades Ukraine: energy and food price shock",
+    "body": "",
+    "source": "https://en.wikipedia.org/wiki/Economic_impact_of_the_Russian_invasion_of_Ukraine",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2022-01-01",
+    "countries": [
+      "ALL"
+    ],
+    "type": "Trade agreement",
+    "submodule": "Trade flows (5.2)",
+    "tags": [
+      "RCEP"
+    ],
+    "title": "RCEP enters into force",
+    "body": "Takes effect for the first ratifying members (incl. Brunei, Cambodia, Laos, Singapore, Thailand, Vietnam); others join later.",
+    "source": "https://en.wikipedia.org/wiki/Regional_Comprehensive_Economic_Partnership",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2021-02-01",
+    "countries": [
+      "MMR"
+    ],
+    "type": "Political",
+    "submodule": "Political environment (6.4)",
+    "tags": [
+      "Coup"
+    ],
+    "title": "Military coup in Myanmar",
+    "body": "",
+    "source": "https://en.wikipedia.org/wiki/2021_Myanmar_coup_d%27%C3%A9tat",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2020-03-11",
+    "countries": [
+      "ALL"
+    ],
+    "type": "External shock",
+    "submodule": "Global financial (5.2)",
+    "tags": [
+      "COVID-19"
+    ],
+    "title": "WHO declares COVID-19 a pandemic",
+    "body": "",
+    "source": "https://en.wikipedia.org/wiki/COVID-19_pandemic",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2020-01-01",
     "countries": [
       "IDN"
     ],
-    "type": "",
-    "submodule": "",
+    "type": "Domestic policy reform",
+    "submodule": "Policy outputs (6.6)",
+    "tags": [
+      "Downstreaming"
+    ],
+    "title": "Indonesia's nickel ore export ban takes effect",
+    "body": "Supports rapid build-up of nickel smelting and EV-battery supply chains.",
+    "source": "https://en.wikipedia.org/wiki/Nickel_mining_in_Indonesia",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2018-07-06",
+    "countries": [
+      "ALL"
+    ],
+    "type": "External shock",
+    "submodule": "Geoeconomic posture (5.2)",
+    "tags": [
+      "US–China"
+    ],
+    "title": "US–China tariff war begins",
+    "body": "First US Section 301 tariffs on Chinese goods take effect; supply-chain relocation towards Southeast Asia follows.",
+    "source": "https://en.wikipedia.org/wiki/China%E2%80%93United_States_trade_war",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2015-12-31",
+    "countries": [
+      "ALL"
+    ],
+    "type": "Regional integration",
+    "submodule": "Geoeconomic posture (5.2)",
+    "tags": [
+      "ASEAN"
+    ],
+    "title": "ASEAN Economic Community formally established",
+    "body": "",
+    "source": "https://en.wikipedia.org/wiki/ASEAN_Economic_Community",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2014-06-20",
+    "countries": [
+      "ALL"
+    ],
+    "type": "External shock",
+    "submodule": "Energy and climate (5.2)",
+    "tags": [
+      "Commodity prices"
+    ],
+    "title": "Oil price collapse begins",
+    "body": "Brent falls from about $115 (June 2014) to under $30 (Jan 2016); hits commodity exporters such as Brunei, Malaysia and Indonesia. Date approximate (price peak).",
+    "source": "https://en.wikipedia.org/wiki/2014%E2%80%932016_world_oil_market_chronology",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2014-01-12",
+    "countries": [
+      "IDN"
+    ],
+    "type": "Domestic policy reform",
+    "submodule": "Policy outputs (6.6)",
+    "tags": [
+      "Downstreaming"
+    ],
+    "title": "Indonesia bans raw mineral ore exports",
+    "body": "Mining law export ban takes effect, aimed at domestic smelting.",
+    "source": "https://en.wikipedia.org/wiki/Mining_in_Indonesia",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2013-05-22",
+    "countries": [
+      "ALL"
+    ],
+    "type": "Financial crisis",
+    "submodule": "Global financial (5.2)",
+    "tags": [
+      "Capital flows"
+    ],
+    "title": "US 'taper tantrum'",
+    "body": "Fed signals tapering of asset purchases; capital outflows and currency pressure in Indonesia and other emerging markets.",
+    "source": "https://en.wikipedia.org/wiki/Taper_tantrum",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2013-02-02",
+    "countries": [
+      "LAO"
+    ],
+    "type": "Trade agreement",
+    "submodule": "Geoeconomic posture (5.2)",
+    "tags": [
+      "WTO"
+    ],
+    "title": "Laos joins the WTO",
+    "body": "",
+    "source": "https://en.wikipedia.org/wiki/Member_states_of_the_World_Trade_Organization",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2011-03-30",
+    "countries": [
+      "MMR"
+    ],
+    "type": "Political",
+    "submodule": "Political environment (6.4)",
+    "tags": [
+      "Reform"
+    ],
+    "title": "Myanmar's nominally civilian government takes office",
+    "body": "Start of the 2011–15 political and economic reforms.",
+    "source": "https://en.wikipedia.org/wiki/2011%E2%80%932015_Myanmar_political_reforms",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2010-01-01",
+    "countries": [
+      "BRN",
+      "IDN",
+      "MYS",
+      "PHL",
+      "SGP",
+      "THA"
+    ],
+    "type": "Trade agreement",
+    "submodule": "Trade flows (5.2)",
+    "tags": [
+      "China"
+    ],
+    "title": "ASEAN–China Free Trade Area takes effect for ASEAN-6",
+    "body": "Tariffs eliminated on most goods between China and the six original ASEAN members plus Brunei.",
+    "source": "https://en.wikipedia.org/wiki/ASEAN%E2%80%93China_Free_Trade_Area",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2008-09-15",
+    "countries": [
+      "ALL"
+    ],
+    "type": "Financial crisis",
+    "submodule": "Global financial (5.2)",
+    "tags": [
+      "Global Financial Crisis"
+    ],
+    "title": "Lehman Brothers collapses: Global Financial Crisis",
+    "body": "Global trade collapses in late 2008–09, hitting export-oriented ASEAN economies.",
+    "source": "https://en.wikipedia.org/wiki/Bankruptcy_of_Lehman_Brothers",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2007-01-11",
+    "countries": [
+      "VNM"
+    ],
+    "type": "Trade agreement",
+    "submodule": "Geoeconomic posture (5.2)",
+    "tags": [
+      "WTO"
+    ],
+    "title": "Vietnam joins the WTO",
+    "body": "",
+    "source": "https://en.wikipedia.org/wiki/Member_states_of_the_World_Trade_Organization",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2004-10-13",
+    "countries": [
+      "KHM"
+    ],
+    "type": "Trade agreement",
+    "submodule": "Geoeconomic posture (5.2)",
+    "tags": [
+      "WTO"
+    ],
+    "title": "Cambodia joins the WTO",
+    "body": "",
+    "source": "https://en.wikipedia.org/wiki/Member_states_of_the_World_Trade_Organization",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2002-05-20",
+    "countries": [
+      "TLS"
+    ],
+    "type": "Political",
+    "submodule": "Political environment (6.4)",
+    "tags": [
+      "Independence"
+    ],
+    "title": "Timor-Leste becomes independent",
+    "body": "",
+    "source": "https://en.wikipedia.org/wiki/Timor-Leste",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "2001-12-11",
+    "countries": [
+      "ALL"
+    ],
+    "type": "External shock",
+    "submodule": "Trade flows (5.2)",
+    "tags": [
+      "China"
+    ],
+    "title": "China joins the WTO",
+    "body": "China's accession intensifies competition in labour-intensive manufacturing and deepens regional production networks.",
+    "source": "https://en.wikipedia.org/wiki/China_and_the_World_Trade_Organization",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1999-04-30",
+    "countries": [
+      "KHM"
+    ],
+    "type": "Regional integration",
+    "submodule": "Geoeconomic posture (5.2)",
+    "tags": [
+      "ASEAN"
+    ],
+    "title": "Cambodia joins ASEAN",
+    "body": "",
+    "source": "https://en.wikipedia.org/wiki/Enlargement_of_ASEAN",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1998-09-01",
+    "countries": [
+      "MYS"
+    ],
+    "type": "Domestic policy reform",
+    "submodule": "Macro-fiscal (6.6)",
+    "tags": [
+      "Capital controls"
+    ],
+    "title": "Malaysia imposes capital controls and pegs the ringgit",
+    "body": "Selective capital controls announced 1 Sept; ringgit pegged at 3.80 per USD on 2 Sept.",
+    "source": "https://en.wikipedia.org/wiki/1997_Asian_financial_crisis",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1998-05-21",
+    "countries": [
+      "IDN"
+    ],
+    "type": "Political",
+    "submodule": "Political environment (6.4)",
+    "tags": [
+      "Regime change"
+    ],
+    "title": "Suharto resigns",
+    "body": "End of the New Order; start of Reformasi.",
+    "source": "https://en.wikipedia.org/wiki/Fall_of_Suharto",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1997-07-23",
+    "countries": [
+      "LAO",
+      "MMR"
+    ],
+    "type": "Regional integration",
+    "submodule": "Geoeconomic posture (5.2)",
+    "tags": [
+      "ASEAN"
+    ],
+    "title": "Laos and Myanmar join ASEAN",
+    "body": "",
+    "source": "https://en.wikipedia.org/wiki/Enlargement_of_ASEAN",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1997-07-02",
+    "countries": [
+      "ALL"
+    ],
+    "type": "Financial crisis",
+    "submodule": "Global financial (5.2)",
+    "tags": [
+      "Asian Financial Crisis"
+    ],
+    "title": "Thai baht floated: Asian Financial Crisis begins",
+    "body": "Thailand abandons the baht's peg; currency and banking crises spread to Indonesia, Malaysia, the Philippines and beyond.",
+    "source": "https://en.wikipedia.org/wiki/1997_Asian_financial_crisis",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1995-07-28",
+    "countries": [
+      "VNM"
+    ],
+    "type": "Regional integration",
+    "submodule": "Geoeconomic posture (5.2)",
+    "tags": [
+      "ASEAN"
+    ],
+    "title": "Vietnam joins ASEAN",
+    "body": "",
+    "source": "https://en.wikipedia.org/wiki/Enlargement_of_ASEAN",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1995-01-01",
+    "countries": [
+      "BRN",
+      "IDN",
+      "MYS",
+      "MMR",
+      "PHL",
+      "SGP",
+      "THA"
+    ],
+    "type": "Trade agreement",
+    "submodule": "Geoeconomic posture (5.2)",
+    "tags": [
+      "WTO"
+    ],
+    "title": "WTO established; seven ASEAN members are founding members",
+    "body": "Brunei, Indonesia, Malaysia, Myanmar, the Philippines, Singapore and Thailand join on 1 January 1995.",
+    "source": "https://en.wikipedia.org/wiki/Member_states_of_the_World_Trade_Organization",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1992-01-28",
+    "countries": [
+      "BRN",
+      "IDN",
+      "MYS",
+      "PHL",
+      "SGP",
+      "THA"
+    ],
+    "type": "Trade agreement",
+    "submodule": "Trade flows (5.2)",
+    "tags": [
+      "AFTA"
+    ],
+    "title": "ASEAN Free Trade Area agreed",
+    "body": "Fourth ASEAN Summit in Singapore signs the CEPT scheme for AFTA.",
+    "source": "https://en.wikipedia.org/wiki/ASEAN_Free_Trade_Area",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1986-12-18",
+    "countries": [
+      "VNM"
+    ],
+    "type": "Domestic policy reform",
+    "submodule": "Policy outputs (6.6)",
+    "tags": [
+      "Market reform"
+    ],
+    "title": "Vietnam adopts Đổi Mới",
+    "body": "Sixth Party Congress launches market-oriented reform. Date approximate (congress, 15–18 Dec).",
+    "source": "https://en.wikipedia.org/wiki/%C4%90%E1%BB%95i_M%E1%BB%9Bi",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1986-11-01",
+    "countries": [
+      "LAO"
+    ],
+    "type": "Domestic policy reform",
+    "submodule": "Policy outputs (6.6)",
+    "tags": [
+      "Market reform"
+    ],
+    "title": "Laos launches the New Economic Mechanism",
+    "body": "Shift towards market mechanisms. Date approximate (month).",
+    "source": "https://en.wikipedia.org/wiki/Economy_of_Laos",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1985-09-22",
+    "countries": [
+      "ALL"
+    ],
+    "type": "External shock",
+    "submodule": "Global financial (5.2)",
+    "tags": [
+      "Exchange rates"
+    ],
+    "title": "Plaza Accord",
+    "body": "G5 agree to depreciate the US dollar, especially against the yen; Japanese FDI into Southeast Asia surges afterwards.",
+    "source": "https://en.wikipedia.org/wiki/Plaza_Accord",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1984-01-07",
+    "countries": [
+      "BRN"
+    ],
+    "type": "Regional integration",
+    "submodule": "Geoeconomic posture (5.2)",
+    "tags": [
+      "ASEAN"
+    ],
+    "title": "Brunei joins ASEAN",
+    "body": "Brunei becomes ASEAN's sixth member, a week after independence.",
+    "source": "https://en.wikipedia.org/wiki/Brunei",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1979-01-16",
+    "countries": [
+      "ALL"
+    ],
+    "type": "External shock",
+    "submodule": "Energy and climate (5.2)",
+    "tags": [
+      "Oil prices"
+    ],
+    "title": "Second oil shock (Iranian Revolution)",
+    "body": "Oil output disruption after the Shah leaves Iran; prices more than double over 1979–80. Date approximate.",
+    "source": "https://en.wikipedia.org/wiki/1979_oil_crisis",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1973-10-17",
+    "countries": [
+      "ALL"
+    ],
+    "type": "External shock",
+    "submodule": "Energy and climate (5.2)",
+    "tags": [
+      "Oil prices"
+    ],
+    "title": "First oil shock (OAPEC embargo)",
+    "body": "Arab oil producers announce an embargo; oil prices roughly quadruple by early 1974.",
+    "source": "https://en.wikipedia.org/wiki/1973_oil_crisis",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1971-07-01",
+    "countries": [
+      "MYS"
+    ],
+    "type": "Domestic policy reform",
+    "submodule": "Policy outputs (6.6)",
     "tags": [
       "Industrial policy"
     ],
-    "title": "EXAMPLE: New downstreaming incentive package",
-    "body": "Placeholder annotation. Two to four sentences: what happened, which tracked indicators it touches, and what to watch next.",
-    "source": "",
-    "author": "MASC-SEA team"
+    "title": "Malaysia launches the New Economic Policy",
+    "body": "NEP introduced with the Second Malaysia Plan (1971–75). Date approximate (month).",
+    "source": "https://en.wikipedia.org/wiki/Malaysian_New_Economic_Policy",
+    "author": "MASC-SEA team (AI-assisted draft)"
   },
   {
-    "date": "2026-11-15",
+    "date": "1967-08-08",
     "countries": [
+      "IDN",
+      "MYS",
+      "PHL",
+      "SGP",
       "THA"
     ],
-    "type": "",
-    "submodule": "",
+    "type": "Regional integration",
+    "submodule": "Geoeconomic posture (5.2)",
     "tags": [
-      "Election"
+      "ASEAN"
     ],
-    "title": "EXAMPLE: National election and early policy signals",
-    "body": "Placeholder annotation comparing pre- and post-election stances on industrial policy, FDI screening and trade orientation.",
-    "source": "",
-    "author": "MASC-SEA team"
+    "title": "ASEAN founded (Bangkok Declaration)",
+    "body": "Indonesia, Malaysia, the Philippines, Singapore and Thailand sign the Bangkok Declaration.",
+    "source": "https://en.wikipedia.org/wiki/ASEAN_Declaration",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1965-08-09",
+    "countries": [
+      "SGP",
+      "MYS"
+    ],
+    "type": "Political",
+    "submodule": "Political environment (6.4)",
+    "tags": [
+      "Independence"
+    ],
+    "title": "Singapore separates from Malaysia",
+    "body": "Singapore becomes an independent state.",
+    "source": "https://en.wikipedia.org/wiki/State_of_Singapore_(Malaysia)",
+    "author": "MASC-SEA team (AI-assisted draft)"
+  },
+  {
+    "date": "1963-09-16",
+    "countries": [
+      "MYS",
+      "SGP"
+    ],
+    "type": "Political",
+    "submodule": "Political environment (6.4)",
+    "tags": [
+      "Federation"
+    ],
+    "title": "Formation of Malaysia",
+    "body": "Malaya, Singapore, Sabah and Sarawak federate as Malaysia.",
+    "source": "https://en.wikipedia.org/wiki/Malaysia_Agreement",
+    "author": "MASC-SEA team (AI-assisted draft)"
   }
 ]
