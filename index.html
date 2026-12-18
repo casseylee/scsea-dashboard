@@ -80,7 +80,7 @@
   table.trk td.l { min-width: 240px; } table.trk td.spark { padding: 2px 8px; }
   table.trk tr.trk-layer th { font-size: 13px; color: var(--text-primary); padding-top: 14px; border-bottom: 2px solid var(--text-primary); }
   table.trk tr.trk-group th { font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--text-primary); }
-  table.trk .sub { color: var(--text-secondary); font-size: 11px; } .trk-up, .trk-dn, .trk-eq { white-space: nowrap; }
+  table.trk .sub { color: var(--text-secondary); font-size: 11px; } .trk-up, .trk-dn, .trk-eq { white-space: nowrap; } table.trk td.trk-stale { color: var(--text-secondary); font-style: italic; }
   table.sct td, table.sct th { padding: 5px 10px; font-size: 13px; } td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .prose { max-width: 860px; } .prose h2 { margin-top: 28px; scroll-margin-top: 16px; } .prose li { margin: 6px 0; } .prose p, .prose li { line-height: 1.55; }
   .toc { font-size: 14px; line-height: 1.8; color: var(--text-secondary); margin: 8px 0 8px; }
@@ -439,7 +439,7 @@
     <h2 id="m-tracker">Structural change tracker (country profiles)</h2>
     <p>A compact table on each country profile with the level of each indicator every five years from 1995 and the change over each five-year step, grouped along the two layers of the SEASC framework: the internal (domestic) drivers of the proposal's §6 and the external drivers of §5. It reuses the series on this site; nothing in it is estimated separately. The rows are a selection; every series is on the Indicators tab and in the full download, and the table itself can be downloaded as CSV.</p>
     <ul>
-      <li><b>Years.</b> Columns are 1995, 2000, … up to the last five-year point at least two years before the latest year of data. Where the exact year is missing, the nearest year within two years is used (the earlier one if two are equally near) and shown in brackets; if none is within two years, the cell is blank. "Latest" is the latest year available for that series, so it differs between rows. The "5-yr change" compares the latest value with the value five years earlier (or the nearest year within two years, shown in brackets). In the 5-year changes view, a change is computed between the two values shown in the levels view, so it can span four to nine years when nearest years are used.</li>
+      <li><b>Years.</b> Columns are 1995, 2000, … up to the last five-year point at least two years before the latest year of data. Where the exact year is missing, the nearest year within two years is used (the earlier one if two are equally near) and shown in brackets; if none is within two years, the cell is blank. "Latest" is the latest year available for that series, so it differs between rows; where a series stopped more than five years before the most recent data (for example, Indonesia's central government tax and debt series in WDI end in 2009), the latest value is shown in grey italics and no latest 5-year change is given. The "5-yr change" compares the latest value with the value five years earlier (or the nearest year within two years, shown in brackets). In the 5-year changes view, a change is computed between the two values shown in the levels view, so it can span four to nine years when nearest years are used.</li>
       <li><b>Changes</b> are differences in the indicator's own units (percentage points for shares, index points for WGI, ND-GAIN and INFORM). GDP per person employed is shown as a % change because its level depends on the price base. Arrows show only direction; they do not say whether a change is good or bad, because that depends on the economy and the period (a falling agricultural share can reflect healthy reallocation or a farm crisis; rising credit can be deepening or a boom).</li>
       <li><b>Averages.</b> Real GDP growth, consumer price inflation and net FDI inflows are 5-year averages ending in the year shown (at least three years of data, including that year), because single years are dominated by shocks.</li>
       <li><b>Relative labour productivity</b> by sector is a SEASC calculation: the sector's share of value added (WDI, current prices) divided by its share of employment (ILO modelled estimates in WDI). A value of 1 means the sector's output per worker equals the economy average; below 1 means lower productivity than average. Value-added shares are at current prices, so relative price changes (for example, commodity prices) move the ratio as well as real productivity. Because GDP at market prices includes net product taxes, the three ratios are slightly understated. Employment shares before 1991 are not available.</li>
@@ -1337,11 +1337,12 @@ function trkData(code) {
   for (const [layer, groups] of TRK) for (const [group, rows] of groups) for (const [id, lab, unit, o = {}] of rows) {
     if (!indById(id) && !id.startsWith("WPP.")) continue;
     const pts = cols.map(y => trkPoint(code, id, y, o)), last = trkPoint(code, id, "last", o);
-    const prev5 = last ? trkPoint(code, id, last.y - 5, o) : null;
+    // no "latest 5-yr change" when the series stopped long ago (shown as a dated level only)
+    const prev5 = last && last.y >= lastY - 5 ? trkPoint(code, id, last.y - 5, o) : null;
     if (!pts.some(Boolean) && !last) continue;
     out.push({ layer, group, id, lab, unit, o, pts, last, prev5 });
   }
-  return { cols, rows: out };
+  return { cols, rows: out, lastY };
 }
 function trkChange(a, b, o) {
   if (!a || !b || a.y === b.y) return null;
@@ -1360,7 +1361,7 @@ function trkSpark(code, id, o) {
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true" style="display:inline-block;width:${W}px"><path d="${d}" fill="none" stroke="var(--ga-1)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="${X(l.y).toFixed(1)}" cy="${Y(l.v).toFixed(1)}" r="2" fill="var(--ga-1)"/></svg>`;
 }
 function trackerHTML(code) {
-  const { cols, rows } = trkData(code);
+  const { cols, rows, lastY } = trkData(code);
   if (!rows.length) return "";
   const mode = (S.trkMode || "level");
   const yr = (p, want) => p && p.y !== want ? `<span class="sub"> (${p.y})</span>` : "";
@@ -1377,7 +1378,7 @@ function trackerHTML(code) {
     if (r.layer !== layer) { layer = r.layer; body += `<tr class="trk-layer"><th colspan="${ncol}">${esc(layer)}</th></tr>`; }
     if (r.group !== group) { group = r.group; body += `<tr class="trk-group"><th colspan="${ncol}">${esc(group)}</th></tr>`; }
     const cells = mode === "level"
-      ? r.pts.map((p, k) => `<td class="num">${lvl(p, cols[k], r.o)}</td>`).join("") + `<td class="num">${r.last ? `${trkFmt(r.last.v, r.o)}<span class="sub"> (${r.last.y})</span>` : "–"}</td><td class="num">${chg(r.prev5, r.last, r.o)}${r.prev5 && r.last && r.last.y - r.prev5.y !== 5 ? `<span class="sub"> (${r.prev5.y}–${String(r.last.y).slice(2)})</span>` : ""}</td>`
+      ? r.pts.map((p, k) => `<td class="num">${lvl(p, cols[k], r.o)}</td>`).join("") + `<td class="num${r.last && r.last.y < lastY - 5 ? " trk-stale" : ""}">${r.last ? `${trkFmt(r.last.v, r.o)}<span class="sub"> (${r.last.y})</span>` : "–"}</td><td class="num">${chg(r.prev5, r.last, r.o)}${r.prev5 && r.last && r.last.y - r.prev5.y !== 5 ? `<span class="sub"> (${r.prev5.y}–${String(r.last.y).slice(2)})</span>` : ""}</td>`
       : r.pts.slice(1).map((p, k) => `<td class="num">${chg(r.pts[k], p, r.o)}</td>`).join("") + `<td class="num">${chg(r.prev5, r.last, r.o)}${r.last && r.prev5 ? `<span class="sub"> (${r.prev5.y}–${String(r.last.y).slice(2)})</span>` : ""}</td>`;
     body += `<tr><td class="l">${esc(r.lab)}<span class="sub"> · ${esc(r.unit)}</span></td>${cells}<td class="spark">${trkSpark(code, r.id, r.o)}</td></tr>`;
   }
