@@ -1,0 +1,26 @@
+{
+ "start": 2024,
+ "end": 2050,
+ "scenarios": {
+  "baseline": {
+   "dtfp": 0.0,
+   "ds": 0.0,
+   "dlfp": 0.0,
+   "hmul": 1.0
+  },
+  "reform": {
+   "dtfp": 0.5,
+   "ds": 3.0,
+   "dlfp": 0.2,
+   "hmul": 1.25
+  },
+  "downside": {
+   "dtfp": -0.5,
+   "ds": -2.0,
+   "dlfp": -0.1,
+   "hmul": 0.75
+  }
+ },
+ "economies": {},
+ "note": "Illustrative supply-side scenarios, not forecasts. See the Methods & sources tab."
+}
