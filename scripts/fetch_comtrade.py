@@ -248,13 +248,13 @@ for c in M49:
     for flow, pre in (("X", "TRD.X"), ("M", "TRD.M")):
         pyrs = sorted({y for (cc, y, f, _) in part if cc == c and f == flow})
         for y in pyrs:
-            tot = part.get((c, y, flow, 0), 0)
-            if tot <= 0:
+            ptot = part.get((c, y, flow, 0), 0)
+            if ptot <= 0:
                 continue
             row = {}
             for key, name, codes in PARTNERS:
                 cs = (ASEAN - {M49[c]}) if key == "ASEAN" else codes
-                row[key] = 100 * sum(part.get((c, y, flow, p), 0) for p in cs) / tot
+                row[key] = 100 * sum(part.get((c, y, flow, p), 0) for p in cs) / ptot
                 partners.append([c, y, flow, key, round(row[key], 3)])
             partners.append([c, y, flow, "ROW", round(max(0, 100 - sum(row.values())), 3)])
             add(c, pre + ".CHN", y, row["CHN"]); add(c, pre + ".ASEAN", y, row["ASEAN"]); add(c, pre + ".USA", y, row["USA"])
@@ -308,12 +308,15 @@ except Exception as e:
 names.update({490: "Taiwan*", 344: "Hong Kong", 410: "Korea", 842: "United States", 826: "United Kingdom", 699: "India",
               156: "China", 704: "Viet Nam", 418: "Lao PDR", 96: "Brunei", 410: "Korea", 643: "Russia", 784: "United Arab Emirates"})
 SKIP = {0, 97, 899, 838, 839, 568, 577, 636, 637, 527, 473, 492, 290, 697}   # world, regions, areas nes, bunkers, free zones
-top = []
-for (c, y, f) in sorted({(c, y, f) for (c, y, f, _) in part}):
+top, byk = [], defaultdict(list)
+for (c, y, f, p), v in part.items():
+    if p not in SKIP and v > 0:
+        byk[(c, y, f)].append((v, p))
+for (c, y, f) in sorted(byk):
     T = part.get((c, y, f, 0), 0)
     if T <= 0:
         continue
-    pv = sorted(((v, p) for (cc, yy, ff, p), v in part.items() if cc == c and yy == y and ff == f and p not in SKIP and v > 0), reverse=True)[:10]
+    pv = sorted(byk[(c, y, f)], reverse=True)[:10]
     for rank, (v, p) in enumerate(pv, 1):
         top.append([c, y, f, rank, p, names.get(p, str(p)).replace(",", ""), round(100 * v / T, 3)])
 
