@@ -7,7 +7,10 @@ projections:
 
   g_K   capital: K grows by investment minus depreciation, g_K = s / (K/Y) - delta,
         and K/Y evolves with the projection. s = average investment rate
-        (gross capital formation, % of GDP, WDI) over the last 10 years.
+        (gross capital formation, % of GDP, WDI) over the last 10 years. The starting
+        K/Y is calibrated so that the formula reproduces 2011-19 capital growth (PWT),
+        because nominal investment rates and constant-price capital stocks differ in
+        relative prices.
   g_L   labour: growth of the working-age population (UN WPP 2024 medium variant),
         plus a participation effect in the reform and downside scenarios.
   g_H   human capital: last-10-year PWT growth, fading by 3% a year.
@@ -82,6 +85,14 @@ for c, hist in sorted(ga.items()):
     s_inv = avg(ser[(c, "NE.GDI.TOTL.ZS")], START - 10, START - 1)
     if not ky0 or s_inv is None:
         continue
+    # Investment rates are nominal while PWT capital is at constant prices, so the
+    # starting capital-output ratio is calibrated to reproduce 2011-19 capital growth:
+    # K/Y = s / (g_K + delta). It then evolves with the projection.
+    capc_hist = avg({y: v["capital"] for y, v in hist.items()}, 2011, 2019)
+    if capc_hist is not None:
+        gk_hist = capc_hist / (1 - alpha) / 100
+        if gk_hist + delta > 0.01:
+            ky0 = (s_inv / 100) / (gk_hist + delta)
     tfp_hist = avg({y: v["tfp"] for y, v in hist.items()}, 2011, 2019)
     gy_hist = avg({y: v["gdp_growth"] for y, v in hist.items()}, 2011, 2019)
     gh = m.get("g_h_10y") or 0.0
@@ -104,7 +115,7 @@ for c, hist in sorted(ga.items()):
     within = max(-0.5, min(2.0, tfp_hist - re_hist))
     lfpr0 = ser[(c, "SL.TLF.CACT.ZS")]
     lfpr0 = lfpr0[max(lfpr0)] if lfpr0 else 65.0
-    meta[c] = {"alpha": alpha, "delta": round(delta, 4), "k_y_start": ky0, "investment_rate": round(s_inv, 2),
+    meta[c] = {"alpha": alpha, "delta": round(delta, 4), "k_y_start": round(ky0, 2), "k_y_pwt": m.get("k_y"), "investment_rate": round(s_inv, 2),
                "tfp_2011_19": round(tfp_hist, 3), "realloc_2011_19": round(re_hist, 3), "tfp_within": round(within, 3),
                "g_h": round(gh, 3), "agri_emp_share": None if sa0 is None else round(100 * sa0, 2),
                "agri_decline_rate": round(lam, 4), "nonfarm_farm_productivity_ratio": None if R0 is None else round(R0, 2),

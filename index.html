@@ -183,6 +183,19 @@
       <ul class="sct-list" id="ep-score-text"></ul>
     </div>
     <div class="panel">
+      <h2>Internal and external drivers</h2>
+      <p class="meta">How far growth rests on domestic foundations and how far on the world economy. Three views: where past growth came from (domestic demand versus net exports), an internal-drivers score against an external-dependence score, and a simple test of how much growth each economy would lose if its main export markets slowed.</p>
+      <h3>Sources of past growth: domestic versus external demand</h3>
+      <div id="ie-bars"></div>
+      <div class="legend"><span><i style="background:var(--ga-1)"></i>Domestic demand (consumption, government, investment)</span><span><i style="background:var(--ga-4)"></i>External demand (net exports)</span><span><i style="background:var(--ga-6)"></i>Residual</span><span><i style="background:var(--ga-mark);height:3px;border-radius:0"></i>GDP growth</span></div>
+      <h3 style="margin-top:14px">Internal drivers versus external dependence</h3>
+      <div id="ie-quad"></div>
+      <h3 style="margin-top:14px">Exposure to a slowdown in export markets</h3>
+      <p class="meta">First-round loss of GDP growth, in percentage points, if demand in the partner(s) grows 1 point more slowly and imports there fall in proportion (elasticity of 1). Gross exports overstate the effect where exports have high import content, so read these as upper bounds.</p>
+      <div class="scroll-x"><table class="ep" id="ie-sens"></table></div>
+      <ul class="sct-list" id="ie-text"></ul>
+    </div>
+    <div class="panel">
       <h2>Resilience and stability</h2>
       <p class="meta">How exposed each economy is to shocks and how well it has weathered past ones. Each measure is scored 0–100 across the Southeast Asian economies (100 = most resilient), and the index is the average. Bars compare a core index (four measures available for both periods) for 2003–07 with the latest five years.</p>
       <div id="ep-res"></div>
@@ -354,6 +367,7 @@
       <li>Per-person growth subtracts UN projected total population growth. Timor-Leste (not in PWT) and Myanmar (no investment series in WDI) are not projected.</li>
     </ul>
     <p><b>Structural growth drivers scorecard</b>: each measure is ranked across the eleven economies and shown in thirds (▲ top, ● middle, ▼ bottom), where top means more growth upside. Measures: the productivity gain still available from moving workers out of farming (the change in ln P above if the farm share of jobs fell to 2%); manufacturing's share of GDP below its peak (lower is better); medium- and high-tech share of exports (Lall, three-year average); number of SITC 3-digit products with revealed comparative advantage; investment rate (ten-year average); TFP growth 2011–19; working-age population growth 2025–35 (UN projections); catch-up room (income gap to Singapore, GDP per person at PPP); and R&D spending (latest since 2010). Rankings are relative to peers, not to a global benchmark. "Possible premature deindustrialisation" is flagged when manufacturing is at least 3 points below a peak reached at an income below $20,000 per person (PPP), following Rodrik (2016).</p>
+    <p><b>Internal and external drivers</b>: (1) Sources of past growth split the demand-side decomposition into domestic demand (household consumption + government consumption + investment) and external demand (net exports), averaged by period. (2) The internal-drivers score averages the peer-scaled (0–100, min–max) scores of the scorecard's domestic measures: labour still to move out of farming, manufacturing below its peak, investment rate, TFP growth, working-age population growth, catch-up room and R&D. The external-dependence score averages min–max scores (100 = most dependent) of exports as % of GDP, net exports' share of 2011–19 growth, the largest export market's share, China plus US share of exports, and export product concentration. Export sophistication (medium/high-tech share, comparative advantage) is shown in the scorecard and not counted as dependence. The quadrant splits at 50. (3) Exposure to a slowdown: first-round loss of GDP growth ≈ (exports/GDP) × (partner share of exports) × 1 point, assuming partner imports fall one-for-one with partner demand. Gross exports include imported inputs, so these are upper bounds; value-added trade data (OECD TiVA, ADB MRIO) would refine them. Second-round effects through investment, prices and exchange rates are not modelled.</p>
     <p><b>Resilience index</b>: six measures, each scored 0–100 by min–max scaling across the economies (100 = most resilient), averaged where at least four are available. Measures: export product concentration (Herfindahl–Hirschman index of SITC 3-digit exports); share of the largest export market; commodity dependence (primary and resource-based products, % of exports); volatility of GDP growth (standard deviation over 20 years); recovery (average years to regain the pre-shock level of real GDP after 1998, 2009 and 2020, counting 0 where GDP did not fall and 8 where it had not recovered); and the share of 2011–19 growth contributed by domestic demand (consumption, government and investment, from the demand-side decomposition, capped at 150%). The first five use the latest five years. The core index (the first four measures) is also computed for 2003–07 on the same scale, so the two periods can be compared. Higher openness is not penalised as such: what matters here is concentration and volatility.</p>
 
     <h2 id="m-trade">Trade linkages</h2>
@@ -743,7 +757,7 @@ function drawPotential() {
   $("ep-table").innerHTML = `<thead><tr><th></th><th class="num">Actual<br>2011–19</th>${cols.map(([sc, a, b]) => `<th class="num">${sc[0].toUpperCase() + sc.slice(1)}<br>${a}–${String(b).slice(2)}</th>`).join("")}</tr></thead><tbody>` +
     econ.map(c => { const mm = S.potMeta.economies[c.code] || {}; return `<tr class="${c.code === code ? "sel" : ""}"><td>${esc(c.name)}</td><td class="num">${f1(mm.gdp_growth_2011_19)}</td>${cols.map(([sc, a, b]) => `<td class="num">${f1(epAvg(c.code, sc, a, b))}</td>`).join("")}</tr>`; }).join("") + `</tbody>`;
   $("ep-note").innerHTML = em ? `Assumptions for ${esc(name)}: labour share α = ${em.alpha}${/assumed/.test(em.labour_share_source || "") ? " (assumed)" : ""}; investment ${em.investment_rate}% of GDP (last 10 years); capital–output ratio ${em.k_y_start}; depreciation ${(100 * em.delta).toFixed(1)}% a year; TFP growth ${em.tfp_2011_19} pp a year in 2011–19, of which ${em.realloc_2011_19} pp came from moving workers out of farming${em.agri_emp_share != null ? `; agriculture still employs ${em.agri_emp_share}% of workers, with output per worker outside farming ${em.nonfarm_farm_productivity_ratio} times that in farming` : ""}. Timor-Leste (no Penn World Table data) and Myanmar (no investment series) are not projected.` : "";
-  drawScorecard(code); drawResilience(code);
+  drawScorecard(code); drawResilience(code); drawInternalExternal(code);
 }
 
 const SC_MEASURES = [
@@ -834,6 +848,70 @@ function drawResilience(code) {
   if (me && me.coreNow != null && me.coreThen != null) li.push(`On the core measures, resilience has ${me.coreNow - me.coreThen > 3 ? "improved" : me.coreNow - me.coreThen < -3 ? "weakened" : "changed little"} since 2003–07 (${me.coreThen.toFixed(0)} to ${me.coreNow.toFixed(0)}).`);
   const rec = recoveryYears(code).filter(q => q[1] !== 0); if (rec.length) li.push(`Recovery: ${rec.map(([s, y]) => `${s} shock, ${y == null ? "pre-shock GDP not regained within the data" : `GDP back to its pre-shock level after ${y} year${y > 1 ? "s" : ""}`}`).join("; ")}.`);
   $("ep-res-text").innerHTML = li.map(l => `<li>${l}</li>`).join("");
+}
+
+// internal vs external drivers
+const IE_INTERNAL = ["realloc", "manuf", "inv", "tfp", "demo", "catch", "rd"];
+function drawInternalExternal(code) {
+  const econ = S.cat.countries, name = countryName(code), last = Math.max(...S.rows.map(r => r.y)) - 1;
+  // A. past growth, domestic vs external, by period
+  const rows = (S.dm || []).filter(r => r.c === code);
+  const per = [[1991, 2000], [2001, 2010], [2011, 2019], [2020, last + 1]];
+  const items = per.map(([a, b]) => { const rr = rows.filter(r => r.y >= a && r.y <= b); if (rr.length < 3) return null;
+    const av = k => mean(rr.map(r => r[k])); return { label: `${a}–${String(Math.min(b, rr[rr.length - 1].y)).slice(2)}`, dom: av("c_") + av("gv") + av("i"), ext: av("nx"), r: av("r"), g: av("g"), x: av("x"), m: av("m") }; }).filter(Boolean);
+  if (items.length) gaBars($("ie-bars"), items, 220, { parts: [["dom", "Domestic", "--ga-1"], ["ext", "External", "--ga-4"], ["r", "Residual", "--ga-6"]], mark: "g", aria: "Domestic and external sources of growth",
+    tip: a => `<b>${esc(name)}, ${a.label}</b><br>GDP growth <b>${a.g.toFixed(2)}%</b><br>Domestic demand ${a.dom >= 0 ? "+" : "−"}${Math.abs(a.dom).toFixed(2)} pp<br>Net exports ${a.ext >= 0 ? "+" : "−"}${Math.abs(a.ext).toFixed(2)} pp <span class="sub">(exports ${a.x >= 0 ? "+" : "−"}${Math.abs(a.x).toFixed(2)}, imports ${a.m >= 0 ? "−" : "+"}${Math.abs(a.m).toFixed(2)})</span><br>Residual ${a.r >= 0 ? "+" : "−"}${Math.abs(a.r).toFixed(2)} pp` });
+  else $("ie-bars").innerHTML = `<p class="meta">No expenditure-side data for ${esc(name)}.</p>`;
+  // B. internal score (scorecard measures) vs external dependence
+  const minmax = (vals, dir) => { const v = Object.values(vals).filter(x => x != null && !isNaN(x)); const lo = Math.min(...v), hi = Math.max(...v); return k => vals[k] == null || isNaN(vals[k]) || hi === lo ? null : 100 * (dir > 0 ? (vals[k] - lo) / (hi - lo) : (hi - vals[k]) / (hi - lo)); };
+  const intSc = {}, IN = SC_MEASURES.filter(m => IE_INTERNAL.includes(m[0]));
+  const inS = IN.map(([k, , , fn, dir]) => minmax(Object.fromEntries(econ.map(c => { const r = fn(c.code); return [c.code, r ? r.v : null]; })), dir));
+  const EXT = [
+    ["Exports, % of GDP", c => { const l = lastOf(c, "NE.EXP.GNFS.ZS", 2010); return l ? avgYears(c, "NE.EXP.GNFS.ZS", l.y - 2, l.y) : null; }],
+    ["Net exports' share of growth, 2011–19", c => { const r = (S.dm || []).filter(q => q.c === c && q.y >= 2011 && q.y <= 2019); const g = r.reduce((s, q) => s + q.g, 0); return r.length >= 5 && g > 0 ? Math.max(-50, Math.min(100, 100 * r.reduce((s, q) => s + q.nx, 0) / g)) : null; }],
+    ["Largest export market, % of exports", c => RES_M[1][4](c, last - 4, last)],
+    ["China + US, % of exports", c => { const a = avgYears(c, "TRD.X.CHN", last - 4, last), b = avgYears(c, "TRD.X.USA", last - 4, last); return a != null && b != null ? a + b : null; }],
+    ["Export product concentration (HHI)", c => avgYears(c, "TRD.HHI", last - 4, last)]];
+  const exVals = EXT.map(([, fn]) => Object.fromEntries(econ.map(c => [c.code, fn(c.code)])));
+  const exS = exVals.map(v => minmax(v, 1));
+  const pts = econ.map(c => { const i = inS.map(f => f(c.code)).filter(v => v != null), e = exS.map(f => f(c.code)).filter(v => v != null);
+    return { c: c.code, n: c.name, i: i.length >= 4 ? mean(i) : null, e: e.length >= 3 ? mean(e) : null }; }).filter(p => p.i != null && p.e != null);
+  const el = $("ie-quad"), W = Math.min(720, Math.max(320, el.parentElement.clientWidth - 32)), H = 380, m = { t: 24, r: 20, b: 40, l: 48 };
+  const x = v => m.l + v / 100 * (W - m.l - m.r), y = v => m.t + (100 - v) / 100 * (H - m.t - m.b);
+  let g = `<rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none" stroke="var(--grid)"/>`;
+  g += `<line x1="${x(50)}" x2="${x(50)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--text-secondary)" stroke-dasharray="3 3"/><line x1="${m.l}" x2="${W - m.r}" y1="${y(50)}" y2="${y(50)}" stroke="var(--text-secondary)" stroke-dasharray="3 3"/>`;
+  const q = [[25, 96, "Strong internal, low dependence"], [75, 96, "Strong internal, high dependence"], [25, 4, "Weak internal, low dependence"], [75, 4, "Weak internal, high dependence"]];
+  for (const [qx, qy, t] of q) g += `<text x="${x(qx)}" y="${y(qy) + 4}" text-anchor="middle" style="fill:var(--text-secondary)">${t}</text>`;
+  g += `<text x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">External dependence (0–100) →</text><text transform="translate(14,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">Internal drivers (0–100) →</text>`;
+  const placed = [], fits = (bx) => placed.every(b => bx.x2 < b.x1 || bx.x1 > b.x2 || bx.y2 < b.y1 || bx.y1 > b.y2);
+  for (const p of pts) placed.push({ x1: x(p.e) - 7, x2: x(p.e) + 7, y1: y(p.i) - 7, y2: y(p.i) + 7 });
+  const lab = {};
+  for (const p of [...pts].sort((a, b) => b.i - a.i)) { const w = p.n.length * 6.6, cx = x(p.e), cy = y(p.i);
+    const tries = [[10, 4, "start"], [-10, 4, "end"], [10, -10, "start"], [10, 17, "start"], [-10, -10, "end"], [-10, 17, "end"], [10, -22, "start"], [10, 29, "start"]];
+    let pick = tries[0];
+    for (const t of tries) { const x1 = t[2] === "start" ? cx + t[0] : cx + t[0] - w, bx = { x1, x2: x1 + w, y1: cy + t[1] - 10, y2: cy + t[1] + 2 }; if (fits(bx)) { pick = t; placed.push(bx); break; } }
+    lab[p.c] = pick; }
+  for (const p of pts) { const sel = p.c === code;
+    const tip = `<b>${esc(p.n)}</b><br>Internal drivers ${p.i.toFixed(0)}<br>External dependence ${p.e.toFixed(0)}<br><span class=sub>` + EXT.map(([lab], k) => `${esc(lab)}: ${exVals[k][p.c] == null ? "–" : exVals[k][p.c].toFixed(1)}`).join("<br>") + `</span>`;
+    g += `<circle cx="${x(p.e)}" cy="${y(p.i)}" r="${sel ? 8 : 6}" fill="var(${sel ? "--ga-2" : "--ga-1"})" stroke="var(--surface-1)" stroke-width="2"/><text x="${x(p.e) + lab[p.c][0]}" y="${y(p.i) + lab[p.c][1]}" text-anchor="${lab[p.c][2]}" style="fill:var(--text-primary);${sel ? "font-weight:700" : ""}">${esc(p.n)}</text>`;
+    g += `<circle class="hit" data-tip="${esc(tip)}" cx="${x(p.e)}" cy="${y(p.i)}" r="14" fill="transparent"/>`; }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Internal drivers against external dependence">${g}</svg>`; bindTips(el);
+  // C. sensitivity
+  const sens = econ.map(c => { const xg = (() => { const l = lastOf(c.code, "NE.EXP.GNFS.ZS", 2010); return l ? l.v : null; })(); if (xg == null) return null;
+    const ch = avgYears(c.code, "TRD.X.CHN", last - 2, last), us = avgYears(c.code, "TRD.X.USA", last - 2, last), ea = avgYears(c.code, "TRD.X.ASEAN", last - 2, last);
+    const tops = (S.top || []).filter(q => q.c === c.code && q.f === "X"); const ty = tops.length ? Math.max(...tops.map(q => q.y)) : null;
+    const t3 = ty ? tops.filter(q => q.y === ty && q.rk <= 3) : [];
+    const f = sh => sh == null ? null : xg * sh / 100 / 100;
+    return { c: c.code, n: c.name, xg, ch: f(ch), us: f(us), ea: f(ea), t3: t3.length ? f(t3.reduce((s, q) => s + q.v, 0)) : null, t3n: t3.map(q => q.p).join(", "), all: xg / 100 }; }).filter(Boolean);
+  const cellv = (v, sel) => `<td class="num${sel ? " sel" : ""}">${v == null ? "–" : v.toFixed(2)}</td>`;
+  $("ie-sens").innerHTML = `<thead><tr><th class="l">Slowdown of 1 point in…</th>${sens.map(r => `<th class="num${r.c === code ? " sel" : ""}">${esc(r.n.length > 11 ? r.c : r.n)}</th>`).join("")}</tr></thead><tbody>` +
+    [["China", "ch"], ["United States", "us"], ["Other ASEAN", "ea"], ["Top three export markets", "t3"], ["All export markets", "all"]].map(([lab, k]) => `<tr><td class="l">${lab}</td>${sens.map(r => cellv(r[k], r.c === code)).join("")}</tr>`).join("") +
+    `<tr><td class="l"><span class="sub">Exports, % of GDP</span></td>${sens.map(r => `<td class="num${r.c === code ? " sel" : ""}"><span class="sub">${r.xg.toFixed(0)}</span></td>`).join("")}</tr></tbody>`;
+  const li = [], me = pts.find(p => p.c === code), it = items[items.length - 2] || items[items.length - 1];
+  if (it) li.push(`<b>${esc(name)}</b>: in ${it.label}, domestic demand contributed ${it.dom.toFixed(1)} points and net exports ${it.ext >= 0 ? "+" : "−"}${Math.abs(it.ext).toFixed(1)} points of ${it.g.toFixed(1)}% average growth.`);
+  if (me) li.push(`Internal drivers score ${me.i.toFixed(0)} and external dependence ${me.e.toFixed(0)}: <b>${me.i >= 50 ? "strong" : "weaker"} internal drivers, ${me.e >= 50 ? "high" : "lower"} external dependence</b> relative to the region.`);
+  const sm = sens.find(r => r.c === code); if (sm && sm.ch != null) li.push(`A 1-point slowdown in China would cut ${esc(name)}'s growth by up to ${sm.ch.toFixed(2)} points in the first round; in the United States, by up to ${sm.us != null ? sm.us.toFixed(2) : "–"} points.`);
+  $("ie-text").innerHTML = li.map(l => `<li>${l}</li>`).join("");
 }
 
 // ---- Major trading partners (country profile) ----
