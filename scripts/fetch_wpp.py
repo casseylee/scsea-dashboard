@@ -64,6 +64,11 @@ proj = long[long.year > LAST_EST].sort_values(["country", "indicator", "year"])
 if est.empty:
     sys.exit("no WPP rows; leaving files untouched")
 est.to_csv("data/wpp_series.csv", index=False)
+# working-age and total population growth (estimates and projections), for scripts/potential.py
+wa = pd.DataFrame({"wa_growth": g(a["wa"]), "pop_growth": g(a["tot"])}).dropna().round(4).reset_index()
+wa.columns = ["country", "year", "wa_growth", "pop_growth"]
+wa["year"] = wa.year.astype(int)
+wa.to_csv("data/wpp_workingage.csv", index=False)
 proj.to_csv("data/wpp_projections.csv", index=False)
 
 # merge estimates into series.csv (replace any earlier WPP rows)

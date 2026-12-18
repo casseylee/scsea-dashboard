@@ -72,6 +72,16 @@ for code, g in d.groupby(c_code):
     cap, lab, hum = (1 - a) * gk, a * gl, a * gh
     tfp = gy - cap - lab - hum
     rt = lg(g[c_tfp]) if c_tfp else pd.Series(np.nan, index=g.index)
+    # inputs for the potential-growth projection (scripts/potential.py)
+    ky = (g[c_k] / g[c_y]).dropna()
+    last10 = lambda s: float(s.dropna().iloc[-10:].mean()) if s.notna().any() else None
+    meta[code].update({
+        "alpha": round(float(a.dropna().iloc[-10:].mean()), 3) if a.notna().any() else None,
+        "k_y": round(float(ky.iloc[-1]), 3) if len(ky) else None,
+        "k_y_year": int(ky.index[-1]) if len(ky) else None,
+        "delta": round(last10(g["delta"]), 4) if "delta" in g.columns and g["delta"].notna().any() else None,
+        "g_h_10y": round(last10(gh), 3) if gh.notna().any() else None,
+        "hc": round(float(g[c_hc].dropna().iloc[-1]), 3) if g[c_hc].notna().any() else None})
     for yr in g.index:
         vals = [gy[yr], cap[yr], lab[yr], hum[yr], tfp[yr]]
         if any(pd.isna(v) for v in vals):

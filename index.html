@@ -10,7 +10,7 @@
     --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e2e2de;
     --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
     --seq-0: #f0f0ee; --seq-1: #b6d5f8; --seq-2: #6aabf1; --seq-3: #2370cd; --seq-4: #0e3d7e; --band: rgba(0,0,0,.06);
-    --series-1: #257de0; --ga-1: #257de0; --ga-2: #f47230; --ga-3: #00b894; --ga-4: #f2a600; --ga-mark: #191919; --ga-5: #ee7fac; --ga-6: #9a9a96; --ga-7: #008a17; --accent-soft: #e6f0fc; --warn-bg: #fff4d6; --warn-ink: #6b4a00; --div-o1: #fbd3bd; --div-o2: #f47230; --ink-s3: #ffffff; --ink-s4: #ffffff; --ink-o2: #191919;
+    --series-1: #257de0; --ga-1: #257de0; --ga-2: #f47230; --ga-3: #00b894; --ga-4: #f2a600; --ga-mark: #191919; --ga-5: #ee7fac; --ga-6: #9a9a96; --ga-7: #008a17; --accent-soft: #e6f0fc; --warn-bg: #fff4d6; --warn-ink: #6b4a00; --div-o1: #fbd3bd; --div-o2: #f47230; --ink-s3: #ffffff; --ink-s4: #ffffff; --ink-o2: #191919; --st-g-bg: #d7f0dd; --st-g-ink: #0d5c26; --st-a-bg: #fdf0c4; --st-a-ink: #6b4a00; --st-r-bg: #fbd9d3; --st-r-ink: #8a1c0c;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -18,7 +18,7 @@
       --surface-0: #111111; --surface-1: #191919; --border: #303030;
       --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
       --seq-0: #242424; --seq-1: #1757ac; --seq-2: #2370cd; --seq-3: #519ced; --seq-4: #b6d5f8; --band: rgba(255,255,255,.08);
-      --series-1: #338ced; --ga-1: #338ced; --ga-2: #e76624; --ga-3: #00a888; --ga-4: #d28e05; --ga-mark: #efefef; --ga-5: #e24d8b; --ga-6: #6e6e6a; --ga-7: #0aac23; --accent-soft: #16263b; --warn-bg: #3a2e0c; --warn-ink: #f5d68a; --div-o1: #5a2c12; --div-o2: #e76624; --ink-s3: #111111; --ink-s4: #111111; --ink-o2: #111111;
+      --series-1: #338ced; --ga-1: #338ced; --ga-2: #e76624; --ga-3: #00a888; --ga-4: #d28e05; --ga-mark: #efefef; --ga-5: #e24d8b; --ga-6: #6e6e6a; --ga-7: #0aac23; --accent-soft: #16263b; --warn-bg: #3a2e0c; --warn-ink: #f5d68a; --div-o1: #5a2c12; --div-o2: #e76624; --ink-s3: #111111; --ink-s4: #111111; --ink-o2: #111111; --st-g-bg: #123d22; --st-g-ink: #8fe0a8; --st-a-bg: #3a2e0c; --st-a-ink: #f5d68a; --st-r-bg: #4a1a14; --st-r-ink: #f4a99b;
     }
   }
   * { box-sizing: border-box; }
@@ -26,6 +26,8 @@
          background: var(--surface-0); color: var(--text-primary); }
   header { background: var(--surface-1); border-bottom: 1px solid var(--border); padding: 18px 24px 0; }
   header h1 { margin: 0; font-size: 20px; }
+  #hero { margin: -18px -24px 14px; height: 96px; overflow: hidden; line-height: 0; }
+  #hero svg { display: block; width: 100%; height: 96px; }
   header p { margin: 2px 0 12px; color: var(--text-secondary); }
   nav { display: flex; gap: 4px; flex-wrap: wrap; }
   nav button { border: 0; background: none; padding: 10px 14px; font: inherit; color: var(--text-secondary);
@@ -70,6 +72,9 @@
   .legend { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
   .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -3px; margin-right: 4px; }
   .scroll-x { overflow-x: auto; }
+  table.ep td, table.ep th { padding: 5px 8px; font-size: 12.5px; white-space: nowrap; } table.ep td.l { white-space: normal; min-width: 200px; }
+  .st-g { background: var(--st-g-bg); color: var(--st-g-ink); } .st-a { background: var(--st-a-bg); color: var(--st-a-ink); } .st-r { background: var(--st-r-bg); color: var(--st-r-ink); }
+  table.ep tr.sel td, table.ep th.sel, table.ep td.sel { outline: 2px solid var(--text-primary); outline-offset: -2px; }
   .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; } .two-col h3 { margin: 4px 0 6px; font-size: 14px; }
   .sct-list { margin: 8px 0 14px; padding-left: 20px; } .sct-list li { margin: 6px 0; line-height: 1.5; }
   table.sct td, table.sct th { padding: 5px 10px; font-size: 13px; } td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -79,12 +84,14 @@
 </head>
 <body>
 <header>
+  <div id="hero" aria-hidden="true"></div>
   <h1>SEASC: Southeast Asia Structural Change Observatory</h1>
   <p>Regional Economic Studies Programme · ISEAS – Yusof Ishak Institute</p>
   <nav role="tablist">
     <button role="tab" data-view="overview" aria-selected="true">Indicators</button>
     <button role="tab" data-view="country" aria-selected="false">Country profiles</button>
     <button role="tab" data-view="growth" aria-selected="false">Growth accounting</button>
+    <button role="tab" data-view="potential" aria-selected="false">Economic potential</button>
     <button role="tab" data-view="trade" aria-selected="false">Trade linkages</button>
     <button role="tab" data-view="breaks" aria-selected="false">Structural breaks</button>
     <button role="tab" data-view="events" aria-selected="false">Event annotations</button>
@@ -151,6 +158,39 @@
       <p>Penn World Table does not cover every economy: those missing are listed under the comparison chart. Figures for low-income economies rely on imputed labour shares and capital stocks and should be read with care. APO Productivity Database figures are not shown because APO's terms do not allow republication without written permission.</p>
       <p>Citation: Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), "The Next Generation of the Penn World Table", <i>American Economic Review</i> 105(10), 3150–3182, <a href="https://www.ggdc.net/pwt">www.ggdc.net/pwt</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; contributions computed by SEASC.</p>
     </details>
+  </section>
+
+  <section id="view-potential" hidden>
+    <p class="lead">What today's structural trends imply for growth over the medium to long run, where the remaining growth upside lies, and how resilient each economy is to shocks. Three layers: illustrative potential-growth scenarios, a structural growth-drivers scorecard, and a resilience index. Every assumption is set out on the <a href="#" data-goto="methods" data-anchor="m-potential">Methods &amp; sources</a> tab.</p>
+    <div class="controls"><label>Economy <select id="ep-country"></select></label></div>
+    <div class="panel">
+      <h2>Potential growth scenarios, to 2050</h2>
+      <div class="banner">Illustrative projections, not forecasts. They show what current trends in capital, labour, skills and productivity add up to under stated assumptions.</div>
+      <p class="meta">Supply-side projection built on the growth-accounting tab: potential growth = capital + labour + human capital + productivity (TFP) + gains from moving workers out of agriculture. Labour follows UN working-age population projections, so ageing is in every scenario. Reform: faster productivity, higher investment and rising participation. Downside: slower productivity, lower investment and falling participation.</p>
+      <div id="ep-lines"></div>
+      <div class="legend" id="ep-lines-legend"></div>
+      <h3 style="margin-top:14px">Sources of potential growth, baseline</h3>
+      <div id="ep-bars"></div>
+      <div class="legend" id="ep-bars-legend"></div>
+      <h3 style="margin-top:14px">All economies, average potential growth (% a year)</h3>
+      <div class="scroll-x"><table class="ep" id="ep-table"></table></div>
+      <p class="meta" id="ep-note"></p>
+    </div>
+    <div class="panel">
+      <h2>Structural growth drivers scorecard</h2>
+      <p class="meta">Each economy is compared with the other Southeast Asian economies on structural features linked to future growth. Colours show the peer ranking: <span class="st-g" style="padding:1px 6px;border-radius:3px">▲ top third</span> <span class="st-a" style="padding:1px 6px;border-radius:3px">● middle third</span> <span class="st-r" style="padding:1px 6px;border-radius:3px">▼ bottom third</span>, where top means more growth upside. Latest available year; hover a cell for the year and detail.</p>
+      <div class="scroll-x"><table class="ep" id="ep-score"></table></div>
+      <ul class="sct-list" id="ep-score-text"></ul>
+    </div>
+    <div class="panel">
+      <h2>Resilience and stability</h2>
+      <p class="meta">How exposed each economy is to shocks and how well it has weathered past ones. Each measure is scored 0–100 across the Southeast Asian economies (100 = most resilient), and the index is the average. Bars compare a core index (four measures available for both periods) for 2003–07 with the latest five years.</p>
+      <div id="ep-res"></div>
+      <div class="legend"><span><i style="background:var(--ga-6)"></i>Core index, 2003–07</span><span><i style="background:var(--ga-1)"></i>Core index, latest</span></div>
+      <h3 style="margin-top:14px">Resilience measures, latest</h3>
+      <div class="scroll-x"><table class="ep" id="ep-res-table"></table></div>
+      <ul class="sct-list" id="ep-res-text"></ul>
+    </div>
   </section>
 
   <section id="view-trade" hidden>
@@ -255,7 +295,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, Penn World Table and UN population data quarterly.</p>
-    <p class="toc"><a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-sources">Sources and licences</h2>
     <ul>
@@ -263,6 +303,7 @@
       <li><b>Penn World Table 11.0</b> (Feenstra, Inklaar and Timmer 2015, <i>American Economic Review</i> 105(10)), <a href="https://www.ggdc.net/pwt">www.ggdc.net/pwt</a>. CC BY 4.0.</li>
       <li><b>United Nations, DESA, Population Division (2024)</b>, <i>World Population Prospects 2024</i>. CC BY 3.0 IGO.</li>
       <li><b>UN Comtrade</b> (United Nations Statistics Division), annual reported merchandise trade. Only derived shares and indices are published; the underlying records are not redistributed. Source: UN Comtrade.</li>
+      <li>The decorative header is drawn from the live structural-break results: each row is an economy, each column a year, darker cells mean more indicators with a break, circles mark event annotations and dashed lines the shock years.</li>
       <li>Event annotations are written by the SEASC team (AI-assisted drafts, reviewed and approved before publication).</li>
     </ul>
     <p>APO Productivity Database figures are not shown because APO's terms do not allow republication without written permission.</p>
@@ -299,6 +340,21 @@
       <li>PWT 11.0 does not cover Timor-Leste.</li>
       <li>Estimates for lower-income economies rely on imputed labour shares and capital stocks. TFP, as the residual, is the most sensitive to these assumptions and can differ by around a percentage point a year from other databases.</li>
     </ul>
+
+    <h2 id="m-potential">Economic potential</h2>
+    <p><b>Potential growth scenarios</b> are illustrative supply-side projections, not forecasts. They extend the growth-accounting framework: g<sub>Y</sub> = (1−α)·g<sub>K</sub> + α·(g<sub>L</sub> + g<sub>H</sub>) + g<sub>TFP</sub>, year by year from 2024 to 2050.</p>
+    <ul>
+      <li><b>Capital</b>: the capital stock grows by investment less depreciation, g<sub>K</sub> = s / (K/Y) − δ. The starting capital–output ratio and depreciation rate δ come from Penn World Table 11.0 (rnna/rgdpna and delta); s is the average investment rate (gross capital formation, % of GDP, WDI) over the last ten years. The capital–output ratio evolves with the projection, so capital deepening slows as K/Y rises.</li>
+      <li><b>Labour</b>: growth of the working-age population (15–64) from UN World Population Prospects 2024 (medium variant), so population ageing enters every scenario. Participation is held at its latest level in the baseline.</li>
+      <li><b>Human capital</b>: the last ten years' growth of the PWT human-capital index, fading by 3% a year.</li>
+      <li><b>Productivity (TFP)</b>: average TFP growth in 2011–19 (pre-COVID) from the growth-accounting tab, split into a reallocation part and a within-sector part. The within-sector part (bounded between −0.5 and 2.0 pp) is carried forward.</li>
+      <li><b>Reallocation</b>: holding each sector's productivity fixed, aggregate labour productivity is P = s<sub>a</sub> + (1 − s<sub>a</sub>)·R, where s<sub>a</sub> is agriculture's share of employment and R the ratio of non-farm to farm output per worker (from WDI value-added and employment shares). The gain is the change in ln P. The farm share of jobs is projected to keep falling at its pace of the last ten years, down to a floor of 2%, so this gain fades as fewer workers are left to move.</li>
+      <li><b>α</b> is the average PWT labour share over the last ten years; 0.65 where PWT has none (Brunei, Cambodia, Myanmar, Viet Nam).</li>
+      <li><b>Scenarios</b>: Reform adds 0.5 pp a year to TFP, 3 points of GDP to investment, raises participation by 0.2 points a year for 20 years and lifts human-capital growth by a quarter. Downside subtracts 0.5 pp from TFP and 2 points from investment, lowers participation by 0.1 points a year and cuts human-capital growth by a quarter.</li>
+      <li>Per-person growth subtracts UN projected total population growth. Timor-Leste (not in PWT) and Myanmar (no investment series in WDI) are not projected.</li>
+    </ul>
+    <p><b>Structural growth drivers scorecard</b>: each measure is ranked across the eleven economies and shown in thirds (▲ top, ● middle, ▼ bottom), where top means more growth upside. Measures: the productivity gain still available from moving workers out of farming (the change in ln P above if the farm share of jobs fell to 2%); manufacturing's share of GDP below its peak (lower is better); medium- and high-tech share of exports (Lall, three-year average); number of SITC 3-digit products with revealed comparative advantage; investment rate (ten-year average); TFP growth 2011–19; working-age population growth 2025–35 (UN projections); catch-up room (income gap to Singapore, GDP per person at PPP); and R&D spending (latest since 2010). Rankings are relative to peers, not to a global benchmark. "Possible premature deindustrialisation" is flagged when manufacturing is at least 3 points below a peak reached at an income below $20,000 per person (PPP), following Rodrik (2016).</p>
+    <p><b>Resilience index</b>: six measures, each scored 0–100 by min–max scaling across the economies (100 = most resilient), averaged where at least four are available. Measures: export product concentration (Herfindahl–Hirschman index of SITC 3-digit exports); share of the largest export market; commodity dependence (primary and resource-based products, % of exports); volatility of GDP growth (standard deviation over 20 years); recovery (average years to regain the pre-shock level of real GDP after 1998, 2009 and 2020, counting 0 where GDP did not fall and 8 where it had not recovered); and the share of 2011–19 growth contributed by domestic demand (consumption, government and investment, from the demand-side decomposition, capped at 150%). The first five use the latest five years. The core index (the first four measures) is also computed for 2003–07 on the same scale, so the two periods can be compared. Higher openness is not penalised as such: what matters here is concentration and volatility.</p>
 
     <h2 id="m-trade">Trade linkages</h2>
     <p>Computed from annual merchandise trade reported to UN Comtrade by each Southeast Asian economy. Products use Comtrade's SITC conversions; partners use HS totals; end use uses BEC Rev.4.</p>
@@ -385,6 +441,14 @@ async function load() {
   S.trMeta = trMeta;
   const trBil = await fetch("data/trade_bilateral.csv").then(r => r.ok ? r.text() : "").catch(() => "");
   S.trBilCsv = trBil;
+  const [potCsv, potMeta, waCsv] = await Promise.all([
+    fetch("data/potential.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
+    fetch("data/potential_meta.json").then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch("data/wpp_workingage.csv").then(r => r.ok ? r.text() : "").catch(() => "")
+  ]);
+  S.potCsv = potCsv; S.potMeta = potMeta;
+  S.pot = rowsOf(potCsv).map(([c, sc, y, g, k, l, h, t, re, pc]) => ({ c, sc, y: +y, g: +g, capital: +k, labour: +l, human_capital: +h, tfp: +t, reallocation: +re, pc: +pc }));
+  S.wa = rowsOf(waCsv).map(([c, y, w, p]) => ({ c, y: +y, w: +w, p: +p }));
   const trTop = await fetch("data/trade_top_partners.csv").then(r => r.ok ? r.text() : "").catch(() => "");
   S.top = rowsOf(trTop).map(([c, y, f, rk, pc, pn, v]) => ({ c, y: +y, f, rk: +rk, pc: +pc, p: pn, v: +v }));
   S.bil = rowsOf(trBil).map(([c, y, p, xs, ms, xi, mi]) => ({ c, y: +y, p, xs: xs === "" ? null : +xs, ms: ms === "" ? null : +ms, xi: xi === "" ? null : +xi, mi: mi === "" ? null : +mi }));
@@ -455,6 +519,9 @@ function setup() {
   $("ga-legend").innerHTML = GA_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("") +
     `<span><i style="background:none;border:0;border-top:2px solid var(--ga-mark);border-radius:0;height:0;vertical-align:3px"></i>GDP growth</span>`;
   $("tr-country").innerHTML = opts; $("tr-country").value = "IDN";
+  drawHero();
+  $("ep-country").innerHTML = opts; $("ep-country").value = "IDN"; $("ep-country").onchange = drawPotential;
+  document.querySelectorAll("[data-goto]").forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.goto); const t = a.dataset.anchor && document.getElementById(a.dataset.anchor); if (t) setTimeout(() => t.scrollIntoView({ behavior: "smooth" }), 50); });
   $("tr-country").onchange = () => { S.blPair = null; drawTrade(); }; $("tr-flow").onchange = drawTrade;
   $("bl-period").innerHTML = blPeriods().map(([a, b]) => `<option value="${a}-${b}">${a}–${b}</option>`).join("");
   $("bl-measure").onchange = drawBilateral; $("bl-period").onchange = drawBilateral;
@@ -486,6 +553,7 @@ function show(view) {
   if (view === "breaks") drawCommon();
   if (view === "growth") drawGrowth();
   if (view === "trade") drawTrade();
+  if (view === "potential") drawPotential();
 }
 
 // ---- line chart with crosshair tooltip ----
@@ -610,6 +678,162 @@ function drawCountry() {
   }
   const evs = S.events.filter(e => e.countries.includes(code));
   if (evs.length) { out.insertAdjacentHTML("beforeend", `<h2>Recent annotations</h2>`); out.insertAdjacentHTML("beforeend", evs.slice(0, 5).map(eventHTML).join("")); }
+}
+
+// ---- Economic potential ----
+const EP_SCEN = [["baseline", "Baseline", "--ga-1"], ["reform", "Reform", "--ga-3"], ["downside", "Downside", "--ga-2"]];
+const EP_PARTS = [["capital", "Capital", "--ga-1"], ["labour", "Labour", "--ga-2"], ["human_capital", "Human capital", "--ga-3"], ["tfp", "TFP within sectors", "--ga-4"], ["reallocation", "Moving workers out of farming", "--ga-5"]];
+const EP_PERIODS = [[2025, 2030], [2031, 2035], [2036, 2040], [2041, 2050]];
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const sd = a => { const m = mean(a); return a.length > 2 ? Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)) : null; };
+const serOf = (c, id) => S.byKey.get(c + "|" + id) || [];
+const lastOf = (c, id, minY = 2000) => { const a = serOf(c, id); for (let i = a.length - 1; i >= 0; i--) if (a[i].y >= minY) return a[i]; return null; };
+const avgYears = (c, id, y0, y1) => mean(serOf(c, id).filter(p => p.y >= y0 && p.y <= y1).map(p => p.v));
+const lastAvg = (c, id, n = 3) => { const l = lastOf(c, id, 2010); return l ? { v: avgYears(c, id, l.y - n + 1, l.y), y: l.y } : null; };
+function epAvg(code, sc, a, b, k = "g") { return mean(S.pot.filter(r => r.c === code && r.sc === sc && r.y >= a && r.y <= b).map(r => r[k])); }
+const f1 = v => v == null || isNaN(v) ? "–" : v.toFixed(1);
+
+function drawPotential() {
+  if ($("view-potential").hidden) return;
+  const code = $("ep-country").value, name = countryName(code), P = S.pot.filter(r => r.c === code);
+  const em = S.potMeta && S.potMeta.economies && S.potMeta.economies[code];
+  // scenario lines
+  const el = $("ep-lines");
+  if (!P.length) {
+    el.innerHTML = `<p class="meta">No projection for ${esc(name)}: ${code === "TLS" ? "Penn World Table does not cover Timor-Leste" : code === "MMR" ? "the World Bank has no investment-rate series for Myanmar" : "the inputs are not available yet"}.</p>`;
+    $("ep-bars").innerHTML = ""; $("ep-lines-legend").innerHTML = ""; $("ep-bars-legend").innerHTML = "";
+  } else {
+    const ys = [...new Set(P.map(r => r.y))].sort((a, b) => a - b), y0 = ys[0], y1 = ys[ys.length - 1];
+    const hist = em && em.gdp_growth_2011_19;
+    const vals = P.map(r => r.g).concat(hist != null ? [hist] : []);
+    const lo = Math.min(0, Math.floor(Math.min(...vals))), hi = Math.ceil(Math.max(...vals) + 0.5);
+    const W = Math.max(320, el.parentElement.clientWidth - 32), h = 260, m = { t: 24, r: 150, b: 26, l: 36 };
+    const x = y => m.l + (y - y0) / (y1 - y0) * (W - m.l - m.r), y = v => m.t + (hi - v) / (hi - lo) * (h - m.t - m.b);
+    const step = hi - lo > 8 ? 2 : 1;
+    let g = "";
+    for (let v = lo; v <= hi + 1e-9; v += step) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(${v === 0 ? "--text-secondary" : "--grid"})"/><text x="${m.l - 6}" y="${y(v) + 3}" text-anchor="end">${v}</text>`;
+    for (let yr = Math.ceil(y0 / 5) * 5; yr <= y1; yr += 5) g += `<text x="${x(yr)}" y="${h - m.b + 16}" text-anchor="middle">${yr}</text>`;
+    g += `<text x="4" y="10">% a year</text>`;
+    const ends = [];
+    if (hist != null) { g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(hist)}" y2="${y(hist)}" stroke="var(--ga-6)" stroke-width="1.5" stroke-dasharray="4 4"/>`; ends.push([y(hist), `Actual 2011–19: ${hist.toFixed(1)}%`, "--text-secondary"]); }
+    for (const [k, lab, col] of EP_SCEN) {
+      const r = P.filter(q => q.sc === k).sort((a, b) => a.y - b.y); if (!r.length) continue;
+      g += `<path d="M${r.map(q => x(q.y).toFixed(1) + "," + y(q.g).toFixed(1)).join("L")}" fill="none" stroke="var(${col})" stroke-width="2"/>`;
+      ends.push([y(r[r.length - 1].g), `${lab} ${r[r.length - 1].g.toFixed(1)}%`, "--text-primary"]);
+    }
+    ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) ends[i][0] = Math.max(ends[i][0], ends[i - 1][0] + 13);
+    for (const [yy, lab, ink] of ends) g += `<text x="${W - m.r + 6}" y="${yy + 3}" style="fill:var(${ink})">${esc(lab)}</text>`;
+    const cw = (W - m.l - m.r) / (y1 - y0);
+    for (const yr of ys) {
+      const tip = `<b>${esc(name)}, ${yr}</b>` + EP_SCEN.map(([k, lab, col]) => { const q = P.find(r => r.sc === k && r.y === yr); return q ? `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${q.g.toFixed(2)}% <span class="sub">(per person ${q.pc.toFixed(1)}%)</span>` : ""; }).join("");
+      g += `<rect class="hit col" data-tip="${esc(tip)}" x="${x(yr) - cw / 2}" y="${m.t}" width="${cw}" height="${h - m.t - m.b}" fill="transparent"/>`;
+    }
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="Potential growth scenarios, ${esc(name)}">${g}</svg>`;
+    bindTips(el);
+    $("ep-lines-legend").innerHTML = EP_SCEN.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("") + `<span><i style="background:none;border-top:2px dashed var(--ga-6);height:0;border-radius:0"></i>Actual average growth, 2011–19</span>`;
+    // baseline sources by period
+    const items = EP_PERIODS.map(([a, b]) => { const it = { label: `${a}–${String(b).slice(2)}`, g: epAvg(code, "baseline", a, b) }; for (const [k] of EP_PARTS) it[k] = epAvg(code, "baseline", a, b, k); return it; }).filter(it => it.g != null);
+    gaBars($("ep-bars"), items, 240, { parts: EP_PARTS, mark: "g", unit: "percentage points a year", aria: "Sources of potential growth, baseline",
+      tip: a => `<b>${esc(name)}, ${a.label}, baseline</b><br>Potential growth <b>${a.g.toFixed(2)}%</b>` + EP_PARTS.map(([k, lab, col]) => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${a[k] >= 0 ? "+" : "−"}${Math.abs(a[k]).toFixed(2)} pp`).join("") });
+    $("ep-bars-legend").innerHTML = EP_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("") + `<span><i style="background:var(--ga-mark);height:3px;border-radius:0"></i>Potential growth</span>`;
+  }
+  // table, all economies
+  const cols = [["baseline", 2025, 2035], ["baseline", 2036, 2050], ["reform", 2025, 2035], ["reform", 2036, 2050], ["downside", 2025, 2035], ["downside", 2036, 2050]];
+  const econ = S.cat.countries.filter(c => S.pot.some(r => r.c === c.code));
+  $("ep-table").innerHTML = `<thead><tr><th></th><th class="num">Actual<br>2011–19</th>${cols.map(([sc, a, b]) => `<th class="num">${sc[0].toUpperCase() + sc.slice(1)}<br>${a}–${String(b).slice(2)}</th>`).join("")}</tr></thead><tbody>` +
+    econ.map(c => { const mm = S.potMeta.economies[c.code] || {}; return `<tr class="${c.code === code ? "sel" : ""}"><td>${esc(c.name)}</td><td class="num">${f1(mm.gdp_growth_2011_19)}</td>${cols.map(([sc, a, b]) => `<td class="num">${f1(epAvg(c.code, sc, a, b))}</td>`).join("")}</tr>`; }).join("") + `</tbody>`;
+  $("ep-note").innerHTML = em ? `Assumptions for ${esc(name)}: labour share α = ${em.alpha}${/assumed/.test(em.labour_share_source || "") ? " (assumed)" : ""}; investment ${em.investment_rate}% of GDP (last 10 years); capital–output ratio ${em.k_y_start}; depreciation ${(100 * em.delta).toFixed(1)}% a year; TFP growth ${em.tfp_2011_19} pp a year in 2011–19, of which ${em.realloc_2011_19} pp came from moving workers out of farming${em.agri_emp_share != null ? `; agriculture still employs ${em.agri_emp_share}% of workers, with output per worker outside farming ${em.nonfarm_farm_productivity_ratio} times that in farming` : ""}. Timor-Leste (no Penn World Table data) and Myanmar (no investment series) are not projected.` : "";
+  drawScorecard(code); drawResilience(code);
+}
+
+const SC_MEASURES = [
+  ["realloc", "Gain still available from moving workers out of farming", "% of labour productivity", c => {
+    const sa = lastOf(c, "SL.AGR.EMPL.ZS"), va = sa && (serOf(c, "NV.AGR.TOTL.ZS").find(p => p.y === sa.y) || lastOf(c, "NV.AGR.TOTL.ZS"));
+    if (!sa || !va || va.v <= 0) return null; const R = ((100 - va.v) / (100 - sa.v)) / (va.v / sa.v), Pf = s => s + (1 - s) * R;
+    return { v: sa.v <= 2 ? 0 : 100 * Math.log(Pf(0.02) / Pf(sa.v / 100)), y: sa.y, d: `${sa.v.toFixed(1)}% of workers in farming; non-farm output per worker ${R.toFixed(1)}× farm` }; }, 1],
+  ["manuf", "Manufacturing share below its peak", "points of GDP", c => {
+    const a = serOf(c, "NV.IND.MANF.ZS"); if (a.length < 10) return null; const pk = a.reduce((x, y) => y.v > x.v ? y : x), l = a[a.length - 1];
+    const inc = serOf(c, "NY.GDP.PCAP.PP.KD").find(p => p.y === pk.y);
+    return { v: pk.v - l.v, y: l.y, d: `peak ${pk.v.toFixed(1)}% in ${pk.y}${inc ? ` at $${Math.round(inc.v).toLocaleString()} per person (PPP)` : ""}; ${l.v.toFixed(1)}% in ${l.y}`, pk, inc }; }, -1],
+  ["tech", "Medium- and high-tech share of exports", "% of goods exports", c => lastAvg(c, "TRD.X.MHT"), 1],
+  ["rca", "Products with comparative advantage", "SITC 3-digit products, RCA ≥ 1", c => lastAvg(c, "TRD.RCA.N"), 1],
+  ["inv", "Investment rate", "% of GDP, 10-year average", c => { const l = lastOf(c, "NE.GDI.TOTL.ZS"); return l ? { v: avgYears(c, "NE.GDI.TOTL.ZS", l.y - 9, l.y), y: l.y } : null; }, 1],
+  ["tfp", "Productivity (TFP) growth", "pp a year, 2011–19", c => { const r = (S.ga || []).filter(q => q.c === c && q.y >= 2011 && q.y <= 2019); return r.length >= 5 ? { v: mean(r.map(q => q.t)), y: 2019 } : null; }, 1],
+  ["demo", "Working-age population growth ahead", "% a year, 2025–35", c => { const r = (S.wa || []).filter(q => q.c === c && q.y >= 2025 && q.y <= 2035); return r.length ? { v: mean(r.map(q => q.w)), y: 2035 } : null; }, 1],
+  ["catch", "Catch-up room", "income gap to Singapore, % (GDP per person, PPP)", c => { const a = lastOf(c, "NY.GDP.PCAP.PP.KD"), b = lastOf("SGP", "NY.GDP.PCAP.PP.KD"); return a && b ? { v: 100 * (1 - a.v / b.v), y: a.y } : null; }, 1],
+  ["rd", "R&D spending", "% of GDP", c => lastOf(c, "GB.XPD.RSDV.GD.ZS", 2010), 1]];
+function tercile(vals, dir) {   // vals: {code: v}; returns {code: "g"|"a"|"r"}
+  const ks = Object.keys(vals).filter(k => vals[k] != null && !isNaN(vals[k])).sort((a, b) => dir * (vals[b] - vals[a]));
+  const out = {}, n = ks.length; ks.forEach((k, i) => out[k] = i < n / 3 ? "g" : i < 2 * n / 3 ? "a" : "r"); return out;
+}
+function drawScorecard(code) {
+  const econ = S.cat.countries; const res = {};
+  for (const [k, , , fn, dir] of SC_MEASURES) { res[k] = {}; for (const c of econ) res[k][c.code] = fn(c.code); res[k].t = tercile(Object.fromEntries(econ.map(c => [c.code, res[k][c.code] ? res[k][c.code].v : null])), dir); }
+  const sym = { g: "▲", a: "●", r: "▼" };
+  $("ep-score").innerHTML = `<thead><tr><th class="l">Driver</th>${econ.map(c => `<th class="num${c.code === code ? " sel" : ""}">${esc(c.name.length > 11 ? c.code : c.name)}</th>`).join("")}</tr></thead><tbody>` +
+    SC_MEASURES.map(([k, lab, unit, , dir]) => `<tr><td class="l">${esc(lab)}<br><span class="sub">${esc(unit)}${dir < 0 ? "; lower is better" : ""}</span></td>` + econ.map(c => { const r = res[k][c.code], t = res[k].t[c.code];
+      if (!r) return `<td class="num${c.code === code ? " sel" : ""}"><span class="sub">–</span></td>`;
+      const tip = `<b>${esc(c.name)}</b>: ${esc(lab)}<br>${r.v.toFixed(1)} ${esc(unit)} (${r.y})${r.d ? `<br><span class=sub>${esc(r.d)}</span>` : ""}`;
+      return `<td class="num st-${t} hitc${c.code === code ? " sel" : ""}" data-tip="${esc(tip)}">${sym[t]} ${Math.abs(r.v) >= 100 ? r.v.toFixed(0) : r.v.toFixed(1)}</td>`; }).join("") + `</tr>`).join("") + `</tbody>`;
+  for (const td of $("ep-score").querySelectorAll(".hitc")) { td.onmousemove = e => { const tip = $("tip"); tip.innerHTML = td.dataset.tip; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 12, innerWidth - 260) + "px"; tip.style.top = e.clientY + 12 + "px"; }; td.onmouseleave = () => $("tip").style.display = "none"; }
+  const name = countryName(code), lc = t => t.charAt(0).toLowerCase() + t.slice(1), up = SC_MEASURES.filter(([k]) => res[k].t[code] === "g").map(m => lc(m[1])), dn = SC_MEASURES.filter(([k]) => res[k].t[code] === "r").map(m => lc(m[1]));
+  const li = [];
+  if (up.length) li.push(`<b>Upside for ${esc(name)}</b>: ${esc(up.join("; "))}.`);
+  if (dn.length) li.push(`<b>Weaker drivers</b>: ${esc(dn.join("; "))}.`);
+  const mf = res.manuf[code];
+  if (mf && mf.pk && mf.v >= 3 && mf.inc && mf.inc.v < 20000) li.push(`<b>Possible premature deindustrialisation</b>: manufacturing peaked at ${mf.pk.v.toFixed(1)}% of GDP in ${mf.pk.y}, when income was about $${Math.round(mf.inc.v).toLocaleString()} per person (PPP), well below the levels at which today's advanced economies began to deindustrialise.`);
+  $("ep-score-text").innerHTML = li.map(l => `<li>${l}</li>`).join("");
+}
+
+function recoveryYears(c) {
+  const gr = new Map(serOf(c, "NY.GDP.MKTP.KD.ZG").map(p => [p.y, p.v])), out = [];
+  for (const s of [1998, 2009, 2020]) {
+    if (!gr.has(s)) continue; if (gr.get(s) >= 0) { out.push([s, 0]); continue; }
+    let L = 1, yrs = null; for (let y = s; y <= s + 12; y++) { if (!gr.has(y)) break; L *= 1 + gr.get(y) / 100; if (L >= 1) { yrs = y - s + 1; break; } }
+    out.push([s, yrs]);
+  }
+  return out;
+}
+const RES_M = [
+  ["hhi", "Export product concentration", "HHI, 0–10,000", -1, (c, a, b) => avgYears(c, "TRD.HHI", a, b), true],
+  ["part", "Largest export market", "% of exports", -1, (c, a, b) => { const r = (S.top || []).filter(q => q.c === c && q.f === "X" && q.rk === 1 && q.y >= a && q.y <= b); if (r.length) return mean(r.map(q => q.v)); const v = ["TRD.X.CHN", "TRD.X.USA"].map(id => avgYears(c, id, a, b)).filter(v => v != null); return v.length ? Math.max(...v) : null; }, true],
+  ["comm", "Commodity dependence", "primary and resource-based, % of exports", -1, (c, a, b) => avgYears(c, "TRD.X.PPRB", a, b), true],
+  ["vol", "Growth volatility", "std. dev. of GDP growth, 20 years", -1, (c, a, b) => sd(serOf(c, "NY.GDP.MKTP.KD.ZG").filter(p => p.y > b - 20 && p.y <= b).map(p => p.v)), true],
+  ["rec", "Recovery after 1998, 2009, 2020", "years to regain pre-shock GDP", -1, c => { const r = recoveryYears(c).map(q => q[1] == null ? 8 : q[1]); return r.length ? mean(r) : null; }, false],
+  ["dom", "Domestic demand share of growth", "%, 2011–19", 1, c => { const r = (S.dm || []).filter(q => q.c === c && q.y >= 2011 && q.y <= 2019); const g = r.reduce((s, q) => s + q.g, 0); return r.length >= 5 && g > 0 ? Math.max(0, Math.min(150, 100 * r.reduce((s, q) => s + q.c_ + q.gv + q.i, 0) / g)) : null; }, false]];
+function drawResilience(code) {
+  const econ = S.cat.countries, last = Math.max(...S.rows.map(r => r.y)) - 1;
+  const now = {}, then = {};
+  for (const [k, , , , fn] of RES_M) { now[k] = {}; then[k] = {}; for (const c of econ) { now[k][c.code] = fn(c.code, last - 4, last); then[k][c.code] = fn(c.code, 2003, 2007); } }
+  const score = {};
+  for (const [k, , , dir, , core] of RES_M) {
+    const pool = Object.values(now[k]).concat(core ? Object.values(then[k]) : []).filter(v => v != null && !isNaN(v));
+    const lo = Math.min(...pool), hi = Math.max(...pool), sc = v => v == null || isNaN(v) || hi === lo ? null : 100 * (dir > 0 ? (v - lo) / (hi - lo) : (hi - v) / (hi - lo));
+    score[k] = { now: Object.fromEntries(econ.map(c => [c.code, sc(now[k][c.code])])), then: Object.fromEntries(econ.map(c => [c.code, core ? sc(then[k][c.code]) : null])) };
+  }
+  const idx = (c, which, coreOnly) => { const v = RES_M.filter(m => !coreOnly || m[5]).map(([k]) => score[k][which][c]).filter(v => v != null); return v.length >= (coreOnly ? 3 : 4) ? mean(v) : null; };
+  const rows = econ.map(c => ({ c: c.code, n: c.name, full: idx(c.code, "now", false), coreNow: idx(c.code, "now", true), coreThen: idx(c.code, "then", true) })).filter(r => r.coreNow != null || r.full != null).sort((a, b) => (b.coreNow ?? -1) - (a.coreNow ?? -1));
+  const el = $("ep-res"), W = Math.max(320, el.parentElement.clientWidth - 32), rh = 30, lw = 120, h = rows.length * rh + 24, x = v => lw + (W - lw - 60) * v / 100;
+  let g = `<text x="${lw}" y="12">0</text><text x="${x(100)}" y="12" text-anchor="end">100 = most resilient</text>`;
+  rows.forEach((r, i) => { const y = 20 + i * rh;
+    g += `<text x="${lw - 8}" y="${y + rh / 2 + 3}" text-anchor="end" style="fill:var(--text-primary);${r.c === code ? "font-weight:700" : ""}">${esc(r.n)}</text>`;
+    if (r.coreThen != null) g += `<rect x="${lw}" y="${y + 3}" width="${x(r.coreThen) - lw}" height="10" rx="2" fill="var(--ga-6)"/>`;
+    if (r.coreNow != null) g += `<rect x="${lw}" y="${y + 15}" width="${x(r.coreNow) - lw}" height="10" rx="2" fill="var(--ga-1)"/><text x="${x(r.coreNow) + 6}" y="${y + 24}" style="fill:var(--text-primary)">${r.coreNow.toFixed(0)}</text>`;
+    const tip = `<b>${esc(r.n)}</b><br>Core index 2003–07: ${r.coreThen != null ? r.coreThen.toFixed(0) : "–"}<br>Core index latest: ${r.coreNow != null ? r.coreNow.toFixed(0) : "–"}<br>Full index latest (six measures): ${r.full != null ? r.full.toFixed(0) : "–"}`;
+    g += `<rect class="hit" data-tip="${esc(tip)}" x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="Resilience index by economy">${g}</svg>`; bindTips(el);
+  // table
+  const fmtv = (k, v) => v == null || isNaN(v) ? "–" : k === "hhi" ? Math.round(v).toLocaleString() : v.toFixed(1);
+  const tc = k => { const t = {}; const o = score[k].now; const ks = Object.keys(o).filter(c => o[c] != null).sort((a, b) => o[b] - o[a]); ks.forEach((c, i) => t[c] = i < ks.length / 3 ? "g" : i < 2 * ks.length / 3 ? "a" : "r"); return t; };
+  const sym = { g: "▲", a: "●", r: "▼" };
+  $("ep-res-table").innerHTML = `<thead><tr><th class="l">Measure</th>${econ.map(c => `<th class="num${c.code === code ? " sel" : ""}">${esc(c.name.length > 11 ? c.code : c.name)}</th>`).join("")}</tr></thead><tbody>` +
+    RES_M.map(([k, lab, unit, dir]) => { const t = tc(k); return `<tr><td class="l">${esc(lab)}<br><span class="sub">${esc(unit)}; ${dir < 0 ? "lower" : "higher"} is more resilient</span></td>` + econ.map(c => { const v = now[k][c.code]; return v == null || isNaN(v) ? `<td class="num${c.code === code ? " sel" : ""}"><span class="sub">–</span></td>` : `<td class="num st-${t[c.code]}${c.code === code ? " sel" : ""}">${sym[t[c.code]]} ${fmtv(k, v)}</td>`; }).join("") + `</tr>`; }).join("") +
+    `<tr><td class="l"><b>Resilience index</b><br><span class="sub">average score, 0–100</span></td>${econ.map(c => { const v = idx(c.code, "now", false); return `<td class="num${c.code === code ? " sel" : ""}"><b>${v == null ? "–" : v.toFixed(0)}</b></td>`; }).join("")}</tr></tbody>`;
+  const name = countryName(code), me = rows.find(r => r.c === code), li = [];
+  if (me && me.full != null) { const rk = [...rows].filter(r => r.full != null).sort((a, b) => b.full - a.full).findIndex(r => r.c === code) + 1; li.push(`<b>${esc(name)}</b> ranks ${rk} of ${rows.filter(r => r.full != null).length} on the full resilience index (${me.full.toFixed(0)}).`); }
+  if (me && me.coreNow != null && me.coreThen != null) li.push(`On the core measures, resilience has ${me.coreNow - me.coreThen > 3 ? "improved" : me.coreNow - me.coreThen < -3 ? "weakened" : "changed little"} since 2003–07 (${me.coreThen.toFixed(0)} to ${me.coreNow.toFixed(0)}).`);
+  const rec = recoveryYears(code).filter(q => q[1] !== 0); if (rec.length) li.push(`Recovery: ${rec.map(([s, y]) => `${s} shock, ${y == null ? "pre-shock GDP not regained within the data" : `GDP back to its pre-shock level after ${y} year${y > 1 ? "s" : ""}`}`).join("; ")}.`);
+  $("ep-res-text").innerHTML = li.map(l => `<li>${l}</li>`).join("");
 }
 
 // ---- Major trading partners (country profile) ----
@@ -739,6 +963,28 @@ function expSeries(code) {
 }
 
 const SHOCKS = [[1973, 1974, "Oil"], [1979, 1980, "Oil"], [1985, 1986, "Plaza"], [1997, 1998, "AFC"], [2008, 2009, "GFC"], [2020, 2020, "COVID-19"]];
+
+// decorative header: economy x year grid of structural breaks, drawn from the live break-test results
+function drawHero() {
+  const el = $("hero"); if (!el || !S.breaks) return;
+  const cnt = new Map(); let y0 = 9999, y1 = 0;
+  for (const b of S.breaks.results) { if (!b.bp || !b.bp.significant) continue;
+    for (const y of b.bp.breaks) { if ((S.review.get(`${b.country}|${b.indicator}|${y}`) || "") === "rejected") continue;
+      const k = b.country + "|" + y; cnt.set(k, (cnt.get(k) || 0) + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
+  if (!cnt.size) return;
+  const W = el.clientWidth || 1200, H = 96, cs = S.cat.countries, rh = H / cs.length;
+  y0 = Math.max(y0, y1 - Math.floor(W / 9) + 1);
+  const n = y1 - y0 + 1, cw = W / n;
+  const evs = new Set(S.events.flatMap(e => e.countries.map(c => c + "|" + e.date.slice(0, 4))));
+  let g = `<rect width="${W}" height="${H}" fill="var(--surface-0)"/>`;
+  for (let j = 0; j < n; j++) { const y = y0 + j, x = W - (y1 - y + 1) * cw; if (x + cw < 0) continue;
+    cs.forEach((c, i) => { const v = cnt.get(c.code + "|" + y) || 0, b = v === 0 ? 0 : v === 1 ? 1 : v === 2 ? 2 : v <= 4 ? 3 : 4;
+      g += `<rect x="${(x + 1).toFixed(1)}" y="${(i * rh + 1).toFixed(1)}" width="${(cw - 2).toFixed(1)}" height="${(rh - 2).toFixed(1)}" rx="1.5" fill="var(--seq-${b})"/>`;
+      if (evs.has(c.code + "|" + y)) g += `<circle cx="${(x + cw / 2).toFixed(1)}" cy="${(i * rh + rh / 2).toFixed(1)}" r="${Math.min(3, rh / 3).toFixed(1)}" fill="var(--surface-1)" stroke="var(--text-primary)" stroke-width="1.2"/>`; });
+    if (SHOCKS.some(([a]) => a === y)) g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${H}" stroke="var(--text-secondary)" stroke-dasharray="3 3" stroke-width="1"/>`; }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" focusable="false"><title>Structural breaks by economy and year</title>${g}</svg>`;
+}
+addEventListener("resize", () => { clearTimeout(drawHero.t); drawHero.t = setTimeout(drawHero, 150); });
 
 function drawCommon() {
   if (!S.breaks || $("view-breaks").hidden) return;
