@@ -4,7 +4,7 @@ def get(u):
     with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "seasc-dashboard-bot", "Accept": "application/vnd.sdmx.structure+xml;version=2.1"}), timeout=180) as r:
         return r.read().decode("utf-8", "replace")
 for d in ["DSD_TIVA_MAINSH", "DSD_TIVA_EXGRVA", "DSD_TIVA_FDVA"]:
-    s = get(f"https://sdmx.oecd.org/public/rest/datastructure/OECD.STI.PIE/{d}/latest?references=children")
+    s = get(f"https://sdmx.oecd.org/public/rest/dataflow/OECD.STI.PIE/{d}@DF_{d.split('_',2)[2]}/latest?references=all")
     dims = []
     for m in re.finditer(r"<structure:(Dimension|TimeDimension)\b([^>]*)>(.*?)</structure:\1>", s, re.S):
         did = re.search(r'\bid="([^"]+)"', m.group(2)).group(1); pos = re.search(r'position="(\d+)"', m.group(2))
