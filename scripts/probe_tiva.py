@@ -1,18 +1,16 @@
-"""Temporary probe (deleted after use): ADB MRIO download links and OECD TiVA API alternatives."""
-import urllib.request, re
-def get(u, acc="*/*"):
-    with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "seasc-dashboard-bot", "Accept": acc}), timeout=120) as r:
-        return r.status, r.headers.get("content-type"), r.read()
-for u in ["https://kidb.adb.org/globalization/current", "https://kidb.adb.org/globalization"]:
+"""Temporary probe (deleted after use): list ADB MRIO files offered on KIDB."""
+import urllib.request, re, html, json
+with urllib.request.urlopen(urllib.request.Request("https://kidb.adb.org/globalization/current", headers={"User-Agent": "seasc-dashboard-bot"}), timeout=120) as r:
+    t = html.unescape(r.read().decode("utf-8", "replace")).replace("\\/", "/")
+items = re.findall(r'"url":"([^"]*mrio-file/\d+)","title":"([^"]*)","filename":"([^"]*)"', t)
+print(len(items))
+for u, ti, fn in items: print(u, "|", ti, "|", fn)
+if not items:
+    i = t.find("mrio-file"); print(t[i-1500:i+1500])
+# size of one file (HEAD)
+if items:
+    u = items[-1][0] if items[-1][0].startswith("http") else "https://kidb.adb.org" + items[-1][0]
     try:
-        st, ct, b = get(u); t = b.decode("utf-8", "replace"); print(u, st, ct, len(t))
-        links = sorted(set(re.findall(r'(https?://[^"\'\s>]+\.(?:xlsx|xls|zip|csv)|/[^"\'\s>]+\.(?:xlsx|xls|zip|csv))', t))); print(" files:", links[:40])
-        print(" api-ish:", sorted(set(re.findall(r'["\'](/?api/[^"\']+|https?://[^"\']*api[^"\']*)["\']', t)))[:40])
-        print(" scripts:", re.findall(r'<script[^>]+src="([^"]+)"', t)[:20])
-    except Exception as e: print(u, e)
-# OECD: the TiVA principal indicators also exist in the older edition flows on the public API
-for f in ["OECD.STI.PIE,DSD_TIVA_MAINSH@DF_MAINSH,1.2/EXGR_FVA_PSH.IDN._T.W.PT_EXGR.A", "OECD.STI.PIE,DSD_TIVA_MAINSH@DF_MAINSH,/EXGR_FVA_PSH.IDN._T.W.PT_EXGR.A"]:
-    try:
-        st, ct, b = get("https://sdmx.oecd.org/public/rest/data/" + f + "?startPeriod=2019&format=csvfilewithlabels", "text/csv"); print("OK", f, b[:800])
-    except Exception as e:
-        print("ERR", f, e, getattr(e, "read", lambda: b"")()[:400])
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "seasc-dashboard-bot"}, method="HEAD"), timeout=120) as r:
+            print("HEAD", r.status, r.headers.get("content-type"), r.headers.get("content-length"), r.headers.get("content-disposition"))
+    except Exception as e: print("HEAD fail", e)
