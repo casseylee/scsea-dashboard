@@ -242,7 +242,7 @@
     </div>
     <div class="panel" id="bl-panel">
       <h2>Bilateral linkages</h2>
-      <p class="meta">Each row is a Southeast Asian economy and each column a partner: major economies first, then the other Southeast Asian economies. Pick a measure and a period; click a cell to see how that pair has changed over time. Shares are % of the row economy's total merchandise exports or imports. Trade intensity compares that share with the partner's share of world trade: above 1 means the two trade more with each other than the partner's size in world trade would suggest, below 1 means less.</p>
+      <p class="meta">Each row is a Southeast Asian economy and each column a partner: major economies first, then the other Southeast Asian economies. Pick a measure and a period (the newest period ends at the latest year most economies have reported); click a cell to see how that pair has changed over time. Shares are % of the row economy's total merchandise exports or imports. Trade intensity compares that share with the partner's share of world trade: above 1 means the two trade more with each other than the partner's size in world trade would suggest, below 1 means less.</p>
       <div class="controls">
         <label>Measure <select id="bl-measure"><option value="xs">Export share (% of exports)</option><option value="ms">Import share (% of imports)</option><option value="xi">Export intensity index</option><option value="mi">Import intensity index</option></select></label>
         <label>Period <select id="bl-period"></select></label>
@@ -406,7 +406,7 @@
     <h2 id="m-trade">Trade linkages</h2>
     <p>Computed from annual merchandise trade reported to UN Comtrade by each Southeast Asian economy. Products use Comtrade's SITC conversions; partners use HS totals; end use uses BEC Rev.4.</p>
     <ul>
-      <li><b>Classification:</b> SITC Rev.3 for 1989–2006 and SITC Rev.4 from 2007 (Comtrade's Rev.2 conversions stop around 2000). Some economies kept reporting in HS2002 after 2007 (Indonesia, Malaysia, the Philippines and Viet Nam for some years), and Comtrade has no Rev.4 conversion of those reports; for these reporter-years SITC Rev.3 is used instead, both for the economy's own exports and for world totals. The change of revision can shift technology shares slightly, so treat a break flagged exactly at 2007 with care.</li>
+      <li><b>Classification:</b> SITC Rev.3 for 1989–2006 and SITC Rev.4 from 2007 (Comtrade's Rev.2 conversions stop around 2000). Some economies kept reporting in HS2002 after 2007 (Indonesia, Malaysia, the Philippines and Viet Nam for some years), and Comtrade has no Rev.4 conversion of those reports; for these reporter-years SITC Rev.3 is used instead, both for the economy's own exports and for world totals. The change of revision can shift technology shares slightly, so treat a break flagged exactly at 2007 with care. The Philippines' product data for 2010–16 have neither a Rev.4 nor a Rev.3 conversion in Comtrade, so those years stay blank for product-based indicators (partner shares are unaffected).</li>
       <li><b>Technology level:</b> Lall (2000) groups of SITC 3-digit products (primary, resource-based, low-, medium- and high-technology), extended to the Rev.3/Rev.4 codes that do not exist in Rev.2.</li>
       <li><b>Comparative advantage:</b> number of SITC 3-digit products with Balassa RCA ≥ 1; world exports are summed over all reporting economies.</li>
       <li><b>Export concentration:</b> Herfindahl–Hirschman index of SITC 3-digit export shares (0–10,000).</li>
@@ -1418,9 +1418,11 @@ const BL_SEA = ["BRN", "KHM", "IDN", "LAO", "MYS", "MMR", "PHL", "SGP", "THA", "
 const BL_MEAS = { xs: ["Export share", "% of exports"], ms: ["Import share", "% of imports"], xi: ["Export intensity", "index, 1 = neutral"], mi: ["Import intensity", "index, 1 = neutral"] };
 function blPeriods() {
   const ys = [...new Set(S.bil.map(r => r.y))]; if (!ys.length) return [];
-  const last = Math.max(...ys), out = [];
-  for (let a = 1990; a <= last; a += 5) out.push([a, Math.min(a + 4, last)]);
-  return out.reverse();
+  // latest year that most economies have reported (the newest year fills in over months)
+  const cnt = {}; for (const r of S.bil) (cnt[r.y] = cnt[r.y] || new Set()).add(r.c);
+  const full = ys.filter(y => cnt[y].size >= 7), last = full.length ? Math.max(...full) : Math.max(...ys), out = [];
+  for (let b = last; b - 4 >= 1989; b -= 5) out.push([b - 4, b]);
+  return out;
 }
 function blBin(meas, v) {
   if (v == null) return ["--seq-0", "--text-secondary", true];
