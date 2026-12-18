@@ -163,6 +163,11 @@
   <section id="view-potential" hidden>
     <p class="lead">What today's structural trends imply for growth over the medium to long run, where the remaining growth upside lies, and how resilient each economy is to shocks. Three layers: illustrative potential-growth scenarios, a structural growth-drivers scorecard, and a resilience index. Every assumption is set out on the <a href="#" data-goto="methods" data-anchor="m-potential">Methods &amp; sources</a> tab.</p>
     <div class="controls"><label>Economy <select id="ep-country"></select></label></div>
+    <div class="panel" id="ep-summary-panel">
+      <h2 id="ep-summary-title">Summary</h2>
+      <p class="meta">Generated from the projections and indicators below, so it updates with each data refresh. Illustrative, not a forecast.</p>
+      <div id="ep-summary"></div>
+    </div>
     <div class="panel">
       <h2>Potential growth scenarios, next 5 and 10 years</h2>
       <div class="banner">Illustrative projections, not forecasts. They show what current trends in capital, labour, skills and productivity add up to under stated assumptions.</div>
@@ -366,7 +371,8 @@
       <li><b>Scenarios</b>: Reform adds 0.5 pp a year to TFP, 3 points of GDP to investment, raises participation by 0.2 points a year for 20 years and lifts human-capital growth by a quarter. Downside subtracts 0.5 pp from TFP and 2 points from investment, lowers participation by 0.1 points a year and cuts human-capital growth by a quarter.</li>
       <li>Per-person growth subtracts UN projected total population growth. Timor-Leste (not in PWT) and Myanmar (no investment series in WDI) are not projected.</li>
     </ul>
-    <p><b>Structural growth drivers scorecard</b>: each measure is ranked across the eleven economies and shown in thirds (▲ top, ● middle, ▼ bottom), where top means more growth upside. Measures: the productivity gain still available from moving workers out of farming (the change in ln P above if the farm share of jobs fell to 2%); manufacturing's share of GDP below its peak (lower is better); medium- and high-tech share of exports (Lall, three-year average); number of SITC 3-digit products with revealed comparative advantage; investment rate (ten-year average); TFP growth 2011–19; working-age population growth 2025–35 (UN projections); catch-up room (income gap to Singapore, GDP per person at PPP); and R&D spending (latest since 2010). Rankings are relative to peers, not to a global benchmark. "Possible premature deindustrialisation" is flagged when manufacturing is at least 3 points below a peak reached at an income below $20,000 per person (PPP), following Rodrik (2016).</p>
+    <p><b>Summary</b>: the text at the top of the tab is generated from the projections, scorecard, internal/external and resilience results below, using fixed rules (for example, "below" past growth when the ten-year baseline is more than 0.5 points under 2011–19 growth; internal and external scores of 60+ are described as strong/high and under 40 as weak/low). It is not edited by hand and changes as the data are refreshed.</p>
+    <p><b>Structural growth drivers scorecard</b>: each measure is ranked across the eleven economies and shown in thirds (▲ top, ● middle, ▼ bottom), where top means more growth upside. Measures: the productivity gain still available from moving workers out of farming (the change in ln P above if the farm share of jobs fell to 2%); manufacturing's share of GDP close to its peak (points below the peak; lower is better); medium- and high-tech share of exports (Lall, three-year average); number of SITC 3-digit products with revealed comparative advantage; investment rate (ten-year average); TFP growth 2011–19; working-age population growth 2025–35 (UN projections); catch-up room (income gap to Singapore, GDP per person at PPP); and R&D spending (latest since 2010). Rankings are relative to peers, not to a global benchmark. "Possible premature deindustrialisation" is flagged when manufacturing is at least 3 points below a peak reached at an income below $20,000 per person (PPP), following Rodrik (2016).</p>
     <p><b>Internal and external drivers</b>: (1) Sources of past growth split the demand-side decomposition into domestic demand (household consumption + government consumption + investment) and external demand (net exports), averaged by period. (2) The internal-drivers score averages the peer-scaled (0–100, min–max) scores of the scorecard's domestic measures: labour still to move out of farming, manufacturing below its peak, investment rate, TFP growth, working-age population growth, catch-up room and R&D. The external-dependence score averages min–max scores (100 = most dependent) of exports as % of GDP, net exports' share of 2011–19 growth, the largest export market's share, China plus US share of exports, and export product concentration. Export sophistication (medium/high-tech share, comparative advantage) is shown in the scorecard and not counted as dependence. The quadrant splits at 50. (3) Exposure to a slowdown: first-round loss of GDP growth ≈ (exports/GDP) × (partner share of exports) × 1 point, assuming partner imports fall one-for-one with partner demand. Gross exports include imported inputs, so these are upper bounds; value-added trade data (OECD TiVA, ADB MRIO) would refine them. Second-round effects through investment, prices and exchange rates are not modelled.</p>
     <p><b>Resilience index</b>: six measures, each scored 0–100 by min–max scaling across the economies (100 = most resilient), averaged where at least four are available. Measures: export product concentration (Herfindahl–Hirschman index of SITC 3-digit exports); share of the largest export market; commodity dependence (primary and resource-based products, % of exports); volatility of GDP growth (standard deviation over 20 years); recovery (average years to regain the pre-shock level of real GDP after 1998, 2009 and 2020, counting 0 where GDP did not fall and 8 where it had not recovered); and the share of 2011–19 growth contributed by domestic demand (consumption, government and investment, from the demand-side decomposition, capped at 150%). The first five use the latest five years. The core index (the first four measures) is also computed for 2003–07 on the same scale, so the two periods can be compared. Higher openness is not penalised as such: what matters here is concentration and volatility.</p>
 
@@ -757,7 +763,8 @@ function drawPotential() {
   $("ep-table").innerHTML = `<thead><tr><th></th><th class="num">Actual<br>2011–19</th>${cols.map(([sc, a, b]) => `<th class="num">${sc[0].toUpperCase() + sc.slice(1)}<br>${b - a < 5 ? "5 years" : "10 years"}, ${a}–${String(b).slice(2)}</th>`).join("")}</tr></thead><tbody>` +
     econ.map(c => { const mm = S.potMeta.economies[c.code] || {}; return `<tr class="${c.code === code ? "sel" : ""}"><td>${esc(c.name)}</td><td class="num">${f1(mm.gdp_growth_2011_19)}</td>${cols.map(([sc, a, b]) => `<td class="num">${f1(epAvg(c.code, sc, a, b))}</td>`).join("")}</tr>`; }).join("") + `</tbody>`;
   $("ep-note").innerHTML = em ? `Assumptions for ${esc(name)}: labour share α = ${em.alpha}${/assumed/.test(em.labour_share_source || "") ? " (assumed)" : ""}; investment ${em.investment_rate}% of GDP (last 10 years); capital–output ratio ${em.k_y_start}; depreciation ${(100 * em.delta).toFixed(1)}% a year; TFP growth ${em.tfp_2011_19} pp a year in 2011–19, of which ${em.realloc_2011_19} pp came from moving workers out of farming${em.agri_emp_share != null ? `; agriculture still employs ${em.agri_emp_share}% of workers, with output per worker outside farming ${em.nonfarm_farm_productivity_ratio} times that in farming` : ""}. Timor-Leste (no Penn World Table data) and Myanmar (no investment series) are not projected.` : "";
-  drawScorecard(code); drawResilience(code); drawInternalExternal(code);
+  const SC = drawScorecard(code), RS = drawResilience(code), IE = drawInternalExternal(code);
+  drawEpSummary(code, em, SC, RS, IE);
 }
 
 const SC_MEASURES = [
@@ -765,7 +772,7 @@ const SC_MEASURES = [
     const sa = lastOf(c, "SL.AGR.EMPL.ZS"), va = sa && (serOf(c, "NV.AGR.TOTL.ZS").find(p => p.y === sa.y) || lastOf(c, "NV.AGR.TOTL.ZS"));
     if (!sa || !va || va.v <= 0) return null; const R = ((100 - va.v) / (100 - sa.v)) / (va.v / sa.v), Pf = s => s + (1 - s) * R;
     return { v: sa.v <= 2 ? 0 : 100 * Math.log(Pf(0.02) / Pf(sa.v / 100)), y: sa.y, d: `${sa.v.toFixed(1)}% of workers in farming; non-farm output per worker ${R.toFixed(1)}× farm` }; }, 1],
-  ["manuf", "Manufacturing share below its peak", "points of GDP", c => {
+  ["manuf", "Manufacturing share close to its peak", "points of GDP below peak", c => {
     const a = serOf(c, "NV.IND.MANF.ZS"); if (a.length < 10) return null; const pk = a.reduce((x, y) => y.v > x.v ? y : x), l = a[a.length - 1];
     const inc = serOf(c, "NY.GDP.PCAP.PP.KD").find(p => p.y === pk.y);
     return { v: pk.v - l.v, y: l.y, d: `peak ${pk.v.toFixed(1)}% in ${pk.y}${inc ? ` at $${Math.round(inc.v).toLocaleString()} per person (PPP)` : ""}; ${l.v.toFixed(1)}% in ${l.y}`, pk, inc }; }, -1],
@@ -790,13 +797,14 @@ function drawScorecard(code) {
       const tip = `<b>${esc(c.name)}</b>: ${esc(lab)}<br>${r.v.toFixed(1)} ${esc(unit)} (${r.y})${r.d ? `<br><span class=sub>${esc(r.d)}</span>` : ""}`;
       return `<td class="num st-${t} hitc${c.code === code ? " sel" : ""}" data-tip="${esc(tip)}">${sym[t]} ${Math.abs(r.v) >= 100 ? r.v.toFixed(0) : r.v.toFixed(1)}</td>`; }).join("") + `</tr>`).join("") + `</tbody>`;
   for (const td of $("ep-score").querySelectorAll(".hitc")) { td.onmousemove = e => { const tip = $("tip"); tip.innerHTML = td.dataset.tip; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 12, innerWidth - 260) + "px"; tip.style.top = e.clientY + 12 + "px"; }; td.onmouseleave = () => $("tip").style.display = "none"; }
-  const name = countryName(code), lc = t => t.charAt(0).toLowerCase() + t.slice(1), up = SC_MEASURES.filter(([k]) => res[k].t[code] === "g").map(m => lc(m[1])), dn = SC_MEASURES.filter(([k]) => res[k].t[code] === "r").map(m => lc(m[1]));
+  const name = countryName(code), lc = t => /^[A-Z][A-Z&]/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1), up = SC_MEASURES.filter(([k]) => res[k].t[code] === "g").map(m => lc(m[1])), dn = SC_MEASURES.filter(([k]) => res[k].t[code] === "r").map(m => lc(m[1]));
   const li = [];
   if (up.length) li.push(`<b>Upside for ${esc(name)}</b>: ${esc(up.join("; "))}.`);
   if (dn.length) li.push(`<b>Weaker drivers</b>: ${esc(dn.join("; "))}.`);
   const mf = res.manuf[code];
   if (mf && mf.pk && mf.v >= 3 && mf.inc && mf.inc.v < 20000) li.push(`<b>Possible premature deindustrialisation</b>: manufacturing peaked at ${mf.pk.v.toFixed(1)}% of GDP in ${mf.pk.y}, when income was about $${Math.round(mf.inc.v).toLocaleString()} per person (PPP), well below the levels at which today's advanced economies began to deindustrialise.`);
   $("ep-score-text").innerHTML = li.map(l => `<li>${l}</li>`).join("");
+  return { res, up: SC_MEASURES.filter(([k]) => res[k].t[code] === "g").map(m => lc(m[1])), dn: SC_MEASURES.filter(([k]) => res[k].t[code] === "r").map(m => lc(m[1])), deind: !!(mf && mf.pk && mf.v >= 3 && mf.inc && mf.inc.v < 20000), mf };
 }
 
 function recoveryYears(c) {
@@ -848,6 +856,9 @@ function drawResilience(code) {
   if (me && me.coreNow != null && me.coreThen != null) li.push(`On the core measures, resilience has ${me.coreNow - me.coreThen > 3 ? "improved" : me.coreNow - me.coreThen < -3 ? "weakened" : "changed little"} since 2003–07 (${me.coreThen.toFixed(0)} to ${me.coreNow.toFixed(0)}).`);
   const rec = recoveryYears(code).filter(q => q[1] !== 0); if (rec.length) li.push(`Recovery: ${rec.map(([s, y]) => `${s} shock, ${y == null ? "pre-shock GDP not regained within the data" : `GDP back to its pre-shock level after ${y} year${y > 1 ? "s" : ""}`}`).join("; ")}.`);
   $("ep-res-text").innerHTML = li.map(l => `<li>${l}</li>`).join("");
+  const ranked = [...rows].filter(r => r.full != null).sort((a, b) => b.full - a.full);
+  const weakest = RES_M.map(([k, lab]) => [lab, score[k].now[code]]).filter(q => q[1] != null).sort((a, b) => a[1] - b[1]);
+  return { me, rank: me && me.full != null ? ranked.findIndex(r => r.c === code) + 1 : null, n: ranked.length, weakest: weakest.slice(0, 2).map(q => q[0]), strongest: weakest.slice(-2).reverse().map(q => q[0]) };
 }
 
 // internal vs external drivers
@@ -912,6 +923,45 @@ function drawInternalExternal(code) {
   if (me) li.push(`Internal drivers score ${me.i.toFixed(0)} and external dependence ${me.e.toFixed(0)}: <b>${me.i >= 50 ? "strong" : "weaker"} internal drivers, ${me.e >= 50 ? "high" : "lower"} external dependence</b> relative to the region.`);
   const sm = sens.find(r => r.c === code); if (sm && sm.ch != null) li.push(`A 1-point slowdown in China would cut ${esc(name)}'s growth by up to ${sm.ch.toFixed(2)} points in the first round; in the United States, by up to ${sm.us != null ? sm.us.toFixed(2) : "–"} points.`);
   $("ie-text").innerHTML = li.map(l => `<li>${l}</li>`).join("");
+  return { it, me, sm };
+}
+function drawEpSummary(code, em, SC, RS, IE) {
+  const name = countryName(code), w0 = epW0(), out = [];
+  $("ep-summary-title").textContent = `Summary: ${name}`;
+  const b5 = epAvg(code, "baseline", w0, w0 + 4), b10 = epAvg(code, "baseline", w0, w0 + 9), r10 = epAvg(code, "reform", w0, w0 + 9), d10 = epAvg(code, "downside", w0, w0 + 9);
+  if (b5 != null) {
+    const hist = em && em.gdp_growth_2011_19;
+    out.push(`<p><b>Outlook.</b> On current trends, ${esc(name)}'s potential growth is about <b>${b5.toFixed(1)}% a year over the next five years</b> (${w0}–${w0 + 4}) and <b>${b10.toFixed(1)}% over ten years</b> (${w0}–${w0 + 9})${hist != null ? `, ${b10 < hist - 0.5 ? "below" : b10 > hist + 0.5 ? "above" : "close to"} the ${hist.toFixed(1)}% it actually grew in 2011–19` : ""}. Reforms that lift productivity, investment and participation could raise the ten-year figure to about ${r10.toFixed(1)}%; a downside of weaker productivity and investment would lower it to about ${d10.toFixed(1)}%.</p>`);
+    // drivers of the projection vs history
+    const parts = EP_PARTS.map(([k, lab]) => [k, lab, epAvg(code, "baseline", w0, w0 + 9, k)]).sort((a, b) => b[2] - a[2]);
+    const h = (S.ga || []).filter(q => q.c === code && q.y >= 2011 && q.y <= 2019), hk = h.length ? mean(h.map(q => q.k)) : null, hl = h.length ? mean(h.map(q => q.l)) : null;
+    const pk = parts.find(p => p[0] === "capital")[2], pl = parts.find(p => p[0] === "labour")[2], pt = parts.find(p => p[0] === "tfp")[2], pr = parts.find(p => p[0] === "reallocation")[2];
+    const sg = v => (v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+    let d = `<p><b>What drives the projection.</b> ${parts[0][0] === "capital" ? "Capital accumulation is the largest source. " : `${parts[0][1]} is the largest source, adding ${sg(parts[0][2])} points a year. `}`;
+    if (hk != null) d += `Capital contributes ${sg(pk)} points against ${sg(hk)} in 2011–19${pk < hk - 0.5 ? ", because capital deepening slows as the capital stock rises relative to output" : ""}. `;
+    if (hl != null) d += `Labour contributes ${sg(pl)} points (${sg(hl)} in 2011–19)${pl < hl - 0.3 ? ", reflecting slower growth of the working-age population as the population ages" : ""}. `;
+    d += `Productivity within sectors adds ${sg(pt)} points and moving workers out of farming ${sg(pr)}${em && em.agri_emp_share != null && em.agri_emp_share > 10 ? `, with agriculture still employing ${em.agri_emp_share.toFixed(0)}% of workers` : em && em.agri_emp_share != null ? ", a source that is now largely used up" : ""}.</p>`;
+    out.push(d);
+  } else out.push(`<p><b>Outlook.</b> No potential-growth projection for ${esc(name)}: ${code === "TLS" ? "Penn World Table does not cover Timor-Leste" : code === "MMR" ? "the World Bank has no investment-rate series for Myanmar" : "inputs not available"}. The structural indicators below still apply.</p>`);
+  // internal drivers
+  const IN = SC ? SC.up.filter(t => IE_INTERNAL.some(k => SC_MEASURES.find(m => m[0] === k && t === (/^[A-Z][A-Z&]/.test(m[1]) ? m[1] : m[1].charAt(0).toLowerCase() + m[1].slice(1))))) : [];
+  const INw = SC ? SC.dn.filter(t => IE_INTERNAL.some(k => SC_MEASURES.find(m => m[0] === k && t === (/^[A-Z][A-Z&]/.test(m[1]) ? m[1] : m[1].charAt(0).toLowerCase() + m[1].slice(1))))) : [];
+  let i = `<p><b>Internal drivers.</b> `;
+  if (IE && IE.me) i += `${esc(name)} scores ${IE.me.i.toFixed(0)} out of 100 on internal drivers relative to the region (${IE.me.i >= 60 ? "strong" : IE.me.i >= 40 ? "middling" : "weak"}). `;
+  if (IN.length) i += `Strengths: ${esc(IN.join("; "))}. `;
+  if (INw.length) i += `Weaker: ${esc(INw.join("; "))}. `;
+  if (SC && SC.deind) i += `Manufacturing peaked at ${SC.mf.pk.v.toFixed(0)}% of GDP in ${SC.mf.pk.y} at a relatively low income, a sign of possible premature deindustrialisation. `;
+  out.push(i + `</p>`);
+  // external drivers
+  let e = `<p><b>External drivers.</b> `;
+  if (IE && IE.me) e += `External dependence scores ${IE.me.e.toFixed(0)} out of 100 (${IE.me.e >= 60 ? "high" : IE.me.e >= 40 ? "moderate" : "low"} for the region). `;
+  if (IE && IE.it) e += `In ${IE.it.label}, domestic demand contributed ${IE.it.dom.toFixed(1)} points of average growth of ${IE.it.g.toFixed(1)}%, and net exports ${IE.it.ext >= 0 ? "+" : "−"}${Math.abs(IE.it.ext).toFixed(1)}. `;
+  const XT = SC && SC.res; const tech = XT && XT.tech[code], rca = XT && XT.rca[code];
+  if (tech) e += `Medium- and high-tech goods are ${tech.v.toFixed(0)}% of merchandise exports${rca ? ` and the economy has a comparative advantage in ${rca.v.toFixed(0)} product groups` : ""}. `;
+  if (IE && IE.sm && IE.sm.ch != null) e += `A 1-point slowdown in China would take up to ${IE.sm.ch.toFixed(2)} points off growth in the first round, and one in the United States up to ${IE.sm.us != null ? IE.sm.us.toFixed(2) : "–"}.`;
+  out.push(e + `</p>`);
+  if (RS && RS.rank) out.push(`<p><b>Resilience.</b> ${esc(name)} ranks ${RS.rank} of ${RS.n} on the resilience index. It scores best on ${esc(RS.strongest.join(" and ").toLowerCase())}, and worst on ${esc(RS.weakest.join(" and ").toLowerCase())}.${RS.me && RS.me.coreThen != null ? ` Compared with 2003–07, core resilience has ${RS.me.coreNow - RS.me.coreThen > 3 ? "improved" : RS.me.coreNow - RS.me.coreThen < -3 ? "weakened" : "changed little"}.` : ""}</p>`);
+  $("ep-summary").innerHTML = out.join("");
 }
 
 // ---- Major trading partners (country profile) ----
