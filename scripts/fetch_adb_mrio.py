@@ -58,7 +58,8 @@ def file_list():
                        r'"historical_year":"([^"]*)","file_update_date":"([^"]*)"', t)
     pick = {}
     for href, title, fn, year, upd in items:
-        if not re.search(r"MRIO[- ]?62|62[- ]econom", fn + " " + title, re.I):
+        if not re.search(r"MRIO[- _]?62|62[- ]econom", fn + " " + title, re.I):
+            print("  not used:", year, fn, "|", title)
             continue
         m = re.search(r"(19|20)\d\d", year) or re.search(r"(19|20)\d\d", fn)
         if not m:
@@ -70,8 +71,20 @@ def file_list():
 
 
 def read_table(path):
-    ws = openpyxl.load_workbook(path, read_only=True).worksheets[0]
-    rows = [r for r in ws.iter_rows(values_only=True)]
+    wb = openpyxl.load_workbook(path, read_only=True)
+    ws = wb.worksheets[0]
+    # stream rows and stop at the total-output row: some files carry formatting down to
+    # row 1,048,576, which would exhaust memory if read in full
+    rows, ncol = [], None
+    for r in ws.iter_rows(values_only=True):
+        if ncol is None and len(r) > 4 and r[4] == "c1":
+            ncol = max(i for i, v in enumerate(r) if v is not None) + 1
+        rows.append(r[:ncol] if ncol else r[:4000])
+        if len(r) > 3 and r[3] == "r69":
+            break
+        if len(rows) > 6000:
+            raise RuntimeError("total-output row r69 not found")
+    wb.close()
     start = next(i for i, r in enumerate(rows) if len(r) > 3 and r[3] == "c1" and r[2])
     hdr = next(i for i, r in enumerate(rows[:start]) if len(r) > 4 and r[4] == "c1")
     codes, regs = rows[hdr], rows[hdr - 1]
