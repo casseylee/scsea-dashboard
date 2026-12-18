@@ -77,6 +77,10 @@
   table.ep tr.sel td, table.ep th.sel, table.ep td.sel { outline: 2px solid var(--text-primary); outline-offset: -2px; }
   .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; } .two-col h3 { margin: 4px 0 6px; font-size: 14px; }
   .sct-list { margin: 8px 0 14px; padding-left: 20px; } .sct-list li { margin: 6px 0; line-height: 1.5; }
+  table.trk td.l { min-width: 240px; } table.trk td.spark { padding: 2px 8px; }
+  table.trk tr.trk-layer th { font-size: 13px; color: var(--text-primary); padding-top: 14px; border-bottom: 2px solid var(--text-primary); }
+  table.trk tr.trk-group th { font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--text-primary); }
+  table.trk .sub { color: var(--text-secondary); font-size: 11px; } .trk-up, .trk-dn, .trk-eq { white-space: nowrap; }
   table.sct td, table.sct th { padding: 5px 10px; font-size: 13px; } td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .prose { max-width: 860px; } .prose h2 { margin-top: 28px; scroll-margin-top: 16px; } .prose li { margin: 6px 0; } .prose p, .prose li { line-height: 1.55; }
   .toc { font-size: 14px; line-height: 1.8; color: var(--text-secondary); margin: 8px 0 8px; }
@@ -398,11 +402,12 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-sources">Sources and licences</h2>
     <ul>
       <li><b>World Bank, World Development Indicators</b> (WDI), via the World Bank API. CC BY 4.0. Labour force participation rates are ILO modelled estimates published in WDI.</li>
+      <li><b>World Bank, Worldwide Governance Indicators</b> (WGI), 2026 update (data to 2025), full dataset from <a href="https://www.worldbank.org/en/publication/worldwide-governance-indicators">worldbank.org/en/publication/worldwide-governance-indicators</a>. CC BY 4.0.</li>
       <li><b>Penn World Table 11.0</b> (Feenstra, Inklaar and Timmer 2015, <i>American Economic Review</i> 105(10)), <a href="https://www.ggdc.net/pwt">www.ggdc.net/pwt</a>. CC BY 4.0.</li>
       <li><b>United Nations, DESA, Population Division (2024)</b>, <i>World Population Prospects 2024</i>. CC BY 3.0 IGO.</li>
       <li><b>UN Comtrade</b> (United Nations Statistics Division), annual reported merchandise trade. Only derived shares and indices are published; the underlying records are not redistributed. Source: UN Comtrade.</li>
@@ -429,6 +434,21 @@
 
     <h2 id="m-trends">Structural Change Trends (country profiles)</h2>
     <p>The summary at the top of each country profile is generated automatically from the series on this site, so it changes when the data are refreshed. It compares the first and latest available years for each indicator (start years differ by indicator and economy, and are stated in each sentence). Manufacturing is described as having peaked when its share of GDP is at least 3 points below its highest value and the peak was at least 5 years ago. The labour-reallocation remark appears when agriculture still employs at least 5% of workers and its share of employment is more than twice its share of GDP. The demography point uses UN World Population Prospects 2024 estimates to 2023 and medium-variant projections for later years (the working-age peak and 2050 values may therefore be projections); the demographic window follows the UN definition (under-15s below 30% and 65+ below 15% of the population). Income growth is the compound annual growth of PPP GDP per capita from 1990 (or the first available year). The table shows values for 1970, 1990 and 2010, using the nearest year within two years where the exact year is missing (shown in brackets). Medium- and high-tech export shares for small exporters (such as Timor-Leste) can swing widely because a few shipments dominate.</p>
+
+    <h2 id="m-tracker">Structural change tracker (country profiles)</h2>
+    <p>A compact table on each country profile with the level of each indicator every five years from 1995 and the change over each five-year step, grouped along the two layers of the SEASC framework: the internal (domestic) drivers of the proposal's §6 and the external drivers of §5. It reuses the series on this site; nothing in it is estimated separately. The rows are a selection; every series is on the Indicators tab and in the full download, and the table itself can be downloaded as CSV.</p>
+    <ul>
+      <li><b>Years.</b> Columns are 1995, 2000, … up to the last five-year point at least two years before the latest year of data. Where the exact year is missing, the nearest year within two years is used (the earlier one if two are equally near) and shown in brackets; if none is within two years, the cell is blank. "Latest" is the latest year available for that series, so it differs between rows. The "5-yr change" compares the latest value with the value five years earlier (or the nearest year within two years, shown in brackets). In the 5-year changes view, a change is computed between the two values shown in the levels view, so it can span four to nine years when nearest years are used.</li>
+      <li><b>Changes</b> are differences in the indicator's own units (percentage points for shares, index points for WGI, ND-GAIN and INFORM). GDP per person employed is shown as a % change because its level depends on the price base. Arrows show only direction; they do not say whether a change is good or bad, because that depends on the economy and the period (a falling agricultural share can reflect healthy reallocation or a farm crisis; rising credit can be deepening or a boom).</li>
+      <li><b>Averages.</b> Real GDP growth, consumer price inflation and net FDI inflows are 5-year averages ending in the year shown (at least three years of data, including that year), because single years are dominated by shocks.</li>
+      <li><b>Relative labour productivity</b> by sector is a SEASC calculation: the sector's share of value added (WDI, current prices) divided by its share of employment (ILO modelled estimates in WDI). A value of 1 means the sector's output per worker equals the economy average; below 1 means lower productivity than average. Value-added shares are at current prices, so relative price changes (for example, commodity prices) move the ratio as well as real productivity. Because GDP at market prices includes net product taxes, the three ratios are slightly understated. Employment shares before 1991 are not available.</li>
+      <li><b>Worldwide Governance Indicators</b> are perception-based composite estimates on a scale of roughly −2.5 to +2.5, centred near zero across all countries covered. They were published every two years until 2002 (1996, 1998, 2000), so 1995 uses 1996. Each estimate has a standard error of about 0.15–0.35 for these economies (larger for Timor-Leste, Brunei and Laos), so a five-year change smaller than about 0.3 is usually within the margin of error. Earlier years are revised when the WGI are updated; the site uses the latest release for all years. They measure perceptions, not outcomes, and the six dimensions draw partly on the same sources, so they move together.</li>
+      <li><b>Business and finance.</b> New business density (new limited-liability company registrations per 1,000 people aged 15–64) comes from the World Bank Entrepreneurship Database through WDI; it starts around 2006, covers only formal limited-liability firms, and is missing for several ASEAN economies. No open cross-country source reports firm exit, so exit is not shown. Bank non-performing loans and capital-to-assets come from the IMF Financial Soundness Indicators through WDI and follow national definitions, which differ across countries (for example, in when a loan is classed as non-performing).</li>
+      <li><b>Fiscal and external buffers.</b> Tax revenue, subsidies and central government debt follow the IMF Government Finance Statistics (through WDI) and cover central government only; several ASEAN economies report short or broken series. External debt and short-term debt come from the World Bank International Debt Statistics, which cover low- and middle-income economies only (not Singapore or Brunei). Reserves are in months of imports of goods and services.</li>
+      <li><b>Innovation.</b> R&amp;D spending and researchers come from the UNESCO Institute for Statistics through WDI and are reported irregularly in most ASEAN economies. Patent applications come from WIPO through WDI; resident applications per million people is a SEASC calculation using the World Bank population series. Applications are counted where filed, so applications by ASEAN residents abroad are not included. Journal articles are from the US National Science Foundation through WDI.</li>
+      <li><b>Distribution and environment.</b> The top 10% income share and the Gini index come from household surveys (World Bank Poverty and Inequality Platform through WDI); some use income and others consumption, so levels are not strictly comparable across economies. CO₂ emissions exclude land use, land-use change and forestry (EDGAR through WDI).</li>
+      <li><b>Not yet included.</b> Transparency International's Corruption Perceptions Index (CC BY 4.0; scores before 2012 are not comparable over time) is planned once its download can be automated. Manufacturing wages and output per manufacturing worker need ILO or UNIDO industry data, and export sophistication (EXPY) or economic-complexity scores need a full world product-level trade matrix; both are possible later additions.</li>
+    </ul>
 
     <h2 id="m-expenditure">GDP by expenditure</h2>
     <p>Y = C + G + I + (X − M), each as % of GDP at current prices (WDI NE.CON.PRVT.ZS, NE.CON.GOVT.ZS, NE.GDI.TOTL.ZS, NE.EXP.GNFS.ZS, NE.IMP.GNFS.ZS, NE.RSB.GNFS.ZS). Exports and imports are kept as separate series as well as netted. The statistical discrepancy shown on hover is 100 minus the sum of the components; it is large for some economies (about 8% of GDP for Brunei). WDI has no expenditure breakdown for Myanmar.</p>
@@ -690,7 +710,7 @@ function setup() {
 
   // deep links: #country=MYS or #indicator=NV.IND.MANF.ZS
   const h = new URLSearchParams(location.hash.slice(1));
-  if (h.get("indicator")) $("ind-select").value = h.get("indicator");
+  $("ind-select").value = h.get("indicator") && indById(h.get("indicator")) ? h.get("indicator") : "NV.AGR.TOTL.ZS";
   if (h.get("country")) { $("country-select").value = h.get("country"); show("country"); }
   exSetup(opts);
   drawOverview(); drawCountry(); drawBreaks(); drawEvents(); drawCatalogue();
@@ -795,6 +815,8 @@ function drawCountry() {
   const code = $("country-select").value;
   const out = $("profile"); out.innerHTML = "";
   out.insertAdjacentHTML("beforeend", trendsHTML(code));
+  out.insertAdjacentHTML("beforeend", trackerHTML(code));
+  trackerBind(code); bindGoto(out);
   const secItems = secSeries(code);
   if (secItems.length > 1) {
     out.insertAdjacentHTML("beforeend", `<div class="panel"><h2>Sectoral composition of GDP</h2><p class="meta">Value added by sector, % of GDP (World Bank WDI). Industry includes manufacturing, mining, utilities and construction; manufacturing is also shown on its own. Where services are not reported, they are taken as 100 minus agriculture and industry and drawn dashed. Shaded bands mark the shocks used in the break tests; ◆ marks event annotations. Hover a year for values.</p><div id="sec-chart"></div><div class="legend">${SEC_LINES.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("")}${secItems.some(a => a.sDerived) ? `<span><i style="background:none;border-top:2px dashed var(--ga-4);height:0;border-radius:0"></i>Services, derived</span>` : ""}</div></div>`);
@@ -1220,6 +1242,160 @@ function trendsHTML(code) {
   const table = `<table class="sct"><thead><tr><th></th>${cols.map(y => `<th class="num">${y}</th>`).join("")}<th class="num">Latest</th></tr></thead><tbody>${SCT_ROWS.filter(([id]) => ser(id).length).map(([id, lab]) => `<tr><td>${lab}</td>${cols.map(y => cell(id, y)).join("")}${cell(id, "last")}</tr>`).join("")}</tbody></table>`;
   if (!lines.length) return "";
   return `<div class="panel"><h2>Structural Change Trends</h2><p class="meta">${esc(name)} at a glance, generated from the latest data on this site (World Bank WDI, UN Comtrade, UN World Population Prospects 2024). The sentences and figures update automatically with each data refresh.</p><ul class="sct-list">${lines.map(l => `<li>${l}</li>`).join("")}</ul>${table}</div>`;
+}
+// ---- Structural change tracker (country profile): levels every five years and 5-year changes ----
+// Rows grouped along the proposal's internal (§6) and external (§5) layers.
+// avg: 5-year average ending in the year (volatile annual series); pct: change shown in % (level series);
+// dp: decimals.
+const TRK = [
+  ["Internal layer (proposal §6)", [
+    ["Industry structure and productivity (§6.1–6.2)", [
+      ["NV.AGR.TOTL.ZS", "Agriculture, value added", "% of GDP"],
+      ["NV.IND.MANF.ZS", "Manufacturing, value added", "% of GDP"],
+      ["NV.SRV.TOTL.ZS", "Services, value added", "% of GDP"],
+      ["SL.AGR.EMPL.ZS", "Employment in agriculture", "% of employment"],
+      ["SL.SRV.EMPL.ZS", "Employment in services", "% of employment"],
+      ["SL.GDP.PCAP.EM.KD", "GDP per person employed", "2021 PPP $", { pct: 1 }],
+      ["SCT.RLP.AGR", "Relative productivity, agriculture", "1 = economy average", { dp: 2 }],
+      ["SCT.RLP.IND", "Relative productivity, industry", "1 = economy average", { dp: 2 }],
+      ["SCT.RLP.SRV", "Relative productivity, services", "1 = economy average", { dp: 2 }],
+      ["IC.BUS.NDNS.ZS", "New business density", "per 1,000 aged 15–64", { dp: 2 }]]],
+    ["Political environment and governance (§6.4)", [
+      ["WGI.GE", "Government effectiveness", "WGI, −2.5 to +2.5", { dp: 2 }],
+      ["WGI.RQ", "Regulatory quality", "WGI, −2.5 to +2.5", { dp: 2 }],
+      ["WGI.RL", "Rule of law", "WGI, −2.5 to +2.5", { dp: 2 }],
+      ["WGI.CC", "Control of corruption", "WGI, −2.5 to +2.5", { dp: 2 }],
+      ["WGI.VA", "Voice and accountability", "WGI, −2.5 to +2.5", { dp: 2 }],
+      ["WGI.PV", "Political stability", "WGI, −2.5 to +2.5", { dp: 2 }]]],
+    ["Demographic backdrop (§6.5)", [
+      ["WPP.POP.1564.ZS", "Working-age population (15–64)", "% of population"],
+      ["WPP.DEP.OLD", "Old-age dependency ratio", "65+ per 100 aged 15–64"],
+      ["SL.TLF.CACT.FE.ZS", "Female labour force participation", "% of women 15+"],
+      ["SP.URB.TOTL.IN.ZS", "Urban population", "% of population"],
+      ["SE.TER.ENRR", "Tertiary enrolment", "% gross"]]],
+    ["Macro-fiscal and financial conditions (§6.6)", [
+      ["NY.GDP.MKTP.KD.ZG", "Real GDP growth", "% a year, 5-yr average", { avg: 1 }],
+      ["NE.GDI.TOTL.ZS", "Investment", "% of GDP"],
+      ["FP.CPI.TOTL.ZG", "Consumer price inflation", "% a year, 5-yr average", { avg: 1 }],
+      ["GC.TAX.TOTL.GD.ZS", "Tax revenue", "% of GDP"],
+      ["GC.DOD.TOTL.GD.ZS", "Central government debt", "% of GDP"],
+      ["FS.AST.PRVT.GD.ZS", "Private-sector credit", "% of GDP"],
+      ["FB.AST.NPER.ZS", "Bank non-performing loans", "% of gross loans"],
+      ["FB.BNK.CAPA.ZS", "Bank capital to assets", "%"]]],
+    ["External buffers (§6.6)", [
+      ["BN.CAB.XOKA.GD.ZS", "Current account balance", "% of GDP"],
+      ["FI.RES.TOTL.MO", "Reserves", "months of imports"],
+      ["DT.DOD.DECT.GN.ZS", "External debt", "% of GNI"],
+      ["DT.DOD.DSTC.IR.ZS", "Short-term external debt", "% of reserves"]]],
+    ["Technology adoption and innovation (§6.7, §6.10)", [
+      ["IT.NET.USER.ZS", "Internet users", "% of population"],
+      ["IT.NET.BBND.P2", "Fixed broadband", "per 100 people"],
+      ["GB.XPD.RSDV.GD.ZS", "R&D expenditure", "% of GDP", { dp: 2 }],
+      ["SP.POP.SCIE.RD.P6", "Researchers in R&D", "per million people"],
+      ["SCT.PAT.PM", "Resident patent applications", "per million people"],
+      ["TX.VAL.TECH.MF.ZS", "High-technology exports", "% of manufactured exports"]]],
+    ["Distribution and environment (§6.11–6.12)", [
+      ["SI.POV.GINI", "Gini index", "0–100"],
+      ["SI.DST.10TH.10", "Income share of the top 10%", "%"],
+      ["EG.FEC.RNEW.ZS", "Renewable energy", "% of final energy use"],
+      ["EN.GHG.CO2.PC.CE.AR5", "CO₂ emissions per person", "t CO₂e", { dp: 2 }]]]]],
+  ["External layer (proposal §5)", [
+    ["Trade and investment linkages (§5.2)", [
+      ["NE.TRD.GNFS.ZS", "Trade (exports + imports)", "% of GDP"],
+      ["BX.KLT.DINV.WD.GD.ZS", "FDI, net inflows", "% of GDP, 5-yr average", { avg: 1 }],
+      ["TRD.X.MHT", "Medium- and high-tech exports", "% of goods exports"],
+      ["TRD.X.INT", "Intermediate goods in exports", "% of exports"],
+      ["TRD.RCA.N", "Products with comparative advantage", "count (RCA ≥ 1)", { dp: 0 }],
+      ["TRD.HHI", "Export concentration (HHI)", "0–10,000", { dp: 0 }],
+      ["TRD.X.CHN", "Exports to China", "% of exports"],
+      ["TRD.X.USA", "Exports to the United States", "% of exports"]]],
+    ["Climate exposure (§5.3)", [
+      ["CLM.NDGAIN.VUL", "ND-GAIN vulnerability", "0–1, higher = more vulnerable", { dp: 3 }],
+      ["CLM.NDGAIN.RDY", "ND-GAIN readiness", "0–1, higher = more ready", { dp: 3 }],
+      ["CLM.INFORM", "INFORM Risk Index", "0–10, higher = more risk", { dp: 1 }]]]]]
+];
+const TRK_START = 1995;
+function trkPoint(code, id, y, o) {
+  const ser = S.byKey.get(code + "|" + id) || [];
+  const at = yy => { if (!o.avg) { const p = ser.find(q => q.y === yy); return p ? { y: yy, v: p.v } : null; }
+    const w = ser.filter(q => q.y > yy - 5 && q.y <= yy); return w.length >= 3 && w.some(q => q.y === yy) ? { y: yy, v: mean(w.map(q => q.v)) } : null; };
+  if (y === "last") { for (let i = ser.length - 1; i >= 0; i--) { const p = at(ser[i].y); if (p) return p; } return null; }
+  for (const d of [0, -1, 1, -2, 2]) { const p = at(y + d); if (p) return p; }
+  return null;
+}
+function trkFmt(v, o) {
+  const dp = o.dp != null ? o.dp : Math.abs(v) >= 100 ? 0 : 1;
+  return Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en-US") : v.toFixed(dp).replace("-", "−");
+}
+function trkData(code) {
+  const lastY = Math.max(...S.rows.filter(r => r.c === code && r.i.startsWith("NV.")).map(r => r.y), TRK_START + 5);
+  const cols = []; for (let y = TRK_START; y <= lastY - 2; y += 5) cols.push(y);
+  const out = [];
+  for (const [layer, groups] of TRK) for (const [group, rows] of groups) for (const [id, lab, unit, o = {}] of rows) {
+    if (!indById(id) && !id.startsWith("WPP.")) continue;
+    const pts = cols.map(y => trkPoint(code, id, y, o)), last = trkPoint(code, id, "last", o);
+    const prev5 = last ? trkPoint(code, id, last.y - 5, o) : null;
+    if (!pts.some(Boolean) && !last) continue;
+    out.push({ layer, group, id, lab, unit, o, pts, last, prev5 });
+  }
+  return { cols, rows: out };
+}
+function trkChange(a, b, o) {
+  if (!a || !b || a.y === b.y) return null;
+  return o.pct ? (b.v / a.v - 1) * 100 : b.v - a.v;
+}
+function trkSpark(code, id, o) {
+  const ser = (S.byKey.get(code + "|" + id) || []).filter(p => p.y >= TRK_START - (o.avg ? 4 : 0));
+  const pts = o.avg ? ser.filter(p => p.y >= TRK_START).map(p => trkPoint(code, id, p.y, o)).filter(Boolean) : ser;
+  if (pts.length < 3) return "";
+  const W = 84, H = 20, x0 = TRK_START, x1 = Math.max(x0 + 1, pts[pts.length - 1].y);
+  const lo = Math.min(...pts.map(p => p.v)), hi = Math.max(...pts.map(p => p.v)), span = hi - lo || 1;
+  const X = y => 2 + (y - x0) / (x1 - x0) * (W - 4), Y = v => H - 3 - (v - lo) / span * (H - 6);
+  let d = "", prev = null;
+  for (const p of pts) { d += (prev != null && p.y - prev <= 3 ? "L" : "M") + X(p.y).toFixed(1) + "," + Y(p.v).toFixed(1); prev = p.y; }
+  const l = pts[pts.length - 1];
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true" style="display:inline-block;width:${W}px"><path d="${d}" fill="none" stroke="var(--ga-1)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="${X(l.y).toFixed(1)}" cy="${Y(l.v).toFixed(1)}" r="2" fill="var(--ga-1)"/></svg>`;
+}
+function trackerHTML(code) {
+  const { cols, rows } = trkData(code);
+  if (!rows.length) return "";
+  const mode = (S.trkMode || "level");
+  const yr = (p, want) => p && p.y !== want ? `<span class="sub"> (${p.y})</span>` : "";
+  const lvl = (p, want, o) => p ? `${trkFmt(p.v, o)}${yr(p, want)}` : "–";
+  const chg = (a, b, o) => { const c = trkChange(a, b, o); if (c == null) return "–";
+    const txt = o.pct ? Math.abs(c).toFixed(0) + "%" : trkFmt(Math.abs(c), o), zero = !/[1-9]/.test(txt);
+    return `<span class="trk-${zero ? "eq" : c > 0 ? "up" : "dn"}">${zero ? "" : c > 0 ? "▲ +" : "▼ −"}${txt}</span>`; };
+  const head = mode === "level"
+    ? cols.map(y => `<th class="num">${y}</th>`).join("") + `<th class="num">Latest</th><th class="num">5-yr change</th>`
+    : cols.slice(1).map(y => `<th class="num">${y - 5}–${String(y).slice(2)}</th>`).join("") + `<th class="num">Latest 5 yrs</th>`;
+  let body = "", layer = null, group = null;
+  const ncol = 2 + (mode === "level" ? cols.length + 2 : cols.length) + 1;
+  for (const r of rows) {
+    if (r.layer !== layer) { layer = r.layer; body += `<tr class="trk-layer"><th colspan="${ncol}">${esc(layer)}</th></tr>`; }
+    if (r.group !== group) { group = r.group; body += `<tr class="trk-group"><th colspan="${ncol}">${esc(group)}</th></tr>`; }
+    const cells = mode === "level"
+      ? r.pts.map((p, k) => `<td class="num">${lvl(p, cols[k], r.o)}</td>`).join("") + `<td class="num">${r.last ? `${trkFmt(r.last.v, r.o)}<span class="sub"> (${r.last.y})</span>` : "–"}</td><td class="num">${chg(r.prev5, r.last, r.o)}${r.prev5 && r.last && r.last.y - r.prev5.y !== 5 ? `<span class="sub"> (${r.prev5.y}–${String(r.last.y).slice(2)})</span>` : ""}</td>`
+      : r.pts.slice(1).map((p, k) => `<td class="num">${chg(r.pts[k], p, r.o)}</td>`).join("") + `<td class="num">${chg(r.prev5, r.last, r.o)}${r.last && r.prev5 ? `<span class="sub"> (${r.prev5.y}–${String(r.last.y).slice(2)})</span>` : ""}</td>`;
+    body += `<tr><td class="l">${esc(r.lab)}<span class="sub"> · ${esc(r.unit)}</span></td>${cells}<td class="spark">${trkSpark(code, r.id, r.o)}</td></tr>`;
+  }
+  return `<div class="panel" id="trk-panel"><h2>Structural change tracker</h2>
+  <p class="meta">${esc(countryName(code))}'s structural indicators every five years since ${TRK_START}, grouped along the internal and external layers of the SEASC framework. Changes are shown as arrows without judging whether a rise is good or bad. A year in brackets means the nearest available year (within two years) was used. Changes in GDP per person employed are % changes; all others are differences in the indicator's own units (percentage points for shares). Growth, inflation and FDI are 5-year averages because single years swing widely. Sources and caveats are on <a href="#" data-goto="methods" data-anchor="m-tracker">Methods &amp; sources</a>.</p>
+  <div class="controls"><label>Show <select id="trk-mode"><option value="level"${mode === "level" ? " selected" : ""}>Levels</option><option value="change"${mode === "change" ? " selected" : ""}>5-year changes</option></select></label><button class="dl" id="trk-dl">Download table (CSV)</button></div>
+  <div class="scroll-x"><table class="ep trk"><thead><tr><th>Indicator</th>${head}<th>Since ${TRK_START}</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+}
+function trackerBind(code) {
+  const sel = $("trk-mode"); if (!sel) return;
+  sel.onchange = () => { S.trkMode = sel.value; const old = $("trk-panel"); old.insertAdjacentHTML("afterend", trackerHTML(code)); old.remove(); trackerBind(code); bindGoto($("trk-panel")); };
+  $("trk-dl").onclick = () => {
+    const { cols, rows } = trkData(code), q = s => `"${String(s).replace(/"/g, '""')}"`;
+    const lines = [["layer", "group", "indicator_id", "indicator", "unit", ...cols.flatMap(y => [`value_${y}`, `year_used_${y}`]), "latest_value", "latest_year", "change_latest_5y", "change_from_year"].join(",")];
+    for (const r of rows) lines.push([q(r.layer), q(r.group), r.id, q(r.lab), q(r.unit), ...r.pts.flatMap(p => p ? [+p.v.toFixed(4), p.y] : ["", ""]),
+      r.last ? +r.last.v.toFixed(4) : "", r.last ? r.last.y : "", (c => c == null ? "" : +c.toFixed(4))(trkChange(r.prev5, r.last, r.o)), r.prev5 ? r.prev5.y : ""].join(","));
+    download(`seasc-tracker-${code}.csv`, lines.join("\n"));
+  };
+}
+function bindGoto(el) {
+  el.querySelectorAll("[data-goto]").forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.goto); const t = a.dataset.anchor && document.getElementById(a.dataset.anchor); if (t) setTimeout(() => t.scrollIntoView({ behavior: "smooth" }), 50); });
 }
 const SEC_LINES = [["a", "Agriculture", "--ga-1"], ["ind", "Industry", "--ga-2"], ["mf", "Manufacturing", "--ga-3"], ["s", "Services", "--ga-4"]];
 function drawSectorLines(el, items, code) {
