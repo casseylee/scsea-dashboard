@@ -1,23 +1,15 @@
-"""Temporary probe of the OECD TiVA 2026 SDMX structure (deleted after use)."""
-import urllib.request, re
-H = {"User-Agent": "seasc-dashboard-bot", "Accept": "application/vnd.sdmx.structure+xml;version=2.1"}
-def get(u, h=H):
-    with urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=300) as r:
+"""Temporary probe of OECD TiVA 2026 data queries (deleted after use)."""
+import urllib.request
+def get(u):
+    with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "seasc-dashboard-bot", "Accept": "text/csv"}), timeout=300) as r:
         return r.read().decode("utf-8", "replace")
-for u in ["https://sdmx.oecd.org/sti-public/rest/dataflow/OECD.STI.PIE/DSD_TIVA_MAINSH@DF_MAINSH/1.2?references=all"]:
+tests = [("DSD_TIVA_MAINSH@DF_MAINSH", "EXGR_FVA_PSH.IDN+SGP._T.W.."), ("DSD_TIVA_MAINSH@DF_MAINSH", "EXGR_FVA_PSH+FEXGR_DVA_PSH+EXGR_DVA_PSH.IDN._T.W.."),
+         ("DSD_TIVA_MAINSH@DF_MAINSH", ".IDN._T.W.."), ("DSD_TIVA_MAINLV@DF_MAINLV", "FFD_DVA.IDN._T.CHN+USA+JPN.."), ("DSD_TIVA_MAINLV@DF_MAINLV", "FFD_DVA.IDN._T..USD_EXC.")]
+for f, k in tests:
     try:
-        s = get(u); print("URL", u, len(s))
-        for m in re.finditer(r"<structure:(Dimension|TimeDimension)\b(.*?)</structure:\1>", s, re.S):
-            did = re.search(r'\bid="([^"]+)"', m.group(2)).group(1); pos = re.search(r'position="(\d+)"', m.group(2)); cl = re.search(r'<Ref [^>]*id="(CL_[^"]+)"', m.group(2))
-            print(" DIM", pos.group(1) if pos else "", did, cl.group(1) if cl else "")
-        for m in re.finditer(r'<structure:Codelist\b([^>]*)>(.*?)</structure:Codelist>', s, re.S):
-            cid = re.search(r'\bid="([^"]+)"', m.group(1)).group(1)
-            codes = re.findall(r'<structure:Code\b[^>]*\bid="([^"]+)"', m.group(2))
-            print(" CL", cid, len(codes), codes[:100])
-    except Exception as e: print(u, e)
-for k in ["IDN.W.EXGR_FVASH._T.PT_EXGR_T.A", "A.IDN.W.EXGR_FVASH._T"]:
-    for host in ["sti-public", "public"]:
-        try:
-            t = get(f"https://sdmx.oecd.org/{host}/rest/data/OECD.STI.PIE,DSD_TIVA_MAINSH@DF_MAINSH,1.2/{k}?startPeriod=2018&format=csvfilewithlabels", {"User-Agent": "seasc-dashboard-bot", "Accept": "text/csv"})
-            print("DATA OK", host, k); print(t[:1200])
-        except Exception as e: print("data", host, k, e)
+        t = get(f"https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,{f},1.2/{k}?startPeriod=2019&endPeriod=2020&dimensionAtObservation=AllDimensions&format=csvfilewithlabels")
+        lines = t.splitlines(); print("OK", f, k, len(lines)); print("\n".join(lines[:6])[:2500])
+        if k.startswith(".IDN"):
+            import csv, io, collections
+            rd = list(csv.DictReader(io.StringIO(t))); print(collections.Counter((r["MEASURE"], r.get("Measure", ""), r["UNIT_MEASURE"]) for r in rd))
+    except Exception as e: print("ERR", f, k, e)
