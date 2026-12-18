@@ -1,5 +1,5 @@
 {
   "sample": false,
   "updated": "2026-12-18",
-  "note": "World Bank WDI via API; failed: SL.GDP.PCAP.EM.KD, SL.TLF.CACT.FE.ZS, SP.POP.TOTL, GC.TAX.TOTL.GD.ZS, GC.XPN.TRFT.ZS, GC.DOD.TOTL.GD.ZS, NE.CON.PRVT.ZS, NE.CON.GOVT.ZS"
+  "note": "World Bank WDI via API"
 }
