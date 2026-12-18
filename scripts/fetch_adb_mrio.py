@@ -56,18 +56,26 @@ def file_list():
     t = html.unescape(get(LIST_URL).decode("utf-8", "replace")).replace("\\/", "/")
     items = re.findall(r'"href":"([^"]*mrio-file/\d+)","title":"([^"]*)","filename":"([^"]*)",'
                        r'"historical_year":"([^"]*)","file_update_date":"([^"]*)"', t)
-    pick = {}
+    # Candidates per year: files named as the 62-economy series first, then plain
+    # "ADB-MRIO-<year>" files (the 62-economy tables before the 72-economy series
+    # appeared). Each candidate is checked for 62 economies + RoW when it is read.
+    cand = {}
     for href, title, fn, year, upd in items:
-        if not re.search(r"MRIO[- _]?62|62[- ]econom", fn + " " + title, re.I):
+        txt = fn + " " + title
+        if re.search(r"LAC|MRIO[- _]?7\d|Correspondence|Metadata", txt, re.I):
             print("  not used:", year, fn, "|", title)
             continue
         m = re.search(r"(19|20)\d\d", year) or re.search(r"(19|20)\d\d", fn)
         if not m:
             continue
-        y = int(m.group(0))
-        if y not in pick or upd > pick[y][1]:
-            pick[y] = (href if href.startswith("http") else BASE + href, upd, fn)
-    return dict(sorted(pick.items()))
+        prio = 0 if re.search(r"MRIO[- _]?62|_62\b|62[- ]econom", txt, re.I) else 1
+        cand.setdefault(int(m.group(0)), []).append((prio, href if href.startswith("http") else BASE + href, upd, fn))
+    out = {}
+    for y, v in sorted(cand.items()):
+        v.sort(key=lambda c: c[2], reverse=True)   # newest release first ...
+        v.sort(key=lambda c: c[0])                 # ... within 62-named, then plain files
+        out[y] = [c[1:] for c in v]
+    return out
 
 
 def read_table(path):
@@ -116,8 +124,12 @@ def compute(year, Z, Yfull, fd_reg, x, reg_rows, sec_rows):
     for j, r in enumerate(fd_reg):
         Y[:, ridx[r]] += Yfull[:, j]
     # check: row totals vs total output
-    gap = np.abs(Z.sum(1) + Y.sum(1) - x).sum() / x.sum()
-    print(f"  {year}: {G} regions, {n} rows, balance gap {gap:.2e}")
+    # total output = row totals (some older files store the total row as formulas
+    # without cached values); compare with the stored total where it exists
+    xr = Z.sum(1) + Y.sum(1)
+    gap = np.abs(xr - x).sum() / xr.sum() if x.sum() > 0 else float("nan")
+    print(f"  {year}: {G} regions, {n} rows, stored-total gap {gap:.2e}")
+    x = xr
     xs = np.where(x > 0, x, 1.0)
     A = Z / xs
     A[:, x <= 0] = 0
@@ -178,18 +190,25 @@ def write_csv(path, recs, cols):
 
 def main():
     files = file_list()
-    print("files:", {y: f[2] for y, f in files.items()})
+    print("candidates:", {y: [c[2] for c in f] for y, f in files.items()})
     if not files:
         sys.exit("no MRIO files found")
     allo, allp, alls, years = [], [], [], []
-    for y, (url, upd, fn) in files.items():
-        try:
-            data = get(url)
-            open("/tmp/mrio.xlsx", "wb").write(data)
-            o, p, s = compute(y, *read_table("/tmp/mrio.xlsx"))
-            allo += o; allp += p; alls += s; years.append(y)
-        except Exception as ex:
-            print("  skip", y, fn, ex)
+    used = {}
+    for y, cands in files.items():
+        for url, upd, fn in cands:
+            try:
+                open("/tmp/mrio.xlsx", "wb").write(get(url))
+                tab = read_table("/tmp/mrio.xlsx")
+                G = len(set(tab[4]))
+                if G != 63:
+                    print(f"  {y}: {fn} has {G} regions, not the 62-economy table; trying next")
+                    continue
+                o, p, s = compute(y, *tab)
+                allo += o; allp += p; alls += s; years.append(y); used[y] = (fn, upd)
+                break
+            except Exception as ex:
+                print("  skip", y, fn, ex)
     if not allo:
         sys.exit("no tables processed")
     write_csv(os.path.join(OUT, "gvc.csv"), allo,
@@ -199,9 +218,9 @@ def main():
     write_csv(os.path.join(OUT, "gvc_sectors.csv"), alls, ["country", "year", "sector", "exports", "fva_share"])
     json.dump({"source": "ADB Multiregional Input-Output Tables (62 economies), ADB Key Indicators Database",
                "licence": "CC BY 3.0 IGO",
-               "attribution": f"Contains information from the ADB Multiregional Input-Output Database, © ADB {max(files[y][1] for y in years)[:4]}, "
+               "attribution": f"Contains information from the ADB Multiregional Input-Output Database, © ADB {max(u for f, u in used.values())[:4]}, "
                               "which is made available under a CC BY 3.0 IGO license.",
-               "years": years, "files": {y: files[y][2] for y in years},
+               "years": years, "files": {y: used[y][0] for y in years},
                "sectors": SECTOR_NAMES, "updated": time.strftime("%Y-%m-%d")},
               open(os.path.join(OUT, "gvc_meta.json"), "w"), indent=1)
     print("wrote", len(allo), len(allp), len(alls), "rows; years", years)
