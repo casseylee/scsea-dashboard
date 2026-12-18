@@ -1,4 +1,5 @@
-"""Illustrative potential-growth scenarios, 5 and 10 years ahead (supply side, to 2035).
+"""Illustrative potential-growth scenarios, 5 and 10 years ahead (supply side). The
+windows roll forward with the data: they start the year after the latest GDP data.
 
 Builds on the growth-accounting decomposition (Penn World Table) and UN population
 projections:
@@ -35,7 +36,6 @@ data/potential_meta.json.
 import csv, json, math
 from collections import defaultdict
 
-START, END = 2024, 2035
 SCEN = {
     "baseline": dict(dtfp=0.0, ds=0.0, dlfp=0.0, hmul=1.0),
     "reform":   dict(dtfp=0.5, ds=3.0, dlfp=0.2, hmul=1.25),
@@ -54,6 +54,13 @@ ser = defaultdict(dict)
 for r in read("data/series.csv"):
     if r["indicator"] in ("NE.GDI.TOTL.ZS", "SL.AGR.EMPL.ZS", "NV.AGR.TOTL.ZS", "SL.TLF.CACT.ZS", "NY.GDP.MKTP.KD.ZG"):
         ser[(r["country"], r["indicator"])][int(r["year"])] = float(r["value"])
+# Rolling windows: the next 5 and 10 years start the year after the latest actual GDP
+# data, so they move forward automatically as the data are refreshed. The projection
+# itself starts the year after the last growth-accounting year (PWT).
+last_gdp = max((y for (c, i), d in ser.items() if i == "NY.GDP.MKTP.KD.ZG" for y in d), default=2025)
+W0 = last_gdp + 1
+START = max(y for d in ga.values() for y in d) + 1
+END = W0 + 9
 wa = defaultdict(dict)
 try:
     for r in read("data/wpp_workingage.csv"):
@@ -148,9 +155,9 @@ with open("data/potential.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["country", "scenario", "year", "potential_growth", "capital", "labour", "human_capital", "tfp", "reallocation", "per_capita_growth"])
     w.writerows(rows)
-json.dump({"start": START, "end": END, "scenarios": SCEN, "economies": meta,
+json.dump({"start": START, "end": END, "window_start": W0, "next5": [W0, W0 + 4], "next10": [W0, W0 + 9], "scenarios": SCEN, "economies": meta,
            "note": "Illustrative supply-side scenarios, not forecasts. See the Methods & sources tab."},
           open("data/potential_meta.json", "w"), indent=1)
 for c, v in meta.items():
-    b = [r[3] for r in rows if r[0] == c and r[1] == "baseline" and 2026 <= r[2] <= 2035]
-    print(c, "baseline 2026-35 avg", round(sum(b) / len(b), 2) if b else None, v)
+    b = [r[3] for r in rows if r[0] == c and r[1] == "baseline" and W0 <= r[2] <= END]
+    print(c, f"baseline {W0}-{END} avg", round(sum(b) / len(b), 2) if b else None, v)

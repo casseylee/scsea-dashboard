@@ -1,6 +1,15 @@
 {
  "start": 2024,
  "end": 2035,
+ "window_start": 2026,
+ "next5": [
+  2026,
+  2030
+ ],
+ "next10": [
+  2026,
+  2035
+ ],
  "scenarios": {
   "baseline": {
    "dtfp": 0.0,
