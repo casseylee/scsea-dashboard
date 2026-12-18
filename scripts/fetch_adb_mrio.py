@@ -218,7 +218,7 @@ def main():
     write_csv(os.path.join(OUT, "gvc_sectors.csv"), alls, ["country", "year", "sector", "exports", "fva_share"])
     json.dump({"source": "ADB Multiregional Input-Output Tables (62 economies), ADB Key Indicators Database",
                "licence": "CC BY 3.0 IGO",
-               "attribution": f"Contains information from the ADB Multiregional Input-Output Database, © ADB {max(u for f, u in used.values())[:4]}, "
+               "attribution": f"Contains information from the ADB Multiregional Input-Output Database, © ADB {max(int(y) for f, u in used.values() for y in re.findall(r'20\d\d', f + ' ' + u))}, "
                               "which is made available under a CC BY 3.0 IGO license.",
                "years": years, "files": {y: used[y][0] for y in years},
                "sectors": SECTOR_NAMES, "updated": time.strftime("%Y-%m-%d")},

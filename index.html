@@ -181,6 +181,16 @@
       <div class="scroll-x"><table class="ep" id="ep-table"></table></div>
       <p class="meta" id="ep-note"></p>
     </div>
+    <div class="panel" id="bt-panel">
+      <h2>Testing the method on past data</h2>
+      <p class="meta">The same projection method re-run from past starting years, using only the data available at the time (except UN working-age growth, taken as it turned out), and compared with the growth that followed. The benchmark is a naive rule: expect the next years to repeat the previous 10 years' average. A method worth using should miss by less than the naive rule. <a href="#m-backtest" data-goto="methods" data-anchor="m-backtest">Method</a>.</p>
+      <div class="controls"><label>Horizon <select id="bt-h"><option value="5">5 years ahead</option><option value="10">10 years ahead</option></select></label></div>
+      <div id="bt-chart"></div>
+      <div class="legend"><span><i style="background:var(--ga-1);border-radius:50%"></i>Baseline projection</span><span><i style="background:var(--band);outline:1px solid var(--border)"></i>Downside to reform range</span><span><i style="background:var(--ga-6);border-radius:50%"></i>Naive rule (past 10-year average)</span><span><i style="background:var(--ga-mark);transform:rotate(45deg) scale(.8)"></i>Actual growth</span></div>
+      <h3 style="margin-top:14px">Average error by economy (percentage points a year)</h3>
+      <div class="scroll-x"><table class="ep" id="bt-table"></table></div>
+      <ul class="sct-list" id="bt-text"></ul>
+    </div>
     <div class="panel">
       <h2>Structural growth drivers scorecard</h2>
       <p class="meta">Each economy is compared with the other Southeast Asian economies on structural features linked to future growth. Colours show the peer ranking: <span class="st-g" style="padding:1px 6px;border-radius:3px">▲ top third</span> <span class="st-a" style="padding:1px 6px;border-radius:3px">● middle third</span> <span class="st-r" style="padding:1px 6px;border-radius:3px">▼ bottom third</span>, where top means more growth upside. Latest available year; hover a cell for the year and detail.</p>
@@ -242,6 +252,21 @@
       <h3 id="bl-pair-title" style="margin-top:16px"></h3>
       <div class="grid" id="bl-pair"></div>
       <p class="meta">* Taiwan: see note above. EU-27 intensity uses the members' combined imports and exports, including trade among themselves. Gray cells: not reported for that period. Figures come from the row economy's own reports, so Myanmar, Lao PDR and Timor-Leste have shorter coverage. <a href="data/trade_bilateral.csv" download>Download all bilateral shares and intensities (CSV)</a>.</p>
+    </div>
+    <div class="panel" id="gvc-panel" hidden>
+      <h2 id="gvc-title">Global value chains</h2>
+      <p class="meta">How far the economy's exports are part of cross-border production chains, from the ADB multiregional input–output tables. <b>Backward</b>: foreign value added (imported inputs) contained in its gross exports. <b>Forward</b>: its own value added that other economies use in their exports. <b>Participation</b> is the sum, as % of gross exports. Tables exist for 2000 and from 2007, so 2001–06 is blank. Myanmar and Timor-Leste are not covered. <a href="#m-gvc" data-goto="methods" data-anchor="m-gvc">Method</a>.</p>
+      <div id="gvc-lines"></div>
+      <div class="legend" id="gvc-legend"></div>
+      <h3 id="gvc-cmp-title" style="margin-top:16px">Southeast Asia compared</h3>
+      <div id="gvc-cmp"></div>
+      <div class="legend" id="gvc-cmp-legend"></div>
+      <h3 id="gvc-part-title" style="margin-top:16px">Value-added links with partners</h3>
+      <p class="meta">Left: where the foreign value added in this economy's exports comes from (% of all foreign value added in its exports). Right: where this economy's value-added exports end up, by the partner whose final demand (consumption and investment) absorbs them (% of its value-added exports). Value-added links trace goods through third economies, so they differ from the direct trade shares above.</p>
+      <div class="scroll-x"><table class="ep" id="gvc-part"></table></div>
+      <h3 id="gvc-sec-title" style="margin-top:16px">Foreign content by exporting sector</h3>
+      <div id="gvc-sec"></div>
+      <p class="meta" id="gvc-note"></p>
     </div>
     <h2>Trade-linkage indicators</h2>
     <p class="meta">These series also feed the structural-break tests; dashed vertical lines are break flags.</p>
@@ -321,6 +346,7 @@
       <li><b>Penn World Table 11.0</b> (Feenstra, Inklaar and Timmer 2015, <i>American Economic Review</i> 105(10)), <a href="https://www.ggdc.net/pwt">www.ggdc.net/pwt</a>. CC BY 4.0.</li>
       <li><b>United Nations, DESA, Population Division (2024)</b>, <i>World Population Prospects 2024</i>. CC BY 3.0 IGO.</li>
       <li><b>UN Comtrade</b> (United Nations Statistics Division), annual reported merchandise trade. Only derived shares and indices are published; the underlying records are not redistributed. Source: UN Comtrade.</li>
+      <li><b>Asian Development Bank, Multiregional Input–Output Tables</b> (62 economies, current prices, industry by industry), ADB Key Indicators Database, <a href="https://kidb.adb.org/globalization">kidb.adb.org/globalization</a>. Contains information from the ADB Multiregional Input–Output Database, © ADB, which is made available under a CC BY 3.0 IGO license. ADB does not endorse this analysis. Only derived indicators are published.</li>
       <li>The decorative header is drawn from the live structural-break results: each row is an economy, each column a year, darker cells mean more indicators with a break, circles mark event annotations and dashed lines the shock years.</li>
       <li>Event annotations are written by the SEASC team (AI-assisted drafts, reviewed and approved before publication).</li>
     </ul>
@@ -375,6 +401,7 @@
     <p><b>Structural growth drivers scorecard</b>: each measure is ranked across the eleven economies and shown in thirds (▲ top, ● middle, ▼ bottom), where top means more growth upside. Measures: the productivity gain still available from moving workers out of farming (the change in ln P above if the farm share of jobs fell to 2%); manufacturing's share of GDP close to its peak (points below the peak; lower is better); medium- and high-tech share of exports (Lall, three-year average); number of SITC 3-digit products with revealed comparative advantage; investment rate (ten-year average); TFP growth 2011–19; working-age population growth 2025–35 (UN projections); catch-up room (income gap to Singapore, GDP per person at PPP); and R&D spending (latest since 2010). Rankings are relative to peers, not to a global benchmark. "Possible premature deindustrialisation" is flagged when manufacturing is at least 3 points below a peak reached at an income below $20,000 per person (PPP), following Rodrik (2016).</p>
     <p><b>Internal and external drivers</b>: (1) Sources of past growth split the demand-side decomposition into domestic demand (household consumption + government consumption + investment) and external demand (net exports), averaged by period. (2) The internal-drivers score averages the peer-scaled (0–100, min–max) scores of the scorecard's domestic measures: labour still to move out of farming, manufacturing below its peak, investment rate, TFP growth, working-age population growth, catch-up room and R&D. The external-dependence score averages min–max scores (100 = most dependent) of exports as % of GDP, net exports' share of 2011–19 growth, the largest export market's share, China plus US share of exports, and export product concentration. Export sophistication (medium/high-tech share, comparative advantage) is shown in the scorecard and not counted as dependence. The quadrant splits at 50. (3) Exposure to a slowdown: first-round loss of GDP growth ≈ (exports/GDP) × (partner share of exports) × 1 point, assuming partner imports fall one-for-one with partner demand. Gross exports include imported inputs, so these are upper bounds; value-added trade data (OECD TiVA, ADB MRIO) would refine them. Second-round effects through investment, prices and exchange rates are not modelled.</p>
     <p><b>Resilience index</b>: six measures, each scored 0–100 by min–max scaling across the economies (100 = most resilient), averaged where at least four are available. Measures: export product concentration (Herfindahl–Hirschman index of SITC 3-digit exports); share of the largest export market; commodity dependence (primary and resource-based products, % of exports); volatility of GDP growth (standard deviation over 20 years); recovery (average years to regain the pre-shock level of real GDP after 1998, 2009 and 2020, counting 0 where GDP did not fall and 8 where it had not recovered); and the share of 2011–19 growth contributed by domestic demand (consumption, government and investment, from the demand-side decomposition, capped at 150%). The first five use the latest five years. The core index (the first four measures) is also computed for 2003–07 on the same scale, so the two periods can be compared. Higher openness is not penalised as such: what matters here is concentration and volatility.</p>
+    <p id="m-backtest"><b>Testing the method on past data (backtest)</b>: the projection is re-run from past starting years (1995, 2000, 2005, 2010, and the latest years that still leave 5 or 10 years of actual data), using only the data available up to each start: investment rate over the previous 10 years; capital growth, TFP and the reallocation gain over the previous 9 years (the live projection uses 2011–19 to avoid COVID-19); human-capital growth over the previous 10 years; farm employment and participation at the start. Two inputs are not "real-time": UN working-age growth is taken as it turned out (UN projections made at the time were close but are not in the current files), and α is today's 10-year average labour share. Before about 2001 there are not ten years of ILO farm-employment data, so 1995 and 2000 starts have no separate reallocation term (it stays inside TFP). Actual growth is Penn World Table real GDP growth in the same log-point units. Errors are baseline minus actual, averaged over the window; the naive benchmark is the previous 10 years' average growth. Windows containing 1997–98, 2008–09 or 2020–21 are labelled "crisis years" and also summarised separately, because a supply-side projection cannot anticipate demand shocks. The downside–reform range is a set of policy scenarios, not a confidence interval, so actual growth can fall outside it.</p>
 
     <h2 id="m-trade">Trade linkages</h2>
     <p>Computed from annual merchandise trade reported to UN Comtrade by each Southeast Asian economy. Products use Comtrade's SITC conversions; partners use HS totals; end use uses BEC Rev.4.</p>
@@ -394,6 +421,19 @@
     <h2 id="m-bilateral">Bilateral linkages</h2>
     <p>For each Southeast Asian economy i and partner j: export share = exports from i to j as % of i's total exports; import share likewise for imports. Both are from i's own reports.</p>
     <p><b>Trade intensity index</b> (export side) = (x<sub>ij</sub> / X<sub>i</sub>) ÷ (M<sub>j</sub> / (M<sub>w</sub> − M<sub>i</sub>)): the share of i's exports going to j divided by j's share of world imports, with the world excluding i. The import side uses j's share of world exports. A value above 1 means the pair trades more intensively than j's weight in world trade would suggest. World totals are summed over all Comtrade reporters; Taiwan's totals are mirrored from what other economies report trading with it. EU-27 totals include trade among members, which lowers EU intensity values. Values are averaged over five-year periods in the matrix.</p>
+
+    <h2 id="m-gvc">Global value chains</h2>
+    <p>Source: ADB Multiregional Input–Output (MRIO) tables, 62 economies plus rest of the world, 35 sectors, current US$, for 2000 and 2007 onward (the 62-economy series; ADB also publishes a 72-economy series from 2017, not used here so that years stay comparable). Nine Southeast Asian economies are covered; Myanmar and Timor-Leste are not in the tables. When ADB revises a table, the workflow picks up the newest release for each year. The years come from different releases (2000 and 2007–16 from March 2022, 2017 onward from 2024–26 releases, which also revised source data), so a jump between 2016 and 2017 can partly reflect the change of release rather than a real shift.</p>
+    <p>For each year, A = Z x̂<sup>−1</sup> is the matrix of input coefficients, B = (I − A)<sup>−1</sup> the global Leontief inverse, and v the value-added coefficients (1 minus the column sums of A, so value added includes net taxes on products). Gross exports e<sub>s</sub> of economy s are its sales of intermediate and final goods and services to all other economies. Following Koopman, Wang and Wei (2014):</p>
+    <ul>
+      <li><b>Backward participation (foreign value added, FVA)</b> = Σ<sub>r≠s</sub> v<sub>r</sub> B<sub>rs</sub> e<sub>s</sub>, as % of gross exports: imported content embodied in s's exports. Domestic value added in exports is the rest (DVA + FVA = gross exports).</li>
+      <li><b>Forward participation</b> = Σ<sub>r≠s</sub> v<sub>s</sub> B<sub>sr</sub> e<sub>r</sub>, as % of s's gross exports: s's value added embodied in other economies' exports (it includes a small amount that returns home).</li>
+      <li><b>GVC participation</b> = backward + forward, % of gross exports.</li>
+      <li><b>Source of foreign value added</b> (partner table, left): v<sub>p</sub> B<sub>ps</sub> e<sub>s</sub> as % of all foreign value added in s's exports.</li>
+      <li><b>Destination of value-added exports</b> (partner table, right): v<sub>s</sub> B y<sub>p</sub>, the value added of s absorbed in partner p's final demand (household, NPISH and government consumption, investment and inventories), as % of s's total value-added exports. Unlike direct trade shares, this follows inputs through third economies to where they are finally used.</li>
+      <li><b>Foreign content by sector</b>: the same backward measure for each exporting sector's gross exports.</li>
+    </ul>
+    <p>Total output is taken as row totals (intermediate plus final use); the stored totals agree to rounding where present. EU-27 is today's membership; Taiwan is "Taipei,China" in the ADB tables. ▲/▼ in the partner table mark a change of at least one point since 2007. OECD TiVA was planned as a second source, but the OECD data API was not serving TiVA data when this was built; it will be added once it is.</p>
 
     <h2 id="m-pop">Population</h2>
     <p>UN World Population Prospects 2024: estimates to 2023 are merged with the other indicators; medium-variant projections to 2050 are shown shaded and dashed. The demographic window is the period when children under 15 are below 30% of the population and people aged 65+ below 15% (UN definition).</p>
@@ -468,11 +508,19 @@ async function load() {
   ]);
   S.potCsv = potCsv; S.potMeta = potMeta;
   S.pot = rowsOf(potCsv).map(([c, sc, y, g, k, l, h, t, re, pc]) => ({ c, sc, y: +y, g: +g, capital: +k, labour: +l, human_capital: +h, tfp: +t, reallocation: +re, pc: +pc }));
+  const btCsv = await fetch("data/potential_backtest.csv").then(r => r.ok ? r.text() : "").catch(() => "");
+  S.bt = rowsOf(btCsv).map(([c, T, h, a, b, bs, dn, rf, nv, ac]) => ({ c, T: +T, h: +h, a: +a, b: +b, bs: +bs, dn: +dn, rf: +rf, nv: +nv, ac: +ac }));
   S.wa = rowsOf(waCsv).map(([c, y, w, p]) => ({ c, y: +y, w: +w, p: +p }));
   const trTop = await fetch("data/trade_top_partners.csv").then(r => r.ok ? r.text() : "").catch(() => "");
   S.top = rowsOf(trTop).map(([c, y, f, rk, pc, pn, v]) => ({ c, y: +y, f, rk: +rk, pc: +pc, p: pn, v: +v }));
   S.bil = rowsOf(trBil).map(([c, y, p, xs, ms, xi, mi]) => ({ c, y: +y, p, xs: xs === "" ? null : +xs, ms: ms === "" ? null : +ms, xi: xi === "" ? null : +xi, mi: mi === "" ? null : +mi }));
   S.blPair = null;
+  const [gvcCsv, gvcP, gvcS, gvcMeta] = await Promise.all(["data/gvc.csv", "data/gvc_partners.csv", "data/gvc_sectors.csv"].map(u => fetch(u).then(r => r.ok ? r.text() : "").catch(() => "")).concat([fetch("data/gvc_meta.json").then(r => r.ok ? r.json() : null).catch(() => null)]));
+  const nn = v => v === "" || v == null ? null : +v;
+  S.gvc = rowsOf(gvcCsv).map(([c, y, e, dva, fva, dvx, fs, ds, gp, vax, vr]) => ({ c, y: +y, e: +e, fs: +fs, ds: +ds, gp: +gp, vr: +vr }));
+  S.gvcP = rowsOf(gvcP).map(([c, y, p, ff, vt, vf]) => ({ c, y: +y, p, ff: nn(ff), vt: nn(vt), vf: nn(vf) }));
+  S.gvcS = rowsOf(gvcS).map(([c, y, k, e, fs]) => ({ c, y: +y, k, e: +e, fs: +fs }));
+  S.gvcMeta = gvcMeta;
   S.gaCsv = gaCsv; S.gaMeta = gaMeta.economies || {};
   S.ga = gaCsv.trim().split("\n").slice(1).filter(Boolean).map(l => { const f = l.split(","); return { c: f[0], y: +f[1], g: +f[2], k: +f[3], l: +f[4], h: +f[5], t: +f[6] }; });
   S.breaks = breaks; S.breaksCsv = breaksCsv;
@@ -540,7 +588,7 @@ function setup() {
     `<span><i style="background:none;border:0;border-top:2px solid var(--ga-mark);border-radius:0;height:0;vertical-align:3px"></i>GDP growth</span>`;
   $("tr-country").innerHTML = opts; $("tr-country").value = "IDN";
   drawHero();
-  $("ep-country").innerHTML = opts; $("ep-country").value = "IDN"; $("ep-country").onchange = drawPotential;
+  $("ep-country").innerHTML = opts; $("ep-country").value = "IDN"; $("ep-country").onchange = drawPotential; $("bt-h").onchange = () => drawBacktest($("ep-country").value);
   document.querySelectorAll("[data-goto]").forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.goto); const t = a.dataset.anchor && document.getElementById(a.dataset.anchor); if (t) setTimeout(() => t.scrollIntoView({ behavior: "smooth" }), 50); });
   $("tr-country").onchange = () => { S.blPair = null; drawTrade(); }; $("tr-flow").onchange = drawTrade;
   $("bl-period").innerHTML = blPeriods().map(([a, b]) => `<option value="${a}-${b}">${a}–${b}</option>`).join("");
@@ -763,6 +811,7 @@ function drawPotential() {
   $("ep-table").innerHTML = `<thead><tr><th></th><th class="num">Actual<br>2011–19</th>${cols.map(([sc, a, b]) => `<th class="num">${sc[0].toUpperCase() + sc.slice(1)}<br>${b - a < 5 ? "5 years" : "10 years"}, ${a}–${String(b).slice(2)}</th>`).join("")}</tr></thead><tbody>` +
     econ.map(c => { const mm = S.potMeta.economies[c.code] || {}; return `<tr class="${c.code === code ? "sel" : ""}"><td>${esc(c.name)}</td><td class="num">${f1(mm.gdp_growth_2011_19)}</td>${cols.map(([sc, a, b]) => `<td class="num">${f1(epAvg(c.code, sc, a, b))}</td>`).join("")}</tr>`; }).join("") + `</tbody>`;
   $("ep-note").innerHTML = em ? `Assumptions for ${esc(name)}: labour share α = ${em.alpha}${/assumed/.test(em.labour_share_source || "") ? " (assumed)" : ""}; investment ${em.investment_rate}% of GDP (last 10 years); capital–output ratio ${em.k_y_start}; depreciation ${(100 * em.delta).toFixed(1)}% a year; TFP growth ${em.tfp_2011_19} pp a year in 2011–19, of which ${em.realloc_2011_19} pp came from moving workers out of farming${em.agri_emp_share != null ? `; agriculture still employs ${em.agri_emp_share}% of workers, with output per worker outside farming ${em.nonfarm_farm_productivity_ratio} times that in farming` : ""}. Timor-Leste (no Penn World Table data) and Myanmar (no investment series) are not projected.` : "";
+  drawBacktest(code);
   const SC = drawScorecard(code), RS = drawResilience(code), IE = drawInternalExternal(code);
   drawEpSummary(code, em, SC, RS, IE);
 }
@@ -783,6 +832,50 @@ const SC_MEASURES = [
   ["demo", "Working-age population growth ahead", "% a year, 2025–35", c => { const r = (S.wa || []).filter(q => q.c === c && q.y >= 2025 && q.y <= 2035); return r.length ? { v: mean(r.map(q => q.w)), y: 2035 } : null; }, 1],
   ["catch", "Catch-up room", "income gap to Singapore, % (GDP per person, PPP)", c => { const a = lastOf(c, "NY.GDP.PCAP.PP.KD"), b = lastOf("SGP", "NY.GDP.PCAP.PP.KD"); return a && b ? { v: 100 * (1 - a.v / b.v), y: a.y } : null; }, 1],
   ["rd", "R&D spending", "% of GDP", c => lastOf(c, "GB.XPD.RSDV.GD.ZS", 2010), 1]];
+// ---- backtest of the projection method ----
+const BT_CRISIS = [[1997, 1998], [2008, 2009], [2020, 2021]];
+const btCrisis = r => BT_CRISIS.some(([a, b]) => r.a <= b && r.b >= a);
+function btStats(rows) {
+  if (!rows.length) return null;
+  const n = rows.length, m = f => rows.reduce((s, r) => s + f(r), 0) / n;
+  return { n, mae: m(r => Math.abs(r.bs - r.ac)), naive: m(r => Math.abs(r.nv - r.ac)), bias: m(r => r.bs - r.ac), band: 100 * rows.filter(r => r.ac >= r.dn && r.ac <= r.rf).length / n, wins: rows.filter(r => Math.abs(r.bs - r.ac) < Math.abs(r.nv - r.ac)).length };
+}
+function drawBacktest(code) {
+  const panel = $("bt-panel"); if (!S.bt || !S.bt.length) { panel.hidden = true; return; } panel.hidden = false;
+  const h = +$("bt-h").value, name = countryName(code), R = S.bt.filter(r => r.c === code && r.h === h).sort((a, b) => a.T - b.T), el = $("bt-chart");
+  if (!R.length) el.innerHTML = `<p class="meta">No backtest for ${esc(name)} (no projection inputs).</p>`;
+  else {
+    const vals = R.flatMap(r => [r.dn, r.rf, r.nv, r.ac]), lo = Math.min(0, Math.floor(Math.min(...vals))), hi = Math.ceil(Math.max(...vals) + 0.5);
+    const W = Math.max(320, el.parentElement.clientWidth - 32), H = 250, m = { t: 16, r: 16, b: 40, l: 36 }, cw = (W - m.l - m.r) / R.length;
+    const y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b), step = hi - lo > 8 ? 2 : 1;
+    let g = "";
+    for (let v = lo; v <= hi + 1e-9; v += step) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(${v === 0 ? "--text-secondary" : "--grid"})"/><text x="${m.l - 6}" y="${y(v) + 3}" text-anchor="end">${v}</text>`;
+    g += `<text x="4" y="10">% a year</text>`;
+    R.forEach((r, i) => {
+      const cx = m.l + (i + 0.5) * cw, bw = Math.min(46, cw * 0.5);
+      g += `<rect x="${cx - bw / 2}" y="${y(r.rf)}" width="${bw}" height="${Math.max(2, y(r.dn) - y(r.rf))}" rx="4" fill="var(--band)" stroke="var(--border)"/>`;
+      g += `<circle cx="${cx - bw / 4}" cy="${y(r.nv)}" r="5" fill="var(--ga-6)" stroke="var(--surface-1)" stroke-width="2"/>`;
+      g += `<circle cx="${cx + bw / 4}" cy="${y(r.bs)}" r="5" fill="var(--ga-1)" stroke="var(--surface-1)" stroke-width="2"/>`;
+      g += `<path d="M${cx},${y(r.ac) - 7} l7,7 l-7,7 l-7,-7 Z" fill="var(--ga-mark)" stroke="var(--surface-1)" stroke-width="2"/>`;
+      g += `<text x="${cx}" y="${H - m.b + 16}" text-anchor="middle">${r.a}–${String(r.b).slice(2)}</text>${btCrisis(r) ? `<text x="${cx}" y="${H - m.b + 30}" text-anchor="middle" style="fill:var(--text-secondary)">crisis years</text>` : ""}`;
+      g += `<rect class="hit" data-tip="${esc(`<b>${esc(name)}, ${r.a}–${r.b}</b> <span class=sub>(projected from ${r.T})</span><br>Actual ${r.ac.toFixed(1)}%<br>Baseline ${r.bs.toFixed(1)}% (range ${r.dn.toFixed(1)} to ${r.rf.toFixed(1)})<br>Naive rule ${r.nv.toFixed(1)}%<br>Baseline error ${(r.bs - r.ac >= 0 ? "+" : "−") + Math.abs(r.bs - r.ac).toFixed(1)} pp, naive ${(r.nv - r.ac >= 0 ? "+" : "−") + Math.abs(r.nv - r.ac).toFixed(1)} pp`)}" x="${cx - cw / 2}" y="${m.t}" width="${cw}" height="${H - m.t - m.b}" fill="transparent"/>`;
+    });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Backtest of the projection method, ${esc(name)}, ${h} years ahead">${g}</svg>`;
+    bindTips(el);
+  }
+  const econ = S.cat.countries.filter(c => S.bt.some(r => r.c === c.code)), A = S.bt.filter(r => r.h === h);
+  const row = (lab, st, sel) => !st ? "" : `<tr class="${sel ? "sel" : ""}"><td>${lab}</td><td class="num">${st.n}</td><td class="num"><b>${st.mae.toFixed(2)}</b></td><td class="num">${st.naive.toFixed(2)}</td><td class="num">${st.wins} of ${st.n}</td><td class="num">${(st.bias >= 0 ? "+" : "−") + Math.abs(st.bias).toFixed(2)}</td><td class="num">${st.band.toFixed(0)}%</td></tr>`;
+  $("bt-table").innerHTML = `<thead><tr><th></th><th class="num">Windows</th><th class="num">Method error</th><th class="num">Naive error</th><th class="num">Method closer</th><th class="num">Bias</th><th class="num">Actual inside range</th></tr></thead><tbody>` +
+    econ.map(c => row(esc(c.name), btStats(A.filter(r => r.c === c.code)), c.code === code)).join("") +
+    row("<b>All economies</b>", btStats(A)) + row("All, windows without crisis years", btStats(A.filter(r => !btCrisis(r)))) + `</tbody>`;
+  const all = btStats(A), calm = btStats(A.filter(r => !btCrisis(r))), me = btStats(R), out = [];
+  if (all) out.push(`Across ${all.n} past ${h}-year windows, the baseline missed actual growth by ${all.mae.toFixed(1)} points a year on average, against ${all.naive.toFixed(1)} for the naive rule; it was closer in ${all.wins} of ${all.n} cases.`);
+  if (all) out.push(`It tends to ${all.bias > 0 ? "overstate" : "understate"} growth (average bias ${(all.bias >= 0 ? "+" : "−") + Math.abs(all.bias).toFixed(1)} points)${calm ? `; in windows without crisis years the bias is ${(calm.bias >= 0 ? "+" : "−") + Math.abs(calm.bias).toFixed(1)} and the error ${calm.mae.toFixed(1)} points` : ""}. Supply-side projections cannot foresee shocks such as the 1997–98 crisis or COVID-19, which pull actual growth below potential.`);
+  if (all) out.push(`Actual growth fell inside the downside-to-reform range in ${all.band.toFixed(0)}% of windows, so the range is not a confidence interval: read it as policy scenarios, not as the likely spread of outcomes.`);
+  if (me) out.push(`${esc(name)}: average error ${me.mae.toFixed(1)} points (naive ${me.naive.toFixed(1)}), bias ${(me.bias >= 0 ? "+" : "−") + Math.abs(me.bias).toFixed(1)}.`);
+  $("bt-text").innerHTML = out.map(t => `<li>${t}</li>`).join("");
+}
+
 function tercile(vals, dir) {   // vals: {code: v}; returns {code: "g"|"a"|"r"}
   const ks = Object.keys(vals).filter(k => vals[k] != null && !isNaN(vals[k])).sort((a, b) => dir * (vals[b] - vals[a]));
   const out = {}, n = ks.length; ks.forEach((k, i) => out[k] = i < n / 3 ? "g" : i < 2 * n / 3 ? "a" : "r"); return out;
@@ -1304,6 +1397,7 @@ function drawTrade() {
   }
   $("tr-part-legend").innerHTML = TR_PARTNERS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("");
   drawBilateral();
+  drawGvc(code);
   // indicator cards with break flags
   const grid = $("tr-cards"); grid.innerHTML = "";
   for (const ind of S.cat.indicators.filter(i => i.id.startsWith("TRD."))) {
@@ -1380,6 +1474,85 @@ function drawBilateral() {
     const v = ser.map(p => p.v);
     lineChart(card, ser, { yMin: 0, yMax: Math.max(k[1] === "i" ? 2 : 1, ...v), xMin: 1989, xMax: last?.y ?? 2024, h: 90, unit, label: lab });
   }
+}
+
+// ---- global value chains (ADB MRIO) ----
+const GVC_LINES = [["gp", "Participation", "--ga-1"], ["fs", "Backward (foreign content)", "--ga-2"], ["ds", "Forward (used in others' exports)", "--ga-3"]];
+const GVC_ECON = ["BRN", "KHM", "IDN", "LAO", "MYS", "PHL", "SGP", "THA", "VNM"];
+const GVC_SEC = { c1: "Agriculture, fishing", c2: "Mining", c3: "Food and beverages", c4: "Textiles", c5: "Leather and footwear", c6: "Wood products", c7: "Paper and printing", c8: "Refined petroleum", c9: "Chemicals", c10: "Rubber and plastics", c11: "Non-metallic minerals", c12: "Metals", c13: "Machinery", c14: "Electrical and electronics", c15: "Transport equipment", c16: "Other manufacturing", c17: "Utilities", c18: "Construction", c19: "Motor vehicle trade", c20: "Wholesale trade", c21: "Retail trade", c22: "Hotels and restaurants", c23: "Inland transport", c24: "Water transport", c25: "Air transport", c26: "Transport services", c27: "Post and telecoms", c28: "Finance", c29: "Real estate", c30: "Business services", c31: "Public administration", c32: "Education", c33: "Health", c34: "Other services", c35: "Household services" };
+function drawGvc(code) {
+  const panel = $("gvc-panel"); if (!S.gvc || !S.gvc.length) { panel.hidden = true; return; } panel.hidden = false;
+  const name = countryName(code), rows = S.gvc.filter(r => r.c === code).sort((a, b) => a.y - b.y);
+  const allY = [...new Set(S.gvc.map(r => r.y))].sort((a, b) => a - b), last = allY[allY.length - 1];
+  $("gvc-title").textContent = `Global value chains: ${name}`;
+  const el = $("gvc-lines"), h = 260;
+  if (!rows.length) { el.innerHTML = `<p class="meta">${esc(name)} is not covered by the ADB multiregional input–output tables.</p>`; $("gvc-legend").innerHTML = ""; }
+  else {
+    const ys = rows.map(r => r.y), mx = Math.max(10, ...rows.map(r => r.gp));
+    const f = trFrame(el, [Math.min(...allY), last], h, Math.ceil(mx / 20) * 20, "% of gross exports");
+    let g = f.g; const ends = [];
+    for (const [k, lab, col] of GVC_LINES) {
+      let d = ""; rows.forEach((r, i) => { d += (i && rows[i - 1].y === r.y - 1 ? "L" : "M") + f.x(r.y).toFixed(1) + "," + f.y(r[k]).toFixed(1); });
+      g += `<path d="${d}" fill="none" stroke="var(${col})" stroke-width="2" stroke-linejoin="round"/>`;
+      // isolated years (e.g. 2000) get a dot
+      rows.forEach((r, i) => { const prev = i && rows[i - 1].y === r.y - 1, next = i < rows.length - 1 && rows[i + 1].y === r.y + 1; if (!prev && !next) g += `<circle cx="${f.x(r.y)}" cy="${f.y(r[k])}" r="4" fill="var(${col})" stroke="var(--surface-1)" stroke-width="2"/>`; });
+      const lr = rows[rows.length - 1]; ends.push([f.y(lr[k]), `${lab.split(" (")[0]} ${lr[k].toFixed(0)}%`, col]);
+    }
+    ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) ends[i][0] = Math.max(ends[i][0], ends[i - 1][0] + 12);
+    for (const [yy, lab] of ends) g += `<text x="${f.W - f.m.r + 6}" y="${yy + 3}" style="fill:var(--text-primary)">${lab}</text>`;
+    g += trHover(el, f, h, yr => { const r = rows.find(q => q.y === yr); return !r ? `<b>${yr}</b>: no input–output table` : `<b>${esc(name)}, ${yr}</b><br>Gross exports US$${fmt(r.e / 1000)} bn` + GVC_LINES.map(([k, lab, col]) => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${r[k].toFixed(1)}%`).join("") + `<br>Value-added exports ${r.vr.toFixed(0)}% of gross exports`; });
+    el.innerHTML = `<svg viewBox="0 0 ${f.W} ${h}" width="${f.W}" height="${h}" role="img" aria-label="Global value chain participation, ${esc(name)}">${g}</svg>`;
+    bindTips(el);
+    $("gvc-legend").innerHTML = GVC_LINES.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("");
+  }
+  // comparison bars, latest year
+  $("gvc-cmp-title").textContent = `Southeast Asia compared, ${last}`;
+  const cmp = S.gvc.filter(r => r.y === last).sort((a, b) => b.gp - a.gp), cel = $("gvc-cmp");
+  const W = Math.max(320, cel.parentElement.clientWidth - 32), lw = 110, rh = 24, H = cmp.length * rh + 26, mx = Math.max(...cmp.map(r => r.gp)) * 1.12;
+  const sx = v => (W - lw - 60) * v / mx;
+  let g = "";
+  for (let v = 0; v <= mx; v += 20) g += `<line x1="${lw + sx(v)}" x2="${lw + sx(v)}" y1="0" y2="${H - 22}" stroke="var(--grid)"/><text x="${lw + sx(v)}" y="${H - 8}" text-anchor="middle">${v}%</text>`;
+  cmp.forEach((r, i) => {
+    const y = i * rh + 4, me = r.c === code, b1 = sx(r.fs), b2 = sx(r.ds);
+    g += `<text x="${lw - 8}" y="${y + 13}" text-anchor="end" style="fill:var(--text-primary);${me ? "font-weight:700" : ""}">${esc(countryName(r.c))}</text>`;
+    g += `<rect x="${lw}" y="${y + 2}" width="${Math.max(0, b1 - 1)}" height="${rh - 8}" rx="2" fill="var(--ga-2)"/><rect x="${lw + b1 + 1}" y="${y + 2}" width="${Math.max(0, b2 - 1)}" height="${rh - 8}" rx="2" fill="var(--ga-3)"/>`;
+    g += `<text x="${lw + b1 + b2 + 6}" y="${y + 13}" style="fill:var(--text-primary);${me ? "font-weight:700" : ""}">${r.gp.toFixed(0)}%</text>`;
+    g += `<rect class="hit" data-tip="${esc(`<b>${esc(countryName(r.c))}, ${last}</b><br>Backward ${r.fs.toFixed(1)}%<br>Forward ${r.ds.toFixed(1)}%<br>Participation ${r.gp.toFixed(1)}% of gross exports`)}" x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>`;
+  });
+  cel.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="GVC participation by economy, ${last}">${g}</svg>`;
+  bindTips(cel);
+  $("gvc-cmp-legend").innerHTML = GVC_LINES.slice(1).map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("");
+  // partners table
+  const pt = $("gvc-part"), ly = rows.length ? rows[rows.length - 1].y : last, fy = rows.some(r => r.y === 2007) ? 2007 : (rows[0] || {}).y;
+  $("gvc-part-title").textContent = `Value-added links with partners: ${name}`;
+  if (!rows.length) pt.innerHTML = "";
+  else {
+    const P = S.gvcP.filter(r => r.c === code), fsOf = y => (rows.find(r => r.y === y) || {}).fs;
+    const val = (p, y, k) => { const r = P.find(q => q.p === p && q.y === y); if (!r || r[k] == null) return null; return k === "ff" ? 100 * r.ff / fsOf(y) : r[k]; };
+    const cols = BL_MAJOR.filter(p => !["DEU", "FRA", "NLD"].includes(p[0])).concat([["SEA", "Other Southeast Asia"]]);
+    const seaSum = (y, k) => { const v = GVC_ECON.filter(c => c !== code).map(c => val(c, y, k)).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
+    const get = (p, y, k) => p === "SEA" ? seaSum(y, k) : val(p, y, k);
+    const cell = (a, b) => { if (b == null) return "<td>–</td><td>–</td>"; const d = a == null ? "" : b - a >= 1 ? " ▲" : b - a <= -1 ? " ▼" : " ●"; return `<td>${a == null ? "–" : a.toFixed(1)}</td><td><b>${b.toFixed(1)}</b>${d}</td>`; };
+    pt.innerHTML = `<thead><tr><th rowspan="2">Partner</th><th colspan="2">Source of foreign value added in exports (%)</th><th colspan="2">Destination of value-added exports (%)</th></tr><tr><th>${fy}</th><th>${ly}</th><th>${fy}</th><th>${ly}</th></tr></thead><tbody>` +
+      cols.map(([p, lab]) => `<tr><td class="l">${esc(lab)}</td>${cell(get(p, fy, "ff"), get(p, ly, "ff"))}${cell(get(p, fy, "vt"), get(p, ly, "vt"))}</tr>`).join("") + "</tbody>";
+  }
+  // sectors
+  const sel = $("gvc-sec"), sec = S.gvcS.filter(r => r.c === code && r.y === (rows.length ? rows[rows.length - 1].y : last));
+  $("gvc-sec-title").textContent = `Foreign content by exporting sector: ${name}, ${rows.length ? rows[rows.length - 1].y : last}`;
+  if (!sec.length) sel.innerHTML = "";
+  else {
+    const tot = sec.reduce((a, r) => a + r.e, 0), top = sec.sort((a, b) => b.e - a.e).slice(0, 8);
+    const W2 = Math.max(320, sel.parentElement.clientWidth - 32), lw2 = 170, H2 = top.length * rh + 26, mx2 = Math.max(10, ...top.map(r => r.fs)) * 1.15, sx2 = v => (W2 - lw2 - 140) * v / mx2;
+    let g2 = "";
+    for (let v = 0; v <= mx2; v += 10) g2 += `<line x1="${lw2 + sx2(v)}" x2="${lw2 + sx2(v)}" y1="0" y2="${H2 - 22}" stroke="var(--grid)"/><text x="${lw2 + sx2(v)}" y="${H2 - 8}" text-anchor="middle">${v}%</text>`;
+    top.forEach((r, i) => { const y = i * rh + 4, sh = 100 * r.e / tot;
+      g2 += `<text x="${lw2 - 8}" y="${y + 13}" text-anchor="end" style="fill:var(--text-primary)">${esc(GVC_SEC[r.k] || r.k)}</text><rect x="${lw2}" y="${y + 2}" width="${Math.max(1, sx2(r.fs))}" height="${rh - 8}" rx="2" fill="var(--ga-2)"/><text x="${lw2 + sx2(r.fs) + 6}" y="${y + 13}" style="fill:var(--text-primary)">${r.fs.toFixed(0)}% <tspan style="fill:var(--text-secondary)">· ${sh.toFixed(0)}% of exports</tspan></text>`;
+      g2 += `<rect class="hit" data-tip="${esc(`<b>${esc(GVC_SEC[r.k] || r.k)}</b><br>Foreign value added ${r.fs.toFixed(1)}% of the sector's gross exports<br>Sector's share of total gross exports ${sh.toFixed(1)}%`)}" x="0" y="${y}" width="${W2}" height="${rh}" fill="transparent"/>`; });
+    sel.innerHTML = `<p class="meta">The eight largest exporting sectors (goods and services). Bars: foreign value added as % of the sector's gross exports; gray text: the sector's share of total gross exports.</p><svg viewBox="0 0 ${W2} ${H2}" width="${W2}" height="${H2}" role="img" aria-label="Foreign content by sector, ${esc(name)}">${g2}</svg>`;
+    bindTips(sel);
+  }
+  const mt = S.gvcMeta;
+  $("gvc-note").innerHTML = (mt ? esc(mt.attribution) + " ADB does not endorse this analysis. " : "") + `<a href="data/gvc.csv" download>Indicators (CSV)</a> · <a href="data/gvc_partners.csv" download>Partners (CSV)</a> · <a href="data/gvc_sectors.csv" download>Sectors (CSV)</a>.`;
 }
 
 // ---- growth accounting ----

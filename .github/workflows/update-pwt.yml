@@ -32,5 +32,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/growth_accounting.csv data/growth_accounting_meta.json data/potential.csv data/potential_meta.json
+          git add data/growth_accounting.csv data/growth_accounting_meta.json data/potential.csv data/potential_meta.json data/potential_backtest.csv
           git diff --cached --quiet || (git commit -m "Update growth accounting from PWT" && git pull --rebase && git push)
