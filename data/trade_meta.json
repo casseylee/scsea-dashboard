@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "source": "UN Comtrade (reported data; SITC Rev.3 to 2006, SITC Rev.4 from 2007, HS totals for partners, BEC Rev.4)",
- "calls": 67,
+ "calls": 106,
  "coverage": {
   "BRN": {
    "exports_by_product": [
     1992,
     2025,
-    27
+    29
    ],
    "partners_X": [
     1992,
@@ -41,7 +41,7 @@
    "exports_by_product": [
     1989,
     2025,
-    34
+    37
    ],
    "partners_X": [
     1989,
@@ -75,7 +75,7 @@
    "exports_by_product": [
     1989,
     2025,
-    35
+    37
    ],
    "partners_X": [
     1989,
@@ -109,7 +109,7 @@
    "exports_by_product": [
     1991,
     2025,
-    25
+    28
    ],
    "partners_X": [
     1996,
@@ -177,7 +177,7 @@
    "exports_by_product": [
     1997,
     2023,
-    26
+    27
    ],
    "partners_X": [
     2000,
@@ -191,5 +191,6 @@
    ]
   }
  },
- "note": "Derived indicators only. Technology groups follow Lall (2000). RCA uses world exports summed over all reporters."
+ "reporters_with_totals": 213,
+ "note": "Derived indicators only. Trade intensity = share of exports (imports) going to (coming from) a partner divided by that partner's share of world imports (exports), world excluding the reporter; Taiwan totals mirrored from partner reports. Technology groups follow Lall (2000). RCA uses world exports summed over all reporters."
 }
