@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "alpha": 0.05,
  "known_dates": {
   "1974": "First oil shock",
@@ -16445,32 +16445,32 @@
    "last": 2025,
    "bp": {
     "breaks": [],
-    "supF": 4727.5,
+    "supF": 21722.14,
     "significant": false
    },
    "chow": [
     {
      "year": 1974,
      "event": "First oil shock",
-     "F": 516.74,
+     "F": 82.81,
      "p": 0.0
     },
     {
      "year": 1980,
      "event": "Second oil shock",
-     "F": 183.17,
+     "F": 71.4,
      "p": 0.0
     },
     {
      "year": 1986,
      "event": "Plaza Accord / commodity slump",
-     "F": 51.04,
+     "F": 63.23,
      "p": 0.0
     },
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 40.12,
+     "F": 373.98,
      "p": 0.0
     },
     {
@@ -16482,7 +16482,7 @@
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 287.56,
+     "F": 2788.85,
      "p": 0.0
     }
    ],
