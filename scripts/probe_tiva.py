@@ -1,13 +1,18 @@
-"""Temporary probe (deleted after use): can the OECD TiVA bulk file be downloaded with a plain HTTP client?"""
-import subprocess, zipfile, csv, io, collections
-u = "https://webfs-sti.oecd.org/files/STI-PIE/TIVA/2026/MAINSH/EXGR_FVASH.zip"
-r = subprocess.run(["curl", "-sS", "-L", "-o", "/tmp/x.zip", "-w", "%{http_code} %{size_download}", u], capture_output=True, text=True)
-print("curl", r.stdout, r.stderr[:300])
-try:
-    z = zipfile.ZipFile("/tmp/x.zip"); print(z.namelist())
-    with z.open(z.namelist()[0]) as fh:
-        rd = csv.reader(io.TextIOWrapper(fh, "utf-8", errors="replace")); h = next(rd); print(h)
-        rows = [x for _, x in zip(range(300000), rd)]
-    for i, c in enumerate(h):
-        cc = collections.Counter(x[i] for x in rows); print("  ", c, len(cc), list(cc)[:20])
-except Exception as e: print("not a zip:", e, open("/tmp/x.zip", "rb").read(300))
+"""Temporary probe (deleted after use): ADB MRIO download links and OECD TiVA API alternatives."""
+import urllib.request, re
+def get(u, acc="*/*"):
+    with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "seasc-dashboard-bot", "Accept": acc}), timeout=120) as r:
+        return r.status, r.headers.get("content-type"), r.read()
+for u in ["https://kidb.adb.org/globalization/current", "https://kidb.adb.org/globalization"]:
+    try:
+        st, ct, b = get(u); t = b.decode("utf-8", "replace"); print(u, st, ct, len(t))
+        links = sorted(set(re.findall(r'(https?://[^"\'\s>]+\.(?:xlsx|xls|zip|csv)|/[^"\'\s>]+\.(?:xlsx|xls|zip|csv))', t))); print(" files:", links[:40])
+        print(" api-ish:", sorted(set(re.findall(r'["\'](/?api/[^"\']+|https?://[^"\']*api[^"\']*)["\']', t)))[:40])
+        print(" scripts:", re.findall(r'<script[^>]+src="([^"]+)"', t)[:20])
+    except Exception as e: print(u, e)
+# OECD: the TiVA principal indicators also exist in the older edition flows on the public API
+for f in ["OECD.STI.PIE,DSD_TIVA_MAINSH@DF_MAINSH,1.2/EXGR_FVA_PSH.IDN._T.W.PT_EXGR.A", "OECD.STI.PIE,DSD_TIVA_MAINSH@DF_MAINSH,/EXGR_FVA_PSH.IDN._T.W.PT_EXGR.A"]:
+    try:
+        st, ct, b = get("https://sdmx.oecd.org/public/rest/data/" + f + "?startPeriod=2019&format=csvfilewithlabels", "text/csv"); print("OK", f, b[:800])
+    except Exception as e:
+        print("ERR", f, e, getattr(e, "read", lambda: b"")()[:400])
