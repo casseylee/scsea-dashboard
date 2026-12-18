@@ -1,4 +1,4 @@
-"""Illustrative potential-growth scenarios to 2050 (supply side).
+"""Illustrative potential-growth scenarios, 5 and 10 years ahead (supply side, to 2035).
 
 Builds on the growth-accounting decomposition (Penn World Table) and UN population
 projections:
@@ -35,7 +35,7 @@ data/potential_meta.json.
 import csv, json, math
 from collections import defaultdict
 
-START, END = 2024, 2050
+START, END = 2024, 2035
 SCEN = {
     "baseline": dict(dtfp=0.0, ds=0.0, dlfp=0.0, hmul=1.0),
     "reform":   dict(dtfp=0.5, ds=3.0, dlfp=0.2, hmul=1.25),
@@ -152,5 +152,5 @@ json.dump({"start": START, "end": END, "scenarios": SCEN, "economies": meta,
            "note": "Illustrative supply-side scenarios, not forecasts. See the Methods & sources tab."},
           open("data/potential_meta.json", "w"), indent=1)
 for c, v in meta.items():
-    b = [r[3] for r in rows if r[0] == c and r[1] == "baseline" and START + 1 <= r[2] <= 2035]
-    print(c, "baseline 2025-35 avg", round(sum(b) / len(b), 2) if b else None, v)
+    b = [r[3] for r in rows if r[0] == c and r[1] == "baseline" and 2026 <= r[2] <= 2035]
+    print(c, "baseline 2026-35 avg", round(sum(b) / len(b), 2) if b else None, v)

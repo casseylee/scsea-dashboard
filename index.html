@@ -164,7 +164,7 @@
     <p class="lead">What today's structural trends imply for growth over the medium to long run, where the remaining growth upside lies, and how resilient each economy is to shocks. Three layers: illustrative potential-growth scenarios, a structural growth-drivers scorecard, and a resilience index. Every assumption is set out on the <a href="#" data-goto="methods" data-anchor="m-potential">Methods &amp; sources</a> tab.</p>
     <div class="controls"><label>Economy <select id="ep-country"></select></label></div>
     <div class="panel">
-      <h2>Potential growth scenarios, to 2050</h2>
+      <h2>Potential growth scenarios, next 5 and 10 years</h2>
       <div class="banner">Illustrative projections, not forecasts. They show what current trends in capital, labour, skills and productivity add up to under stated assumptions.</div>
       <p class="meta">Supply-side projection built on the growth-accounting tab: potential growth = capital + labour + human capital + productivity (TFP) + gains from moving workers out of agriculture. Labour follows UN working-age population projections, so ageing is in every scenario. Reform: faster productivity, higher investment and rising participation. Downside: slower productivity, lower investment and falling participation.</p>
       <div id="ep-lines"></div>
@@ -172,7 +172,7 @@
       <h3 style="margin-top:14px">Sources of potential growth, baseline</h3>
       <div id="ep-bars"></div>
       <div class="legend" id="ep-bars-legend"></div>
-      <h3 style="margin-top:14px">All economies, average potential growth (% a year)</h3>
+      <h3 style="margin-top:14px">All economies, average potential growth over the next 5 and 10 years (% a year)</h3>
       <div class="scroll-x"><table class="ep" id="ep-table"></table></div>
       <p class="meta" id="ep-note"></p>
     </div>
@@ -355,7 +355,7 @@
     </ul>
 
     <h2 id="m-potential">Economic potential</h2>
-    <p><b>Potential growth scenarios</b> are illustrative supply-side projections, not forecasts. They extend the growth-accounting framework: g<sub>Y</sub> = (1−α)·g<sub>K</sub> + α·(g<sub>L</sub> + g<sub>H</sub>) + g<sub>TFP</sub>, year by year from 2024 to 2050.</p>
+    <p><b>Potential growth scenarios</b> are illustrative supply-side projections, not forecasts. They extend the growth-accounting framework: g<sub>Y</sub> = (1−α)·g<sub>K</sub> + α·(g<sub>L</sub> + g<sub>H</sub>) + g<sub>TFP</sub>, year by year to 2035, and summarised for the next 5 years (2026–30) and the next 10 years (2026–35). Longer horizons are not shown because the assumptions become too uncertain.</p>
     <ul>
       <li><b>Capital</b>: the capital stock grows by investment less depreciation, g<sub>K</sub> = s / (K/Y) − δ. The starting capital–output ratio and depreciation rate δ come from Penn World Table 11.0 (rnna/rgdpna and delta); s is the average investment rate (gross capital formation, % of GDP, WDI) over the last ten years. The capital–output ratio evolves with the projection, so capital deepening slows as K/Y rises.</li>
       <li><b>Labour</b>: growth of the working-age population (15–64) from UN World Population Prospects 2024 (medium variant), so population ageing enters every scenario. Participation is held at its latest level in the baseline.</li>
@@ -697,7 +697,7 @@ function drawCountry() {
 // ---- Economic potential ----
 const EP_SCEN = [["baseline", "Baseline", "--ga-1"], ["reform", "Reform", "--ga-3"], ["downside", "Downside", "--ga-2"]];
 const EP_PARTS = [["capital", "Capital", "--ga-1"], ["labour", "Labour", "--ga-2"], ["human_capital", "Human capital", "--ga-3"], ["tfp", "TFP within sectors", "--ga-4"], ["reallocation", "Moving workers out of farming", "--ga-5"]];
-const EP_PERIODS = [[2025, 2030], [2031, 2035], [2036, 2040], [2041, 2050]];
+const EP_PERIODS = [[2026, 2030], [2031, 2035]];
 const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 const sd = a => { const m = mean(a); return a.length > 2 ? Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)) : null; };
 const serOf = (c, id) => S.byKey.get(c + "|" + id) || [];
@@ -746,15 +746,15 @@ function drawPotential() {
     bindTips(el);
     $("ep-lines-legend").innerHTML = EP_SCEN.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("") + `<span><i style="background:none;border-top:2px dashed var(--ga-6);height:0;border-radius:0"></i>Actual average growth, 2011–19</span>`;
     // baseline sources by period
-    const items = EP_PERIODS.map(([a, b]) => { const it = { label: `${a}–${String(b).slice(2)}`, g: epAvg(code, "baseline", a, b) }; for (const [k] of EP_PARTS) it[k] = epAvg(code, "baseline", a, b, k); return it; }).filter(it => it.g != null);
+    const items = EP_PERIODS.map(([a, b]) => { const it = { label: `${a === 2026 ? "Next 5 years" : "Years 6–10"}, ${a}–${String(b).slice(2)}`, g: epAvg(code, "baseline", a, b) }; for (const [k] of EP_PARTS) it[k] = epAvg(code, "baseline", a, b, k); return it; }).filter(it => it.g != null);
     gaBars($("ep-bars"), items, 240, { parts: EP_PARTS, mark: "g", unit: "percentage points a year", aria: "Sources of potential growth, baseline",
       tip: a => `<b>${esc(name)}, ${a.label}, baseline</b><br>Potential growth <b>${a.g.toFixed(2)}%</b>` + EP_PARTS.map(([k, lab, col]) => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${a[k] >= 0 ? "+" : "−"}${Math.abs(a[k]).toFixed(2)} pp`).join("") });
     $("ep-bars-legend").innerHTML = EP_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("") + `<span><i style="background:var(--ga-mark);height:3px;border-radius:0"></i>Potential growth</span>`;
   }
   // table, all economies
-  const cols = [["baseline", 2025, 2035], ["baseline", 2036, 2050], ["reform", 2025, 2035], ["reform", 2036, 2050], ["downside", 2025, 2035], ["downside", 2036, 2050]];
+  const cols = [["baseline", 2026, 2030], ["baseline", 2026, 2035], ["reform", 2026, 2030], ["reform", 2026, 2035], ["downside", 2026, 2030], ["downside", 2026, 2035]];
   const econ = S.cat.countries.filter(c => S.pot.some(r => r.c === c.code));
-  $("ep-table").innerHTML = `<thead><tr><th></th><th class="num">Actual<br>2011–19</th>${cols.map(([sc, a, b]) => `<th class="num">${sc[0].toUpperCase() + sc.slice(1)}<br>${a}–${String(b).slice(2)}</th>`).join("")}</tr></thead><tbody>` +
+  $("ep-table").innerHTML = `<thead><tr><th></th><th class="num">Actual<br>2011–19</th>${cols.map(([sc, a, b]) => `<th class="num">${sc[0].toUpperCase() + sc.slice(1)}<br>${b - a < 5 ? "5 years" : "10 years"}, ${a}–${String(b).slice(2)}</th>`).join("")}</tr></thead><tbody>` +
     econ.map(c => { const mm = S.potMeta.economies[c.code] || {}; return `<tr class="${c.code === code ? "sel" : ""}"><td>${esc(c.name)}</td><td class="num">${f1(mm.gdp_growth_2011_19)}</td>${cols.map(([sc, a, b]) => `<td class="num">${f1(epAvg(c.code, sc, a, b))}</td>`).join("")}</tr>`; }).join("") + `</tbody>`;
   $("ep-note").innerHTML = em ? `Assumptions for ${esc(name)}: labour share α = ${em.alpha}${/assumed/.test(em.labour_share_source || "") ? " (assumed)" : ""}; investment ${em.investment_rate}% of GDP (last 10 years); capital–output ratio ${em.k_y_start}; depreciation ${(100 * em.delta).toFixed(1)}% a year; TFP growth ${em.tfp_2011_19} pp a year in 2011–19, of which ${em.realloc_2011_19} pp came from moving workers out of farming${em.agri_emp_share != null ? `; agriculture still employs ${em.agri_emp_share}% of workers, with output per worker outside farming ${em.nonfarm_farm_productivity_ratio} times that in farming` : ""}. Timor-Leste (no Penn World Table data) and Myanmar (no investment series) are not projected.` : "";
   drawScorecard(code); drawResilience(code); drawInternalExternal(code);
