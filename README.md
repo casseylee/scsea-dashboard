@@ -19,6 +19,8 @@ A static site served by GitHub Pages: no server, no database, no build step.
 | `scripts/write_events.py` | Turns the spreadsheet's Events table into `events.json` (approved rows only). |
 | `.github/workflows/update-indicators.yml` | Runs the fetch on the 1st of each month, or by hand. |
 | `.github/workflows/update-events.yml` | Runs when Power Automate sends the `update-events` signal. |
+| `scripts/fetch_external.py` | External drivers (External drivers tab): partner economies (IMF WEO, World Bank), FDI by source (IMF DIP), financial conditions (Federal Reserve H.15, BIS, IMF commodity prices) and climate exposure (ND-GAIN, INFORM). Writes `data/ext_*.csv`, `data/ext_meta.json` and `data/climate_series.csv`, and merges the climate series into `series.csv`. |
+| `.github/workflows/update-external.yml` | Runs `fetch_external.py` and the break tests on the 10th of each month, or by hand. |
 
 ## Two update paths
 
