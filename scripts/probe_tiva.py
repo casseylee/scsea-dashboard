@@ -1,22 +1,23 @@
-"""Temporary probe of OECD TiVA 2026 bulk files (deleted after use)."""
-import urllib.request, re, zipfile, io, csv, collections
-def get(u, acc="application/vnd.sdmx.structure+xml;version=2.1", raw=False):
-    with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "seasc-dashboard-bot", "Accept": acc}), timeout=600) as r:
-        b = r.read(); return b if raw else b.decode("utf-8", "replace")
-res = {}
-for f in ["DSD_TIVA_MAINSH@DF_MAINSH", "DSD_TIVA_MAINLV@DF_MAINLV", "DSD_TIVA_EXGRVA@DF_EXGRVA", "DSD_TIVA_FDVA@DF_FDVA"]:
-    x = get(f"https://sdmx.oecd.org/public/rest/dataflow/OECD.STI.PIE/{f}/latest")
-    links = sorted(set(re.findall(r'<common:AnnotationText xml:lang="en">([^|<]+)\|(https://webfs[^<]+)</common:AnnotationText>', x)))
-    print(f, len(links)); 
-    for n, u in links: print("  ", n, u); res[n] = u
-for n in ["EXGR_FVASH-csv-zip", "DEXFVAPSH-csv-zip", "FFD_DVA-csv-zip"]:
-    u = res.get(n)
-    if not u: continue
-    b = get(u, raw=True); z = zipfile.ZipFile(io.BytesIO(b)); print("=====", n, len(b), z.namelist())
-    with z.open(z.namelist()[0]) as fh:
-        rd = csv.reader(io.TextIOWrapper(fh, "utf-8", errors="replace")); hdr = next(rd); print(hdr)
-        rows = [r for _, r in zip(range(400000), rd)]
-    for i, h in enumerate(hdr):
-        c = collections.Counter(r[i] for r in rows)
-        print("  ", h, len(c), list(c)[:25])
-    print(rows[:3])
+"""Temporary probe of the OECD TiVA 2026 SDMX structure (deleted after use)."""
+import urllib.request, re
+H = {"User-Agent": "seasc-dashboard-bot", "Accept": "application/vnd.sdmx.structure+xml;version=2.1"}
+def get(u, h=H):
+    with urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=300) as r:
+        return r.read().decode("utf-8", "replace")
+for u in ["https://sdmx.oecd.org/sti-public/rest/dataflow/OECD.STI.PIE/DSD_TIVA_MAINSH@DF_MAINSH/1.2?references=all"]:
+    try:
+        s = get(u); print("URL", u, len(s))
+        for m in re.finditer(r"<structure:(Dimension|TimeDimension)\b(.*?)</structure:\1>", s, re.S):
+            did = re.search(r'\bid="([^"]+)"', m.group(2)).group(1); pos = re.search(r'position="(\d+)"', m.group(2)); cl = re.search(r'<Ref [^>]*id="(CL_[^"]+)"', m.group(2))
+            print(" DIM", pos.group(1) if pos else "", did, cl.group(1) if cl else "")
+        for m in re.finditer(r'<structure:Codelist\b([^>]*)>(.*?)</structure:Codelist>', s, re.S):
+            cid = re.search(r'\bid="([^"]+)"', m.group(1)).group(1)
+            codes = re.findall(r'<structure:Code\b[^>]*\bid="([^"]+)"', m.group(2))
+            print(" CL", cid, len(codes), codes[:100])
+    except Exception as e: print(u, e)
+for k in ["IDN.W.EXGR_FVASH._T.PT_EXGR_T.A", "A.IDN.W.EXGR_FVASH._T"]:
+    for host in ["sti-public", "public"]:
+        try:
+            t = get(f"https://sdmx.oecd.org/{host}/rest/data/OECD.STI.PIE,DSD_TIVA_MAINSH@DF_MAINSH,1.2/{k}?startPeriod=2018&format=csvfilewithlabels", {"User-Agent": "seasc-dashboard-bot", "Accept": "text/csv"})
+            print("DATA OK", host, k); print(t[:1200])
+        except Exception as e: print("data", host, k, e)
