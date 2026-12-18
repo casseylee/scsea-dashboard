@@ -20,6 +20,7 @@ A static site served by GitHub Pages: no server, no database, no build step.
 | `.github/workflows/update-indicators.yml` | Runs the fetch on the 1st of each month, or by hand. |
 | `.github/workflows/update-events.yml` | Runs when Power Automate sends the `update-events` signal. |
 | `scripts/fetch_wgi.py` | Worldwide Governance Indicators (World Bank, CC BY 4.0) from the full WGI workbook on worldbank.org. Writes `data/wgi_series.csv` and `data/wgi_meta.json`; `fetch_wdi.py` merges them into `series.csv`. Runs in the monthly Update indicators workflow. |
+| `scripts/fetch_cpi.py` | Corruption Perceptions Index (Transparency International, CC BY 4.0), 2012 onward, from the latest CPI results workbook. Writes `data/cpi_series.csv` and `data/cpi_meta.json`; merged into `series.csv` by `fetch_wdi.py`. |
 | `scripts/fetch_external.py` | External drivers (External drivers tab): partner economies (IMF WEO, World Bank), FDI by source (IMF DIP), financial conditions (Federal Reserve H.15, BIS, IMF commodity prices) and climate exposure (ND-GAIN, INFORM). Writes `data/ext_*.csv`, `data/ext_meta.json` and `data/climate_series.csv`, and merges the climate series into `series.csv`. |
 | `.github/workflows/update-external.yml` | Runs `fetch_external.py` and the break tests on the 10th of each month, or by hand. |
 

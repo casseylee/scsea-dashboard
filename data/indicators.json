@@ -191,6 +191,14 @@
    "source": "WGI (World Bank)"
   },
   {
+   "id": "CPI.SCORE",
+   "name": "Corruption Perceptions Index",
+   "unit": "score 0–100, higher = cleaner (2012 onward)",
+   "module": "Internal",
+   "submodule": "Political environment and governance (6.4)",
+   "source": "Transparency International"
+  },
+  {
    "id": "SP.POP.DPND",
    "name": "Age dependency ratio",
    "unit": "% of working-age pop.",
