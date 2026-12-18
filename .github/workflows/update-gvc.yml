@@ -1,0 +1,40 @@
+# Global value chain indicators from the ADB Multiregional Input-Output tables.
+# ADB releases new tables about twice a year, so this runs quarterly, on demand,
+# or when the script changes. Takes ~15 minutes (one 70 MB file per year).
+name: Update value chains (ADB MRIO)
+
+on:
+  schedule:
+    - cron: "0 5 5 */3 *"
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/fetch_adb_mrio.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gvc-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet numpy openpyxl
+      - name: Build value-chain indicators
+        run: python scripts/fetch_adb_mrio.py
+        env:
+          PYTHONUNBUFFERED: "1"
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gvc.csv data/gvc_partners.csv data/gvc_sectors.csv data/gvc_meta.json
+          git diff --cached --quiet || (git commit -m "Update value-chain indicators from ADB MRIO" && git pull --rebase && git push)

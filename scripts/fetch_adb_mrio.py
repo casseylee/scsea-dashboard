@@ -1,0 +1,198 @@
+"""Global value chain (GVC) indicators from the ADB Multiregional Input-Output (MRIO) tables.
+
+Source: ADB MRIO, 62-economy series (2000, 2007 onward), downloaded from the ADB Key
+Indicators Database (https://kidb.adb.org/globalization). The data are licensed under
+CC BY 3.0 IGO. Only derived indicators are written to the repository.
+
+Method (Koopman, Wang and Wei 2014; Borin and Mancini 2019 for the source split):
+  A = Z / x (input coefficients), B = (I - A)^-1 (global Leontief inverse),
+  v = 1 - column sums of A (value added, incl. net product taxes, per unit of output).
+  Gross exports e_s of economy s: intermediate and final sales to all other economies.
+  DVA_s  = v_s B_ss e_s                       domestic value added in s's exports
+  FVA_s  = sum_{r!=s} v_r B_rs e_s            foreign value added in s's exports (backward)
+  DVX_s  = sum_{r!=s} v_s B_sr e_r            s's value added in other economies' exports (forward)
+  GVC participation = (FVA + DVX) / gross exports.
+  VAX_{s,p} = v_s B_s. y_.p                   s's value added absorbed in p's final demand.
+
+Outputs:
+  data/gvc.csv           country, year, exports, dva, fva, dvx, fva_share, dvx_share, gvc_part, vax, vax_ratio
+  data/gvc_partners.csv  country, year, partner, fva_from_share, vax_to_share, vax_from_share
+  data/gvc_sectors.csv   country, year, sector, exports, fva_share
+  data/gvc_meta.json
+"""
+import json, re, html, time, os, sys, urllib.request
+import numpy as np
+import openpyxl
+
+UA = {"User-Agent": "seasc-dashboard-bot (+https://seasc.org)"}
+LIST_URL = "https://kidb.adb.org/globalization/current"
+BASE = "https://kidb.adb.org"
+OUT = os.path.join(os.path.dirname(__file__), "..", "data")
+
+SEA = {"BRU": "BRN", "CAM": "KHM", "INO": "IDN", "LAO": "LAO", "MAL": "MYS",
+       "PHI": "PHL", "SIN": "SGP", "THA": "THA", "VIE": "VNM"}
+EU27 = {"AUT", "BEL", "BGR", "CYP", "CZE", "GER", "DEN", "SPA", "EST", "FIN", "FRA", "GRC", "HRV",
+        "HUN", "IRE", "ITA", "LTU", "LUX", "LVA", "MLT", "NET", "POL", "POR", "ROM", "SVK", "SVN", "SWE"}
+# partner groups shown on the site (codes follow the Bilateral linkages panel)
+PARTNERS = {"CHN": {"PRC"}, "USA": {"USA"}, "JPN": {"JPN"}, "KOR": {"KOR"}, "TWN": {"TAP"},
+            "HKG": {"HKG"}, "IND": {"IND"}, "AUS": {"AUS"}, "EU": EU27, "DEU": {"GER"},
+            "FRA": {"FRA"}, "GBR": {"UKG"}, "NLD": {"NET"}}
+PARTNERS.update({iso: {adb} for adb, iso in SEA.items()})
+SECTOR_NAMES = {}
+
+
+def get(url, tries=4, timeout=600):
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+                return r.read()
+        except Exception as e:
+            print("  retry", k + 1, url, e)
+            time.sleep(10 * (k + 1))
+    raise RuntimeError("download failed: " + url)
+
+
+def file_list():
+    t = html.unescape(get(LIST_URL).decode("utf-8", "replace")).replace("\\/", "/")
+    items = re.findall(r'"href":"([^"]*mrio-file/\d+)","title":"([^"]*)","filename":"([^"]*)",'
+                       r'"historical_year":"([^"]*)","file_update_date":"([^"]*)"', t)
+    pick = {}
+    for href, title, fn, year, upd in items:
+        if not re.search(r"MRIO[- ]?62|62[- ]econom", fn + " " + title, re.I):
+            continue
+        m = re.search(r"(19|20)\d\d", year) or re.search(r"(19|20)\d\d", fn)
+        if not m:
+            continue
+        y = int(m.group(0))
+        if y not in pick or upd > pick[y][1]:
+            pick[y] = (href if href.startswith("http") else BASE + href, upd, fn)
+    return dict(sorted(pick.items()))
+
+
+def read_table(path):
+    ws = openpyxl.load_workbook(path, read_only=True).worksheets[0]
+    rows = [r for r in ws.iter_rows(values_only=True)]
+    start = next(i for i, r in enumerate(rows) if len(r) > 3 and r[3] == "c1" and r[2])
+    hdr = next(i for i, r in enumerate(rows[:start]) if len(r) > 4 and r[4] == "c1")
+    codes, regs = rows[hdr], rows[hdr - 1]
+    reg_rows, sec_rows, k = [], [], start
+    while k < len(rows) and isinstance(rows[k][3], str) and re.fullmatch(r"c\d+", rows[k][3]):
+        reg_rows.append(rows[k][2]); sec_rows.append(rows[k][3])
+        SECTOR_NAMES.setdefault(rows[k][3], rows[k][1])
+        k += 1
+    n = len(reg_rows)
+    c0 = 4
+    assert all(codes[c0 + j] == sec_rows[j] and regs[c0 + j] == reg_rows[j] for j in range(n)), "column/row order differ"
+    fd_cols = [j for j in range(c0 + n, len(codes)) if isinstance(codes[j], str) and re.fullmatch(r"F\d", codes[j])]
+    tot_row = next(i for i in range(k, len(rows)) if rows[i][3] == "r69")
+    num = lambda v: float(v) if isinstance(v, (int, float)) else 0.0
+    Z = np.array([[num(v) for v in rows[start + i][c0:c0 + n]] for i in range(n)])
+    Yfull = np.array([[num(rows[start + i][j]) for j in fd_cols] for i in range(n)])
+    x = np.array([num(v) for v in rows[tot_row][c0:c0 + n]])
+    fd_reg = [regs[j] for j in fd_cols]
+    return Z, Yfull, fd_reg, x, reg_rows, sec_rows
+
+
+def compute(year, Z, Yfull, fd_reg, x, reg_rows, sec_rows):
+    regions = list(dict.fromkeys(reg_rows))
+    G, n = len(regions), len(reg_rows)
+    ridx = {r: i for i, r in enumerate(regions)}
+    rr = np.array([ridx[r] for r in reg_rows])
+    # final demand by destination economy (sum of F1..F5)
+    Y = np.zeros((n, G))
+    for j, r in enumerate(fd_reg):
+        Y[:, ridx[r]] += Yfull[:, j]
+    # check: row totals vs total output
+    gap = np.abs(Z.sum(1) + Y.sum(1) - x).sum() / x.sum()
+    print(f"  {year}: {G} regions, {n} rows, balance gap {gap:.2e}")
+    xs = np.where(x > 0, x, 1.0)
+    A = Z / xs
+    A[:, x <= 0] = 0
+    v = 1 - A.sum(0)
+    v[x <= 0] = 0
+    # gross exports by row: sales to other economies' industries and final demand
+    zc = np.zeros((n, G))
+    for g in range(G):
+        zc[:, g] = Z[:, rr == g].sum(1)
+    sales = zc + Y
+    e = sales.sum(1) - sales[np.arange(n), rr]
+    # VB aggregated by source economy: VB[g, :] = sum_{i in g} v_i B_i,:  (solve (I-A)^T X = V^T)
+    V = np.zeros((G, n)); V[rr, np.arange(n)] = v
+    VB = np.linalg.solve((np.eye(n) - A).T, V.T).T          # G x n
+    VBY = VB @ Y                                              # G x G: source VA in dest final demand
+    VBe = VB * e                                              # G x n: source VA in exports of row j
+    out, part, sect = [], [], []
+    for adb, iso in SEA.items():
+        if adb not in ridx:
+            continue
+        s = ridx[adb]; m = rr == s
+        E = e[m].sum()
+        if E <= 0:
+            continue
+        dva = VBe[s, m].sum()
+        fva = VBe[:, m].sum() - dva
+        dvx = VBe[s, ~m].sum()
+        vax = VBY[s].sum() - VBY[s, s]
+        out.append(dict(country=iso, year=year, exports=E, dva=dva, fva=fva, dvx=dvx,
+                        fva_share=100 * fva / E, dvx_share=100 * dvx / E, gvc_part=100 * (fva + dvx) / E,
+                        vax=vax, vax_ratio=100 * vax / E))
+        fd_s = VBY[:, s].sum() - VBY[s, s]  # foreign VA in s's final demand
+        for code, grp in PARTNERS.items():
+            gi = [ridx[g] for g in grp if g in ridx and ridx[g] != s]
+            if not gi:
+                continue
+            part.append(dict(country=iso, year=year, partner=code,
+                             fva_from_share=100 * VBe[gi][:, m].sum() / E,
+                             vax_to_share=100 * VBY[s, gi].sum() / vax if vax > 0 else None,
+                             vax_from_share=100 * VBY[gi, s].sum() / fd_s if fd_s > 0 else None))
+        for j in np.where(m)[0]:
+            if e[j] > 0:
+                sect.append(dict(country=iso, year=year, sector=sec_rows[j], exports=e[j],
+                                 fva_share=100 * (VBe[:, j].sum() - VBe[s, j]) / e[j]))
+    return out, part, sect
+
+
+def write_csv(path, recs, cols):
+    with open(path, "w") as f:
+        f.write(",".join(cols) + "\n")
+        for r in recs:
+            vals = []
+            for c in cols:
+                v = r.get(c)
+                vals.append("" if v is None else (f"{v:.4f}".rstrip("0").rstrip(".") if isinstance(v, float) else str(v)))
+            f.write(",".join(vals) + "\n")
+
+
+def main():
+    files = file_list()
+    print("files:", {y: f[2] for y, f in files.items()})
+    if not files:
+        sys.exit("no MRIO files found")
+    allo, allp, alls, years = [], [], [], []
+    for y, (url, upd, fn) in files.items():
+        try:
+            data = get(url)
+            open("/tmp/mrio.xlsx", "wb").write(data)
+            o, p, s = compute(y, *read_table("/tmp/mrio.xlsx"))
+            allo += o; allp += p; alls += s; years.append(y)
+        except Exception as ex:
+            print("  skip", y, fn, ex)
+    if not allo:
+        sys.exit("no tables processed")
+    write_csv(os.path.join(OUT, "gvc.csv"), allo,
+              ["country", "year", "exports", "dva", "fva", "dvx", "fva_share", "dvx_share", "gvc_part", "vax", "vax_ratio"])
+    write_csv(os.path.join(OUT, "gvc_partners.csv"), allp,
+              ["country", "year", "partner", "fva_from_share", "vax_to_share", "vax_from_share"])
+    write_csv(os.path.join(OUT, "gvc_sectors.csv"), alls, ["country", "year", "sector", "exports", "fva_share"])
+    json.dump({"source": "ADB Multiregional Input-Output Tables (62 economies), ADB Key Indicators Database",
+               "licence": "CC BY 3.0 IGO",
+               "attribution": f"Contains information from the ADB Multiregional Input-Output Database, © ADB {max(files[y][1] for y in years)[:4]}, "
+                              "which is made available under a CC BY 3.0 IGO license.",
+               "years": years, "files": {y: files[y][2] for y in years},
+               "sectors": SECTOR_NAMES, "updated": time.strftime("%Y-%m-%d")},
+              open(os.path.join(OUT, "gvc_meta.json"), "w"), indent=1)
+    print("wrote", len(allo), len(allp), len(alls), "rows; years", years)
+
+
+if __name__ == "__main__":
+    main()
