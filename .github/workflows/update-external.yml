@@ -1,0 +1,47 @@
+# External drivers (proposal section 5): partner economies (IMF WEO, World Bank),
+# FDI by source (IMF DIP), global financial conditions (Federal Reserve, BIS,
+# IMF commodity prices) and climate exposure (ND-GAIN, INFORM Risk).
+# Runs on the 10th of each month, on demand, or when the script changes.
+# Takes about 5 minutes. Re-runs the break tests because climate indicators
+# are merged into series.csv.
+name: Update external drivers
+
+on:
+  schedule:
+    - cron: "0 3 10 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch_external.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: external-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch external-driver data
+        run: python scripts/fetch_external.py
+        env:
+          PYTHONUNBUFFERED: "1"
+      - name: Install test libraries
+        run: pip install --quiet numpy scipy statsmodels
+      - name: Run structural-break tests
+        run: python scripts/breaks.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ext_partners.csv data/ext_fdi.csv data/ext_fin.csv data/ext_meta.json data/climate_series.csv data/series.csv data/breaks.json data/breaks.csv
+          git diff --cached --quiet || (git commit -m "Update external drivers (IMF, BIS, Fed, ND-GAIN, INFORM)" && git pull --rebase && git push)

@@ -437,6 +437,70 @@
    "module": "External",
    "submodule": "Trade linkages (5.2)",
    "source": "UN Comtrade (derived)"
+  },
+  {
+   "id": "CLM.NDGAIN",
+   "name": "ND-GAIN climate adaptation index",
+   "unit": "score 0–100, higher = better prepared",
+   "module": "External",
+   "submodule": "Climate exposure (5.3)",
+   "source": "ND-GAIN"
+  },
+  {
+   "id": "CLM.NDGAIN.VUL",
+   "name": "ND-GAIN climate vulnerability",
+   "unit": "score 0–1, higher = more vulnerable",
+   "module": "External",
+   "submodule": "Climate exposure (5.3)",
+   "source": "ND-GAIN"
+  },
+  {
+   "id": "CLM.NDGAIN.EXP",
+   "name": "ND-GAIN exposure to climate hazards",
+   "unit": "score 0–1, higher = more exposed",
+   "module": "External",
+   "submodule": "Climate exposure (5.3)",
+   "source": "ND-GAIN"
+  },
+  {
+   "id": "CLM.NDGAIN.RDY",
+   "name": "ND-GAIN adaptation readiness",
+   "unit": "score 0–1, higher = more ready",
+   "module": "External",
+   "submodule": "Climate exposure (5.3)",
+   "source": "ND-GAIN"
+  },
+  {
+   "id": "CLM.INFORM",
+   "name": "INFORM Risk Index",
+   "unit": "score 0–10, higher = more risk",
+   "module": "External",
+   "submodule": "Climate exposure (5.3)",
+   "source": "INFORM (EC JRC)"
+  },
+  {
+   "id": "CLM.INFORM.NAT",
+   "name": "INFORM natural hazard and exposure",
+   "unit": "score 0–10",
+   "module": "External",
+   "submodule": "Climate exposure (5.3)",
+   "source": "INFORM (EC JRC)"
+  },
+  {
+   "id": "CLM.INFORM.VU",
+   "name": "INFORM vulnerability",
+   "unit": "score 0–10",
+   "module": "External",
+   "submodule": "Climate exposure (5.3)",
+   "source": "INFORM (EC JRC)"
+  },
+  {
+   "id": "CLM.INFORM.CC",
+   "name": "INFORM lack of coping capacity",
+   "unit": "score 0–10",
+   "module": "External",
+   "submodule": "Climate exposure (5.3)",
+   "source": "INFORM (EC JRC)"
   }
  ]
 }

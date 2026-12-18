@@ -76,8 +76,9 @@ try:
 except FileNotFoundError:
     pass
 
-# Series from other pipelines: UN WPP (fetch_wpp.py) and UN Comtrade (fetch_comtrade.py)
-for extra in ("data/wpp_series.csv", "data/trade_series.csv"):
+# Series from other pipelines: UN WPP (fetch_wpp.py), UN Comtrade (fetch_comtrade.py)
+# and climate exposure from ND-GAIN and INFORM (fetch_external.py)
+for extra in ("data/wpp_series.csv", "data/trade_series.csv", "data/climate_series.csv"):
     try:
         with open(extra) as f:
             ext = [r for r in csv.reader(f)][1:]

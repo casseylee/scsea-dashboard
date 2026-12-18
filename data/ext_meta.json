@@ -1,0 +1,382 @@
+{
+ "updated": "2026-12-18",
+ "partners": [
+  {
+   "code": "USA",
+   "name": "United States"
+  },
+  {
+   "code": "CHN",
+   "name": "China"
+  },
+  {
+   "code": "JPN",
+   "name": "Japan"
+  },
+  {
+   "code": "EU",
+   "name": "European Union"
+  },
+  {
+   "code": "DEU",
+   "name": "Germany"
+  },
+  {
+   "code": "FRA",
+   "name": "France"
+  },
+  {
+   "code": "NLD",
+   "name": "Netherlands"
+  },
+  {
+   "code": "GBR",
+   "name": "United Kingdom"
+  },
+  {
+   "code": "KOR",
+   "name": "Korea"
+  },
+  {
+   "code": "IND",
+   "name": "India"
+  },
+  {
+   "code": "AUS",
+   "name": "Australia"
+  },
+  {
+   "code": "TWN",
+   "name": "Taiwan"
+  }
+ ],
+ "blocks": {
+  "partners": {
+   "latest_actual": {
+    "AUS": 2025,
+    "CHN": 2025,
+    "DEU": 2025,
+    "FRA": 2025,
+    "GBR": 2025,
+    "JPN": 2025,
+    "KOR": 2025,
+    "NLD": 2025,
+    "TWN": 2025,
+    "USA": 2025
+   },
+   "weo_release": "2026-10-13",
+   "indicators": [
+    {
+     "id": "WEO.NGDP_RPCH",
+     "name": "Real GDP growth",
+     "unit": "%",
+     "source": "IMF WEO"
+    },
+    {
+     "id": "WEO.NGDPD",
+     "name": "GDP, current prices",
+     "unit": "US$ bn",
+     "source": "IMF WEO"
+    },
+    {
+     "id": "WEO.PPPSH",
+     "name": "Share of world GDP (PPP)",
+     "unit": "%",
+     "source": "IMF WEO"
+    },
+    {
+     "id": "WEO.NGDPDPC",
+     "name": "GDP per person",
+     "unit": "US$",
+     "source": "IMF WEO"
+    },
+    {
+     "id": "WEO.PCPIPCH",
+     "name": "Inflation (CPI)",
+     "unit": "%",
+     "source": "IMF WEO"
+    },
+    {
+     "id": "WEO.LUR",
+     "name": "Unemployment rate",
+     "unit": "% of labour force",
+     "source": "IMF WEO"
+    },
+    {
+     "id": "WEO.BCA_NGDPD",
+     "name": "Current account balance",
+     "unit": "% of GDP",
+     "source": "IMF WEO"
+    },
+    {
+     "id": "WEO.GGXCNL_NGDP",
+     "name": "Government net lending",
+     "unit": "% of GDP",
+     "source": "IMF WEO"
+    },
+    {
+     "id": "WEO.GGXWDG_NGDP",
+     "name": "Government gross debt",
+     "unit": "% of GDP",
+     "source": "IMF WEO"
+    },
+    {
+     "id": "WEO.TX_RPCH",
+     "name": "Export volume growth",
+     "unit": "%",
+     "source": "IMF WEO"
+    },
+    {
+     "id": "WEO.TM_RPCH",
+     "name": "Import volume growth",
+     "unit": "%",
+     "source": "IMF WEO"
+    },
+    {
+     "id": "WDI.NV.IND.MANF.ZS",
+     "name": "Manufacturing value added",
+     "unit": "% of GDP",
+     "source": "World Bank WDI"
+    },
+    {
+     "id": "WDI.NE.TRD.GNFS.ZS",
+     "name": "Trade openness",
+     "unit": "% of GDP",
+     "source": "World Bank WDI"
+    },
+    {
+     "id": "WDI.GB.XPD.RSDV.GD.ZS",
+     "name": "R&D spending",
+     "unit": "% of GDP",
+     "source": "World Bank WDI"
+    },
+    {
+     "id": "WDI.TX.VAL.TECH.MF.ZS",
+     "name": "High-tech exports",
+     "unit": "% of manufactured exports",
+     "source": "World Bank WDI"
+    },
+    {
+     "id": "WDI.BM.KLT.DINV.WD.GD.ZS",
+     "name": "Outward FDI (net outflows)",
+     "unit": "% of GDP",
+     "source": "World Bank WDI"
+    },
+    {
+     "id": "WDI.SP.POP.65UP.TO.ZS",
+     "name": "Population aged 65+",
+     "unit": "% of population",
+     "source": "World Bank WDI"
+    },
+    {
+     "id": "WDI.SP.POP.1564.TO.ZS",
+     "name": "Working-age population (15\u201364)",
+     "unit": "% of population",
+     "source": "World Bank WDI"
+    }
+   ]
+  },
+  "fdi": {
+   "coverage": {
+    "BRN": {
+     "reported": [
+      2016,
+      2025,
+      10
+     ],
+     "mirror": [
+      2009,
+      2015,
+      7
+     ]
+    },
+    "KHM": {
+     "reported": [
+      2009,
+      2025,
+      17
+     ],
+     "mirror": null
+    },
+    "IDN": {
+     "reported": [
+      2009,
+      2025,
+      17
+     ],
+     "mirror": null
+    },
+    "LAO": {
+     "reported": null,
+     "mirror": [
+      2009,
+      2025,
+      17
+     ]
+    },
+    "MYS": {
+     "reported": [
+      2009,
+      2025,
+      17
+     ],
+     "mirror": null
+    },
+    "MMR": {
+     "reported": [
+      2015,
+      2019,
+      5
+     ],
+     "mirror": [
+      2009,
+      2025,
+      12
+     ]
+    },
+    "PHL": {
+     "reported": [
+      2009,
+      2025,
+      17
+     ],
+     "mirror": null
+    },
+    "SGP": {
+     "reported": [
+      2009,
+      2025,
+      17
+     ],
+     "mirror": null
+    },
+    "THA": {
+     "reported": [
+      2009,
+      2025,
+      17
+     ],
+     "mirror": null
+    },
+    "TLS": {
+     "reported": null,
+     "mirror": [
+      2009,
+      2025,
+      17
+     ]
+    },
+    "VNM": {
+     "reported": null,
+     "mirror": [
+      2009,
+      2025,
+      17
+     ]
+    }
+   }
+  },
+  "fin": {
+   "series": [
+    {
+     "id": "UST10",
+     "name": "US 10-year Treasury yield",
+     "unit": "%",
+     "source": "Federal Reserve H.15"
+    },
+    {
+     "id": "UST10R",
+     "name": "US 10-year real yield (TIPS)",
+     "unit": "%",
+     "source": "Federal Reserve H.15"
+    },
+    {
+     "id": "FEDPOL",
+     "name": "US Federal Reserve policy rate",
+     "unit": "%",
+     "source": "BIS central bank policy rates"
+    },
+    {
+     "id": "USDNEER",
+     "name": "US dollar, nominal effective exchange rate (broad)",
+     "unit": "index, 2020 = 100",
+     "source": "BIS effective exchange rates"
+    },
+    {
+     "id": "USDCRED",
+     "name": "US dollar credit to non-banks outside the US",
+     "unit": "% change, year on year",
+     "source": "BIS global liquidity indicators"
+    },
+    {
+     "id": "PALLFNF",
+     "name": "All commodities",
+     "unit": "index, 2016 = 100",
+     "source": "IMF PCPS"
+    },
+    {
+     "id": "PNRG",
+     "name": "Energy",
+     "unit": "index, 2016 = 100",
+     "source": "IMF PCPS"
+    },
+    {
+     "id": "PALLMETA",
+     "name": "Metals",
+     "unit": "index, 2016 = 100",
+     "source": "IMF PCPS"
+    },
+    {
+     "id": "PFOOD",
+     "name": "Food",
+     "unit": "index, 2016 = 100",
+     "source": "IMF PCPS"
+    },
+    {
+     "id": "PPOIL",
+     "name": "Palm oil",
+     "unit": "index, 2016 = 100",
+     "source": "IMF PCPS"
+    },
+    {
+     "id": "PRUBB",
+     "name": "Rubber",
+     "unit": "index, 2016 = 100",
+     "source": "IMF PCPS"
+    },
+    {
+     "id": "PCOALAU",
+     "name": "Coal (Australia)",
+     "unit": "index, 2016 = 100",
+     "source": "IMF PCPS"
+    },
+    {
+     "id": "PNGASJP",
+     "name": "LNG (Asia)",
+     "unit": "index, 2016 = 100",
+     "source": "IMF PCPS"
+    }
+   ],
+   "last": {
+    "UST10": "2026-11",
+    "UST10R": "2026-11",
+    "FEDPOL": "2026-11",
+    "USDNEER": "2026-11",
+    "USDCRED": "2026-06",
+    "PALLFNF": "2026-11",
+    "PALLMETA": "2026-11",
+    "PCOALAU": "2026-11",
+    "PFOOD": "2026-11",
+    "PNGASJP": "2026-11",
+    "PNRG": "2026-11",
+    "PPOIL": "2026-11",
+    "PRUBB": "2026-11"
+   }
+  },
+  "climate": {
+   "ndgain_release": "2026",
+   "inform_release": 2026
+  }
+ },
+ "failed": []
+}

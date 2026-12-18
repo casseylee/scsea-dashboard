@@ -93,6 +93,7 @@
     <button role="tab" data-view="growth" aria-selected="false">Growth accounting</button>
     <button role="tab" data-view="potential" aria-selected="false">Economic potential</button>
     <button role="tab" data-view="trade" aria-selected="false">Trade linkages</button>
+    <button role="tab" data-view="external" aria-selected="false">External drivers</button>
     <button role="tab" data-view="breaks" aria-selected="false">Structural breaks</button>
     <button role="tab" data-view="events" aria-selected="false">Event annotations</button>
     <button role="tab" data-view="methods" aria-selected="false">Methods &amp; sources</button>
@@ -285,6 +286,65 @@
     </details>
   </section>
 
+  <section id="view-external" hidden>
+    <p class="lead">The pressures that reach Southeast Asia from outside: how the major partner economies are doing, who owns the region's foreign direct investment, the global financial cycle, and the region's exposure to climate hazards (proposal §5). Partner and financial charts are the same for every Southeast Asian economy; the investment and climate panels follow the economy picked below. Sources: IMF, World Bank, Federal Reserve, BIS, ND-GAIN, INFORM. See <a href="#m-external" data-goto="methods" data-anchor="m-external">Methods &amp; sources</a> for definitions and caveats.</p>
+    <div id="ex-empty" class="banner" hidden>External-driver data has not been loaded yet. It appears after the "Update external drivers" workflow runs.</div>
+
+    <div class="panel" id="ex-partner-panel">
+      <h2>Partner economies</h2>
+      <p class="meta">The major economies that trade with and invest in Southeast Asia (§5.1). One small chart per partner, all on the same scale. For IMF series, the shaded part to the right is the IMF's own projection from its latest World Economic Outlook.</p>
+      <div class="controls">
+        <label>Indicator <select id="ex-ind"></select></label>
+        <label>From <select id="ex-from"><option>1980</option><option>1990</option><option selected>2000</option><option>2010</option></select></label>
+        <label class="check"><input type="checkbox" id="ex-proj" checked> Show IMF projections</label>
+      </div>
+      <div class="grid" id="ex-partners"></div>
+      <h3 style="margin-top:18px">Snapshot</h3>
+      <p class="meta" id="ex-snap-note">Latest actual year for each measure (IMF projections are not used here). Hover a value for its year.</p>
+      <div class="scroll-x"><table class="ep" id="ex-snap"></table></div>
+      <p class="meta">Taiwan is not covered by World Bank data, so its World Bank measures are blank. "European Union" is the IMF's and the World Bank's EU-27 aggregate. <a href="data/ext_partners.csv" download>Download partner data (CSV)</a>.</p>
+    </div>
+
+    <div class="controls">
+      <label>Southeast Asian economy <select id="ex-country"></select></label>
+    </div>
+
+    <div class="panel" id="ex-fdi-panel">
+      <h2 id="ex-fdi-title">Foreign direct investment by source</h2>
+      <p class="meta">Inward direct investment position (stock) by investing economy, as % of the total, from the IMF's Direct Investment Positions survey (formerly CDIS). Darker cells mean a larger share. Sources are the <b>immediate</b> investing economy, so investment routed through Singapore, Hong Kong or the Netherlands is credited to them, not to the ultimate owner.</p>
+      <div id="ex-fdi" class="scroll-x"></div>
+      <div class="legend" id="ex-fdi-legend"></div>
+      <p class="meta" id="ex-fdi-note"></p>
+      <h3 id="ex-fdi-cmp-title" style="margin-top:16px">Southeast Asia compared</h3>
+      <div id="ex-fdi-cmp" class="scroll-x"></div>
+      <p class="meta">Click a row to show that economy above. † = figures built from the investing economies' reports (mirror data) because the economy does not report itself. <a href="data/ext_fdi.csv" download>Download FDI by source (CSV)</a>.</p>
+    </div>
+
+    <div class="panel" id="ex-clim-panel">
+      <h2 id="ex-clim-title">Climate exposure</h2>
+      <p class="meta">Public composite indices (§5.3). ND-GAIN scores how vulnerable an economy is to climate change and how ready it is to adapt (higher index = better placed). INFORM Risk scores the risk of a humanitarian crisis from natural and human hazards, vulnerability and coping capacity (higher = more risk). Both are country averages and change slowly; read them as a watching brief, not a forecast. Dashed lines are break flags where the series is long enough to test.</p>
+      <div class="grid" id="ex-clim"></div>
+      <h3 style="margin-top:16px">Southeast Asia compared, latest year</h3>
+      <div class="scroll-x"><table class="ep" id="ex-clim-cmp"></table></div>
+      <p class="meta" id="ex-clim-note"></p>
+    </div>
+
+    <div class="panel" id="ex-fin-panel">
+      <h2>Global financial conditions</h2>
+      <p class="meta">Monthly series that shape financing costs and export prices for the region. US yields and the dollar drive capital flows to emerging Asia; commodity prices drive the terms of trade of exporters such as Indonesia, Malaysia and Brunei. Each chart has its own scale.</p>
+      <div class="controls">
+        <label>From <select id="ex-fin-from"><option>1990</option><option selected>2000</option><option>2010</option><option>2020</option></select></label>
+      </div>
+      <h3 class="sub">Interest rates, the dollar and dollar credit</h3>
+      <div class="grid" id="ex-fin-rates"></div>
+      <h3 class="sub" style="margin-top:14px">Commodity prices (IMF indices, 2016 = 100)</h3>
+      <div class="grid" id="ex-fin-comm"></div>
+      <p class="meta" id="ex-fin-note"></p>
+    </div>
+
+    <p class="meta">Not yet included: J.P. Morgan's EMBI spreads (proprietary), Global Trade Alert measures (need a paid licence to publish), fDi Markets greenfield announcements and EM-DAT disaster losses (licences do not allow republication), and OECD TiVA (OECD API not working). See <a href="#m-external" data-goto="methods" data-anchor="m-external">Methods &amp; sources</a>.</p>
+  </section>
+
   <section id="view-breaks" hidden>
     <p class="lead">Automated structural-break tests, re-run after every data refresh. They are <b>flags for analysts to review, not findings</b>: annual series are short and serially correlated, so the tests have limited power and can over-detect. Analysts confirm or reject each Bai–Perron flag in <code>data/breaks_review.csv</code>.</p>
     <div class="panel">
@@ -337,8 +397,8 @@
 
   <section id="view-methods" hidden>
     <div class="prose">
-    <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, Penn World Table and UN population data quarterly.</p>
-    <p class="toc"><a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
+    <p class="toc"><a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-sources">Sources and licences</h2>
     <ul>
@@ -347,10 +407,15 @@
       <li><b>United Nations, DESA, Population Division (2024)</b>, <i>World Population Prospects 2024</i>. CC BY 3.0 IGO.</li>
       <li><b>UN Comtrade</b> (United Nations Statistics Division), annual reported merchandise trade. Only derived shares and indices are published; the underlying records are not redistributed. Source: UN Comtrade.</li>
       <li><b>Asian Development Bank, Multiregional Input–Output Tables</b> (62 economies, current prices, industry by industry), ADB Key Indicators Database, <a href="https://kidb.adb.org/globalization">kidb.adb.org/globalization</a>. Contains information from the ADB Multiregional Input–Output Database, © ADB, which is made available under a CC BY 3.0 IGO license. ADB does not endorse this analysis. Only derived indicators are published.</li>
+      <li><b>International Monetary Fund</b>: <i>World Economic Outlook</i> (WEO), <i>Direct Investment Positions by Counterpart Economy</i> (formerly CDIS) and <i>Primary Commodity Price System</i> (PCPS), via the IMF data API (data.imf.org). Reused under the IMF's terms for statistical data, which allow republication with attribution. Source: International Monetary Fund. FDI shares by source are SEASC calculations from the IMF positions.</li>
+      <li><b>Board of Governors of the Federal Reserve System</b>, H.15 Selected Interest Rates (10-year Treasury nominal and inflation-indexed yields), from the Board's Data Download Program. Public domain. Taken from the Board directly rather than from FRED, whose terms do not allow storing and republishing its data.</li>
+      <li><b>Bank for International Settlements</b>: central bank policy rates, effective exchange rates and global liquidity indicators. Source: BIS. The BIS allows unrestricted use with citation and does not endorse this site.</li>
+      <li><b>Notre Dame Global Adaptation Initiative (ND-GAIN) Country Index</b>, University of Notre Dame, <a href="https://gain.nd.edu">gain.nd.edu</a>. Free and open access, used with the requested citation.</li>
+      <li><b>INFORM Risk Index</b>, European Commission Joint Research Centre and the Inter-Agency Standing Committee, <a href="https://drmkc.jrc.ec.europa.eu/inform-index">drmkc.jrc.ec.europa.eu/inform-index</a>. Open data under the European Commission's reuse policy.</li>
       <li>The decorative header is drawn from the live structural-break results: each row is an economy, each column a year, darker cells mean more indicators with a break, circles mark event annotations and dashed lines the shock years.</li>
       <li>Event annotations are written by the SEASC team (AI-assisted drafts, reviewed and approved before publication).</li>
     </ul>
-    <p>APO Productivity Database figures are not shown because APO's terms do not allow republication without written permission.</p>
+    <p>APO Productivity Database figures are not shown because APO's terms do not allow republication without written permission. For the same reason the External drivers tab leaves out Global Trade Alert measures (a public dashboard needs a paid "Derived Use" licence), J.P. Morgan EMBI spreads (proprietary), fDi Markets greenfield announcements and EM-DAT disaster losses (licences do not allow republication), and anything taken from FRED.</p>
 
     <h2 id="m-indicators">Indicators</h2>
     <p>All indicator series are stored in long format (country, indicator, year, value) and shown from 1960 where the source has data. Coverage varies a lot: sector value-added shares, trade, FDI, GDP growth and demographics often start in the 1960s or 1970s; employment shares start in 1991; PPP income, renewable energy and internet use in 1990. Years without data are left blank, never interpolated. If the World Bank API fails for an indicator during a refresh, the previous values are kept.</p>
@@ -434,6 +499,16 @@
       <li><b>Foreign content by sector</b>: the same backward measure for each exporting sector's gross exports.</li>
     </ul>
     <p>Total output is taken as row totals (intermediate plus final use); the stored totals agree to rounding where present. EU-27 is today's membership; Taiwan is "Taipei,China" in the ADB tables. ▲/▼ in the partner table mark a change of at least one point since 2007. OECD TiVA was planned as a second source, but the OECD data API was not serving TiVA data when this was built; it will be added once it is.</p>
+
+    <h2 id="m-external">External drivers</h2>
+    <p>The External drivers tab puts into practice the public-data part of proposal §5. Everything is fetched by <code>scripts/fetch_external.py</code> (workflow "Update external drivers", 10th of each month).</p>
+    <ul>
+      <li><b>Partner economies</b>: United States, China, Japan, European Union, Germany, France, Netherlands, United Kingdom, Korea, India, Australia and Taiwan (§5.1). Macro series come from the latest IMF World Economic Outlook, which includes IMF staff projections for the current year and about five years ahead; years after each partner's latest actual year are shown shaded and dashed and marked as IMF projections. The EU and India have no "latest actual year" in the IMF file, so the year most partners share is used. Structural series (manufacturing share, trade openness, R&amp;D, high-tech exports, outward FDI, age structure) come from World Bank WDI, which does not cover Taiwan. "European Union" is the EU-27 aggregate in both sources. Partner series are not run through the break tests.</li>
+      <li><b>FDI by source</b>: inward direct investment positions (stocks, all instruments, net) from the IMF's Direct Investment Positions survey, from 2009. Shares are % of the economy's total position with the world. "EU-27" sums the current members; "Other Southeast Asia" sums the other ten economies; "Other and unallocated" is the remainder, including investors the reporter keeps confidential. Where an economy reports its own positions these are used; Vietnam, Lao PDR and Timor-Leste (and Brunei and Myanmar in some years) do not, so their figures are <b>mirror data</b> built from what investing economies report, marked †. Mirror data miss investors that do not report, notably Taiwan, and can differ a lot from the host's own figures. All sources are <b>immediate</b> counterparts: investment routed through Singapore, Hong Kong, the Netherlands or offshore centres is credited to the hub, so China's and the US's ultimate stakes are understated. Positions are at market or book value as reported and move with exchange rates and valuations, not only with new investment.</li>
+      <li><b>Global financial conditions</b>: 10-year US Treasury yield at constant maturity and the 10-year inflation-indexed (TIPS) yield, monthly averages (Federal Reserve H.15); the Federal Reserve policy rate, end of month (mid-point of the target range from December 1985; BIS series); the US dollar's broad nominal effective exchange rate against 64 economies, 2020 = 100 (BIS; higher = stronger dollar); US dollar credit to non-bank borrowers outside the United States, year-on-year % change (BIS global liquidity indicators, quarterly); and IMF primary commodity price indices, 2016 = 100, in US dollars. The proposal's EMBI spread is proprietary and is not shown.</li>
+      <li><b>Climate exposure</b> (§5.3): the ND-GAIN Country Index (0–100, higher = better prepared) with its vulnerability, exposure and readiness components (0–1), annual from 1995, from the latest ND-GAIN release; and the INFORM Risk Index (0–10, higher = more risk) with its natural hazard and exposure, vulnerability and lack of coping capacity dimensions. INFORM recalculates earlier releases with each new method; the site uses the latest release's recalculated series (2017 onward) and labels each value by release year. INFORM measures the risk of a humanitarian crisis, so it also covers conflict and socio-economic vulnerability, not only climate. These are country averages; the proposal notes that structural-change effects often play out at sub-national scale. The eight series are stored in <code>data/climate_series.csv</code>, merged into the main indicator file (so they appear on the Indicators tab and in the full download), and ND-GAIN series (30 years) go through the break tests; INFORM's ten years are too short.</li>
+      <li><b>Not yet included</b> from §5.2: Global Trade Alert and WTO I-TIP measures, OECD climate-policy stringency (EPS), OECD MSTI and DSTRI, WIPO patent flows, fDi Markets, EM-DAT losses and OECD TiVA. Each needs either a licence to republish or an API that works; they will be added as that changes.</li>
+    </ul>
 
     <h2 id="m-pop">Population</h2>
     <p>UN World Population Prospects 2024: estimates to 2023 are merged with the other indicators; medium-variant projections to 2050 are shown shaded and dashed. The demographic window is the period when children under 15 are below 30% of the population and people aged 65+ below 15% (UN definition).</p>
@@ -521,6 +596,11 @@ async function load() {
   S.gvcP = rowsOf(gvcP).map(([c, y, p, ff, vt, vf]) => ({ c, y: +y, p, ff: nn(ff), vt: nn(vt), vf: nn(vf) }));
   S.gvcS = rowsOf(gvcS).map(([c, y, k, e, fs]) => ({ c, y: +y, k, e: +e, fs: +fs }));
   S.gvcMeta = gvcMeta;
+  const [exP, exF, exFin, exMeta] = await Promise.all(["data/ext_partners.csv", "data/ext_fdi.csv", "data/ext_fin.csv"].map(u => fetch(u).then(r => r.ok ? r.text() : "").catch(() => "")).concat([fetch("data/ext_meta.json").then(r => r.ok ? r.json() : null).catch(() => null)]));
+  S.extP = rowsOf(exP).map(([p, i, y, v, pj]) => ({ p, i, y: +y, v: +v, pj: (pj || "").trim() === "1" }));
+  S.extF = rowsOf(exF).map(([c, y, s, usd, sh, b]) => ({ c, y: +y, s, usd: nn(usd), sh: nn(sh), b: (b || "").trim() }));
+  S.extFin = rowsOf(exFin).map(([s, per, v]) => ({ s, x: +per.slice(0, 4) + (+per.slice(5, 7) - 1) / 12, v: +v }));
+  S.extMeta = exMeta;
   S.gaCsv = gaCsv; S.gaMeta = gaMeta.economies || {};
   S.ga = gaCsv.trim().split("\n").slice(1).filter(Boolean).map(l => { const f = l.split(","); return { c: f[0], y: +f[1], g: +f[2], k: +f[3], l: +f[4], h: +f[5], t: +f[6] }; });
   S.breaks = breaks; S.breaksCsv = breaksCsv;
@@ -612,6 +692,7 @@ function setup() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get("indicator")) $("ind-select").value = h.get("indicator");
   if (h.get("country")) { $("country-select").value = h.get("country"); show("country"); }
+  exSetup(opts);
   drawOverview(); drawCountry(); drawBreaks(); drawEvents(); drawCatalogue();
 }
 
@@ -622,17 +703,18 @@ function show(view) {
   if (view === "growth") drawGrowth();
   if (view === "trade") drawTrade();
   if (view === "potential") drawPotential();
+  if (view === "external") drawExternal();
 }
 
 // ---- line chart with crosshair tooltip ----
-function lineChart(el, series, { yMin, yMax, xMin, xMax, h = 120, unit = "", label = "", marks = [], proj = [] }) {
+function lineChart(el, series, { yMin, yMax, xMin, xMax, h = 120, unit = "", label = "", marks = [], proj = [], projLabel = "UN projection, medium variant", xfmt = v => v }) {
   const w = 260, m = { t: 8, r: 8, b: 18, l: 34 };
   const x = y => m.l + (y - xMin) / Math.max(1, xMax - xMin) * (w - m.l - m.r);
   const y = v => h - m.b - (v - yMin) / ((yMax - yMin) || 1) * (h - m.t - m.b);
   const ticks = [yMin, (yMin + yMax) / 2, yMax];
   let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${label}">`;
   svg += ticks.map(t => `<line x1="${m.l}" x2="${w - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${m.l - 4}" y="${y(t) + 3}" text-anchor="end">${fmt(t)}</text>`).join("");
-  svg += `<text x="${m.l}" y="${h - 4}">${xMin}</text><text x="${w - m.r}" y="${h - 4}" text-anchor="end">${xMax}</text>`;
+  svg += `<text x="${m.l}" y="${h - 4}">${Math.floor(xMin)}</text><text x="${w - m.r}" y="${h - 4}" text-anchor="end">${Math.floor(xMax)}</text>`;
   if (series.length) {
     const d = series.map((p, k) => (k && p.y - series[k - 1].y > 1 ? "M" : k ? "L" : "M") + x(p.y).toFixed(1) + "," + y(p.v).toFixed(1)).join("");
     svg += `<path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
@@ -662,7 +744,7 @@ function lineChart(el, series, { yMin, yMax, xMin, xMax, h = 120, unit = "", lab
     xh.setAttribute("x1", x(p.y)); xh.setAttribute("x2", x(p.y)); xh.setAttribute("visibility", "visible");
     tip.style.display = "block"; tip.style.left = ev.clientX + 12 + "px"; tip.style.top = ev.clientY - 10 + "px";
     const mk = marks.find(q => q.year === p.y);
-    tip.innerHTML = `<b>${label}</b><br>${p.y}: ${fmt(p.v)} ${unit}${isProj ? " <i>(UN projection, medium variant)</i>" : ""}` + (mk ? `<br>Break flag from ${mk.year} (${mk.status === "confirmed" ? "confirmed" : "not yet reviewed"})` : "");
+    tip.innerHTML = `<b>${label}</b><br>${xfmt(p.y)}: ${fmt(p.v)} ${unit}${isProj ? ` <i>(${projLabel})</i>` : ""}` + (mk ? `<br>Break flag from ${mk.year} (${mk.status === "confirmed" ? "confirmed" : "not yet reviewed"})` : "");
   });
   s.addEventListener("mouseleave", () => { xh.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
 }
@@ -1410,6 +1492,117 @@ function drawTrade() {
   }
   const cv = S.trMeta && S.trMeta.coverage && S.trMeta.coverage[code];
   $("tr-cover").textContent = cv && cv.exports_by_product ? `${name} reported product-level exports for ${cv.exports_by_product[2]} years between ${cv.exports_by_product[0]} and ${cv.exports_by_product[1]}. Last updated ${S.trMeta.updated}.` : "";
+}
+
+// ---- external drivers (proposal section 5) ----
+const EX_SNAP = [["WEO.NGDP_RPCH", "GDP growth, %", 5], ["WEO.PPPSH", "Share of world GDP (PPP), %"], ["WEO.PCPIPCH", "Inflation, %"], ["WEO.BCA_NGDPD", "Current account, % GDP"],
+  ["WEO.GGXWDG_NGDP", "Government debt, % GDP"], ["WDI.SP.POP.65UP.TO.ZS", "Aged 65+, % pop."], ["WDI.GB.XPD.RSDV.GD.ZS", "R&D, % GDP"], ["WDI.NV.IND.MANF.ZS", "Manufacturing, % GDP"]];
+const EX_FDI_SRC = [["USA", "United States"], ["CHN", "China"], ["HKG", "Hong Kong"], ["JPN", "Japan"], ["KOR", "Korea"], ["TWN", "Taiwan"], ["EU", "EU-27"], ["GBR", "United Kingdom"],
+  ["AUS", "Australia"], ["IND", "India"], ["ASEAN", "Other Southeast Asia"], ["OTHER", "Other and unallocated"]];
+const EX_RATES = ["UST10", "UST10R", "FEDPOL", "USDNEER", "USDCRED"];
+const EX_COMM = ["PALLFNF", "PNRG", "PALLMETA", "PFOOD", "PPOIL", "PRUBB", "PCOALAU", "PNGASJP"];
+const EX_CLM_CMP = [["CLM.NDGAIN", "ND-GAIN index", 1], ["CLM.NDGAIN.VUL", "Vulnerability", 2], ["CLM.NDGAIN.EXP", "Exposure", 2], ["CLM.NDGAIN.RDY", "Readiness", 2],
+  ["CLM.INFORM", "INFORM Risk", 1], ["CLM.INFORM.NAT", "Natural hazard", 1], ["CLM.INFORM.VU", "Vulnerability", 1], ["CLM.INFORM.CC", "Lack of coping capacity", 1]];
+const monthFmt = v => { const y = Math.floor(v + 1e-6), mo = Math.round((v - y) * 12) + 1; return `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][mo - 1]} ${y}`; };
+function exSetup(opts) {
+  const pb = (S.extMeta && S.extMeta.blocks && S.extMeta.blocks.partners) || {}, inds = pb.indicators || [];
+  $("ex-ind").innerHTML = [["IMF WEO", "IMF World Economic Outlook (with projections)"], ["World Bank WDI", "World Bank, World Development Indicators"]].map(([src, lab]) =>
+    `<optgroup label="${lab}">${inds.filter(i => i.source === src).map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join("")}</optgroup>`).join("");
+  if (inds.length) $("ex-ind").value = "WEO.NGDP_RPCH";
+  $("ex-country").innerHTML = opts; $("ex-country").value = "IDN";
+  ["ex-ind", "ex-from", "ex-proj", "ex-fin-from", "ex-country"].forEach(id => $(id).onchange = drawExternal);
+}
+function drawExternal() {
+  if ($("view-external").hidden) return;
+  $("ex-empty").hidden = !!(S.extP.length || S.extF.length || S.extFin.length);
+  drawExPartners(); drawExFdi(); drawExClimate(); drawExFin();
+}
+function exCard(grid, title, sub, last, lastLabel) {
+  const card = document.createElement("div"); card.className = "card";
+  card.innerHTML = `<h3>${esc(title)}</h3><div class="sub">${esc(sub)}</div><div><span class="big">${last == null ? "–" : fmt(last)}</span> <span class="sub">${esc(lastLabel)}</span></div>`;
+  grid.appendChild(card); return card;
+}
+function drawExPartners() {
+  const grid = $("ex-partners"); grid.innerHTML = "";
+  const meta = S.extMeta && S.extMeta.blocks && S.extMeta.blocks.partners;
+  if (!S.extP.length || !meta) { $("ex-partner-panel").hidden = true; return; } $("ex-partner-panel").hidden = false;
+  const id = $("ex-ind").value, ind = meta.indicators.find(i => i.id === id) || {}, from = +$("ex-from").value, showP = $("ex-proj").checked;
+  const rows = S.extP.filter(r => r.i === id && r.y >= from);
+  const vis = rows.filter(r => showP || !r.pj).map(r => r.v);
+  const lo = Math.min(0, ...vis), hi = Math.max(...vis, lo + 1), maxY = Math.max(...rows.filter(r => showP || !r.pj).map(r => r.y), from + 1);
+  for (const { code, name } of S.extMeta.partners) {
+    const ser = rows.filter(r => r.p === code && !r.pj).map(r => ({ y: r.y, v: r.v })), proj = showP ? rows.filter(r => r.p === code && r.pj).map(r => ({ y: r.y, v: r.v })) : [];
+    const last = ser[ser.length - 1];
+    const card = exCard(grid, name, ind.unit || "", last ? last.v : null, last ? String(last.y) : code === "TWN" && id.startsWith("WDI.") ? "not in World Bank data" : "no data");
+    lineChart(card, ser, { yMin: lo, yMax: hi, xMin: from, xMax: maxY, h: 100, unit: ind.unit || "", label: `${name}: ${ind.name || id}`, proj, projLabel: "IMF projection" });
+  }
+  // snapshot table, latest actual values
+  const cell = (p, [iid, , avgN]) => {
+    const a = S.extP.filter(r => r.p === p && r.i === iid && !r.pj); if (!a.length) return `<td class="num">–</td>`;
+    const l = a[a.length - 1];
+    if (avgN) { const s = a.filter(r => r.y > l.y - avgN); const v = s.reduce((x, r) => x + r.v, 0) / s.length; return `<td class="num" title="${s[0].y}–${l.y} average">${v.toFixed(1)}</td>`; }
+    return `<td class="num" title="${l.y}">${Math.abs(l.v) >= 100 ? Math.round(l.v) : l.v.toFixed(1)}</td>`;
+  };
+  $("ex-snap").innerHTML = `<tr><th>Partner</th>${EX_SNAP.map(([, lab, n]) => `<th class="num">${esc(lab)}${n ? `<br><span class="sub">${n}-yr avg</span>` : ""}</th>`).join("")}</tr>` +
+    S.extMeta.partners.map(({ code, name }) => `<tr><td class="l">${esc(name)}</td>${EX_SNAP.map(c => cell(code, c)).join("")}</tr>`).join("");
+}
+function drawExFdi() {
+  const code = $("ex-country").value, name = countryName(code), el = $("ex-fdi");
+  if (!S.extF.length) { $("ex-fdi-panel").hidden = true; return; } $("ex-fdi-panel").hidden = false;
+  $("ex-fdi-title").textContent = `Foreign direct investment in ${name} by source`;
+  const rows = S.extF.filter(r => r.c === code), years = [...new Set(rows.map(r => r.y))].sort((a, b) => a - b);
+  const share = (c, y, k) => { const r = S.extF.find(q => q.c === c && q.y === y && q.s === k); return r ? r.sh : null; };
+  const basis = (c, y) => (S.extF.find(q => q.c === c && q.y === y) || {}).b;
+  const cellTd = (v, tip) => { const [fill, ink] = blBin("xs", v); return `<td class="num" style="background:var(${fill});color:var(${ink})" title="${esc(tip)}">${v == null ? "" : v < 0.1 && v > -0.1 ? "<0.1" : v.toFixed(v < 10 ? 1 : 0)}</td>`; };
+  if (!years.length) el.innerHTML = `<p class="meta">No direct investment positions are available for ${esc(name)}.</p>`;
+  else el.innerHTML = `<table class="ep"><tr><th>Source</th>${years.map(y => `<th class="num">${y}${basis(code, y) === "SCC" ? "†" : ""}</th>`).join("")}</tr>` +
+    EX_FDI_SRC.map(([k, lab]) => `<tr><td class="l">${esc(lab)}</td>${years.map(y => cellTd(share(code, y, k), `${lab}, ${y}`)).join("")}</tr>`).join("") +
+    `<tr><td class="l"><b>Total, US$ bn</b></td>${years.map(y => { const r = rows.find(q => q.y === y && q.s === "TOTAL"); return `<td class="num">${r ? (r.usd / 1000).toFixed(0) : ""}</td>`; }).join("")}</tr></table>`;
+  const sw = c => `<i style="background:var(${c});outline:1px solid var(--border)"></i>`;
+  $("ex-fdi-legend").innerHTML = `<span>% of total position:</span><span>${sw("--seq-0")}under 1</span><span>${sw("--seq-1")}1–3</span><span>${sw("--seq-2")}3–8</span><span>${sw("--seq-3")}8–20</span><span>${sw("--seq-4")}20 or more</span><span>blank = not published (confidential or not reported)</span>`;
+  const cov = ((S.extMeta.blocks.fdi || {}).coverage || {})[code] || {};
+  $("ex-fdi-note").textContent = cov.reported ? `${name} reports its own positions for ${cov.reported[0]}–${cov.reported[1]}.` + (cov.mirror ? ` Years marked † use mirror data from the investing economies.` : "")
+    : cov.mirror ? `${name} does not report to the IMF survey, so all figures are mirror data: what the investing economies report about their investment in ${name}. Investors that do not report (Taiwan among them) are missing, so "Other" is understated.` : "";
+  // all economies, latest year each
+  const latest = BL_SEA.map(c => [c, Math.max(...S.extF.filter(r => r.c === c).map(r => r.y))]).filter(([, y]) => isFinite(y));
+  $("ex-fdi-cmp-title").textContent = "Southeast Asia compared, latest year available";
+  $("ex-fdi-cmp").innerHTML = `<table class="ep"><tr><th>Economy</th><th class="num">Year</th>${EX_FDI_SRC.map(([, lab]) => `<th class="num">${esc(lab)}</th>`).join("")}</tr>` +
+    latest.map(([c, y]) => `<tr data-c="${c}" style="cursor:pointer"${c === code ? ' class="sel"' : ""}><td class="l">${esc(countryName(c))}${basis(c, y) === "SCC" ? "†" : ""}</td><td class="num">${y}</td>${EX_FDI_SRC.map(([k, lab]) => cellTd(share(c, y, k), `${countryName(c)}: ${lab}, ${y}`)).join("")}</tr>`).join("") + `</table>`;
+  for (const tr of $("ex-fdi-cmp").querySelectorAll("tr[data-c]")) tr.onclick = () => { $("ex-country").value = tr.dataset.c; drawExternal(); };
+}
+function drawExClimate() {
+  const code = $("ex-country").value, name = countryName(code), grid = $("ex-clim"); grid.innerHTML = "";
+  const inds = S.cat.indicators.filter(i => i.id.startsWith("CLM."));
+  if (!inds.length || !S.rows.some(r => r.i.startsWith("CLM."))) { $("ex-clim-panel").hidden = true; return; } $("ex-clim-panel").hidden = false;
+  $("ex-clim-title").textContent = `Climate exposure: ${name}`;
+  for (const ind of inds) {
+    const ser = serOf(code, ind.id), last = ser[ser.length - 1];
+    const card = exCard(grid, ind.name, ind.unit, last ? last.v : null, last ? String(last.y) : "no data");
+    const v = ser.map(p => p.v), sc = ind.id.startsWith("CLM.INFORM") ? [0, 10] : ind.id === "CLM.NDGAIN" ? [Math.min(30, ...v), Math.max(60, ...v)] : [Math.min(0.2, ...v), Math.max(0.6, ...v)];
+    lineChart(card, ser, { yMin: sc[0], yMax: sc[1], xMin: ser[0]?.y ?? 1995, xMax: last?.y ?? 2026, h: 90, unit: ind.unit, label: ind.name, marks: breakMarks(code, ind.id) });
+  }
+  const lastV = (c, id) => { const a = serOf(c, id); return a.length ? a[a.length - 1] : null; };
+  const yrs = EX_CLM_CMP.map(([id]) => Math.max(...BL_SEA.map(c => (lastV(c, id) || { y: 0 }).y)));
+  $("ex-clim-cmp").innerHTML = `<tr><th>Economy</th>${EX_CLM_CMP.map(([, lab], j) => `<th class="num">${esc(lab)}<br><span class="sub">${j < 4 ? "ND-GAIN" : "INFORM"} ${yrs[j] || ""}</span></th>`).join("")}</tr>` +
+    BL_SEA.map(c => `<tr${c === code ? ' class="sel"' : ""}><td class="l">${esc(countryName(c))}</td>${EX_CLM_CMP.map(([id, , d]) => { const l = lastV(c, id); return `<td class="num"${l ? ` title="${l.y}"` : ""}>${l ? l.v.toFixed(d) : "–"}</td>`; }).join("")}</tr>`).join("");
+  const m = (S.extMeta && S.extMeta.blocks && S.extMeta.blocks.climate) || {};
+  $("ex-clim-note").textContent = `ND-GAIN ${m.ndgain_release || ""} release (scores to the year shown); INFORM Risk ${m.inform_release || ""} release, with earlier years recalculated by INFORM on the same method and labelled by release year. Higher ND-GAIN index and readiness are better; higher vulnerability, exposure and all INFORM scores are worse. All eight series are also on the Indicators tab and in the full download.`;
+}
+function drawExFin() {
+  const from = +$("ex-fin-from").value, fm = (S.extMeta && S.extMeta.blocks && S.extMeta.blocks.fin) || {}, info = Object.fromEntries((fm.series || []).map(s => [s.id, s]));
+  if (!S.extFin.length) { $("ex-fin-panel").hidden = true; return; } $("ex-fin-panel").hidden = false;
+  for (const [gid, ids] of [["ex-fin-rates", EX_RATES], ["ex-fin-comm", EX_COMM]]) {
+    const grid = $(gid); grid.innerHTML = "";
+    for (const id of ids) {
+      const s = info[id] || { name: id, unit: "" }, ser = S.extFin.filter(r => r.s === id && r.x >= from).map(r => ({ y: r.x, v: r.v }));
+      const last = ser[ser.length - 1], v = ser.map(p => p.v);
+      const card = exCard(grid, s.name, `${s.unit}${s.source ? " · " + s.source : ""}`, last ? last.v : null, last ? monthFmt(last.y) : "no data");
+      lineChart(card, ser, { yMin: Math.min(0, ...v), yMax: Math.max(1, ...v), xMin: from, xMax: last ? last.y : from + 1, h: 100, unit: s.unit, label: s.name, xfmt: monthFmt });
+    }
+  }
+  $("ex-fin-note").textContent = `Monthly averages, except the policy rate (end of month) and dollar credit (quarterly, plotted at the quarter's last month). Last updated ${S.extMeta.updated}. ` +
+    "Sources: Board of Governors of the Federal Reserve System, H.15 Selected Interest Rates; BIS central bank policy rates, effective exchange rates and global liquidity indicators; IMF Primary Commodity Price System. ";
+  $("ex-fin-note").insertAdjacentHTML("beforeend", `<a href="data/ext_fin.csv" download>Download financial series (CSV)</a>.`);
 }
 
 // ---- bilateral linkages ----
