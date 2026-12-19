@@ -16,6 +16,10 @@ Four parts, all re-computed after every data refresh:
                  clustered by year. Each row carries robustness checks (drop each economy,
                  drop each global crisis) and an automatic verdict.
   4. exposure  - latest internal state of each economy on the channels that matter.
+  5. stress    - what a severe external shock would cost each economy in average growth over
+                 the next 5 and 10 years, given its current exposure on the channels whose
+                 interaction "holds", plus the historical odds of a sharp slowdown. Used by
+                 the Economic potential tab to put a shock range under the baseline.
 
 External shocks (scaled to 1 SD, positive = bad):
   real      = fall in world growth below its previous 5-year mean (IMF WEO, www.imf.org
@@ -326,6 +330,78 @@ def bands(F):
     return out
 
 
+# ---------------------------------------------------------------- 5. stress (Economic potential tab)
+STRESS_PCT = 95      # shock size: the 95th percentile of the pooled shock series (about 1 year in 20)
+Z_CAP = (-2.0, 3.0)  # cap on exposure z-scores, so one extreme value cannot dominate
+MAX_AGE = 5          # exposure values older than this many years are treated as average (z = 0)
+
+
+def stress(F, rows, direct, expo, tp, W):
+    """Growth lost after a severe shock in year 1 of the projection window.
+
+    For each shock (real, financial) and horizon (short = years 1-2, long = years 3-8), one
+    panel regression with all the states whose interaction with that shock "holds" at that
+    horizon (none: the shock alone):
+        out ~ shock + shock x z_1 + ... + z_1 + ... + C(country), errors clustered by year
+    (missing z set to 0, the regional average). Loss for an economy = -size x (b_shock +
+    sum b_k z_k), floored at 0. A current credit boom adds its direct long-horizon drag.
+    The worse of the two shocks is the stress case. Averages over 5 years use 2 short + 3
+    long years; over 10 years 2 short + 6 long + 2 unaffected years."""
+    R = F[~F.country.isin(EXCL_REG)].copy()
+    ch = {f"{sh}|{h}": sorted({r["state"] for r in rows if r["shock"] == sh and r["horizon"] == h and r["verdict"] == "holds"})
+          for sh in ["real", "financial"] for h in ["short", "long"]}
+    size = {sh: round(float(np.nanpercentile(F[sh].dropna(), STRESS_PCT)), 2) for sh in ["real", "financial"]}
+    coef = {}
+    for sh in size:
+        for h in ["short", "long"]:
+            states = ch[f"{sh}|{h}"]
+            d = R.dropna(subset=[h, sh]).copy()
+            for m in states:
+                d[m + "_z"] = d[m + "_z"].fillna(0)
+            rhs = " + ".join([sh] + [f"{sh}:{m}_z + {m}_z" for m in states]) + " + C(country)"
+            r = smf.ols(f"{h} ~ {rhs}", d).fit(cov_type="cluster", cov_kwds={"groups": d.year})
+            coef[f"{sh}|{h}"] = dict(n=int(len(d)), b_shock=round(float(r.params[sh]), 3), t_shock=round(float(r.tvalues[sh]), 1),
+                                    b={m: round(float(r.params[f"{sh}:{m}_z"]), 3) for m in states},
+                                    t={m: round(float(r.tvalues[f"{sh}:{m}_z"]), 1) for m in states})
+    boom = next((x for x in direct if x["state"] == "credit_boom" and x["horizon"] == "long"), None)
+    boom_b = boom["effect"] if boom and boom["t"] <= -2 else 0.0
+    last_year = int(F.year.max())
+    # historical odds of a sharp slowdown (a down turning point), per economy-year at risk
+    g = W["NY.GDP.MKTP.KD.ZG"].unstack(0)
+    years = {c: max(0, int(g[c].notna().sum()) - 13) for c in g.columns if c not in EXCL_TP}
+    downs = {c: [r["year"] for r in tp if r["country"] == c and r["type"] == "down"] for c in years}
+    tot_y, tot_d = sum(years.values()), sum(len(v) for v in downs.values())
+    rate = tot_d / tot_y if tot_y else 0
+    odds = dict(n_down=tot_d, years_at_risk=tot_y, rate=round(rate, 4), p5=round(1 - (1 - rate) ** 5, 2), p10=round(1 - (1 - rate) ** 10, 2),
+                by_country={c: dict(n_down=len(downs[c]), years=years[c], last=max(downs[c]) if downs[c] else None) for c in years})
+    out = {}
+    for c, e in expo.items():
+        z = {}
+        for k, v in e["z"].items():
+            val = e["values"].get(k)
+            ok = v is not None and val and last_year - val[1] <= MAX_AGE and not (c == "SGP" and k == "gdebt")
+            z[k] = min(Z_CAP[1], max(Z_CAP[0], v)) if ok else 0.0
+        res = {}
+        for sh in size:
+            L = {}
+            for h in ["short", "long"]:
+                cf = coef[f"{sh}|{h}"]
+                L[h] = max(0.0, -size[sh] * (cf["b_shock"] + sum(b * z.get(m, 0.0) for m, b in cf["b"].items())))
+                L[h + "_avg"] = max(0.0, -size[sh] * cf["b_shock"])   # same shock at average exposure
+            res[sh] = {k: round(v, 2) for k, v in L.items()}
+        drag = round(max(0.0, -boom_b * max(0.0, z.get("credit_boom", 0.0))), 2)
+        w5 = {sh: (2 * res[sh]["short"] + 3 * (res[sh]["long"] + drag)) / 5 for sh in res}
+        w10 = {sh: (2 * res[sh]["short"] + 6 * (res[sh]["long"] + drag)) / 10 for sh in res}
+        worst = max(res, key=lambda sh: w10[sh])
+        a5 = (2 * res[worst]["short_avg"] + 3 * res[worst]["long_avg"]) / 5
+        a10 = (2 * res[worst]["short_avg"] + 6 * res[worst]["long_avg"]) / 10
+        out[c] = dict(shock=worst, short=res[worst]["short"], long=res[worst]["long"], boom_drag=drag,
+                      loss5=round(w5[worst], 2), loss10=round(w10[worst], 2), avg5=round(a5, 2), avg10=round(a10, 2),
+                      by_shock=res, z={k: round(v, 2) for k, v in z.items()})
+    return dict(pct=STRESS_PCT, size=size, channels=ch, coef=coef, boom_effect=boom_b, z_cap=list(Z_CAP), max_age=MAX_AGE,
+                last_year=last_year, countries=out, odds=odds)
+
+
 def main():
     cat = {i["id"]: i for i in json.load(open(D + "indicators.json"))["indicators"]}
     ext = fetch_external()
@@ -341,7 +417,7 @@ def main():
     out = dict(generated=str(date.today()),
                note="Exploratory: about ten economies, annual data, many tests. Associations, not causal estimates.",
                speed=sp, turning=tp, precursors=pre, interact=rows, direct=direct,
-               exposure=exposure(F, rows), bands=bands(F),
+               exposure=(ex := exposure(F, rows)), bands=bands(F), stress=stress(F, rows, direct, ex, tp, W),
                sources=dict(world_growth="IMF World Economic Outlook (datamapper)", commodities="World Bank Commodity Price Data (Pink Sheet), real indices",
                             financial="US policy rate and dollar index from data/ext_fin.csv"))
     json.dump(out, open(D + "turning_points.json", "w"), separators=(",", ":"), allow_nan=False)
