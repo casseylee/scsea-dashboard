@@ -1,0 +1,51 @@
+# Quarterly break tests for fast-moving indicators (Structural breaks tab) and the
+# quarterly disaster estimates (Natural disasters tab). Fetches quarterly real GDP,
+# monthly trade, prices and exchange rates (IMF) and quarterly private credit (BIS),
+# seasonally adjusts them where a seasonal pattern is found, runs the break tests and
+# re-runs disasters.py. Runs on the 12th of each month, on demand, or when the scripts change.
+name: Update high-frequency breaks
+
+on:
+  schedule:
+    - cron: "0 4 12 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch_hf.py
+      - scripts/hf_breaks.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hf-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch quarterly and monthly indicators (IMF, BIS)
+        run: python scripts/fetch_hf.py
+        env:
+          PYTHONUNBUFFERED: "1"
+      - name: Install libraries
+        run: pip install --quiet numpy scipy statsmodels pandas
+      - name: Seasonal adjustment and quarterly break tests
+        run: python scripts/hf_breaks.py
+        env:
+          PYTHONUNBUFFERED: "1"
+      - name: Natural disasters (annual and quarterly local projections)
+        run: python scripts/disasters.py || echo "disasters.py failed; keeping previous disasters.json"
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/hf_raw.csv data/hf_meta.json data/hf_q.csv data/hf_breaks.json data/disasters.json
+          git diff --cached --quiet || (git commit -m "Update high-frequency break tests" && git pull --rebase && git push)

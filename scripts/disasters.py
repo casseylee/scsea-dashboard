@@ -8,6 +8,8 @@ Reads
   data/series.csv                  real GDP growth, sector shares of output and jobs, investment, exports, inflation,
                                    output per worker (World Bank WDI).
   data/policy_horizons_panel.csv   public investment, subsidies and transfers, spending, primary balance.
+  data/hf_q.csv                    quarterly seasonally adjusted real GDP, exports, imports and consumer prices
+                                   (scripts/hf_breaks.py), for the quarterly local projections.
 Writes
   data/disasters.json              catalogue, local-projection paths, verdicts, event-by-event changes.
 
@@ -26,6 +28,12 @@ Driscoll-Kraay (robust to cross-economy correlation and serial correlation, band
 
 Duration verdict for each path: "no clear effect" if no horizon is significant at 10%; "fades" if the effect is
 significant at some horizons but no longer at the last two (5 and 6); "lasting" if still significant at 5 and 6.
+Quarterly local projections (within-year dynamics). The same regression on quarterly seasonally adjusted data,
+h = 0..8 quarters: y is 100 x log level; the shock counts the share of the onset quarter left (onset month
+included) in that quarter and the rest in the next; two lags of the quarterly change and of the shock; economy
+and quarter fixed effects (quarter effects absorb the AFC, GFC and COVID-19 region-wide); the 1997 banking-crisis
+dummy covers 1997-Q3 to 1998-Q4. Driscoll-Kraay errors, bandwidth h + 1. Quarterly real GDP exists for only six
+economies (IMF QNEA), so trade and prices, which cover all eleven monthly, carry most of the quarterly evidence.
 Standard library plus numpy and pandas.
 """
 import csv, json, os
@@ -199,6 +207,129 @@ def summarise(p):
             "sig": [int(s) for s in sig]}
 
 
+QH = 8                      # quarterly horizons 0..QH
+Q_OUTCOMES = [("gdp", "Real GDP", "% of level"), ("exports", "Merchandise exports", "% of level"),
+              ("imports", "Merchandise imports", "% of level"), ("cpi", "Consumer prices", "% of level")]
+Q_EXCL = {"exports": {"TLS", "BRN"}, "imports": set(), "cpi": set(), "gdp": {"BRN"}}   # oil and gas dominate
+
+
+def qidx(p):
+    return int(p[:4]) * 4 + int(p[-1]) - 1
+
+
+def quarterly(cat):
+    """Quarterly local projections on seasonally adjusted series from hf_q.csv."""
+    try:
+        q = pd.read_csv(D("hf_q.csv"))
+    except FileNotFoundError:
+        return None
+    q["t"] = q.quarter.map(qidx)
+    lv = q.pivot_table(index=["country", "t"], columns="series", values="level").reset_index()
+    econ = sorted(lv.country.unique())
+    full = pd.DataFrame([(c, t) for c in econ for t in range(int(lv.t.min()), int(lv.t.max()) + 1)], columns=["country", "t"])
+    df = full.merge(lv, on=["country", "t"], how="left").sort_values(["country", "t"]).reset_index(drop=True)
+    specs = {"all": lambda r: True, "sev": lambda r: r["severity"] == 2, "minor": lambda r: r["severity"] == 1}
+    for g, (_, types) in GROUPS.items():
+        specs[g] = (lambda types: lambda r: r["type"] in types)(types)
+    for k, f in specs.items():
+        sh = {}
+        for r in cat:
+            if not f(r):
+                continue
+            t0 = r["year"] * 4 + (r["month"] - 1) // 3
+            w0 = (3 - (r["month"] - 1) % 3) / 3
+            for t, w in ((t0, w0), (t0 + 1, 1 - w0)):
+                if w > 0:
+                    sh[(r["country"], t)] = sh.get((r["country"], t), 0) + w
+        df["D_" + k] = [sh.get((c, t), 0.0) for c, t in zip(df.country, df.t)]
+    b0, b1 = 1997 * 4 + 2, 1998 * 4 + 3
+    df["bank"] = [1.0 if (c in BANKING_1997 and b0 <= t <= b1) else 0.0 for c, t in zip(df.country, df.t)]
+    t_first, t_last = FIRST * 4, int(df.t.max())
+
+    def lpq(y, shocks, h, exclude, drop=None):
+        d = df[["country", "t", "bank"] + shocks].copy()
+        d["y"] = df[y]
+        g = d.groupby("country")["y"]
+        d["dep"] = g.shift(-h) - g.shift(1)
+        d["dy1"] = g.shift(1) - g.shift(2)
+        d["dy2"] = g.shift(2) - g.shift(3)
+        for s_ in shocks:
+            d[s_ + "_l1"] = d.groupby("country")[s_].shift(1).fillna(0)
+            d[s_ + "_l2"] = d.groupby("country")[s_].shift(2).fillna(0)
+        regs = shocks + [s_ + "_l1" for s_ in shocks] + [s_ + "_l2" for s_ in shocks] + ["dy1", "dy2", "bank"]
+        m = d.t.between(t_first, t_last) & ~d.country.isin(exclude)
+        if drop:
+            m &= ~d.t.between(*drop)
+        d = d[m].dropna(subset=["dep", "dy1", "dy2"])
+        if len(d) < 120 or d.country.nunique() < 3:
+            return None
+        X = np.hstack([d[regs].to_numpy(float), pd.get_dummies(d.country, drop_first=True).to_numpy(float),
+                       pd.get_dummies(d.t, drop_first=True).to_numpy(float), np.ones((len(d), 1))])
+        keepc = X.std(0) > 0
+        keepc[-1] = True
+        X = X[:, keepc]
+        yy = d["dep"].to_numpy(float)
+        b = np.linalg.lstsq(X, yy, rcond=None)[0]
+        se = dk_se(X, yy - X @ b, d["t"].to_numpy(), h + 1)
+        names = [r for r, k in zip(regs, keepc[:len(regs)]) if k]
+        return {s_: (float(b[names.index(s_)]), float(se[names.index(s_)])) for s_ in shocks if s_ in names}, len(d), d.country.nunique(), sorted(d.country.unique())
+
+    def qverdict(p):
+        sig = [abs(x["b"]) > Z90 * x["se"] for x in p]
+        if not any(sig):
+            return "none"
+        return "lasting" if sig[-1] and sig[-2] else "fades"
+
+    def qpath(key, shocks, exclude, drop=None):
+        paths, meta_ = {}, None
+        for h in range(QH + 1):
+            r = lpq(key, shocks, h, exclude, drop)
+            if r is None:
+                return None, None
+            if h == 0:
+                meta_ = r[1:]
+            for s_, (b, se) in r[0].items():
+                paths.setdefault(s_, []).append({"h": h, "b": round(b, 3), "se": round(se, 3)})
+        return paths, meta_
+
+    def summ(p):
+        sig = [abs(x["b"]) > Z90 * x["se"] for x in p]
+        pk = max(p, key=lambda x: abs(x["b"]))
+        return {"path": p, "verdict": qverdict(p), "peak_b": pk["b"], "peak_h": pk["h"],
+                "last_sig_h": max([x["h"] for x, s2 in zip(p, sig) if s2], default=None), "sig": [int(x) for x in sig]}
+
+    AFC = (1997 * 4, 1998 * 4 + 3)
+    res = {}
+    for key, label, unit in Q_OUTCOMES:
+        if key not in df.columns:
+            continue
+        out = {"label": label, "unit": unit}
+        excl = Q_EXCL.get(key, set())
+        for spec, shocks in (("all", ["D_all"]), ("sev", ["D_sev", "D_minor"]), ("type", ["D_hydro", "D_geo", "D_clim"])):
+            paths, meta_ = qpath(key, shocks, excl)
+            if not paths:
+                continue
+            for s_, p in paths.items():
+                out[NM[s_]] = summ(p)
+            out["n"], out["n_econ"], out["econ"] = meta_
+            # without shocks dated 1997-98: the 1997 haze and drought began as the Asian Financial Crisis hit
+            pa, _ = qpath(key, shocks, excl, AFC)
+            for s_, p in (pa or {}).items():
+                out[NM[s_]]["ex_afc"] = summ(p)
+            for c in out["econ"]:
+                pc, _ = qpath(key, shocks, excl | {c})
+                for s_, p in (pc or {}).items():
+                    base = out[NM[s_]]
+                    if base["verdict"] == "none":
+                        continue
+                    same = (p[base["peak_h"]]["b"] > 0) == (base["peak_b"] > 0)
+                    if qverdict(p) == "none" or not same:
+                        base.setdefault("fragile", []).append(c)
+        res[key] = out
+        print("Q", key, {k: (v.get("verdict"), v.get("peak_b"), v.get("peak_h"), v.get("ex_afc", {}).get("verdict"), v.get("ex_afc", {}).get("peak_b"), v.get("fragile")) for k, v in out.items() if isinstance(v, dict)}, out.get("econ"))
+    return {"horizons": QH, "results": res}
+
+
 NM = {"D_all": "all", "D_sev": "sev", "D_minor": "minor", "D_hydro": "hydro", "D_geo": "geo", "D_clim": "clim"}
 
 
@@ -300,6 +431,7 @@ def main():
            "groups": {k: v[0] for k, v in GROUPS.items()},
            "catalogue": [{k: r[k] for k in ("id", "country", "type", "name", "start", "severity", "note", "damage", "damage_source", "source", "status")} for r in cat],
            "counts": counts, "results": results, "robust": robust, "events": events,
+           "quarterly": quarterly(cat),
            "sources": {"catalogue": "data/disasters.csv (SEASC, AI-assisted draft): ReliefWeb/GLIDE, USGS, ASMC, government and World Bank damage assessments",
                        "series": "World Bank WDI; IMF ICSD and WEO via policy_horizons_panel.csv"}}
     json.dump(out, open(D("disasters.json"), "w"), separators=(",", ":"))
