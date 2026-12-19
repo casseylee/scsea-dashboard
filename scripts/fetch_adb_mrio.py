@@ -19,10 +19,15 @@ Outputs:
   data/gvc_partners.csv  country, year, partner, fva_from_share, vax_to_share, vax_from_share
   data/gvc_sectors.csv   country, year, sector, exports, fva_share
   data/gvc_meta.json
+Production-network indicators (scripts/mrio_network.py) are computed from the same tables:
+  data/net.csv, data/net_sectors.csv, data/net_partners.csv, data/net_shock.csv
 """
 import json, re, html, time, os, sys, urllib.request
 import numpy as np
 import openpyxl
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mrio_network  # noqa: E402
 
 UA = {"User-Agent": "seasc-dashboard-bot (+https://seasc.org)"}
 LIST_URL = "https://kidb.adb.org/globalization/current"
@@ -194,6 +199,8 @@ def main():
     if not files:
         sys.exit("no MRIO files found")
     allo, allp, alls, years = [], [], [], []
+    ne, ns, npart, nshock = [], [], [], []
+    shock_years = {2007, 2019, max(files)}
     used = {}
     for y, cands in files.items():
         for url, upd, fn in cands:
@@ -206,6 +213,8 @@ def main():
                     continue
                 o, p, s = compute(y, *tab)
                 allo += o; allp += p; alls += s; years.append(y); used[y] = (fn, upd)
+                a, b, c, d = mrio_network.compute(y, *tab, shock_years=shock_years)
+                ne += a; ns += b; npart += c; nshock += d
                 break
             except Exception as ex:
                 print("  skip", y, fn, ex)
@@ -216,6 +225,17 @@ def main():
     write_csv(os.path.join(OUT, "gvc_partners.csv"), allp,
               ["country", "year", "partner", "fva_from_share", "vax_to_share", "vax_from_share"])
     write_csv(os.path.join(OUT, "gvc_sectors.csv"), alls, ["country", "year", "sector", "exports", "fva_share"])
+    if ne:
+        write_csv(os.path.join(OUT, "net.csv"), ne,
+                  ["country", "year", "gdp", "output", "domar_sum", "vol_net", "vol_va", "amp", "n_eff", "top5",
+                   "outdeg_cv", "upstream", "upstream_x", "downstream", "dom_mult", "dom_depth", "foreign_va",
+                   "n_key", "top_sector"])
+        write_csv(os.path.join(OUT, "net_sectors.csv"), ns,
+                  ["country", "year", "sector", "domar", "va_share", "outdeg", "bl", "fl", "key", "upstream",
+                   "downstream", "dom_depth", "foreign_va"])
+        write_csv(os.path.join(OUT, "net_partners.csv"), npart, ["country", "year", "partner", "va_origin", "demand_gdp"])
+        write_csv(os.path.join(OUT, "net_shock.csv"), nshock,
+                  ["country", "year", "source", "sector", "impact", "hit1", "hit1_v", "hit2", "hit2_v"])
     json.dump({"source": "ADB Multiregional Input-Output Tables (62 economies), ADB Key Indicators Database",
                "licence": "CC BY 3.0 IGO",
                "attribution": f"Contains information from the ADB Multiregional Input-Output Database, © ADB {max(int(y) for f, u in used.values() for y in re.findall(r'20\d\d', f + ' ' + u))}, "
