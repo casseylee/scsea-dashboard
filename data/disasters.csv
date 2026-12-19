@@ -1,0 +1,97 @@
+id,country,type,name,start,severity,note,damage,damage_source,source,status
+PHL-1990-1,PHL,earthquake,Luzon earthquake (M7.7),1990-07,2,"About 1,600 deaths; Baguio and Central Luzon",,,"USGS Earthquake Hazards Program, event page",AI-assisted draft
+PHL-1990-2,PHL,storm,Typhoon Mike (Ruping),1990-11,1,"Visayas; several hundred deaths, wide crop and power damage",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+PHL-1991-1,PHL,volcano,Mount Pinatubo eruption,1991-06,2,Second-largest eruption of the 20th century; lahars buried farmland for years after,,,"USGS Earthquake Hazards Program, event page",AI-assisted draft
+IDN-1991-1,IDN,haze,1991 haze,1991-09,1,Smoke from Indonesian land and forest fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+MYS-1991-1,MYS,haze,1991 haze,1991-09,1,Smoke from Indonesian land and forest fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+SGP-1991-1,SGP,haze,1991 haze,1991-09,1,Smoke from Indonesian land and forest fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+PHL-1991-2,PHL,storm,"Tropical Storm Thelma (Uring), Ormoc floods",1991-11,2,"Over 5,000 deaths",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+IDN-1992-1,IDN,earthquake,Flores earthquake and tsunami (M7.8),1992-12,2,"About 2,500 deaths",,,"USGS Earthquake Hazards Program, event page",AI-assisted draft
+IDN-1994-1,IDN,haze,1994 haze,1994-09,1,Smoke from Indonesian land and forest fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+MYS-1994-1,MYS,haze,1994 haze,1994-09,1,Smoke from Indonesian land and forest fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+SGP-1994-1,SGP,haze,1994 haze,1994-09,1,Smoke from Indonesian land and forest fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+PHL-1995-1,PHL,storm,Super Typhoon Angela (Rosing),1995-11,1,Luzon; several hundred deaths,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+BRN-1997-1,BRN,haze,1997–98 haze,1997-08,1,Smoke from Indonesian fires; health emergency declared in Sarawak,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+IDN-1997-1,IDN,haze,"1997–98 El Niño drought, fires and haze",1997-08,2,"Drought, crop failure and the worst haze on record, during the Asian Financial Crisis",about US$4.5 billion region-wide,"Glover and Jessup (1999), EEPSEA/IDRC",ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+MYS-1997-1,MYS,haze,1997–98 haze,1997-08,1,Smoke from Indonesian fires; health emergency declared in Sarawak,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+SGP-1997-1,SGP,haze,1997–98 haze,1997-08,1,Smoke from Indonesian fires; health emergency declared in Sarawak,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+VNM-1997-1,VNM,storm,Typhoon Linda,1997-11,2,"About 3,000 dead or missing, many at sea; Mekong Delta",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+PHL-1997-1,PHL,drought,1997–98 El Niño drought,1997-12,2,Farm output fell sharply in 1998,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+THA-1998-1,THA,drought,1997–98 El Niño drought,1998-01,1,Low rainfall and reservoir levels,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+VNM-1998-1,VNM,drought,1997–98 El Niño drought,1998-01,1,Low rainfall and reservoir levels,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+VNM-1999-1,VNM,flood,Central Vietnam floods,1999-11,1,About 700 deaths,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+KHM-2000-1,KHM,flood,Mekong floods,2000-09,1,Worst Mekong floods in decades in Cambodia and the Delta,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+VNM-2000-1,VNM,flood,Mekong floods,2000-09,1,Worst Mekong floods in decades in Cambodia and the Delta,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+PHL-2004-1,PHL,storm,Tropical Storm Winnie and Typhoon Nanmadol,2004-11,2,"About 1,600 dead or missing; Quezon and Aurora",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+IDN-2004-1,IDN,earthquake,"Indian Ocean earthquake and tsunami (M9.1), Aceh",2004-12,2,"About 167,000 dead or missing in Indonesia",US$4.45 billion,"BAPPENAS and World Bank (2005), damage and loss assessment","USGS Earthquake Hazards Program, event page",AI-assisted draft
+THA-2004-1,THA,earthquake,Indian Ocean tsunami,2004-12,1,"About 5,400 deaths; Andaman coast tourism hit",,,"USGS Earthquake Hazards Program, event page",AI-assisted draft
+KHM-2005-1,KHM,drought,2004–05 drought,2005-01,1,Dry-season drought across the lower Mekong,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+THA-2005-1,THA,drought,2004–05 drought,2005-01,1,Dry-season drought across the lower Mekong,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+VNM-2005-1,VNM,drought,2004–05 drought,2005-01,1,Dry-season drought across the lower Mekong,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+IDN-2005-1,IDN,earthquake,Nias earthquake (M8.6),2005-03,1,About 900 deaths,,,"USGS Earthquake Hazards Program, event page",AI-assisted draft
+IDN-2006-1,IDN,earthquake,Yogyakarta earthquake (M6.3),2006-05,2,"About 5,700 deaths",US$3.1 billion,"BAPPENAS, provincial governments and partners (2006), preliminary damage and loss assessment","USGS Earthquake Hazards Program, event page",AI-assisted draft
+IDN-2006-2,IDN,earthquake,Pangandaran earthquake and tsunami (M7.7),2006-07,1,South coast of Java; about 650 deaths,,,"USGS Earthquake Hazards Program, event page",AI-assisted draft
+IDN-2006-3,IDN,haze,2006 haze,2006-09,1,Smoke from Indonesian land and forest fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+MYS-2006-1,MYS,haze,2006 haze,2006-09,1,Smoke from Indonesian land and forest fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+SGP-2006-1,SGP,haze,2006 haze,2006-09,1,Smoke from Indonesian land and forest fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+PHL-2006-1,PHL,storm,"Typhoon Durian (Reming), Albay mudflows",2006-11,2,"Over 1,000 dead or missing",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+MYS-2006-2,MYS,flood,Johor floods,2006-12,1,December 2006 to January 2007,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+IDN-2007-1,IDN,flood,Jakarta floods,2007-02,1,Much of the capital flooded,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+MMR-2008-1,MMR,storm,Cyclone Nargis,2008-05,2,"About 138,000 dead or missing; Irrawaddy Delta rice bowl",US$4.1 billion,"Tripartite Core Group (2008), Post-Nargis Joint Assessment","ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+PHL-2008-1,PHL,storm,Typhoon Fengshen (Frank),2008-06,2,"About 1,400 deaths, including a ferry sinking",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+IDN-2009-1,IDN,earthquake,West Sumatra (Padang) earthquake (M7.6),2009-09,2,"About 1,100 deaths",,,"USGS Earthquake Hazards Program, event page",AI-assisted draft
+KHM-2009-1,KHM,storm,Typhoon Ketsana,2009-09,1,"Floods across central Vietnam, southern Laos and Cambodia",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+LAO-2009-1,LAO,storm,Typhoon Ketsana,2009-09,1,"Floods across central Vietnam, southern Laos and Cambodia",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+PHL-2009-1,PHL,storm,Tropical Storm Ketsana (Ondoy) and Typhoon Parma (Pepeng),2009-09,2,Metro Manila and northern Luzon flooded,US$4.4 billion,"Government of the Philippines and partners (2009), Post-Disaster Needs Assessment","ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+VNM-2009-1,VNM,storm,Typhoon Ketsana,2009-09,1,"Floods across central Vietnam, southern Laos and Cambodia",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+IDN-2010-1,IDN,volcano,Mentawai tsunami and Merapi eruption,2010-10,1,Two disasters in the same week,,,"USGS Earthquake Hazards Program, event page",AI-assisted draft
+THA-2011-1,THA,flood,Great floods,2011-07,2,"July to December; industrial estates around Bangkok flooded, global supply chains disrupted",US$46.5 billion,"World Bank (2012), Thai Flood 2011 rapid assessment","ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+KHM-2011-1,KHM,flood,Mekong floods,2011-09,1,Worst in a decade,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+PHL-2011-1,PHL,storm,Tropical Storm Washi (Sendong),2011-12,2,"Over 1,200 deaths; Cagayan de Oro and Iligan",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+PHL-2012-1,PHL,storm,Typhoon Bopha (Pablo),2012-12,2,"About 1,900 dead or missing; Mindanao banana and coconut areas",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+IDN-2013-1,IDN,flood,Jakarta floods,2013-01,1,Central Jakarta flooded,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+MYS-2013-1,MYS,haze,2013 haze,2013-06,1,Singapore's air pollution index reached a record high,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+SGP-2013-1,SGP,haze,2013 haze,2013-06,1,Singapore's air pollution index reached a record high,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+PHL-2013-1,PHL,earthquake,Bohol earthquake (M7.1),2013-10,1,About 220 deaths,,,"USGS Earthquake Hazards Program, event page",AI-assisted draft
+PHL-2013-2,PHL,storm,Super Typhoon Haiyan (Yolanda),2013-11,2,"Over 6,000 deaths; Eastern Visayas",PHP 571 billion (about US$12.9 billion),"Government of the Philippines (2013), Reconstruction Assistance on Yolanda","ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+MYS-2014-1,MYS,flood,East-coast floods (Kelantan),2014-12,1,Largest evacuation in Malaysia's history at the time,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+THA-2015-1,THA,drought,2015–16 El Niño drought,2015-06,1,Second rice crop curtailed,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+MMR-2015-1,MMR,flood,Floods and Cyclone Komen,2015-07,1,12 of 14 states and regions affected,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+BRN-2015-1,BRN,haze,2015 haze,2015-08,1,Schools closed; smoke from Indonesian fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+IDN-2015-1,IDN,haze,2015 fires and haze,2015-08,2,2.6 million hectares burned,US$16.1 billion (1.9% of GDP),"World Bank (2016), Indonesia's Fire and Haze Crisis",ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+MYS-2015-1,MYS,haze,2015 haze,2015-08,1,Schools closed; smoke from Indonesian fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+SGP-2015-1,SGP,haze,2015 haze,2015-08,1,Schools closed; smoke from Indonesian fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+PHL-2015-1,PHL,drought,2015–16 El Niño drought,2015-10,1,Mindanao hit hardest,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+VNM-2016-1,VNM,drought,2015–16 drought and Mekong Delta salt intrusion,2016-02,1,Worst in about 90 years in the Delta,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+KHM-2016-1,KHM,drought,2015–16 El Niño drought,2016-03,1,Water shortages across most provinces,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+PHL-2016-1,PHL,storm,Typhoon Haima (Lawin),2016-10,1,Northern Luzon,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+VNM-2017-1,VNM,storm,Typhoon Damrey,2017-11,1,South-central coast,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+IDN-2018-1,IDN,earthquake,Lombok earthquakes (up to M6.9),2018-07,1,Series from late July to August; about 560 deaths,,,"USGS Earthquake Hazards Program, event page",AI-assisted draft
+LAO-2018-1,LAO,flood,Floods and Xe-Pian Xe-Namnoy dam collapse,2018-07,2,Attapeu dam collapse plus monsoon floods across the country,US$371 million (about 2% of GDP),"Government of Lao PDR (2018), Post-Disaster Needs Assessment","ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+IDN-2018-2,IDN,earthquake,"Central Sulawesi (Palu) earthquake, tsunami and liquefaction (M7.5)",2018-09,2,"Over 4,000 dead or missing",,,"USGS Earthquake Hazards Program, event page",AI-assisted draft
+PHL-2018-1,PHL,storm,Typhoon Mangkhut (Ompong),2018-09,1,Northern Luzon farm areas,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+KHM-2019-1,KHM,drought,2019–20 Mekong drought,2019-07,1,Record-low Mekong flows,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+LAO-2019-1,LAO,drought,2019–20 Mekong drought,2019-07,1,Record-low Mekong flows,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+THA-2019-1,THA,drought,2019–20 Mekong drought,2019-07,1,Record-low Mekong flows,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+IDN-2019-1,IDN,haze,2019 haze,2019-08,1,Smoke from Indonesian land and forest fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+MYS-2019-1,MYS,haze,2019 haze,2019-08,1,Smoke from Indonesian land and forest fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+SGP-2019-1,SGP,haze,2019 haze,2019-08,1,Smoke from Indonesian land and forest fires,,,ASEAN Specialised Meteorological Centre haze reviews; national environment agencies,AI-assisted draft
+IDN-2020-1,IDN,flood,Jakarta floods,2020-01,1,New Year's Day floods,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+VNM-2020-1,VNM,drought,2019–20 drought and Mekong Delta salt intrusion,2020-02,1,Emergency declared in several Delta provinces,,,Mekong River Commission and national drought reports; ReliefWeb,AI-assisted draft
+VNM-2020-2,VNM,flood,Central Vietnam floods and typhoons,2020-10,1,October to November; series of storms,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+PHL-2020-1,PHL,storm,Typhoons Goni (Rolly) and Vamco (Ulysses),2020-11,1,Bicol and Cagayan Valley,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+TLS-2021-1,TLS,flood,Cyclone Seroja floods,2021-04,1,Dili flooded,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+MYS-2021-1,MYS,flood,Klang Valley and Pahang floods,2021-12,1,Selangor and Pahang,RM6.1 billion,Department of Statistics Malaysia (2022),"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+PHL-2021-1,PHL,storm,Typhoon Rai (Odette),2021-12,1,Visayas and Mindanao,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+IDN-2022-1,IDN,earthquake,Cianjur earthquake (M5.6),2022-11,1,West Java,,,"USGS Earthquake Hazards Program, event page",AI-assisted draft
+MMR-2023-1,MMR,storm,Cyclone Mocha,2023-05,1,Rakhine State,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+MMR-2024-1,MMR,flood,Typhoon Yagi floods,2024-09,1,Floods in Myanmar and northern Thailand,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+THA-2024-1,THA,flood,Typhoon Yagi floods,2024-09,1,Floods in Myanmar and northern Thailand,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+VNM-2024-1,VNM,storm,Typhoon Yagi,2024-09,1,Northern Vietnam; strongest storm there in decades,VND 81.5 trillion (about US$3.3 billion),Government of Viet Nam (2024),"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+PHL-2024-1,PHL,storm,Tropical Storm Trami (Kristine) and later typhoons,2024-10,1,"Six storms in a month, October to November",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+MMR-2025-1,MMR,earthquake,Sagaing (Mandalay) earthquake (M7.7),2025-03,2,"Over 3,700 deaths",about US$11 billion direct damage,"World Bank (2025), GRADE rapid damage estimate","USGS Earthquake Hazards Program, event page",AI-assisted draft
+PHL-2025-1,PHL,earthquake,Cebu (Bogo) earthquake (M6.9),2025-09,1,Northern Cebu,,,"USGS Earthquake Hazards Program, event page",AI-assisted draft
+VNM-2025-1,VNM,flood,Central Vietnam floods and typhoons,2025-10,1,October to November,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+IDN-2025-1,IDN,flood,Sumatra floods and landslides (Cyclone Senyar),2025-11,2,"Aceh, North and West Sumatra; among the deadliest floods in decades",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+PHL-2025-2,PHL,storm,Typhoons Kalmaegi (Tino) and Fung-wong (Uwan),2025-11,1,"Cebu floods, then Luzon",,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
+THA-2025-1,THA,flood,Southern floods (Hat Yai),2025-11,1,Songkhla province,,,"ReliefWeb disaster record (OCHA), GLIDE-numbered",AI-assisted draft
