@@ -84,25 +84,35 @@ SHIFT_CASE = {
                 "US$120 billion) set off trade and investment diversion towards Southeast Asia, often through "
                 "China-linked supply chains. From April 2025 the US also tariffed Southeast Asian exporters "
                 "directly. The Supreme Court struck down the IEEPA tariffs on 20 February 2026; a 10% Section 122 "
-                "tariff followed until 23 July 2026, then Section 301 forced-labour tariffs from 24 July 2026. "
+                "tariff followed until 23 July 2026, then Section 301 forced-labour tariffs from 24 July 2026, and on "
+                "25 November 2026 USTR proposed higher Section 301 tariffs over structural excess capacity. "
                 "This is a persistent change in the rules of trade rather than a one-off shock: it works through "
                 "trade, FDI and value chains over years."),
     "tariffs": {
         "cols": ["Announced 2 Apr 2025 (IEEPA)", "In force 7 Aug 2025 – 20 Feb 2026 (IEEPA)",
-                 "24 Feb – 23 Jul 2026 (Section 122)", "From 24 Jul 2026 (Section 301, forced labour)"],
-        "rates": {"BRN": [24, 25, 10, None], "KHM": [49, 19, 10, 10], "IDN": [32, 19, 10, 10],
-                  "LAO": [48, 40, 10, None], "MYS": [24, 19, 10, 10], "MMR": [44, 40, 10, None],
-                  "PHL": [17, 19, 10, 12.5], "SGP": [10, 10, 10, 12.5], "THA": [36, 19, 10, 12.5],
-                  "TLS": [10, 10, 10, None], "VNM": [46, 20, 10, 12.5]},
+                 "24 Feb – 23 Jul 2026 (Section 122)", "From 24 Jul 2026 (Section 301, forced labour)",
+                 "Proposed 25 Nov 2026 (Section 301, excess capacity; not in force)"],
+        "now_col": 3, "proposed_col": 4,
+        "rates": {"BRN": [24, 25, 10, None, None], "KHM": [49, 19, 10, 10, 18], "IDN": [32, 19, 10, 10, 18],
+                  "LAO": [48, 40, 10, None, None], "MYS": [24, 19, 10, 10, 18], "MMR": [44, 40, 10, None, None],
+                  "PHL": [17, 19, 10, 12.5, None], "SGP": [10, 10, 10, 12.5, 20], "THA": [36, 19, 10, 12.5, 18],
+                  "TLS": [10, 10, 10, None, None], "VNM": [46, 20, 10, 12.5, 35]},
         "notes": ["Rates are additional to MFN duties. Goods under Section 232 tariffs (steel, aluminium, autos, "
                   "copper and others) and listed exemptions (for example electronics in 2025) are excluded.",
                   "Transshipped goods faced 40% under the August 2025 order.",
-                  "Blank in the last column: not among the 60 economies covered by the Section 301 forced-labour "
+                  "Blank in the forced-labour column: not among the 60 economies covered by the Section 301 forced-labour "
                   "action, so no country-specific US tariff beyond MFN and sectoral duties.",
-                  "A separate Section 301 investigation into excess capacity may add rates in 2027."],
+                  "Excess-capacity proposals (25 November 2026) are ceilings ('up to'), net of existing Section 301 "
+                  "tariffs, so they would replace rather than add to the forced-labour rate. Alternatives: Vietnam 20% and "
+                  "Singapore 10% with a reciprocal trade agreement; Cambodia, Indonesia, Malaysia and Thailand up to 25% if "
+                  "consultations are unsatisfactory. Comments due 5 January 2027, hearings from 25 January 2027; no "
+                  "effective date set. The Philippines was not among the 14 economies."],
+        "alt": {"VNM": "20% with an agreement", "SGP": "10% with an agreement", "KHM": "up to 25% if consultations fail",
+                "IDN": "up to 25% if consultations fail", "MYS": "up to 25% if consultations fail", "THA": "up to 25% if consultations fail"},
         "sources": ["Executive Order 14257 (2 April 2025) and the 31 July 2025 order amending reciprocal rates, via DFDL legal update",
                     "Learning Resources v. Trump, US Supreme Court, 20 February 2026",
-                    "USTR Section 301 forced-labour final action, 23 July 2026, via Holland & Knight (July 2026) and Global Trade Alert"]},
+                    "USTR Section 301 forced-labour final action, 23 July 2026, via Holland & Knight (July 2026) and Global Trade Alert",
+                    "USTR press release, 'USTR Makes Determinations and Proposes Actions in 14 Section 301 Investigations Relating to Structural Excess Capacity', 25 November 2026, and Holland & Knight (November 2026)"]},
 }
 
 HIST_WORLD = {"POILAPSP": "Crude oil", "PALLMETA": "Metals index", "PFOOD": "Food index", "FEDPOL": "US policy rate",
