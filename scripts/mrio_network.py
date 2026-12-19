@@ -24,6 +24,17 @@ For a Southeast Asian economy s with domestic block d (35 sectors):
   demand exposure   v_s B y_p / GDP_s                      s's GDP absorbed in partner p's final demand
   cost-push shock   dp_j / dp_k = B_kj / B_kk              Leontief price model: effect on j's price of a rise
                                                            in sector k's price, holding k's price fixed (exact)
+
+Energy price shock (Shock watch tab, energy()): single-economy Leontief price model with imports and
+the refined-fuel price exogenous. For economy s, E = {c2 mining incl. crude oil and gas, c8 refined
+petroleum}; m2_j = sum over foreign regions of A[(r,c2),(s,j)] (imported crude/gas/coal per unit of j).
+  imported-energy channel  dp = 10 * m2_N (I - A_NN)^-1       10% rise in imported c2 prices, domestic
+                                                               refined-fuel prices (c8) held fixed
+  refined-fuel channel     dp = 10 * f_N (I - A_NN)^-1        10% rise in the price of refined fuel, domestic
+                                                               and imported (f_j = all c8 inputs per unit of j)
+  N = all domestic sectors except c8. The two channels add up linearly, so the site can scale each by the
+  observed price change and by a pass-through share for retail fuel (subsidy scenarios).
+  CPI weights: household final consumption (ADB final-demand column F1) of s, by product and origin.
 """
 import numpy as np
 
@@ -150,3 +161,65 @@ def compute(year, Z, Yfull, fd_reg, x_stored, reg_rows, sec_rows, shock_years=()
                                       hit1=sec_rows[idx[order[0]]], hit1_v=float(eff[order[0]]),
                                       hit2=sec_rows[idx[order[1]]], hit2_v=float(eff[order[1]])))
     return econ, sect, part, shock
+
+
+def energy(year, Z, Yfull, fd_reg, fd_code, x_stored, reg_rows, sec_rows):
+    """Energy cost-push and CPI pass-through per 10% price rise; energy trade and fuel use, % of GDP."""
+    n = len(reg_rows)
+    x = Z.sum(1) + Yfull.sum(1)
+    pos = x > 0
+    A = Z / np.where(pos, x, 1.0)
+    A[:, ~pos] = 0
+    rr = np.array(reg_rows)
+    ss = np.array(sec_rows)
+    fd_reg, fd_code = np.array(fd_reg), np.array(fd_code)
+    eco, sec = [], []
+    for adb, iso in SEA.items():
+        idx = np.where(rr == adb)[0]
+        if not len(idx):
+            continue
+        xd = x[idx]
+        gdp = float(((1 - A[:, idx].sum(0)) * xd).sum())
+        if gdp <= 0 or xd.sum() <= 0:
+            continue
+        foreign = rr != adb
+        f2 = foreign & (ss == "c2")
+        f8 = foreign & (ss == "c8")
+        c8 = ss == "c8"
+        m2 = A[np.ix_(f2, idx)].sum(0)                    # imported mining/energy per unit of output
+        fuel = A[np.ix_(c8, idx)].sum(0)                  # refined fuel (domestic + imported) per unit
+        sec_dom = ss[idx]
+        N = sec_dom != "c8"
+        ANN = A[np.ix_(idx[N], idx[N])]
+        L = np.linalg.inv(np.eye(N.sum()) - ANN)
+        p2 = np.zeros(len(idx)); p8 = np.zeros(len(idx))
+        p2[N] = 10 * m2[N] @ L
+        p8[N] = 10 * fuel[N] @ L
+        p8[~N] = 10.0                                     # refined fuel itself: the shocked price
+        # household consumption (F1) in s: domestic products at domestic prices, imported c2/c8 at world prices
+        hh = np.where((fd_reg == adb) & (fd_code == "F1"))[0]
+        yh = Yfull[:, hh].sum(1) if len(hh) else np.zeros(n)
+        C = yh.sum()
+        cpi2 = cpi8 = None
+        if C > 0:
+            cpi2 = float((yh[idx] @ p2 + 10 * yh[f2].sum()) / C)
+            cpi8 = float((yh[idx] @ p8 + 10 * yh[f8].sum()) / C)
+        # energy trade (intermediate + final), % of GDP
+        fd_s = fd_reg == adb
+        imp = lambda m: float(Z[np.ix_(m, idx)].sum() + Yfull[np.ix_(m, fd_s)].sum())
+        dom_rows = (rr == adb)
+        exp = lambda k: float(Z[np.ix_(dom_rows & (ss == k), np.where(foreign)[0])].sum()
+                              + Yfull[np.ix_(dom_rows & (ss == k), ~fd_s)].sum())
+        fuel_use = float(Z[np.ix_(c8, idx)].sum() + Yfull[np.ix_(c8, fd_s)].sum())
+        w = xd / xd.sum()
+        eco.append(dict(country=iso, year=year, gdp=gdp,
+                        ppi2=float(w @ p2), ppi8=float(w @ p8), cpi2=cpi2, cpi8=cpi8,
+                        m2_gdp=100 * imp(f2) / gdp, m8_gdp=100 * imp(f8) / gdp,
+                        x2_gdp=100 * exp("c2") / gdp, x8_gdp=100 * exp("c8") / gdp,
+                        fuel_gdp=100 * fuel_use / gdp,
+                        hh_fuel=100 * float(yh[c8].sum()) / C if C > 0 else None))
+        for t, j in enumerate(idx):
+            if xd[t] > 0:
+                sec.append(dict(country=iso, year=year, sector=sec_rows[j], p2=float(p2[t]), p8=float(p8[t]),
+                                share=float(100 * w[t])))
+    return eco, sec

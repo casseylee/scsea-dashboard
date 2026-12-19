@@ -37,5 +37,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/gvc.csv data/gvc_partners.csv data/gvc_sectors.csv data/gvc_meta.json data/net.csv data/net_sectors.csv data/net_partners.csv data/net_shock.csv
+          git add data/gvc.csv data/gvc_partners.csv data/gvc_sectors.csv data/gvc_meta.json data/net.csv data/net_sectors.csv data/net_partners.csv data/net_shock.csv data/shock_energy.csv data/shock_energy_sectors.csv
           git diff --cached --quiet || (git commit -m "Update value-chain and production-network indicators from ADB MRIO" && git pull --rebase && git push)

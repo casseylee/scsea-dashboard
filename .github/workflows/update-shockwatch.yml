@@ -1,0 +1,42 @@
+# Shock watch tab: monthly signals for each case study (IMF commodity prices, consumer prices,
+# trade with the Gulf, WEO fiscal data, fossil-fuel subsidies; World Bank/KNOMAD remittances).
+# Runs on the 11th of each month (after "Update external drivers" refreshes commodity prices),
+# on demand, or when the script changes. Takes about 5 minutes. The input-output scenario files
+# (data/shock_energy*.csv) come from the "Update value chains (ADB MRIO)" workflow.
+name: Update shock watch
+
+on:
+  schedule:
+    - cron: "0 4 11 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/shock_watch.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shockwatch-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build shock watch data
+        run: python scripts/shock_watch.py
+        env:
+          PYTHONUNBUFFERED: "1"
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/shock_watch.json
+          git diff --cached --quiet || (git commit -m "Update shock watch data (IMF, World Bank/KNOMAD)" && git pull --rebase && git push)

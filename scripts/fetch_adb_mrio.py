@@ -44,6 +44,7 @@ PARTNERS = {"CHN": {"PRC"}, "USA": {"USA"}, "JPN": {"JPN"}, "KOR": {"KOR"}, "TWN
             "FRA": {"FRA"}, "GBR": {"UKG"}, "NLD": {"NET"}}
 PARTNERS.update({iso: {adb} for adb, iso in SEA.items()})
 SECTOR_NAMES = {}
+FD_CODES = []   # final-demand column codes (F1 = household consumption) of the last table read
 
 
 def get(url, tries=4, timeout=600):
@@ -116,6 +117,7 @@ def read_table(path):
     Yfull = np.array([[num(rows[start + i][j]) for j in fd_cols] for i in range(n)])
     x = np.array([num(v) for v in rows[tot_row][c0:c0 + n]])
     fd_reg = [regs[j] for j in fd_cols]
+    FD_CODES[:] = [codes[j] for j in fd_cols]
     return Z, Yfull, fd_reg, x, reg_rows, sec_rows
 
 
@@ -200,6 +202,7 @@ def main():
         sys.exit("no MRIO files found")
     allo, allp, alls, years = [], [], [], []
     ne, ns, npart, nshock = [], [], [], []
+    en_e, en_s = [], []
     shock_years = {2007, 2019, max(files)}
     used = {}
     for y, cands in files.items():
@@ -215,6 +218,9 @@ def main():
                 allo += o; allp += p; alls += s; years.append(y); used[y] = (fn, upd)
                 a, b, c, d = mrio_network.compute(y, *tab, shock_years=shock_years)
                 ne += a; ns += b; npart += c; nshock += d
+                if y in shock_years:
+                    ee, es = mrio_network.energy(y, tab[0], tab[1], tab[2], list(FD_CODES), *tab[3:])
+                    en_e += ee; en_s += es
                 break
             except Exception as ex:
                 print("  skip", y, fn, ex)
@@ -236,6 +242,11 @@ def main():
         write_csv(os.path.join(OUT, "net_partners.csv"), npart, ["country", "year", "partner", "va_origin", "demand_gdp"])
         write_csv(os.path.join(OUT, "net_shock.csv"), nshock,
                   ["country", "year", "source", "sector", "impact", "hit1", "hit1_v", "hit2", "hit2_v"])
+    if en_e:
+        write_csv(os.path.join(OUT, "shock_energy.csv"), en_e,
+                  ["country", "year", "gdp", "ppi2", "ppi8", "cpi2", "cpi8", "m2_gdp", "m8_gdp", "x2_gdp", "x8_gdp",
+                   "fuel_gdp", "hh_fuel"])
+        write_csv(os.path.join(OUT, "shock_energy_sectors.csv"), en_s, ["country", "year", "sector", "p2", "p8", "share"])
     json.dump({"source": "ADB Multiregional Input-Output Tables (62 economies), ADB Key Indicators Database",
                "licence": "CC BY 3.0 IGO",
                "attribution": f"Contains information from the ADB Multiregional Input-Output Database, © ADB {max(int(y) for f, u in used.values() for y in re.findall(r'20\d\d', f + ' ' + u))}, "
