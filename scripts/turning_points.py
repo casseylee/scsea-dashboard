@@ -399,7 +399,48 @@ def stress(F, rows, direct, expo, tp, W):
                       loss5=round(w5[worst], 2), loss10=round(w10[worst], 2), avg5=round(a5, 2), avg10=round(a10, 2),
                       by_shock=res, z={k: round(v, 2) for k, v in z.items()})
     return dict(pct=STRESS_PCT, size=size, channels=ch, coef=coef, boom_effect=boom_b, z_cap=list(Z_CAP), max_age=MAX_AGE,
-                last_year=last_year, countries=out, odds=odds)
+                last_year=last_year, countries=out, odds=odds, backtest=stress_backtest(F, coef, size, boom_b))
+
+
+def stress_loss(z, coef, size, boom_b, h):
+    """Average loss over an h-year window (2 short + rest long years, long effect lasts 6 years)."""
+    res = {}
+    for sh in size:
+        L = {hz: max(0.0, -size[sh] * (coef[f"{sh}|{hz}"]["b_shock"] + sum(b * z.get(m, 0.0) for m, b in coef[f"{sh}|{hz}"]["b"].items())))
+             for hz in ["short", "long"]}
+        drag = max(0.0, -boom_b * max(0.0, z.get("credit_boom", 0.0)))
+        res[sh] = (2 * L["short"] + min(6, h - 2) * (L["long"] + drag)) / h
+    sh = max(res, key=res.get)
+    return sh, res[sh]
+
+
+def stress_backtest(F, coef, size, boom_b):
+    """The severe-shock line re-drawn for each window of the projection backtest
+    (data/potential_backtest.csv), using each economy's exposure at the start year.
+    The regression coefficients are full-sample, so this is not a pure real-time test."""
+    try:
+        bt = pd.read_csv(D + "potential_backtest.csv")
+    except FileNotFoundError:
+        return []
+    keys = sorted({m for c in coef.values() for m in c["b"]} | {"credit_boom"})
+    base = lambda k: F[~F.country.isin(EXCL_REG | ({"SGP"} if k == "gdebt" else set()))][k].dropna()
+    mu = {k: base(k).mean() for k in keys}; sdv = {k: base(k).std() for k in keys}
+    X = F.set_index(["country", "year"]).sort_index()
+    out = []
+    for r in bt.itertuples():
+        z = {}
+        for k in keys:
+            if r.country == "SGP" and k == "gdebt":
+                z[k] = 0.0; continue
+            try:
+                v = X.loc[r.country, k].loc[r.origin - 2:r.origin].dropna()
+            except KeyError:
+                v = pd.Series(dtype=float)
+            z[k] = min(Z_CAP[1], max(Z_CAP[0], (v.iloc[-1] - mu[k]) / sdv[k])) if len(v) else 0.0
+        sh, loss = stress_loss(z, coef, size, boom_b, int(r.horizon))
+        out.append(dict(country=r.country, origin=int(r.origin), horizon=int(r.horizon), shock=sh, loss=round(loss, 2),
+                        shock_line=round(r.baseline - loss, 2)))
+    return out
 
 
 def main():
