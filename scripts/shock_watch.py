@@ -30,7 +30,7 @@ HDR = {"User-Agent": "SEASC-dashboard-data-pipeline/1.0 (+https://seasc.org)",
        "Accept": "application/vnd.sdmx.data+csv;version=1.0.0"}
 GULF = {"SAU": "Saudi Arabia", "ARE": "United Arab Emirates", "QAT": "Qatar", "KWT": "Kuwait",
         "OMN": "Oman", "BHR": "Bahrain", "IRN": "Iran", "IRQ": "Iraq"}
-COMMOD = {"PPOIL": "Crude oil (average of Brent, WTI, Dubai)", "PNGASJP": "LNG, Asia (Japan import price)",
+COMMOD = {"POILAPSP": "Crude oil (average of Brent, WTI, Dubai)", "PNGASJP": "LNG, Asia (Japan import price)",
           "PCOALAU": "Coal (Australia)", "PNRG": "Energy index", "PFOOD": "Food index"}
 CPI_GROUPS = {"_T": "Headline", "CP01": "Food and non-alcoholic beverages",
               "CP04": "Housing, water, electricity, gas and other fuels", "CP07": "Transport"}
@@ -49,6 +49,31 @@ CASES = [{
                 "fuel subsidies, trade with the Gulf and remittances from workers there."),
     "events": ["2026-02-28", "2026-03-24", "2026-07-08"],
 }]
+
+
+# Historical cases: realised transmission, compared across economies. Output losses and scars for the
+# same episodes are on the Crises tab (data/crisis.json), which these entries link to.
+HIST_CASES = [
+    {"id": "covid-2020", "crisis": "covid", "title": "COVID-19 2020", "start": "2020-01-30", "first_month": "2020-02",
+     "baseline": ["2019-08", "2019-09", "2019-10", "2019-11", "2019-12", "2020-01"], "pre_year": 2019, "hit_year": 2020,
+     "summary": ("The pandemic hit through lockdowns at home and abroad, a collapse in tourism and travel, a brief "
+                 "fall in demand for manufactures followed by a boom in electronics, and a short spell of capital "
+                 "outflows in March 2020. Oil prices collapsed. Governments and central banks eased on a large scale.")},
+    {"id": "gfc-2008", "crisis": "gfc", "title": "Global Financial Crisis 2008", "start": "2008-09-15", "first_month": "2008-09",
+     "baseline": ["2008-03", "2008-04", "2008-05", "2008-06", "2008-07", "2008-08"], "pre_year": 2007, "hit_year": 2009,
+     "summary": ("The collapse of Lehman Brothers on 15 September 2008 turned a US housing and banking crisis into a "
+                 "global one. Southeast Asia was hit mainly through trade, as demand for manufactures in the US, Europe "
+                 "and Japan fell sharply, and through a sudden stop in portfolio flows. Banks in the region had little "
+                 "exposure to the toxic assets, and commodity prices fell from their mid-2008 peak.")},
+    {"id": "afc-1997", "crisis": "afc", "title": "Asian Financial Crisis 1997", "start": "1997-07-02", "first_month": "1997-07",
+     "baseline": ["1997-01", "1997-02", "1997-03", "1997-04", "1997-05", "1997-06"], "pre_year": 1996, "hit_year": 1998,
+     "summary": ("The float of the Thai baht on 2 July 1997 set off a run on currencies that had been pegged to the US "
+                 "dollar, followed by banking and corporate debt crises in Thailand, Indonesia, Korea and Malaysia. The "
+                 "shock came from within the region: capital flight, collapsing currencies and broken balance sheets, "
+                 "rather than a fall in world demand.")},
+]
+HIST_WORLD = {"POILAPSP": "Crude oil", "PALLMETA": "Metals index", "PFOOD": "Food index", "FEDPOL": "US policy rate",
+              "UST10": "US 10-year Treasury yield"}
 
 
 def get(url, tries=4, accept=None):
@@ -227,6 +252,178 @@ def remittances(old, weo_):
     return out
 
 
+def quarter(p):          # '2008-11' -> '2008Q4'
+    return f"{p[:4]}Q{(int(p[5:7]) - 1) // 3 + 1}"
+
+
+def add_m(p, k):
+    y, m = int(p[:4]), int(p[5:7]) - 1 + k
+    y += m // 12
+    return f"{y}-{m % 12 + 1:02d}"
+
+
+def history_inputs():
+    """Monthly IMF series for 1995 onwards: merchandise exports and imports (world), US$ per national currency,
+    consumer prices % y/y (the spliced SRP series, which reaches further back, where the standard one is missing)."""
+    tr = {}
+    for r in imf(f"IMF.STA,IMTS/{'+'.join(SEA)}.XG_FOB_USD+MG_CIF_USD.G001.M?startPeriod=1995"):
+        v = num(r["OBS_VALUE"])
+        if v is not None:
+            tr.setdefault(r["COUNTRY"], {}).setdefault("x" if r["INDICATOR"].startswith("XG") else "m", {})[month(r["TIME_PERIOD"])] = v / 1e6
+    fx = {}
+    for r in imf(f"IMF.STA,ER/{'+'.join(c for c in SEA if c != 'TLS')}.USD_XDC.PA_RT.M?startPeriod=1995"):
+        v = num(r["OBS_VALUE"])
+        if v:
+            fx.setdefault(r["COUNTRY"], {})[month(r["TIME_PERIOD"])] = v
+    cp = {}
+    for r in imf(f"IMF.STA,CPI/{'+'.join(SEA)}.CPI._T.SRP_YOY_PCH_PA_PT+YOY_PCH_PA_PT.M?startPeriod=1995"):
+        v = num(r["OBS_VALUE"])
+        if v is None:
+            continue
+        e = cp.setdefault(r["COUNTRY"], {}).setdefault(month(r["TIME_PERIOD"]), {})
+        e[r["TYPE_OF_TRANSFORMATION"]] = v
+    cpi_ = {c: {p: e.get("YOY_PCH_PA_PT", e.get("SRP_YOY_PCH_PA_PT")) for p, e in d.items()} for c, d in cp.items()}
+    mri = {}
+    for c in SEA:
+        rows = knomad_get(f"INDICATOR=WB_KNOMAD_MRI&REF_AREA={c}") or []
+        mri[c] = {int(r["TIME_PERIOD"]): num(r["OBS_VALUE"]) for r in rows if num(r["OBS_VALUE"]) is not None}
+    ser = {}
+    for f in ("series.csv", "imf_series.csv"):
+        for r in csv.DictReader(open(D(f))):
+            v = num(r["value"])
+            if v is not None:
+                ser[(r["country"], r["indicator"], int(r["year"]))] = v
+    dm = {}
+    for r in csv.DictReader(open(D("demand_contrib.csv"))):
+        dm[(r["country"], int(r["year"]))] = {k: num(r[k]) for k in ("gdp_growth", "consumption", "government", "investment", "net_exports")}
+    print("history inputs: trade", sorted(tr), "fx", sorted(fx), "cpi", sorted(cpi_))
+    return dict(tr=tr, fx=fx, cpi=cpi_, mri=mri, ser=ser, dm=dm,
+                cr=json.load(open(D("crisis.json"))), fin=list(csv.DictReader(open(D("ext_fin.csv")))))
+
+
+def eve_flags(cr, c, year):
+    """Vulnerability flags on the eve of a crisis, with the Crises tab's marks (high / watch counts)."""
+    v = cr.get("vuln", {})
+    vals = v.get("values", {}).get(c, {})
+    hi = wa = n = 0
+    names = []
+    for m in v.get("measures", []):
+        if not m.get("scored") or m.get("watch") is None:
+            continue
+        h = dict((int(y), x) for y, x in (vals.get(m["id"], {}).get("hist") or []) if x is not None)
+        if str(year) in vals.get(m["id"], {}):
+            h[year] = vals[m["id"]][str(year)]
+        yy = [y for y in h if year - 1 <= y <= year]
+        if not yy:
+            continue
+        x, d = h[max(yy)], m["dir"]
+        n += 1
+        if d * (x - m["high"]) >= 0:
+            hi += 1; names.append(m["label"])
+        elif d * (x - m["watch"]) >= 0:
+            wa += 1
+    return {"high": hi, "watch": wa, "n": n, "high_names": names}
+
+
+def build_history(case, H):
+    f0, base = case["first_month"], case["baseline"]
+    win = [add_m(f0, k) for k in range(-6, 24)]          # shown on the monthly heatmaps (by quarter)
+    near = set(add_m(f0, k) for k in range(0, 18))      # the shock window for the comparative measures
+    quarters = list(dict.fromkeys(quarter(p) for p in win))
+    py, hy = case["pre_year"], case["hit_year"]
+    q = {"x": {}, "m": {}, "fx": {}, "cpi": {}}
+    ch = {}
+    for c in SEA:
+        e = {}
+        # trade: quarterly y/y, deepest fall
+        for f in ("x", "m"):
+            t = H["tr"].get(c, {}).get(f, {})
+            qq = {}
+            for qt in quarters:
+                ms = [p for p in win if quarter(p) == qt]
+                a = [t.get(p) for p in ms]
+                b = [t.get(add_m(p, -12)) for p in ms]
+                if all(v is not None for v in a + b) and sum(b) > 0:
+                    qq[qt] = round(100 * (sum(a) / sum(b) - 1), 1)
+            if qq:
+                q[f][c] = qq
+                after = [v for k, v in qq.items() if k >= quarter(f0) and k <= quarter(add_m(f0, 17))]
+                e[f + "_min"] = min(after) if after else None
+        # currency vs US$: % fall in its US$ value from the pre-shock average (positive = weaker)
+        fx = H["fx"].get(c, {})
+        b = [fx[p] for p in base if p in fx]
+        if b and c != "MMR":
+            bm = sum(b) / len(b)
+            qq = {}
+            for qt in quarters:
+                a = [fx[p] for p in win if quarter(p) == qt and p in fx]
+                if a:
+                    qq[qt] = round(100 * (1 - (sum(a) / len(a)) / bm), 1)
+            dep = [100 * (1 - fx[p] / bm) for p in win if p in near and p in fx]
+            if qq:
+                q["fx"][c] = qq
+            if dep:
+                e["fx_max"] = round(max(dep), 1)
+        # consumer prices
+        cp = H["cpi"].get(c, {})
+        qq = {}
+        for qt in quarters:
+            a = [cp[p] for p in win if quarter(p) == qt and cp.get(p) is not None]
+            if len(a) >= 2:
+                qq[qt] = round(sum(a) / len(a), 1)
+        if qq:
+            q["cpi"][c] = qq
+        b = [cp[p] for p in base if cp.get(p) is not None]
+        aft = [cp[p] for p in win if p in near and cp.get(p) is not None]
+        if b and aft:
+            e["cpi_rise"] = round(max(aft) - sum(b) / len(b), 1)
+            e["cpi_fall"] = round(min(aft) - sum(b) / len(b), 1)
+        # annual channels
+        S_ = H["ser"]
+        g = lambda i, y: S_.get((c, i, y))
+        if g("FI.RES.TOTL.MO", py) is not None and g("FI.RES.TOTL.MO", hy) is not None:
+            e["res_chg"] = round(g("FI.RES.TOTL.MO", hy) - g("FI.RES.TOTL.MO", py), 1)
+        if g("BX.KLT.DINV.WD.GD.ZS", py) is not None and g("BX.KLT.DINV.WD.GD.ZS", hy) is not None:
+            e["fdi_chg"] = round(g("BX.KLT.DINV.WD.GD.ZS", hy) - g("BX.KLT.DINV.WD.GD.ZS", py), 1)
+        mr = H["mri"].get(c, {})
+        if mr.get(py) and mr.get(hy) is not None and mr[py] > 1:
+            rc = 100 * (mr[hy] / mr[py] - 1)
+            if abs(rc) <= 80:                                # larger jumps are breaks in small series
+                e["rem_chg"] = round(rc, 1)
+        dmv = H["dm"].get((c, hy))
+        if dmv:
+            e["dm"] = {k: r2(v) for k, v in dmv.items()}
+        gg = [g("NY.GDP.MKTP.KD.ZG", y) for y in range(py + 1, hy + 1)]
+        gg = [v for v in gg if v is not None]
+        if gg:
+            e["g_low"] = round(min(gg), 1)
+        if g("NY.GDP.MKTP.KD.ZG", py) is not None:
+            e["g_pre"] = round(g("NY.GDP.MKTP.KD.ZG", py), 1)
+        back = H["cr"].get("back", {}).get(case["crisis"], {}).get(c)
+        if back:
+            e["loss"] = back.get("loss")
+            e["path"] = back.get("path")
+        e["eve"] = eve_flags(H["cr"], c, py)
+        ch[c] = e
+    lv = next((x.get("lv_banking", []) for x in H["cr"].get("crises", []) if x["id"] == case["crisis"]), [])
+    world = {}
+    for k, name in HIST_WORLD.items():
+        ser = sorted((r["period"], float(r["value"])) for r in H["fin"] if r["series"] == k)
+        b = [v for p, v in ser if p in base]
+        if not b:
+            continue
+        bm = sum(b) / len(b)
+        ws = [(p, v) for p, v in ser if add_m(f0, -24) <= p <= add_m(f0, 24)]
+        aft = [(p, v) for p, v in ws if p in near]
+        rate = k in ("FEDPOL", "UST10")
+        chg = (lambda v: v - bm) if rate else (lambda v: 100 * (v / bm - 1))
+        lo, hi = min(aft, key=lambda t: t[1]), max(aft, key=lambda t: t[1])
+        ext = lo if abs(chg(lo[1])) >= abs(chg(hi[1])) else hi
+        world[k] = dict(name=name, rate=rate, base=r2(bm), ext=ext[0], chg_ext=r2(chg(ext[1]), 1),
+                        series=[[p, r2(v, 2)] for p, v in ws])
+    return {**case, "kind": "history", "quarters": quarters, "q": q, "channels": ch, "world": world, "lv_banking": lv}
+
+
 def buffers():
     last = {}
     for f in ("series.csv", "imf_series.csv"):
@@ -280,8 +477,11 @@ def main():
             if c in rem:
                 e["remit"] = rem[c]
             econ[c] = e
-        cases.append({**case, "commodities": commodities(case), "cpi": cp or prev.get("cpi", {}),
+        cases.append({**case, "kind": "live", "commodities": commodities(case), "cpi": cp or prev.get("cpi", {}),
                       "trade": tm or prev.get("trade", {}), "econ": econ, "remit": rem})
+    H = history_inputs()
+    for case in HIST_CASES:
+        cases.append(build_history(case, H))
     out = {"updated": date.today().isoformat(), "weo_release": rel, "gulf": GULF, "cpi_groups": CPI_GROUPS,
            "cases": cases,
            "sources": {

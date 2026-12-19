@@ -321,6 +321,12 @@
      "source": "IMF PCPS"
     },
     {
+     "id": "POILAPSP",
+     "name": "Crude oil (average of Brent, WTI, Dubai)",
+     "unit": "index, 2016 = 100",
+     "source": "IMF PCPS"
+    },
+    {
      "id": "PALLMETA",
      "name": "Metals",
      "unit": "index, 2016 = 100",
