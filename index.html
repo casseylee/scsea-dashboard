@@ -80,7 +80,10 @@
   table.trk td.l { min-width: 240px; } table.trk td.spark { padding: 2px 8px; }
   table.trk tr.trk-layer th { font-size: 13px; color: var(--text-primary); padding-top: 14px; border-bottom: 2px solid var(--text-primary); }
   table.trk tr.trk-group th { font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--text-primary); }
-  table.trk .sub { color: var(--text-secondary); font-size: 11px; } .trk-up, .trk-dn, .trk-eq { white-space: nowrap; } table.trk td.trk-stale { color: var(--text-secondary); font-style: italic; }
+  table.trk .sub { color: var(--text-secondary); font-size: 11px; } .trk-up, .trk-dn, .trk-eq { white-space: nowrap; } .trk-g1 { background: color-mix(in srgb, var(--st-g-bg) 40%, transparent); } .trk-g2 { background: color-mix(in srgb, var(--st-g-bg) 80%, transparent); } .trk-g3 { background: var(--st-g-bg); color: var(--st-g-ink); font-weight: 600; }
+  .trk-r1 { background: color-mix(in srgb, var(--st-r-bg) 40%, transparent); } .trk-r2 { background: color-mix(in srgb, var(--st-r-bg) 80%, transparent); } .trk-r3 { background: var(--st-r-bg); color: var(--st-r-ink); font-weight: 600; }
+  .trk-legend i { margin-right: 1px; } .trk-legend span i:last-of-type { margin-right: 4px; }
+  table.trk td.trk-stale { color: var(--text-secondary); font-style: italic; }
   table.sct td, table.sct th { padding: 5px 10px; font-size: 13px; } td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .prose { max-width: 860px; } .prose h2 { margin-top: 28px; scroll-margin-top: 16px; } .prose li { margin: 6px 0; } .prose p, .prose li { line-height: 1.55; }
   .toc { font-size: 14px; line-height: 1.8; color: var(--text-secondary); margin: 8px 0 8px; }
@@ -440,7 +443,7 @@
     <p>A compact table on each country profile with the level of each indicator every five years from 1995 and the change over each five-year step, grouped along the two layers of the SEASC framework: the internal (domestic) drivers of the proposal's §6 and the external drivers of §5. It reuses the series on this site; nothing in it is estimated separately. The rows are a selection; every series is on the Indicators tab and in the full download, and the table itself can be downloaded as CSV.</p>
     <ul>
       <li><b>Years.</b> Columns are 1995, 2000, … up to the last five-year point at least two years before the latest year of data. Where the exact year is missing, the nearest year within two years is used (the earlier one if two are equally near) and shown in brackets; if none is within two years, the cell is blank. "Latest" is the latest year available for that series, so it differs between rows; where a series stopped more than five years before the most recent data (for example, Indonesia's central government tax and debt series in WDI end in 2009), the latest value is shown in grey italics and no latest 5-year change is given. The "5-yr change" compares the latest value with the value five years earlier (or the nearest year within two years, shown in brackets). In the 5-year changes view, a change is computed between the two values shown in the levels view, so it can span four to nine years when nearest years are used.</li>
-      <li><b>Changes</b> are differences in the indicator's own units (percentage points for shares, index points for WGI, ND-GAIN and INFORM). GDP per person employed is shown as a % change because its level depends on the price base. Arrows show only direction; they do not say whether a change is good or bad, because that depends on the economy and the period (a falling agricultural share can reflect healthy reallocation or a farm crisis; rising credit can be deepening or a boom).</li>
+      <li><b>Changes</b> are differences in the indicator's own units (percentage points for shares, index points for WGI, ND-GAIN and INFORM). GDP per person employed is shown as a % change because its level depends on the price base. Arrows show direction. <b>Shading</b> marks whether the move is in the direction usually read as an improvement (green) or a deterioration (red). The direction is set per indicator: higher is better for productivity, governance (WGI, CPI), female participation, tertiary enrolment, GDP growth, bank capital, reserves, technology adoption and innovation measures, renewable energy, medium- and high-tech exports, products with comparative advantage and ND-GAIN readiness; lower is better for inflation, government debt, non-performing loans, external and short-term debt, the Gini index and top-10% share, CO₂ per person, export concentration, ND-GAIN vulnerability and INFORM risk. For agriculture, a rise in relative productivity counts as better (the farm productivity gap narrowing). Everything else is left unshaded because its meaning depends on the economy and the period: sector and employment shares (a falling agricultural share can reflect healthy reallocation or a farm crisis), investment, tax revenue, private credit (deepening or a boom), the current account, trade openness, FDI, intermediate-goods trade, export destinations and the demographic shares. These are conventional readings, not a verdict on any economy; low inflation or debt is not always better, for example. The depth of shading compares the size of the change with the indicator's typical 5-year move: the median absolute 5-year change across the eleven economies and all five-year steps from 1995. Light = under half the typical move, medium = half to one and a half times, dark = more than one and a half times. Changes that round to zero are not shaded.</li>
       <li><b>Averages.</b> Real GDP growth, consumer price inflation and net FDI inflows are 5-year averages ending in the year shown (at least three years of data, including that year), because single years are dominated by shocks.</li>
       <li><b>Relative labour productivity</b> by sector is a SEASC calculation: the sector's share of value added (WDI, current prices) divided by its share of employment (ILO modelled estimates in WDI). A value of 1 means the sector's output per worker equals the economy average; below 1 means lower productivity than average. Value-added shares are at current prices, so relative price changes (for example, commodity prices) move the ratio as well as real productivity. Because GDP at market prices includes net product taxes, the three ratios are slightly understated. Employment shares before 1991 are not available.</li>
       <li><b>Worldwide Governance Indicators</b> are perception-based composite estimates on a scale of roughly −2.5 to +2.5, centred near zero across all countries covered. They were published every two years until 2002 (1996, 1998, 2000), so 1995 uses 1996. Each estimate has a standard error of about 0.15–0.35 for these economies (larger for Timor-Leste, Brunei and Laos), so a five-year change smaller than about 0.3 is usually within the margin of error. Earlier years are revised when the WGI are updated; the site uses the latest release for all years. They measure perceptions, not outcomes, and the six dimensions draw partly on the same sources, so they move together.</li>
@@ -1257,65 +1260,65 @@ const TRK = [
       ["NV.SRV.TOTL.ZS", "Services, value added", "% of GDP"],
       ["SL.AGR.EMPL.ZS", "Employment in agriculture", "% of employment"],
       ["SL.SRV.EMPL.ZS", "Employment in services", "% of employment"],
-      ["SL.GDP.PCAP.EM.KD", "GDP per person employed", "2021 PPP $", { pct: 1 }],
-      ["SCT.RLP.AGR", "Relative productivity, agriculture", "1 = economy average", { dp: 2 }],
+      ["SL.GDP.PCAP.EM.KD", "GDP per person employed", "2021 PPP $", { pct: 1, g: 1 }],
+      ["SCT.RLP.AGR", "Relative productivity, agriculture", "1 = economy average", { dp: 2, g: 1 }],
       ["SCT.RLP.IND", "Relative productivity, industry", "1 = economy average", { dp: 2 }],
       ["SCT.RLP.SRV", "Relative productivity, services", "1 = economy average", { dp: 2 }],
-      ["IC.BUS.NDNS.ZS", "New business density", "per 1,000 aged 15–64", { dp: 2 }]]],
+      ["IC.BUS.NDNS.ZS", "New business density", "per 1,000 aged 15–64", { dp: 2, g: 1 }]]],
     ["Political environment and governance (§6.4)", [
-      ["WGI.GE", "Government effectiveness", "WGI, −2.5 to +2.5", { dp: 2 }],
-      ["WGI.RQ", "Regulatory quality", "WGI, −2.5 to +2.5", { dp: 2 }],
-      ["WGI.RL", "Rule of law", "WGI, −2.5 to +2.5", { dp: 2 }],
-      ["WGI.CC", "Control of corruption", "WGI, −2.5 to +2.5", { dp: 2 }],
-      ["CPI.SCORE", "Corruption Perceptions Index", "0–100, from 2012", { dp: 0 }],
-      ["WGI.VA", "Voice and accountability", "WGI, −2.5 to +2.5", { dp: 2 }],
-      ["WGI.PV", "Political stability", "WGI, −2.5 to +2.5", { dp: 2 }]]],
+      ["WGI.GE", "Government effectiveness", "WGI, −2.5 to +2.5", { dp: 2, g: 1 }],
+      ["WGI.RQ", "Regulatory quality", "WGI, −2.5 to +2.5", { dp: 2, g: 1 }],
+      ["WGI.RL", "Rule of law", "WGI, −2.5 to +2.5", { dp: 2, g: 1 }],
+      ["WGI.CC", "Control of corruption", "WGI, −2.5 to +2.5", { dp: 2, g: 1 }],
+      ["CPI.SCORE", "Corruption Perceptions Index", "0–100, from 2012", { dp: 0, g: 1 }],
+      ["WGI.VA", "Voice and accountability", "WGI, −2.5 to +2.5", { dp: 2, g: 1 }],
+      ["WGI.PV", "Political stability", "WGI, −2.5 to +2.5", { dp: 2, g: 1 }]]],
     ["Demographic backdrop (§6.5)", [
       ["WPP.POP.1564.ZS", "Working-age population (15–64)", "% of population"],
       ["WPP.DEP.OLD", "Old-age dependency ratio", "65+ per 100 aged 15–64"],
-      ["SL.TLF.CACT.FE.ZS", "Female labour force participation", "% of women 15+"],
+      ["SL.TLF.CACT.FE.ZS", "Female labour force participation", "% of women 15+", { g: 1 }],
       ["SP.URB.TOTL.IN.ZS", "Urban population", "% of population"],
-      ["SE.TER.ENRR", "Tertiary enrolment", "% gross"]]],
+      ["SE.TER.ENRR", "Tertiary enrolment", "% gross", { g: 1 }]]],
     ["Macro-fiscal and financial conditions (§6.6)", [
-      ["NY.GDP.MKTP.KD.ZG", "Real GDP growth", "% a year, 5-yr average", { avg: 1 }],
+      ["NY.GDP.MKTP.KD.ZG", "Real GDP growth", "% a year, 5-yr average", { avg: 1, g: 1 }],
       ["NE.GDI.TOTL.ZS", "Investment", "% of GDP"],
-      ["FP.CPI.TOTL.ZG", "Consumer price inflation", "% a year, 5-yr average", { avg: 1 }],
+      ["FP.CPI.TOTL.ZG", "Consumer price inflation", "% a year, 5-yr average", { avg: 1, g: -1 }],
       ["GC.TAX.TOTL.GD.ZS", "Tax revenue", "% of GDP"],
-      ["GC.DOD.TOTL.GD.ZS", "Central government debt", "% of GDP"],
+      ["GC.DOD.TOTL.GD.ZS", "Central government debt", "% of GDP", { g: -1 }],
       ["FS.AST.PRVT.GD.ZS", "Private-sector credit", "% of GDP"],
-      ["FB.AST.NPER.ZS", "Bank non-performing loans", "% of gross loans"],
-      ["FB.BNK.CAPA.ZS", "Bank capital to assets", "%"]]],
+      ["FB.AST.NPER.ZS", "Bank non-performing loans", "% of gross loans", { g: -1 }],
+      ["FB.BNK.CAPA.ZS", "Bank capital to assets", "%", { g: 1 }]]],
     ["External buffers (§6.6)", [
       ["BN.CAB.XOKA.GD.ZS", "Current account balance", "% of GDP"],
-      ["FI.RES.TOTL.MO", "Reserves", "months of imports"],
-      ["DT.DOD.DECT.GN.ZS", "External debt", "% of GNI"],
-      ["DT.DOD.DSTC.IR.ZS", "Short-term external debt", "% of reserves"]]],
+      ["FI.RES.TOTL.MO", "Reserves", "months of imports", { g: 1 }],
+      ["DT.DOD.DECT.GN.ZS", "External debt", "% of GNI", { g: -1 }],
+      ["DT.DOD.DSTC.IR.ZS", "Short-term external debt", "% of reserves", { g: -1 }]]],
     ["Technology adoption and innovation (§6.7, §6.10)", [
-      ["IT.NET.USER.ZS", "Internet users", "% of population"],
-      ["IT.NET.BBND.P2", "Fixed broadband", "per 100 people"],
-      ["GB.XPD.RSDV.GD.ZS", "R&D expenditure", "% of GDP", { dp: 2 }],
-      ["SP.POP.SCIE.RD.P6", "Researchers in R&D", "per million people"],
-      ["SCT.PAT.PM", "Resident patent applications", "per million people"],
-      ["TX.VAL.TECH.MF.ZS", "High-technology exports", "% of manufactured exports"]]],
+      ["IT.NET.USER.ZS", "Internet users", "% of population", { g: 1 }],
+      ["IT.NET.BBND.P2", "Fixed broadband", "per 100 people", { g: 1 }],
+      ["GB.XPD.RSDV.GD.ZS", "R&D expenditure", "% of GDP", { dp: 2, g: 1 }],
+      ["SP.POP.SCIE.RD.P6", "Researchers in R&D", "per million people", { g: 1 }],
+      ["SCT.PAT.PM", "Resident patent applications", "per million people", { g: 1 }],
+      ["TX.VAL.TECH.MF.ZS", "High-technology exports", "% of manufactured exports", { g: 1 }]]],
     ["Distribution and environment (§6.11–6.12)", [
-      ["SI.POV.GINI", "Gini index", "0–100"],
-      ["SI.DST.10TH.10", "Income share of the top 10%", "%"],
-      ["EG.FEC.RNEW.ZS", "Renewable energy", "% of final energy use"],
-      ["EN.GHG.CO2.PC.CE.AR5", "CO₂ emissions per person", "t CO₂e", { dp: 2 }]]]]],
+      ["SI.POV.GINI", "Gini index", "0–100", { g: -1 }],
+      ["SI.DST.10TH.10", "Income share of the top 10%", "%", { g: -1 }],
+      ["EG.FEC.RNEW.ZS", "Renewable energy", "% of final energy use", { g: 1 }],
+      ["EN.GHG.CO2.PC.CE.AR5", "CO₂ emissions per person", "t CO₂e", { dp: 2, g: -1 }]]]]],
   ["External layer (proposal §5)", [
     ["Trade and investment linkages (§5.2)", [
       ["NE.TRD.GNFS.ZS", "Trade (exports + imports)", "% of GDP"],
       ["BX.KLT.DINV.WD.GD.ZS", "FDI, net inflows", "% of GDP, 5-yr average", { avg: 1 }],
-      ["TRD.X.MHT", "Medium- and high-tech exports", "% of goods exports"],
+      ["TRD.X.MHT", "Medium- and high-tech exports", "% of goods exports", { g: 1 }],
       ["TRD.X.INT", "Intermediate goods in exports", "% of exports"],
-      ["TRD.RCA.N", "Products with comparative advantage", "count (RCA ≥ 1)", { dp: 0 }],
-      ["TRD.HHI", "Export concentration (HHI)", "0–10,000", { dp: 0 }],
+      ["TRD.RCA.N", "Products with comparative advantage", "count (RCA ≥ 1)", { dp: 0, g: 1 }],
+      ["TRD.HHI", "Export concentration (HHI)", "0–10,000", { dp: 0, g: -1 }],
       ["TRD.X.CHN", "Exports to China", "% of exports"],
       ["TRD.X.USA", "Exports to the United States", "% of exports"]]],
     ["Climate exposure (§5.3)", [
-      ["CLM.NDGAIN.VUL", "ND-GAIN vulnerability", "0–1, higher = more vulnerable", { dp: 3 }],
-      ["CLM.NDGAIN.RDY", "ND-GAIN readiness", "0–1, higher = more ready", { dp: 3 }],
-      ["CLM.INFORM", "INFORM Risk Index", "0–10, higher = more risk", { dp: 1 }]]]]]
+      ["CLM.NDGAIN.VUL", "ND-GAIN vulnerability", "0–1, higher = more vulnerable", { dp: 3, g: -1 }],
+      ["CLM.NDGAIN.RDY", "ND-GAIN readiness", "0–1, higher = more ready", { dp: 3, g: 1 }],
+      ["CLM.INFORM", "INFORM Risk Index", "0–10, higher = more risk", { dp: 1, g: -1 }]]]]]
 ];
 const TRK_START = 1995;
 function trkPoint(code, id, y, o) {
@@ -1348,6 +1351,26 @@ function trkChange(a, b, o) {
   if (!a || !b || a.y === b.y) return null;
   return o.pct ? (b.v / a.v - 1) * 100 : b.v - a.v;
 }
+// Typical size of a 5-year change for each indicator: the median absolute change over all
+// economies and five-year steps from 1995 (same year matching as the table). Used for shading.
+function trkScale(id, o) {
+  S.trkScale ||= {};
+  if (S.trkScale[id] != null) return S.trkScale[id];
+  const ch = [];
+  for (const c of S.cat.countries) for (let y = TRK_START + 5; y <= 2025; y += 5) {
+    const v = trkChange(trkPoint(c.code, id, y - 5, o), trkPoint(c.code, id, y, o), o);
+    if (v != null) ch.push(Math.abs(v));
+  }
+  ch.sort((a, b) => a - b);
+  return (S.trkScale[id] = ch.length >= 5 ? ch[Math.floor(ch.length / 2)] || null : null);
+}
+// Shade class for a change: g = +1 if a rise is an improvement, −1 if a fall is; none if neutral.
+function trkShade(c, r) {
+  if (c == null || !r.o.g) return "";
+  const m = trkScale(r.id, r.o); if (!m) return "";
+  const good = c * r.o.g > 0, k = Math.abs(c) / m;
+  return ` trk-${good ? "g" : "r"}${k >= 1.5 ? 3 : k >= 0.5 ? 2 : 1}`;
+}
 function trkSpark(code, id, o) {
   const ser = (S.byKey.get(code + "|" + id) || []).filter(p => p.y >= TRK_START - (o.avg ? 4 : 0));
   const pts = o.avg ? ser.filter(p => p.y >= TRK_START).map(p => trkPoint(code, id, p.y, o)).filter(Boolean) : ser;
@@ -1369,6 +1392,8 @@ function trackerHTML(code) {
   const chg = (a, b, o) => { const c = trkChange(a, b, o); if (c == null) return "–";
     const txt = o.pct ? Math.abs(c).toFixed(0) + "%" : trkFmt(Math.abs(c), o), zero = !/[1-9]/.test(txt);
     return `<span class="trk-${zero ? "eq" : c > 0 ? "up" : "dn"}">${zero ? "" : c > 0 ? "▲ +" : "▼ −"}${txt}</span>`; };
+  const sh = (a, b, r) => { const c = trkChange(a, b, r.o); if (c == null) return "";
+    const txt = r.o.pct ? Math.abs(c).toFixed(0) : trkFmt(Math.abs(c), r.o); return /[1-9]/.test(txt) ? trkShade(c, r) : ""; };
   const head = mode === "level"
     ? cols.map(y => `<th class="num">${y}</th>`).join("") + `<th class="num">Latest</th><th class="num">5-yr change</th>`
     : cols.slice(1).map(y => `<th class="num">${y - 5}–${String(y).slice(2)}</th>`).join("") + `<th class="num">Latest 5 yrs</th>`;
@@ -1378,13 +1403,14 @@ function trackerHTML(code) {
     if (r.layer !== layer) { layer = r.layer; body += `<tr class="trk-layer"><th colspan="${ncol}">${esc(layer)}</th></tr>`; }
     if (r.group !== group) { group = r.group; body += `<tr class="trk-group"><th colspan="${ncol}">${esc(group)}</th></tr>`; }
     const cells = mode === "level"
-      ? r.pts.map((p, k) => `<td class="num">${lvl(p, cols[k], r.o)}</td>`).join("") + `<td class="num${r.last && r.last.y < lastY - 5 ? " trk-stale" : ""}">${r.last ? `${trkFmt(r.last.v, r.o)}<span class="sub"> (${r.last.y})</span>` : "–"}</td><td class="num">${chg(r.prev5, r.last, r.o)}${r.prev5 && r.last && r.last.y - r.prev5.y !== 5 ? `<span class="sub"> (${r.prev5.y}–${String(r.last.y).slice(2)})</span>` : ""}</td>`
-      : r.pts.slice(1).map((p, k) => `<td class="num">${chg(r.pts[k], p, r.o)}</td>`).join("") + `<td class="num">${chg(r.prev5, r.last, r.o)}${r.last && r.prev5 ? `<span class="sub"> (${r.prev5.y}–${String(r.last.y).slice(2)})</span>` : ""}</td>`;
+      ? r.pts.map((p, k) => `<td class="num">${lvl(p, cols[k], r.o)}</td>`).join("") + `<td class="num${r.last && r.last.y < lastY - 5 ? " trk-stale" : ""}">${r.last ? `${trkFmt(r.last.v, r.o)}<span class="sub"> (${r.last.y})</span>` : "–"}</td><td class="num${sh(r.prev5, r.last, r)}">${chg(r.prev5, r.last, r.o)}${r.prev5 && r.last && r.last.y - r.prev5.y !== 5 ? `<span class="sub"> (${r.prev5.y}–${String(r.last.y).slice(2)})</span>` : ""}</td>`
+      : r.pts.slice(1).map((p, k) => `<td class="num${sh(r.pts[k], p, r)}">${chg(r.pts[k], p, r.o)}</td>`).join("") + `<td class="num${sh(r.prev5, r.last, r)}">${chg(r.prev5, r.last, r.o)}${r.last && r.prev5 ? `<span class="sub"> (${r.prev5.y}–${String(r.last.y).slice(2)})</span>` : ""}</td>`;
     body += `<tr><td class="l">${esc(r.lab)}<span class="sub"> · ${esc(r.unit)}</span></td>${cells}<td class="spark">${trkSpark(code, r.id, r.o)}</td></tr>`;
   }
   return `<div class="panel" id="trk-panel"><h2>Structural change tracker</h2>
-  <p class="meta">${esc(countryName(code))}'s structural indicators every five years since ${TRK_START}, grouped along the internal and external layers of the SEASC framework. Changes are shown as arrows without judging whether a rise is good or bad. A year in brackets means the nearest available year (within two years) was used. Changes in GDP per person employed are % changes; all others are differences in the indicator's own units (percentage points for shares). Growth, inflation and FDI are 5-year averages because single years swing widely. Sources and caveats are on <a href="#" data-goto="methods" data-anchor="m-tracker">Methods &amp; sources</a>.</p>
+  <p class="meta">${esc(countryName(code))}'s structural indicators every five years since ${TRK_START}, grouped along the internal and external layers of the SEASC framework. Change cells are shaded green where the indicator moved in the direction usually seen as an improvement and red where it moved the other way, darker for larger moves relative to the indicator's typical 5-year change across ASEAN; indicators with no clear good or bad direction (such as sector shares, trade openness or export destinations) are left unshaded. A year in brackets means the nearest available year (within two years) was used. Changes in GDP per person employed are % changes; all others are differences in the indicator's own units (percentage points for shares). Growth, inflation and FDI are 5-year averages because single years swing widely. Sources and caveats are on <a href="#" data-goto="methods" data-anchor="m-tracker">Methods &amp; sources</a>.</p>
   <div class="controls"><label>Show <select id="trk-mode"><option value="level"${mode === "level" ? " selected" : ""}>Levels</option><option value="change"${mode === "change" ? " selected" : ""}>5-year changes</option></select></label><button class="dl" id="trk-dl">Download table (CSV)</button></div>
+  <div class="legend trk-legend"><span>5-year change:</span><span><i class="trk-r3"></i><i class="trk-r2"></i><i class="trk-r1"></i>worse (large → small)</span><span><i class="trk-g1"></i><i class="trk-g2"></i><i class="trk-g3"></i>better (small → large)</span><span><i style="background:none;border:1px solid var(--border)"></i>no clear direction</span></div>
   <div class="scroll-x"><table class="ep trk"><thead><tr><th>Indicator</th>${head}<th>Since ${TRK_START}</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
 }
 function trackerBind(code) {
