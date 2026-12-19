@@ -126,6 +126,7 @@
     <button role="tab" data-view="growth" aria-selected="false">Growth accounting</button>
     <button role="tab" data-view="potential" aria-selected="false">Economic potential</button>
     <button role="tab" data-view="diag" aria-selected="false">Growth diagnostics</button>
+    <button role="tab" data-view="policy" aria-selected="false">Policy horizons</button>
     <button role="tab" data-view="trade" aria-selected="false">Trade linkages</button>
     <button role="tab" data-view="network" aria-selected="false">Production networks</button>
     <button role="tab" data-view="external" aria-selected="false">External drivers</button>
@@ -209,7 +210,7 @@
     <div class="panel">
       <h2>Potential growth scenarios, next 5 and 10 years</h2>
       <div class="banner">Illustrative projections, not forecasts. They show what current trends in capital, labour, skills and productivity add up to under stated assumptions.</div>
-      <p class="meta">Supply-side projection built on the growth-accounting tab: potential growth = capital + labour + human capital + productivity (TFP) + gains from moving workers out of agriculture. Labour follows UN working-age population projections, so ageing is in every scenario. Reform: faster productivity, higher investment and rising participation. Targeted reform: only the reform levers tied to the economy's binding constraint on the <a href="#" data-goto="diag">Growth diagnostics</a> tab. Downside: slower productivity, lower investment and falling participation. Severe shock: the baseline hit by an external shock in its first year (see below).</p>
+      <p class="meta">Supply-side projection built on the growth-accounting tab: potential growth = capital + labour + human capital + productivity (TFP) + gains from moving workers out of agriculture. Labour follows UN working-age population projections, so ageing is in every scenario. Reform: faster productivity, higher investment and rising participation. Targeted reform: only the reform levers tied to the economy's binding constraint on the <a href="#" data-goto="diag">Growth diagnostics</a> tab. Downside: slower productivity, lower investment and falling participation. Severe shock: the baseline hit by an external shock in its first year (see below). Whether policy effort leans to the long term that these scenarios need is on the <a href="#" data-goto="policy">Policy horizons</a> tab.</p>
       <div id="ep-lines"></div>
       <div class="legend" id="ep-lines-legend"></div>
       <p id="ep-diag" style="margin:10px 0 0;max-width:90ch"></p>
@@ -270,7 +271,7 @@
   </section>
 
   <section id="view-diag" hidden>
-    <p class="lead">Which constraint is most likely holding back each economy's next stage of growth and structural change. The method is growth diagnostics (Hausmann, Rodrik and Velasco 2005; Rodrik 2010): instead of a reform checklist, work down a decision tree and ask which factor is scarce. Its scarcity shows up as a high price, a low quantity for the economy's income level, or firms complaining about it and working around it. Each branch below is read through a few indicators. Every indicator is compared with what economies worldwide show at the same income per head. <b>This is a screen that points to where to look, not a verdict.</b> See <a href="#" data-goto="methods" data-anchor="m-diag">Methods &amp; sources</a>.</p>
+    <p class="lead">Which constraint is most likely holding back each economy's next stage of growth and structural change. The method is growth diagnostics (Hausmann, Rodrik and Velasco 2005; Rodrik 2010): instead of a reform checklist, work down a decision tree and ask which factor is scarce. Its scarcity shows up as a high price, a low quantity for the economy's income level, or firms complaining about it and working around it. Each branch below is read through a few indicators. Every indicator is compared with what economies worldwide show at the same income per head. <b>This is a screen that points to where to look, not a verdict.</b> Whether long-term public spending goes to each economy's leading constraint is checked on the <a href="#" data-goto="policy">Policy horizons</a> tab. See <a href="#" data-goto="methods" data-anchor="m-diag">Methods &amp; sources</a>.</p>
     <div class="panel" id="dg-panel">
       <h2 style="margin-top:0">Binding constraint</h2>
       <div class="controls"><label>Economy <select id="dg-country"></select></label><label>Compare with <select id="dg-bench"><option value="income">All economies at the same income</option><option value="fast">FDI-led fast growers at the same income</option></select></label></div>
@@ -305,6 +306,78 @@
         <li><b>Income peers are not ideal comparators</b> for oil exporters (Brunei, Timor-Leste), where income is high for the structure, or for Singapore, where few economies are richer.</li>
         <li><b>The call is mechanical.</b> It averages indicators within a branch with equal weight. A country chapter should weigh the evidence, consider counter-evidence and may reach a different call.</li>
       </ul>
+    </div>
+  </section>
+
+  <section id="view-policy" hidden>
+    <p class="lead">Is policy tilted to the short term or the long term? Short-term measures cushion a shock now: price caps, fuel subsidies, cash transfers, rate cuts. Long-term measures build future potential and resilience: public investment, education, research, reform. Both matter; the question is whether the balance leaves enough for the long term, whether it shifts around elections, and whether the long-term effort goes where each economy's binding constraint lies. <b>Each panel is evidence to weigh, not a score.</b> How the pieces fit is drawn in the diagram under <a href="#" data-goto="methods" data-anchor="m-policy">Methods &amp; sources</a>.</p>
+    <div id="ph-empty" class="banner" hidden>Policy horizons data has not been loaded yet. It appears after the "Update policy horizons" workflow runs.</div>
+    <div class="panel">
+      <h2 style="margin-top:0">Short-term relief in the 2026 energy shock</h2>
+      <p class="meta" id="ph-gpt-meta"></p>
+      <div class="controls"><label>Split by <select id="ph-gpt-mode"><option value="duration">IMF tag: temporary, one-off or permanent</option><option value="horizon">SEASC grouping by horizon</option><option value="target">IMF tag: targeted or untargeted</option></select></label></div>
+      <div id="ph-gpt"></div>
+      <div class="legend" id="ph-gpt-legend"></div>
+      <h3 class="sub" style="margin-top:14px">Most common measures in Asia and the Pacific</h3>
+      <div class="scroll"><table class="sct" id="ph-gpt-top"></table></div>
+      <p id="ph-gpt-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0">Past shocks: short-term relief or long-term building?</h2>
+      <p class="meta">Measures taken in four past shocks, coded on the IMF tracker's scheme (duration, targeting, type) and grouped by horizon. SEASC adds codes for public infrastructure, skills, digital, bank restructuring and structural reform, which the 2026 tracker does not separate. Bars show the share of <b>measures</b>, not of money: one large programme counts like one small one. Each measure has a source; all are AI-assisted drafts awaiting review. Click a cell to list its measures.</p>
+      <div class="scroll"><table class="sct" id="ph-hist"></table></div>
+      <div class="legend" id="ph-hist-legend"></div>
+      <div id="ph-hist-list" style="margin-top:10px"></div>
+      <p id="ph-hist-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0">Long-term effort by economy</h2>
+      <div class="controls"><label>Economy <select id="ph-country"></select></label></div>
+      <p class="meta">Long-term effort: public investment, education, R&amp;D and government health spending. Short-term side: subsidies and other transfers, and explicit fossil-fuel subsidies. Horizon ratio = (public investment + education spending) ÷ subsidies and other transfers, all as % of GDP; the dashed line is the world median.</p>
+      <div class="grid" id="ph-lines"></div>
+      <h3 class="sub" style="margin-top:14px">Against economies at the same income</h3>
+      <p class="meta">Average of the latest five years with data (public investment: 2015–19, the last years in the IMF dataset). Expected: what economies worldwide at the same GDP per head spend, from a cross-country curve. Gap in standard deviations of the spread around the curve.</p>
+      <div class="scroll"><table class="sct ep" id="ph-peer"></table></div>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0">Does a longer horizon go with faster growth later?</h2>
+      <p class="meta" id="ph-gr-meta"></p>
+      <svg id="ph-gr-sc" viewBox="0 0 900 340" role="img" aria-label="Horizon ratio against growth in the next five years"></svg>
+      <div class="scroll"><table class="sct" id="ph-gr-tab"></table></div>
+      <p id="ph-gr-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0">Election cycles</h2>
+      <p class="meta">● competitive election · ○ non-competitive (single-party, hegemonic or military-run). An election in January–March is counted in the previous year, when most of the campaign-year budget is spent.</p>
+      <div class="scroll-x"><svg id="ph-el-cal" viewBox="0 0 900 250" role="img" aria-label="Election calendar"></svg></div>
+      <h3 class="sub" style="margin-top:14px">Do fiscal choices shift around competitive elections?</h3>
+      <div class="scroll"><table class="sct" id="ph-el-tab"></table></div>
+      <p id="ph-el-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0">Does long-term effort match the binding constraint?</h2>
+      <p class="meta">Leading candidate constraint from the <a href="#" data-goto="diag">Growth diagnostics</a> tab, now and ten years earlier (the branch with the lowest score then), and the long-term spending lever that addresses it, against economies at the same income. Branches without a spending lever (contracting and appropriability, external exposure) depend on rules and institutions; see the reform panel below.</p>
+      <div class="scroll"><table class="sct ep" id="ph-al"></table></div>
+      <p id="ph-al-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0">Do structural breaks follow reforms?</h2>
+      <div class="controls"><label>Economy <select id="ph-rf-country"></select></label></div>
+      <p class="meta">Lines: IMF Structural Reform Database liberalisation indices (0 = most restricted, 1 = most liberal), 1973–2014; available for Indonesia, Malaysia, the Philippines, Singapore, Thailand and Vietnam. ▲ reform episode (index up by 0.1 or more in a year); ▼ reversal. Vertical ticks on the same row: structural breaks found in a related indicator 0–3 years after an episode (Structural breaks tab); hover a triangle for details.</p>
+      <div id="ph-rf"></div>
+      <div class="legend" id="ph-rf-legend"></div>
+      <p id="ph-rf-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0">What this tab cannot show</h2>
+      <ul class="sct-list" style="margin-top:4px">
+        <li><b>No country-level measures for 2026 yet.</b> The IMF publishes its tracker as counts by region and income group, so Southeast Asia sits inside "Asia and the Pacific".</li>
+        <li><b>Spending is a proxy for horizon.</b> Education spending is mostly salaries; "subsidies and other transfers" includes pensions and social insurance, which are long-run commitments rather than relief. The ratio says where money goes, not whether it is spent well.</li>
+        <li><b>Rules matter as much as money.</b> Reforms, regulation and industrial policy are covered only by the IMF reform indices, which stop in 2014 and cover six economies.</li>
+        <li><b>Association, not cause.</b> The growth and election tests are correlations with controls. Few economies and elections mean wide error bands.</li>
+        <li><b>The coded history is a first pass.</b> 85 measures from published summaries (IMF, ADB, ERIA, AMRO, ISEAS), coded by SEASC with AI assistance; coverage is thin for Cambodia, Laos, Myanmar, Brunei and Timor-Leste, and monetary measures are not yet coded. Corrections and additions go in <code>data/policy_measures.csv</code>.</li>
+      </ul>
+      <p class="meta" id="ph-note"></p>
     </div>
   </section>
 
@@ -750,7 +823,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-framework">Analytical framework</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-framework">Analytical framework</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-framework">Analytical framework</h2>
     <p>SEASC is the public dashboard of the MASC-SEA programme (Monitoring and Assessing Structural Change in Southeast Asia) at the ISEAS – Yusof Ishak Institute. This section sets out the framework from the programme's research proposal that decides which variables the site tracks and how its analysis reads them. The full reference list is at the end of the section.</p>
@@ -786,7 +859,7 @@
     </figure>
 
     <h3 class="sub">Diagnosis, not prescription</h3>
-    <p>The central question for the larger ASEAN economies is whether each can sustain the productivity growth needed to reach high income or will stall at middle income (Gill and Kharas 2007; Eichengreen, Park and Shin 2013; Lee and Narjoko 2015; Hutchinson and Basu Das 2016; World Bank 2024; Ma et al. 2026). A cross-cutting issue is whether politics allows the long-horizon investment that transformation needs or tilts policy toward short-term consumption (Bates 1981; Jacobs 2011). The programme takes a diagnostic approach (Hausmann, Rodrik and Velasco 2005; Rodrik 2010): the binding constraint on the next stage of structural change differs across economies, so it is identified country by country rather than through a common reform template (a first indicator screen is on the <a href="#" data-goto="diag">Growth diagnostics</a> tab), and country material is disciplined by a common frame in the analytic-narratives tradition (Bates et al. 1998). The diagnostic tree is extended to treat <b>resilience</b> as equal to growth, covering production-network structure, fiscal space and external balance sheets, concentration of state reach and climate exposure, because for several economies the binding question now is the ability to absorb shocks, and structural change can run in reverse where state capacity erodes (Bates 2008). This is why the site has no single overall score: it shows which constraint binds where, and which tracked variables are the evidence. So far the site's resilience index (Economic potential tab) covers export and market concentration, commodity dependence, growth volatility, recovery time after past crises, the domestic-demand share of growth, reserves, bank non-performing loans and government debt. It also covers production-network structure: network concentration and dependence on the largest foreign supplier (Production networks tab). State reach is not measured yet, and climate exposure is shown separately on the External drivers tab.</p>
+    <p>The central question for the larger ASEAN economies is whether each can sustain the productivity growth needed to reach high income or will stall at middle income (Gill and Kharas 2007; Eichengreen, Park and Shin 2013; Lee and Narjoko 2015; Hutchinson and Basu Das 2016; World Bank 2024; Ma et al. 2026). A cross-cutting issue is whether politics allows the long-horizon investment that transformation needs or tilts policy toward short-term consumption (Bates 1981; Jacobs 2011); the <a href="#" data-goto="policy">Policy horizons</a> tab tracks this balance. The programme takes a diagnostic approach (Hausmann, Rodrik and Velasco 2005; Rodrik 2010): the binding constraint on the next stage of structural change differs across economies, so it is identified country by country rather than through a common reform template (a first indicator screen is on the <a href="#" data-goto="diag">Growth diagnostics</a> tab), and country material is disciplined by a common frame in the analytic-narratives tradition (Bates et al. 1998). The diagnostic tree is extended to treat <b>resilience</b> as equal to growth, covering production-network structure, fiscal space and external balance sheets, concentration of state reach and climate exposure, because for several economies the binding question now is the ability to absorb shocks, and structural change can run in reverse where state capacity erodes (Bates 2008). This is why the site has no single overall score: it shows which constraint binds where, and which tracked variables are the evidence. So far the site's resilience index (Economic potential tab) covers export and market concentration, commodity dependence, growth volatility, recovery time after past crises, the domestic-demand share of growth, reserves, bank non-performing loans and government debt. It also covers production-network structure: network concentration and dependence on the largest foreign supplier (Production networks tab). State reach is not measured yet, and climate exposure is shown separately on the External drivers tab.</p>
 
     <h3 class="sub">How the framework maps to the site</h3>
     <p><b>Also on the site, beyond the supply-side framework above:</b> a crisis look back and vulnerability check (Crises tab), which applies the stability side of the framework to 1997–98, 2008–09 and COVID-19; demand-side sources of growth (GDP by expenditure and contributions to growth), bilateral and intra-ASEAN trade linkages, distribution (Gini index, top 10% income share), environment and transition (CO₂ per person, renewable energy), a backtest of the projection method, structural-break tests and dated event annotations.</p>
@@ -904,10 +977,11 @@
       <li><b>World Bank, Commodity Price Data (The Pink Sheet)</b>, annual real price indices, from <a href="https://www.worldbank.org/en/research/commodity-markets">worldbank.org/en/research/commodity-markets</a>. CC BY 4.0. Used for the real external shock in the Speed and turning points panel.</li>
       <li><b>Notre Dame Global Adaptation Initiative (ND-GAIN) Country Index</b>, University of Notre Dame, <a href="https://gain.nd.edu">gain.nd.edu</a>. Free and open access, used with the requested citation.</li>
       <li><b>INFORM Risk Index</b>, European Commission Joint Research Centre and the Inter-Agency Standing Committee, <a href="https://drmkc.jrc.ec.europa.eu/inform-index">drmkc.jrc.ec.europa.eu/inform-index</a>. Open data under the European Commission's reuse policy.</li>
+      <li><b>IMF</b> Global Policy Tracker, Investment and Capital Stock Dataset and Structural Reform Database, via the IMF SDMX API, reused with attribution under the IMF's terms. Source: International Monetary Fund. Used on Policy horizons.</li>
       <li>The decorative header is drawn from the live structural-break results: each row is an economy, each column a year, darker cells mean more indicators with a break, circles mark event annotations and dashed lines the shock years.</li>
       <li>Event annotations are written by the SEASC team (AI-assisted drafts, reviewed and approved before publication).</li>
     </ul>
-    <p>APO Productivity Database figures are not shown because APO's terms do not allow republication without written permission. For the same reason the External drivers tab leaves out Global Trade Alert measures (a public dashboard needs a paid "Derived Use" licence), J.P. Morgan EMBI spreads (proprietary), fDi Markets greenfield announcements and EM-DAT disaster losses (licences do not allow republication), and anything taken from FRED.</p>
+    <p>APO Productivity Database figures are not shown because APO's terms do not allow republication without written permission. For the same reason the External drivers and Policy horizons tabs leave out Global Trade Alert measures (its site data are CC BY-NC 4.0, but its licensed-data terms treat recurring charts as "Derived Use" needing express permission; rechecked December 2026), J.P. Morgan EMBI spreads (proprietary), fDi Markets greenfield announcements and EM-DAT disaster losses (licences do not allow republication), and anything taken from FRED.</p>
 
     <h2 id="m-indicators">Indicators</h2>
     <p>All indicator series are stored in long format (country, indicator, year, value) and shown from 1960 where the source has data. Coverage varies a lot: sector value-added shares, trade, FDI, GDP growth and demographics often start in the 1960s or 1970s; employment shares start in 1991; PPP income, renewable energy and internet use in 1990. Years without data are left blank, never interpolated. If the World Bank API fails for an indicator during a refresh, the previous values are kept.</p>
@@ -1003,6 +1077,35 @@
       <li>Hausmann, Ricardo, Dani Rodrik, and Andrés Velasco. 2005. “Growth Diagnostics.” Working paper, John F. Kennedy School of Government, Harvard University. Published in The Washington Consensus Reconsidered: Towards a New Global Governance, edited by Narcís Serra and Joseph E. Stiglitz, 324–55. Oxford: Oxford University Press, 2008.</li>
       <li>Rodrik, Dani. 2010. “Diagnostics before Prescription.” Journal of Economic Perspectives 24 (3): 33–44.</li>
       <li>World Bank. Enterprise Surveys. <a href="https://www.enterprisesurveys.org">www.enterprisesurveys.org</a>. CC BY 4.0, via World Bank Data360.</li>
+    </ul>
+    </details>
+
+    <h2 id="m-policy">Policy horizons</h2>
+    <p>The Policy horizons tab is built by <code>scripts/policy_horizons.py</code> (workflow "Update policy horizons", monthly on the 12th, after the indicator and Growth diagnostics refreshes) into <code>data/policy_horizons.json</code> and <code>data/policy_horizons_panel.csv</code>. It takes up a question in the analytical framework: whether politics allows the long-horizon investment that structural change needs or tilts policy toward short-term relief (Bates 1981; Jacobs 2011). The diagram shows how the inputs, derived measures and tests fit together.</p>
+    <div class="scroll-x" style="margin:10px 0"><svg viewBox="0 0 1000 470" width="100%" role="img" aria-label="How the Policy horizons tab is built: inputs, derived measures and tests" style="max-width:1000px"><defs><marker id="ph-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--text-secondary)"/></marker></defs><text x="20" y="22" style="font-weight:700;font-size:15px;fill:var(--text-primary)">Inputs</text><text x="365" y="22" style="font-weight:700;font-size:15px;fill:var(--text-primary)">Derived measures</text><text x="710" y="22" style="font-weight:700;font-size:15px;fill:var(--text-primary)">Tests on the tab</text><path d="M290,69.0 C330,69.0 325,104.0 363,104.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#ph-ar)"/><path d="M290,139.0 C330,139.0 325,174.0 363,174.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#ph-ar)"/><path d="M290,209.0 C330,209.0 325,244.0 363,244.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#ph-ar)"/><path d="M290,279.0 C330,279.0 325,314.0 363,314.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#ph-ar)"/><path d="M290,349.0 C330,349.0 325,384.0 363,384.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#ph-ar)"/><path d="M290,139.0 C330,139.0 325,384.0 363,384.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#ph-ar)"/><path d="M635,104.0 C675,104.0 670,69.0 708,69.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#ph-ar)"/><path d="M635,174.0 C675,174.0 670,139.0 708,139.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#ph-ar)"/><path d="M635,174.0 C675,174.0 670,209.0 708,209.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#ph-ar)"/><path d="M635,174.0 C675,174.0 670,279.0 708,279.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#ph-ar)"/><path d="M635,314.0 C675,314.0 670,279.0 708,279.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#ph-ar)"/><path d="M635,384.0 C675,384.0 670,349.0 708,349.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#ph-ar)"/><path d="M635,244.0 C675,244.0 670,419.0 708,419.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" marker-end="url(#ph-ar)"/><path d="M290,147.0 C350,147.0 650,147.0 708,147.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ph-ar)"/><path d="M290,419.0 L708,419.0" fill="none" stroke="var(--text-secondary)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ph-ar)"/><rect x="20" y="40" width="270" height="58" rx="8" fill="var(--surface-0)" stroke="var(--border)"/><text x="32" y="60" style="font-weight:600;font-size:14px;fill:var(--text-primary)">IMF Global Policy Tracker</text><text x="32" y="77" style="font-size:12px;fill:var(--text-secondary)">2026 measures, region × income</text><rect x="20" y="110" width="270" height="58" rx="8" fill="var(--surface-0)" stroke="var(--border)"/><text x="32" y="130" style="font-weight:600;font-size:14px;fill:var(--text-primary)">Public spending</text><text x="32" y="147" style="font-size:12px;fill:var(--text-secondary)">IMF ICSD investment; WDI education,</text><text x="32" y="161" style="font-size:12px;fill:var(--text-secondary)">R&amp;D, health, transfers; IMF WEO, FFS</text><rect x="20" y="180" width="270" height="58" rx="8" fill="var(--surface-0)" stroke="var(--border)"/><text x="32" y="200" style="font-weight:600;font-size:14px;fill:var(--text-primary)">IMF Structural Reform Database</text><text x="32" y="217" style="font-size:12px;fill:var(--text-secondary)">6 economies, 1973–2014</text><rect x="20" y="250" width="270" height="58" rx="8" fill="var(--surface-0)" stroke="var(--border)"/><text x="32" y="270" style="font-weight:600;font-size:14px;fill:var(--text-primary)">Election calendar</text><text x="32" y="287" style="font-size:12px;fill:var(--text-secondary)">SEASC-compiled, 1990–2026</text><rect x="20" y="320" width="270" height="58" rx="8" fill="var(--surface-0)" stroke="var(--border)"/><text x="32" y="340" style="font-weight:600;font-size:14px;fill:var(--text-primary)">Growth diagnostics tab</text><text x="32" y="357" style="font-size:12px;fill:var(--text-secondary)">binding constraint now and 10 years ago</text><rect x="20" y="390" width="270" height="58" rx="8" fill="var(--surface-0)" stroke="var(--border)"/><text x="32" y="410" style="font-weight:600;font-size:14px;fill:var(--text-primary)">Structural breaks tab</text><text x="32" y="427" style="font-size:12px;fill:var(--text-secondary)">break years by indicator</text><rect x="365" y="75" width="270" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--border)"/><text x="377" y="95" style="font-weight:600;font-size:14px;fill:var(--text-primary)">Short-term mix</text><text x="377" y="112" style="font-size:12px;fill:var(--text-secondary)">temporary / one-off / permanent;</text><text x="377" y="126" style="font-size:12px;fill:var(--text-secondary)">SEASC horizon groups</text><rect x="365" y="145" width="270" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--border)"/><text x="377" y="165" style="font-weight:600;font-size:14px;fill:var(--text-primary)">Horizon ratio</text><text x="377" y="182" style="font-size:12px;fill:var(--text-secondary)">(public investment + education)</text><text x="377" y="196" style="font-size:12px;fill:var(--text-secondary)">÷ subsidies and transfers</text><rect x="365" y="215" width="270" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--border)"/><text x="377" y="235" style="font-weight:600;font-size:14px;fill:var(--text-primary)">Reform episodes</text><text x="377" y="252" style="font-size:12px;fill:var(--text-secondary)">index up or down ≥ 0.1 in a year</text><rect x="365" y="285" width="270" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--border)"/><text x="377" y="305" style="font-weight:600;font-size:14px;fill:var(--text-primary)">Election years</text><text x="377" y="322" style="font-size:12px;fill:var(--text-secondary)">competitive vs non-competitive;</text><text x="377" y="336" style="font-size:12px;fill:var(--text-secondary)">Jan–Mar votes → previous year</text><rect x="365" y="355" width="270" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--border)"/><text x="377" y="375" style="font-weight:600;font-size:14px;fill:var(--text-primary)">Matching lever</text><text x="377" y="392" style="font-size:12px;fill:var(--text-secondary)">human capital → education, R&amp;D;</text><text x="377" y="406" style="font-size:12px;fill:var(--text-secondary)">infrastructure → public investment</text><rect x="710" y="40" width="270" height="58" rx="8" fill="var(--surface-1)" stroke="var(--border)"/><text x="722" y="60" style="font-weight:600;font-size:14px;fill:var(--text-primary)">1. Short-term relief in 2026</text><text x="722" y="77" style="font-size:12px;fill:var(--text-secondary)">shares by region</text><rect x="710" y="110" width="270" height="58" rx="8" fill="var(--surface-1)" stroke="var(--border)"/><text x="722" y="130" style="font-weight:600;font-size:14px;fill:var(--text-primary)">2. Long-term effort</text><text x="722" y="147" style="font-size:12px;fill:var(--text-secondary)">by economy, vs income peers</text><rect x="710" y="180" width="270" height="58" rx="8" fill="var(--surface-1)" stroke="var(--border)"/><text x="722" y="200" style="font-weight:600;font-size:14px;fill:var(--text-primary)">3. Horizon → later growth</text><text x="722" y="217" style="font-size:12px;fill:var(--text-secondary)">world panel, 5- and 10-year growth</text><rect x="710" y="250" width="270" height="58" rx="8" fill="var(--surface-1)" stroke="var(--border)"/><text x="722" y="270" style="font-weight:600;font-size:14px;fill:var(--text-primary)">4. Election cycles</text><text x="722" y="287" style="font-size:12px;fill:var(--text-secondary)">two-way fixed effects</text><rect x="710" y="320" width="270" height="58" rx="8" fill="var(--surface-1)" stroke="var(--border)"/><text x="722" y="340" style="font-weight:600;font-size:14px;fill:var(--text-primary)">5. Effort vs binding constraint</text><text x="722" y="357" style="font-size:12px;fill:var(--text-secondary)">gap vs income peers, now and then</text><rect x="710" y="390" width="270" height="58" rx="8" fill="var(--surface-1)" stroke="var(--border)"/><text x="722" y="410" style="font-weight:600;font-size:14px;fill:var(--text-primary)">6. Breaks after reforms</text><text x="722" y="427" style="font-size:12px;fill:var(--text-secondary)">hit rate vs baseline</text></svg></div>
+    <ul>
+      <li><b>Short-term relief in 2026.</b> IMF Global Policy Tracker (Middle East war responses since February 2026). The IMF tags each measure temporary, one-off or permanent and targeted or untargeted; these tags are shown as published. Totals count each measure once, under its top-level category. The SEASC horizon grouping puts the IMF's detailed measure types into four groups: short-term relief (subsidies, tax and price relief, transfers, rationing, export bans, credit guarantees), macro stabilisation (policy rates, FX, capital-flow measures), price adjustment and fiscal repair (passing through price rises, windfall taxes, spending cuts) and building for the long term (green-transition and energy-security investment, building strategic reserves). The grouping is SEASC's, not the IMF's. The public data are counts by region and income group, not by country.</li>
+      <li><b>Long-term effort.</b> General government investment as % of GDP (IMF Investment and Capital Stock Dataset; constant-price ratio; ends 2019), government education spending and R&amp;D (WDI), government health spending (WDI), subsidies and other transfers (WDI share of central government expense &times; expense as % of GDP), explicit fossil-fuel subsidies (IMF, estimates 2015&ndash;22) and the general government primary balance (IMF WEO, actual years). The income comparison fits a quadratic in log GDP per head across all economies with data over the latest five years and reports the gap in standard deviations of the residuals, as on Growth diagnostics.</li>
+      <li><b>Horizon ratio.</b> (public investment + education spending) &divide; subsidies and other transfers, all % of GDP, only for years with all three parts. It is a simple, transparent ratio rather than a composite index. Caveats: "subsidies and other transfers" includes pensions and social insurance as well as relief; it covers central government only, while investment is general government; education spending is mostly current spending.</li>
+      <li><b>Horizon and later growth.</b> Non-overlapping five-year policy windows 1980&ndash;84 to 2015&ndash;19 for every economy with at least three years of each part. Outcome: average annual growth of GDP per head (constant US dollars, log points) over the next five years (and the next ten). Regressors: log horizon ratio averaged over the window and log GDP per head at its end. Model 1 adds period dummies; model 2 economy and period fixed effects (within-economy changes); model 3 enters the three parts separately. Standard errors are clustered by economy. The scatter is an added-variable plot for model 1. This is an association with controls; reverse causation (fast growers can afford more investment) and omitted factors (spending quality, governance) are not ruled out.</li>
+      <li><b>Election cycles.</b> National legislative and presidential elections 1990&ndash;2026, compiled by the SEASC team from election-commission records and IFES ElectionGuide (AI-assisted, reviewed; corrections welcome). Elections are coded competitive where a multiparty contest could change the government; single-party (Vietnam, Laos), hegemonic (Cambodia from 1998, Indonesia before 1999) and military-run (Myanmar 2010 and 2025&ndash;26) contests are non-competitive. Votes in January&ndash;March are counted in the previous year. Year-on-year changes in fiscal variables are regressed on an election-year and a year-before dummy with economy and year fixed effects (political budget cycles: Rogoff 1990; Brender and Drazen 2005; Shi and Svensson 2006). Brunei and Timor-Leste are left out (no elections; oil-fund budgets). Fiscal years differ (Thailand October&ndash;September; Singapore April&ndash;March), which blurs timing.</li>
+      <li><b>Effort vs binding constraint.</b> Each Growth diagnostics branch is matched to the spending lever that addresses it: human capital and innovation &rarr; education and R&amp;D; infrastructure &rarr; public investment; coordination and discovery &rarr; R&amp;D; demand side &rarr; education. Cost of finance, contracting and appropriability, external exposure and macro risk depend mainly on rules, institutions and buffers and have no spending lever here. "Ten years earlier" uses the branch with the lowest score ten years before (the score Growth diagnostics keeps for its trend arrow) and spending in the window ending ten years earlier. A full backtest with diagnostics recomputed from data available at past dates is planned.</li>
+      <li><b>Breaks after reforms.</b> IMF Structural Reform Database (Alesina, Furceri, Ostry, Papageorgiou and Quinn 2024) liberalisation indices for domestic finance, the capital account, trade, product markets (electricity, telecoms) and labour, 0&ndash;1, for Indonesia, Malaysia, the Philippines, Singapore, Thailand and Vietnam, 1973&ndash;2014. A reform episode is a rise of 0.1 or more in one year (a fall of 0.1 or more is a reversal). Each area is linked to related site indicators (listed on the tab). A break counts if the Bai&ndash;Perron test is significant or Zivot&ndash;Andrews has p &lt; 0.05 for a related indicator, 0&ndash;3 years after the episode, and the episode is at least three years inside that indicator's data. The baseline is the same check for every covered country-area-year. Indicators can break for many reasons; this is a screen for co-timing, not attribution.</li>
+      <li><b>Coded history of past shocks.</b> <code>data/policy_measures.csv</code> holds measures from the Asian Financial Crisis, the Global Financial Crisis, COVID-19 and the 2022 energy price shock, one row per measure with date, IMF tracker code (or a SEASC code where the tracker has none: PINV public infrastructure, HCAP education and skills, DIGI digital and innovation, BKRS bank restructuring and resolution, SREF structural and regulatory reform, EQTY state equity injection), duration and targeting as the source describes them, the horizon group, size where stated, and one source. Sources so far: Lindgren et al. (2000, IMF Occasional Paper 188) and IMF (2000) for 1997–99; ERIA (2010) and ADBI Working Paper 288 for 2008–10; Martinus and Seah (2021, ISEAS Perspective 2021/92) for COVID-19; AMRO (2022) and press reports for 2022. Rows are AI-assisted drafts until reviewed. Shares count measures, not money. The break check takes each long-term (building or reform) and each relief measure and asks whether investment, GDP growth, manufacturing, private credit or trade shows a structural break 0–3 years later; it is co-timing, not attribution, and the Asian Financial Crisis (when every series broke) is also shown left out.</li>
+      <li><b>Global Trade Alert</b> (trade and industrial policy measures) was reviewed and is not used: its site data are CC BY-NC 4.0, but GTA's licensed-data terms treat recurring charts as "Derived Use" that needs express permission, and its motive-coded industrial policy data (New Industrial Policy Observatory) are paid.</li>
+    </ul>
+    <details><summary>References for Policy horizons</summary>
+    <ul class="refs">
+      <li>Alesina, A., D. Furceri, J. D. Ostry, C. Papageorgiou and D. P. Quinn (2024). Structural reforms and elections: evidence from a world-wide new dataset. <i>Journal of the European Economic Association</i> 22(4). Data: IMF Structural Reform Database.</li>
+      <li>Bates, R. H. (1981). <i>Markets and States in Tropical Africa</i>. University of California Press.</li>
+      <li>Black, S., A. Liu, I. Parry and N. Vernon (2023). IMF Fossil Fuel Subsidies Data: 2023 Update. IMF Working Paper 23/169.</li>
+      <li>Brender, A. and A. Drazen (2005). Political budget cycles in new versus established democracies. <i>Journal of Monetary Economics</i> 52(7).</li>
+      <li>Gupta, S., A. Kangur, C. Papageorgiou and A. Wane (2014). Efficiency-adjusted public capital and growth. <i>World Development</i> 57.</li>
+      <li>IMF (2026). IMF Global Policy Tracker. <a href="https://www.imf.org/en/imf-global-policy-tracker">imf.org/en/imf-global-policy-tracker</a>.</li>
+      <li>IMF (2021). Investment and Capital Stock Dataset, 1960&ndash;2019. Fiscal Affairs Department.</li>
+      <li>Jacobs, A. M. (2011). <i>Governing for the Long Term: Democracy and the Politics of Investment</i>. Cambridge University Press.</li>
+      <li>Rogoff, K. (1990). Equilibrium political budget cycles. <i>American Economic Review</i> 80(1).</li>
+      <li>Shi, M. and J. Svensson (2006). Political budget cycles: do they differ across countries and why? <i>Journal of Public Economics</i> 90(8&ndash;9).</li>
     </ul>
     </details>
 
@@ -1242,6 +1345,9 @@ async function load() {
   S.tp = await fetch("data/turning_points.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.cr = await fetch("data/crisis.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.dg = await fetch("data/diagnostics.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  const [phJ, phC] = await Promise.all([fetch("data/policy_horizons.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/policy_horizons_panel.csv").then(r => r.ok ? r.text() : "").catch(() => "")]);
+  S.ph = phJ; { const ln = phC.trim().split("\n"), hd = (ln[0] || "").split(",");
+    S.phRows = ln.slice(1).filter(Boolean).map(l => { const f = l.split(","), o = { c: f[0], y: +f[1] }; hd.slice(2).forEach((k, j) => o[k] = f[j + 2] === "" || f[j + 2] == null ? null : +f[j + 2]); return o; }); }
   S.breaks = breaks; S.breaksCsv = breaksCsv;
   if (breaks) for (const b of breaks.results) S.breakBy.set(b.country + "|" + b.indicator, b);
   for (const l of review.trim().split("\n").slice(1)) {
@@ -1358,6 +1464,7 @@ function show(view) {
   if (view === "network") drawNetwork();
   if (view === "potential") drawPotential();
   if (view === "diag") drawDiag();
+  if (view === "policy") drawPolicy();
   if (view === "external") drawExternal();
   if (view === "crisis") drawCrisis();
   if (view === "shock") drawShock();
@@ -3830,6 +3937,220 @@ function drawDiagScatter() {
   svg.querySelectorAll("circle[data-tip]").forEach(el => { el.onmousemove = ev => { tip.style.display = "block"; tip.innerHTML = el.dataset.tip; tip.style.left = Math.min(ev.clientX + 12, innerWidth - 240) + "px"; tip.style.top = ev.clientY + 12 + "px"; }; el.onmouseleave = () => tip.style.display = "none"; });
   const dir = I.dir > 0 ? "higher is better" : "lower is better";
   $("dg-sc-note").innerHTML = `${esc(I.name)} (${esc(I.unit)}), ${dir}. Signal: ${DG_SIG[I.signal].toLowerCase()}. ` + (I.bench === "asean" ? `This series is on the site only for Southeast Asia, so the line is fitted on the pooled ASEAN history since 1995 (${I.n} economy-years) and no world dots are shown.` : `Solid line: all economies (${I.n}, latest value in ${I.latest_year - 9}–${I.latest_year}). ` + (I.curve_fast ? `Orange rings and dashed line: FDI-led fast growers in the anchor years (${I.n_fast} economy-years), drawn only over their income range. ` : `Too few FDI-led fast-grower observations for a second line. `) + `Values outside the 1st–99th percentile range are drawn at the edge.`);
+}
+
+// ---- Policy horizons: short- vs long-term policy effort (data/policy_horizons.json, policy_horizons_panel.csv) ----
+const PH_DUR = [["T", "Temporary", "--ga-1"], ["O", "One-off", "--ga-3"], ["P", "Permanent", "--ga-5"], ["_U", "Not stated", "--ga-6"]];
+const PH_HOR = [["relief", "Short-term relief", "--ga-1"], ["stab", "Macro stabilisation", "--ga-3"], ["adjust", "Price adjustment and fiscal repair", "--ga-4"], ["build", "Building for the long term", "--ga-5"], ["other", "Other or communication only", "--ga-6"]];
+const PH_TGT = [["T", "Targeted", "--ga-5"], ["U", "Untargeted", "--ga-1"], ["_U", "Not stated", "--ga-6"]];
+const PH_REG = ["U142_U009", "U150", "U019", "U202", "G400"];
+const PH_LINES = [["pubinv", "Public investment", "% of GDP"], ["edu", "Education spending", "% of GDP"], ["rd", "R&D spending", "% of GDP"], ["health", "Government health spending", "% of GDP"],
+  ["trft", "Subsidies and other transfers", "% of GDP"], ["ffs", "Explicit fossil-fuel subsidies", "% of GDP"], ["ratio", "Horizon ratio", "long ÷ short"], ["pb", "Primary balance", "% of GDP"]];
+const PH_AREA_C = { DOMFIN_OVL_NUM: "--ga-1", EXTFIN_OVL_NUM: "--ga-2", TRADE_OVL_NUM: "--ga-3", PRDM_OVL_NUM: "--ga-5", LABOR_OVL_NUM: "--ga-7" };
+const phF = (v, d = 2) => v == null || !isFinite(v) ? "–" : (v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+const phStar = t => t == null ? "" : Math.abs(t) >= 2.58 ? "***" : Math.abs(t) >= 1.96 ? "**" : Math.abs(t) >= 1.65 ? "*" : "";
+const phZcls = z => z == null ? "" : z <= -0.5 ? "st-r" : z < 0 ? "st-a" : "st-g";
+let phReady = false;
+function phSetup() {
+  phReady = true;
+  const have = new Set(S.phRows.map(r => r.c));
+  const opts = S.cat.countries.filter(c => have.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join("");
+  $("ph-country").innerHTML = opts; $("ph-country").value = "IDN";
+  const rc = Object.keys(S.ph.reforms.series);
+  $("ph-rf-country").innerHTML = S.cat.countries.filter(c => rc.includes(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("ph-rf-country").value = "IDN";
+  $("ph-country").onchange = drawPhLines; $("ph-rf-country").onchange = drawPhReforms; $("ph-gpt-mode").onchange = drawPhTracker;
+  bindGoto($("view-policy"));
+}
+function drawPolicy() {
+  if (!S.ph) { $("ph-empty").hidden = false; return; }
+  if (!phReady) phSetup();
+  drawPhTracker(); drawPhHistory(); drawPhLines(); drawPhPeer(); drawPhGrowth(); drawPhElections(); drawPhAlign(); drawPhReforms();
+  const src = S.ph.sources || {};
+  $("ph-note").innerHTML = `Sources: ${Object.values(src).map(esc).join("; ")}. Methods: <a href="#" data-goto2="m-policy">Methods &amp; sources</a>. <a href="data/policy_horizons.json" download>All results (JSON)</a> · <a href="data/policy_horizons_panel.csv" download>Southeast Asia panel (CSV)</a> · <a href="data/policy_measures.csv" download>Coded measures for past shocks (CSV)</a>.`;
+  $("ph-note").querySelectorAll("[data-goto2]").forEach(a => a.onclick = e => { e.preventDefault(); show("methods"); setTimeout(() => $(a.dataset.goto2).scrollIntoView({ behavior: "smooth" }), 50); });
+}
+function drawPhTracker() {
+  const T = S.ph.tracker, mode = $("ph-gpt-mode").value;
+  const parts = mode === "duration" ? PH_DUR : mode === "target" ? PH_TGT : PH_HOR;
+  const tot = PH_REG.reduce((a, k) => a + (T.regions[k] ? T.regions[k].total : 0), 0);
+  $("ph-gpt-meta").innerHTML = `IMF Global Policy Tracker: ${Math.round(tot).toLocaleString()} measures announced in response to the Middle East war since February 2026, data to ${esc(T.last_month)}. Counted by region, because the public data are not broken down by country; Southeast Asia is inside Asia and the Pacific.${mode === "horizon" ? " SEASC grouping counts detailed measure types, so a measure can appear once per type." : ""}`;
+  const W = 900, rowH = 30, m = { l: 190, r: 60, t: 6 };
+  const H = m.t + PH_REG.length * rowH + 6;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Measures by region">`;
+  PH_REG.forEach((k, i) => {
+    const R = T.regions[k]; if (!R) return;
+    const src = mode === "duration" ? R.duration : mode === "target" ? R.target : R.horizon;
+    const n = parts.reduce((a, p) => a + (src[p[0]] || 0), 0) || 1;
+    const y = m.t + i * rowH; let x = m.l;
+    svg += `<text x="${m.l - 8}" y="${y + 18}" text-anchor="end"${k === "U142_U009" ? ' font-weight="600"' : ""}>${esc(R.name)}</text>`;
+    for (const [c, nm, col] of parts) {
+      const v = src[c] || 0, w = v / n * (W - m.l - m.r);
+      if (w > 0) svg += `<rect x="${x}" y="${y + 4}" width="${w}" height="${rowH - 10}" fill="var(${col})" class="hit" data-tip="<b>${esc(R.name)}</b><br>${esc(nm)}: ${Math.round(v)} (${(100 * v / n).toFixed(0)}%)"/>` + (w > 34 ? `<text x="${x + w / 2}" y="${y + 18}" text-anchor="middle" style="fill:#fff;font-size:11px;font-weight:600">${(100 * v / n).toFixed(0)}%</text>` : "");
+      x += w;
+    }
+    svg += `<text x="${W - m.r + 6}" y="${y + 18}">${Math.round(mode === "horizon" ? n : R.total)}</text>`;
+  });
+  $("ph-gpt").innerHTML = svg + "</svg>"; bindTips($("ph-gpt"));
+  $("ph-gpt-legend").innerHTML = parts.map(p => `<span><i style="background:var(${p[2]})"></i>${esc(p[1])}</span>`).join("") + `<span>Number: measures</span>`;
+  const ap = T.regions.U142_U009;
+  const hn = Object.fromEntries(PH_HOR.map(p => [p[0], p[1]]));
+  $("ph-gpt-top").innerHTML = `<tr><th>Measure type</th><th>SEASC horizon group</th><th class="num">Measures</th><th class="num">Temporary</th><th class="num">Permanent</th></tr>` +
+    ap.sub.slice(0, 12).map(s => `<tr><td>${esc(s.name)}</td><td>${esc(hn[s.horizon] || "Other")}</td><td class="num">${Math.round(s.n)}</td><td class="num">${Math.round(s.duration.T || 0)}</td><td class="num">${Math.round(s.duration.P || 0)}</td></tr>`).join("");
+  const sh = (o, k) => o[k] ? 100 * o[k] / Object.values(o).reduce((a, b) => a + b, 0) : 0;
+  const glob = { T: 0, P: 0, O: 0, _U: 0 }; PH_REG.forEach(k => { const d = T.regions[k] ? T.regions[k].duration : {}; for (const q in glob) glob[q] += d[q] || 0; });
+  $("ph-gpt-read").innerHTML = `In Asia and the Pacific, <b>${sh(ap.duration, "T").toFixed(0)}%</b> of measures are tagged temporary and <b>${sh(ap.duration, "P").toFixed(0)}%</b> permanent (world: ${sh(glob, "T").toFixed(0)}% and ${sh(glob, "P").toFixed(0)}%). Only ${Math.round(ap.horizon.build || 0)} measure types in the region invest in energy security or the green transition, against ${Math.round(ap.horizon.relief || 0)} that give short-term relief. That is what a first response to a price shock looks like; the test is whether permanent and investment measures follow if prices stay high.`;
+}
+function drawPhHistory() {
+  const Hh = S.ph.history; if (!Hh) { $("ph-hist").innerHTML = "<tr><td>No coded history yet.</td></tr>"; return; }
+  const parts = PH_HOR.filter(p => p[0] !== "other").concat([["reform", "Structural reform", "--ga-7"], ["other", "Other", "--ga-6"]]);
+  const eps = Object.keys(Hh.episodes);
+  const cell = (e, c) => Hh.cells.find(x => x.episode === e && x.country === c);
+  const bar = h => { const n = Object.values(h).reduce((a, b) => a + b, 0) || 1; return `<svg viewBox="0 0 160 14" width="160" height="14">${(() => { let x = 0, o = ""; for (const [k, , col] of parts) { const w = (h[k] || 0) / n * 160; if (w) o += `<rect x="${x}" y="1" width="${w}" height="12" fill="var(${col})"/>`; x += w; } return o; })()}</svg>`; };
+  let t = `<tr><th>Economy</th>${eps.map(e => `<th>${esc(Hh.episodes[e].name)}<br><span class="sub">${esc(Hh.episodes[e].years)}</span></th>`).join("")}</tr>`;
+  const codes = [...new Set(Hh.cells.map(x => x.country))];
+  for (const c of S.cat.countries.filter(q => codes.includes(q.code))) {
+    t += `<tr><td>${esc(c.name)}</td>` + eps.map(e => { const v = cell(e, c.code); return v ? `<td class="ph-hc" data-e="${e}" data-c="${c.code}" style="cursor:pointer">${bar(v.horizon)} <span class="sub">${v.n}</span></td>` : `<td class="sub">–</td>`; }).join("") + "</tr>";
+  }
+  t += `<tr><td><b>All coded</b></td>` + eps.map(e => `<td>${bar(Hh.episodes[e].horizon)} <span class="sub">${Object.values(Hh.episodes[e].horizon).reduce((a, b) => a + b, 0)}</span></td>`).join("") + "</tr>";
+  $("ph-hist").innerHTML = t;
+  $("ph-hist-legend").innerHTML = parts.map(p => `<span><i style="background:var(${p[2]})"></i>${esc(p[1])}</span>`).join("") + `<span>Number: measures coded</span>`;
+  const hn = Object.fromEntries(parts.map(p => [p[0], p[1]])), dn = { T: "Temporary", O: "One-off", P: "Permanent", _U: "Not stated" };
+  const list = (e, c) => { const ms = Hh.measures.filter(m => m.episode === e && m.country === c);
+    $("ph-hist-list").innerHTML = `<h3 class="sub">${esc(countryName(c))}, ${esc(Hh.episodes[e].name)}</h3><div class="scroll"><table class="sct"><tr><th>Date</th><th>Measure</th><th>Horizon</th><th>Duration</th><th>Size</th><th>Source</th></tr>` +
+      ms.map(m => `<tr><td>${esc(m.date)}${m.date_precision === "approximate" ? "*" : ""}</td><td>${esc(m.measure)}</td><td>${esc(hn[m.horizon] || m.horizon)}</td><td>${dn[m.duration] || ""}</td><td>${esc(m.size)}</td><td><a href="${esc(m.source_url)}" target="_blank" rel="noopener">${esc(m.source.split(",")[0])}</a></td></tr>`).join("") + `</table></div><p class="meta">* month approximate (package period given in the source). Status: ${esc(ms[0] ? ms[0].status : "")}.</p>`; };
+  $("ph-hist").querySelectorAll(".ph-hc").forEach(td => td.onclick = () => list(td.dataset.e, td.dataset.c));
+  list("covid", "IDN");
+  const sh = (e, ks) => { const h = Hh.episodes[e].horizon, n = Object.values(h).reduce((a, b) => a + b, 0) || 1; return Math.round(100 * ks.reduce((a, k) => a + (h[k] || 0), 0) / n); };
+  const bt = Hh.break_test;
+  $("ph-hist-read").innerHTML = `<b>Reading:</b> the Asian Financial Crisis response was mostly structural (${sh("afc", ["reform"])}% of coded measures were bank restructuring or reform), because the crisis was in the banks. The Global Financial Crisis packages mixed relief with investment (${sh("gfc", ["build"])}% long-term building, led by Thailand's multi-year investment plan and Malaysia's and the Philippines' infrastructure). COVID-19 responses were mostly relief (${sh("covid", ["relief"])}%), with a few green and skills items. The 2022 energy shock was answered almost wholly with subsidies and tax cuts (${sh("energy22", ["relief"])}%), and the few adjustments were price pass-through (Indonesia, Thailand) and Malaysia's plan for targeted subsidies. <b>Breaks:</b> ${bt.build_reform.hit} of ${bt.build_reform.n} long-term measures (${Math.round(100 * bt.build_reform.share)}%) are followed within 0–3 years by a structural break in investment, growth, manufacturing, private credit or trade, against ${Math.round(100 * bt.relief.share)}% for relief measures. Leaving out the Asian Financial Crisis, when everything broke at once, the gap narrows to ${Math.round(100 * bt.build_reform_exafc.share)}% against ${Math.round(100 * bt.relief_exafc.share)}%. Few measures, so read this as a pattern worth testing, not a finding.`;
+}
+function drawPhLines() {
+  const c = $("ph-country").value, el = $("ph-lines"); el.innerHTML = "";
+  const rows = S.phRows.filter(r => r.c === c);
+  const med = S.ph.world_median_ratio || {};
+  for (const [k, nm, unit] of PH_LINES) {
+    const ser = rows.filter(r => r[k] != null).map(r => ({ y: r.y, v: r[k] }));
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = `<b>${nm}</b><div class="sub">${unit}${k === "pubinv" ? " · IMF, to 2019" : k === "ffs" ? " · IMF estimates, 2015–22" : k === "ratio" ? " · dashed: world median" : k === "pb" ? " · IMF WEO" : " · WDI"}</div>`;
+    el.appendChild(card);
+    const vals = ser.map(p => p.v).concat(k === "ratio" ? Object.values(med) : []);
+    if (!ser.length) { card.insertAdjacentHTML("beforeend", `<p class="meta">No data</p>`); continue; }
+    let yMin = Math.min(0, ...vals), yMax = Math.max(...vals) * 1.05 || 1;
+    const xMin = Math.min(...ser.map(p => p.y), k === "ratio" ? 1990 : 9999), xMax = Math.max(...ser.map(p => p.y));
+    lineChart(card, ser, { yMin, yMax, xMin, xMax, h: 120, unit, label: nm });
+    if (k === "ratio") {
+      const s = card.querySelector("svg:last-of-type"), w = 260, h = 120, m = { t: 8, r: 8, b: 18, l: 34 };
+      const X = y => m.l + (y - xMin) / Math.max(1, xMax - xMin) * (w - m.l - m.r), Y = v => h - m.b - (v - yMin) / ((yMax - yMin) || 1) * (h - m.t - m.b);
+      const d = Object.entries(med).filter(([y]) => +y >= xMin && +y <= xMax).map(([y, v], i) => (i ? "L" : "M") + X(+y).toFixed(1) + "," + Y(v).toFixed(1)).join("");
+      s.insertAdjacentHTML("afterbegin", `<path d="${d}" fill="none" stroke="var(--text-secondary)" stroke-dasharray="3 3" stroke-width="1.2"/>`);
+    }
+  }
+}
+function drawPhPeer() {
+  const brk = (S.ph.series_breaks || []).map(b => `${countryName(b.country)} ${b.key === "edu" ? "education spending" : b.key} from ${b.from}`);
+  const A = S.ph.alignment.economies, K = [["pubinv", "Public investment"], ["edu", "Education"], ["rd", "R&D"], ["trft", "Subsidies and transfers"]];
+  let h = `<tr><th>Economy</th>${K.map(k => `<th class="num">${k[1]}<br><span class="sub">value · expected · gap</span></th>`).join("")}</tr>`;
+  for (const c of S.cat.countries) {
+    const r = A[c.code]; if (!r) continue;
+    h += `<tr><td>${esc(c.name)}</td>` + K.map(([k]) => { const v = r.all[k]; if (!v) return `<td class="num">–</td>`;
+      const z = k === "trft" ? null : v[2];
+      return `<td class="num ${phZcls(z)}">${phF(v[0], 1)} · ${phF(v[1], 1)} · <b>${phF(v[2], 1)}</b></td>`; }).join("") + "</tr>";
+  }
+  $("ph-peer").innerHTML = h + `<tr><td colspan="5" class="sub">${brk.length ? `Left out as a series break (coverage change, not policy): ${brk.map(esc).join("; ")}; WDI shows a fall from 3.6% to 1.2% of GDP in one year. ` : ""}Gap: negative = less than economies at the same income. Shading for the long-term levers only: red half a standard deviation or more below, amber somewhat below, green at or above.</td></tr>`;
+}
+function drawPhGrowth() {
+  const G = S.ph.growth, M = G.pooled;
+  $("ph-gr-meta").innerHTML = `World panel: ${G.n_obs} five-year windows (${G.windows[0]} to ${G.windows[G.windows.length - 1]}) for ${G.n_econ} economies with public investment, education and transfers data. Each dot: the horizon ratio in one window against growth of GDP per head over the next five years, both after removing the effect of the starting income level and of the period (so the line's slope is the estimate in the first row of the table). Southeast Asian economies are labelled.`;
+  const pts = G.avplot, W = 900, H = 340, m = { l: 50, r: 16, t: 10, b: 36 };
+  const xs = pts.map(p => p[2]), ys = pts.map(p => p[3]);
+  const q = (a, f) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(f * (s.length - 1))]; };
+  const x0 = q(xs, 0.005), x1 = q(xs, 0.995), y0 = Math.max(q(ys, 0.005), -10), y1 = Math.min(q(ys, 0.995), 10);
+  const X = v => m.l + (Math.max(x0, Math.min(x1, v)) - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => H - m.b - (Math.max(y0, Math.min(y1, v)) - y0) / (y1 - y0) * (H - m.t - m.b);
+  let s = "";
+  for (const t of [-2, -1, 0, 1, 2]) if (t >= x0 && t <= x1) s += `<line x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--grid)"/><text x="${X(t)}" y="${H - m.b + 14}" text-anchor="middle">${t > 0 ? "+" : ""}${t}</text>`;
+  for (const t of [-6, -4, -2, 0, 2, 4, 6]) if (t >= y0 && t <= y1) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${Y(t) + 3}" text-anchor="end">${t > 0 ? "+" : ""}${t}</text>`;
+  s += `<text x="${(W + m.l) / 2}" y="${H - 4}" text-anchor="middle">Horizon ratio, log, relative to expected (higher = more long-term)</text><text x="12" y="${(H - m.b) / 2}" transform="rotate(-90 12 ${(H - m.b) / 2})" text-anchor="middle">Growth next 5 years, pp vs expected</text>`;
+  const sea = new Set(S.cat.countries.map(c => c.code));
+  for (const p of pts) if (!sea.has(p[0])) s += `<circle cx="${X(p[2])}" cy="${Y(p[3])}" r="2.6" fill="var(--ga-6)" opacity=".45" class="hit" data-tip="${p[0]} ${p[1]}<br>ratio ${p[4]} · growth next 5y ${p[5]}%"/>`;
+  for (const p of pts) if (sea.has(p[0])) s += `<circle cx="${X(p[2])}" cy="${Y(p[3])}" r="4" fill="var(--series-1)" class="hit" data-tip="<b>${esc(countryName(p[0]))}</b> ${p[1]}<br>ratio ${p[4]} · growth next 5y ${p[5]}%"/><text x="${X(p[2]) + 5}" y="${Y(p[3]) - 4}" font-size="10">${p[0]} ${p[1].slice(2, 4)}</text>`;
+  if (M) { const b = M.lr.b; s += `<line x1="${X(x0)}" y1="${Y(b * x0)}" x2="${X(x1)}" y2="${Y(b * x1)}" stroke="var(--text-primary)" stroke-width="1.5"/>`; }
+  $("ph-gr-sc").innerHTML = s; bindTips($("ph-gr-sc"));
+  const row = (nm, mm, k, note) => mm && mm[k] ? `<tr><td>${nm}</td><td class="num">${phF(mm[k].b, 2)}${phStar(mm[k].t)}</td><td class="num">${phF(mm[k].se, 2)}</td><td class="num">${mm._n} / ${mm._groups}</td><td>${note}</td></tr>` : "";
+  $("ph-gr-tab").innerHTML = `<tr><th>Model</th><th class="num">Coefficient</th><th class="num">Std. error</th><th class="num">Windows / economies</th><th>Controls</th></tr>` +
+    row("Growth next 5 years", G.pooled, "lr", "starting income, period") + row("Growth next 10 years", G.pooled10, "lr", "starting income, period") +
+    row("Growth next 5 years, within each economy", G.within, "lr", "economy and period fixed effects") +
+    row("Parts: public investment (log)", G.components, "lpi", "all three parts together, starting income, period") + row("Parts: education spending (log)", G.components, "led", "") + row("Parts: subsidies and transfers (log)", G.components, "ltr", "") +
+    `<tr><td colspan="5" class="sub">Coefficient on the log ratio: percentage points of annual growth per one log-unit (roughly a 2.7-fold) higher ratio; divide by 10 for a 10% higher ratio. Standard errors clustered by economy. * 10%, ** 5%, *** 1% significance.</td></tr>`;
+  const sig = M && Math.abs(M.lr.t) >= 1.96, w = G.within;
+  $("ph-gr-read").innerHTML = `<b>Reading:</b> ${sig ? `Economies with a longer horizon grew ${M.lr.b > 0 ? "faster" : "slower"} in the following five years.` : `Across the world, a higher spending ratio on its own is <b>not</b> followed by measurably faster growth: the estimate is ${phF(M.lr.b)} with a standard error of ${phF(M.lr.se)}, and ${w ? `${phF(w.lr.b)} (${phF(w.lr.se)})` : "similar"} within economies over time.`} Neither the public-investment nor the education part stands out on its own. This fits a large literature: how money is spent (project selection, teacher quality, governance) matters more than how much, and transfers include pensions and social insurance that are not "short-term". The ratio is a descriptive marker of fiscal priorities, not a growth lever, and this result is why the tab pairs it with the binding-constraint check below rather than ranking economies on it.`;
+}
+function drawPhElections() {
+  const E = S.ph.elections, codes = S.cat.countries.map(c => c.code).filter(c => E.calendar[c]);
+  const W = 900, rowH = 22, m = { l: 100, r: 10, t: 6 }, y0 = 1990, y1 = 2026;
+  const H = m.t + codes.length * rowH + 22;
+  const X = y => m.l + (y - y0) / (y1 - y0) * (W - m.l - m.r);
+  let s = "";
+  for (let y = y0; y <= y1; y += 5) s += `<line x1="${X(y)}" x2="${X(y)}" y1="${m.t}" y2="${H - 18}" stroke="var(--grid)"/><text x="${X(y)}" y="${H - 4}" text-anchor="middle">${y}</text>`;
+  codes.forEach((c, i) => {
+    const y = m.t + i * rowH + 12;
+    s += `<text x="${m.l - 8}" y="${y + 4}" text-anchor="end">${esc(countryName(c))}</text><line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="var(--border)"/>`;
+    for (const e of E.calendar[c]) { const xx = X(e.year + (e.month - 0.5) / 12);
+      s += `<circle cx="${xx}" cy="${y}" r="5" fill="${e.competitive ? "var(--series-1)" : "var(--surface-1)"}" stroke="var(--series-1)" stroke-width="1.5" class="hit" data-tip="<b>${esc(countryName(c))}</b> ${e.year}-${String(e.month).padStart(2, "0")}<br>${esc(e.kind)}<br>${e.competitive ? "Competitive" : "Non-competitive"}"/>`; }
+  });
+  $("ph-el-cal").setAttribute("viewBox", `0 0 ${W} ${H}`); $("ph-el-cal").innerHTML = s; bindTips($("ph-el-cal"));
+  const cell = (mm, k) => mm && mm[k] ? `${phF(mm[k].b, 2)}${phStar(mm[k].t)} <span class="sub">(${phF(mm[k].se, 2)})</span>` : "–";
+  let h = `<tr><th>Change in</th><th class="num">Election year</th><th class="num">Year before</th><th class="num">Obs. / economies</th><th class="num">Non-competitive: election year</th></tr>`;
+  for (const [k, v] of Object.entries(E.models)) h += `<tr><td>${esc(v.name)}</td><td class="num">${cell(v.competitive, "E")}</td><td class="num">${cell(v.competitive, "Pre")}</td><td class="num">${v.competitive ? v.competitive._n + " / " + v.competitive._groups : "–"}</td><td class="num">${cell(v.noncompetitive, "En")}</td></tr>`;
+  $("ph-el-tab").innerHTML = h + `<tr><td colspan="5" class="sub">Year-on-year change regressed on election-year and year-before dummies, with economy and year fixed effects (common shocks such as 1998, 2009 and 2020 are absorbed). 1990–2025, actual data only; Brunei (no elections) and Timor-Leste (oil-fund budget) left out. Standard errors clustered by economy in brackets; with eight or nine economies they are rough. * 10%, ** 5%, *** 1%.</td></tr>`;
+  const mm = E.models, pb = mm.d_pb.competitive, tr = mm.d_trft.competitive, gx = mm.d_ggx.competitive;
+  const ev = E.event;
+  const dir = (v, up, dn) => v > 0 ? up : dn;
+  const anySig = Object.values(mm).some(v => v.competitive && ["E", "Pre"].some(q => v.competitive[q] && Math.abs(v.competitive[q].t) >= 1.96));
+  $("ph-el-read").innerHTML = `<b>Reading:</b> in competitive election years the primary balance ${dir(pb.E.b, "improves", "weakens")} by ${phF(Math.abs(pb.E.b), 2)} pp of GDP, subsidies and transfers ${dir(tr.E.b, "rise", "fall")} by ${phF(Math.abs(tr.E.b), 2)} pp and total spending ${dir(gx.E.b, "rises", "falls")} by ${phF(Math.abs(gx.E.b), 2)} pp relative to other years; in the year after the vote spending moves by ${phF(ev.d_ggx["1"][0], 2)} pp of GDP against the year's regional average. ${anySig ? "Some of these effects are statistically significant; see the stars in the table." : "None of these effects is statistically distinguishable from zero with this sample, and public investment and education spending show no clear election pattern."} The political-budget-cycle literature expects weaker balances and more transfers in election years. Southeast Asian election cycles look modest in annual fiscal aggregates; short-termism would show more clearly in the composition and timing of specific measures, which the coded history of past shocks above begins to document.`;
+}
+function drawPhAlign() {
+  const A = S.ph.alignment;
+  let h = `<tr><th>Economy</th><th>Leading constraint now</th><th>Lever</th><th class="num">Value · expected</th><th class="num">Gap</th><th>Ten years earlier</th><th>Lever then</th><th class="num">Gap then</th></tr>`;
+  const words = [];
+  for (const c of S.cat.countries) {
+    const r = A.economies[c.code]; if (!r) continue;
+    const now = r.levers.filter(l => l.when === "now"), then = r.levers.filter(l => l.when === "then");
+    const lv = l => l.length ? l.map(q => esc(q.name)).join("<br>") : `<span class="sub">no spending lever</span>`;
+    const vv = l => l.length ? l.map(q => q.value == null ? "–" : `${phF(q.value, 1)} · ${phF(q.expected, 1)}`).join("<br>") : "–";
+    const gz = l => l.length ? l.map(q => `<span class="${phZcls(q.z)}" style="padding:1px 5px;border-radius:3px">${phF(q.z, 1)}</span>`).join("<br>") : "–";
+    h += `<tr><td><a href="#" class="ph-go-dg" data-c="${c.code}">${esc(c.name)}</a></td><td>${esc(r.first_name || "–")}</td><td>${lv(now)}</td><td class="num">${vv(now)}</td><td class="num">${gz(now)}</td><td>${esc(r.first_then_name || "–")}</td><td>${lv(then)}</td><td class="num">${gz(then)}</td></tr>`;
+    const bad = now.filter(q => q.z != null && q.z <= -0.5);
+    if (bad.length) words.push(`${c.name} (${bad.map(q => q.name).join(", ")})`);
+  }
+  $("ph-al").innerHTML = h;
+  $("ph-al").querySelectorAll(".ph-go-dg").forEach(a => a.onclick = e => { e.preventDefault(); show("diag"); $("dg-country").value = a.dataset.c; drawDiag(); });
+  $("ph-al-read").innerHTML = words.length ? `<b>Where effort lags the constraint:</b> ${words.map(esc).join("; ")} spend half a standard deviation or more below economies at the same income on the lever that matches their leading constraint. The leading constraint itself moves as economies develop, so the comparison is shown against the constraint ten years earlier too; a full backtest with diagnostics recomputed from data available at past dates is planned.` : `No economy spends far below income peers on the lever matching its leading constraint. The constraint itself moves as economies develop, so it is also shown as it stood ten years earlier.`;
+}
+function drawPhReforms() {
+  const R = S.ph.reforms, c = $("ph-rf-country").value, ser = R.series[c] || {};
+  const W = 900, H = 340, m = { l: 40, r: 12, t: 10, b: 100 }, x0 = 1973, x1 = 2014;
+  const X = y => m.l + (y - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => H - m.b - v * (H - m.t - m.b);
+  let s = "";
+  for (const t of [0, 0.5, 1]) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${Y(t) + 3}" text-anchor="end">${t}</text>`;
+  for (let y = 1975; y <= 2014; y += 5) s += `<text x="${X(y)}" y="${H - m.b + 14}" text-anchor="middle">${y}</text>`;
+  for (const [a, pts] of Object.entries(ser)) {
+    const d = pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("");
+    s += `<path d="${d}" fill="none" stroke="var(${PH_AREA_C[a]})" stroke-width="2"/>`;
+  }
+  const eps = R.episodes.filter(e => e.c === c);
+  const areas = Object.keys(R.areas);
+  areas.forEach((a, i) => { s += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b + 28 + i * 14}" y2="${H - m.b + 28 + i * 14}" stroke="var(--grid)"/>`; });
+  for (const e of eps) {
+    const ai = areas.indexOf(e.area), yy = H - m.b + 32 + ai * 14;
+    const up = e.step > 0, col = `var(${PH_AREA_C[e.area]})`, xx = X(e.year);
+    const tip = `<b>${esc(R.areas[e.area].name)}</b> ${e.year}: index ${up ? "up" : "down"} ${Math.abs(e.step).toFixed(2)}<br>${e.covered ? (e.breaks.length ? "Breaks 0–3 years later: " + e.breaks.map(b => esc((indById(b[0]) || { name: b[0] }).name) + " " + b[1]).join("; ") : "No break in related indicators 0–3 years later") : "Related indicators not covered in this period"}`;
+    s += `<text x="${xx}" y="${yy}" text-anchor="middle" style="fill:${col};font-size:12px" class="hit" data-tip="${tip}">${up ? "▲" : "▼"}</text>`;
+    e.breaks.forEach(b => { s += `<line x1="${X(b[1])}" x2="${X(b[1])}" y1="${yy - 9}" y2="${yy + 2}" stroke="${col}" stroke-width="2"/>`; });
+  }
+  $("ph-rf").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Reform indices">${s}</svg>`; bindTips($("ph-rf"));
+  $("ph-rf-legend").innerHTML = areas.map(a => `<span><i style="background:var(${PH_AREA_C[a]})"></i>${esc(R.areas[a].name)}</span>`).join("");
+  const f = R.follow, b = R.baseline;
+  $("ph-rf-read").innerHTML = `<b>Across the six economies</b>, ${f.hit} of ${f.n} reform episodes whose related indicators are covered (${(100 * f.share).toFixed(0)}%) are followed within 0–3 years by a structural break in at least one related indicator. For comparison, ${(100 * b.share).toFixed(0)}% of all country-years show such a break in the following 0–3 years. So breaks are somewhat more likely after reforms, but most breaks are not reform-driven and many reforms leave no detectable break; reforms also bunch around crises (1997–98), when breaks happen anyway. Related indicators: ${areas.map(a => esc(R.areas[a].name) + " → " + R.areas[a].indicators.map(i => esc((indById(i) || { name: i }).name)).join(", ")).join("; ")}.`;
 }
 
 function download(name, text) {

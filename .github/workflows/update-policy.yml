@@ -1,0 +1,42 @@
+# Policy horizons tab: IMF Global Policy Tracker, public investment (IMF ICSD), structural reforms (IMF SRD),
+# WEO fiscal series and fossil-fuel subsidies; WDI spending for every economy via World Bank Data360.
+# Runs on the 12th of each month (after the indicator, break-test and diagnostics refreshes), on demand,
+# or when the script changes. Takes about a minute.
+name: Update policy horizons
+
+on:
+  schedule:
+    - cron: "0 5 12 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/policy_horizons.py
+      - data/policy_measures.csv
+
+permissions:
+  contents: write
+
+concurrency:
+  group: policy-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build policy horizons data
+        run: python scripts/policy_horizons.py
+        env:
+          PYTHONUNBUFFERED: "1"
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/policy_horizons.json data/policy_horizons_panel.csv
+          git diff --cached --quiet || (git commit -m "Update policy horizons data (IMF, World Bank)" && git pull --rebase && git push)
