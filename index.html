@@ -437,7 +437,7 @@
     </ul>
 
     <h2 id="m-trends">Structural Change Trends (country profiles)</h2>
-    <p>The summary at the top of each country profile is generated automatically from the series on this site, so it changes when the data are refreshed. It compares the first and latest available years for each indicator (start years differ by indicator and economy, and are stated in each sentence). Manufacturing is described as having peaked when its share of GDP is at least 3 points below its highest value and the peak was at least 5 years ago. The labour-reallocation remark appears when agriculture still employs at least 5% of workers and its share of employment is more than twice its share of GDP. The demography point uses UN World Population Prospects 2024 estimates to 2023 and medium-variant projections for later years (the working-age peak and 2050 values may therefore be projections); the demographic window follows the UN definition (under-15s below 30% and 65+ below 15% of the population). Income growth is the compound annual growth of PPP GDP per capita from 1990 (or the first available year). Figures for individual years are in the Structural change tracker below it, which replaced an earlier summary table of 1970, 1990 and 2010 values; the full series back to 1960 are on the Indicators tab and in the charts. Medium- and high-tech export shares for small exporters (such as Timor-Leste) can swing widely because a few shipments dominate.</p>
+    <p>The summary at the top of each country profile is generated automatically from the series on this site, so it changes when the data are refreshed. It compares the first and latest available years for each indicator (start years differ by indicator and economy, and are stated in each sentence). Manufacturing is described as having peaked when its share of GDP is at least 3 points below its highest value and the peak was at least 5 years ago. The labour-reallocation remark appears when agriculture still employs at least 5% of workers and its share of employment is more than twice its share of GDP. The demography point uses UN World Population Prospects 2024 estimates to 2023 and medium-variant projections for later years (the working-age peak and 2050 values may therefore be projections); the demographic window follows the UN definition (under-15s below 30% and 65+ below 15% of the population). Income growth is the compound annual growth of PPP GDP per capita from 1990 (or the first available year). The "latest five years" bullets are drawn from the Structural change tracker: the overall count covers indicators with a clear good/bad direction whose latest 5-year change does not round to zero; "notable" moves are those at least as large as the indicator's typical 5-year change across ASEAN (the median used for the tracker's shading), up to four improvements and four deteriorations, largest relative moves first; "other large shifts" are indicators without a clear direction that moved at least 1.5 times their typical change. The period shown in the heading is the most common one; moves over a different period carry their own years. Figures for individual years are in the Structural change tracker below it, which replaced an earlier summary table of 1970, 1990 and 2010 values; the full series back to 1960 are on the Indicators tab and in the charts. Medium- and high-tech export shares for small exporters (such as Timor-Leste) can swing widely because a few shipments dominate.</p>
 
     <h2 id="m-tracker">Structural change tracker (country profiles)</h2>
     <p>A compact table on each country profile with the level of each indicator every five years from 1995 and the change over each five-year step, grouped along the two layers of the SEASC framework: the internal (domestic) drivers of the proposal's §6 and the external drivers of §5. It reuses the series on this site; nothing in it is estimated separately. The rows are a selection; every series is on the Indicators tab and in the full download, and the table itself can be downloaded as CSV.</p>
@@ -1236,8 +1236,9 @@ function trendsHTML(code) {
   if (U0 && U1 && Math.abs(U1.v - U0.v) >= 2) ex.push(`the urban share of the population went from ${p1(U0.v)} (${U0.y}) to ${p1(U1.v)} (${U1.y})`);
   if (T0 && T1 && T1.y - T0.y >= 5) ex.push(`medium- and high-tech goods went from ${p1(T0.v)} to ${p1(T1.v)} of merchandise exports (${T0.y}–${T1.y})`);
   if (ex.length) lines.push(`<b>Cities and exports.</b> ${ex.join("; ").replace(/^./, c => c.toUpperCase())}.`);
-  if (!lines.length) return "";
-  return `<div class="panel"><h2>Structural Change Trends</h2><p class="meta">${esc(name)} at a glance, generated from the latest data on this site (World Bank WDI, UN Comtrade, UN World Population Prospects 2024). The sentences and figures update automatically with each data refresh.</p><ul class="sct-list">${lines.map(l => `<li>${l}</li>`).join("")}</ul></div>`;
+  const recent = trkRecentLines(code);
+  if (!lines.length && !recent.lines.length) return "";
+  return `<div class="panel"><h2>Structural Change Trends</h2><p class="meta">${esc(name)} at a glance, generated from the latest data on this site (World Bank WDI, UN Comtrade, UN World Population Prospects 2024). The sentences and figures update automatically with each data refresh.</p><h3 class="sub">Long-run shifts</h3><ul class="sct-list">${lines.map(l => `<li>${l}</li>`).join("")}</ul>${recent.lines.length ? `<h3 class="sub">The latest five years${recent.span ? ` (${recent.span})` : ""}</h3><ul class="sct-list">${recent.lines.map(l => `<li>${l}</li>`).join("")}</ul><p class="meta">Drawn from the Structural change tracker below: moves at least as large as the indicator's typical 5-year change across ASEAN, with the same good/bad readings as the tracker's shading.</p>` : ""}</div>`;
 }
 // ---- Structural change tracker (country profile): levels every five years and 5-year changes ----
 // Rows grouped along the proposal's internal (§6) and external (§5) layers.
@@ -1377,6 +1378,35 @@ function trkSpark(code, id, o) {
   for (const p of pts) { d += (prev != null && p.y - prev <= 3 ? "L" : "M") + X(p.y).toFixed(1) + "," + Y(p.v).toFixed(1); prev = p.y; }
   const l = pts[pts.length - 1];
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true" style="display:inline-block;width:${W}px"><path d="${d}" fill="none" stroke="var(--ga-1)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="${X(l.y).toFixed(1)}" cy="${Y(l.v).toFixed(1)}" r="2" fill="var(--ga-1)"/></svg>`;
+}
+// Summary sentences for the Structural Change Trends panel, from the tracker's latest 5-year changes.
+function trkRecentLines(code) {
+  const { rows, lastY } = trkData(code), out = [], spans = {};
+  let up = 0, dn = 0, n = 0;
+  const moves = [];
+  for (const r of rows) {
+    if (!r.prev5 || !r.last) continue;
+    const c = trkChange(r.prev5, r.last, r.o), m = trkScale(r.id, r.o);
+    if (c == null || !m) continue;
+    const zero = !/[1-9]/.test(r.o.pct ? Math.abs(c).toFixed(0) : trkFmt(Math.abs(c), r.o));
+    if (r.o.g) { n++; if (!zero) (c * r.o.g > 0 ? up++ : dn++); }
+    const sp = `${r.prev5.y}–${String(r.last.y).slice(2)}`; spans[sp] = (spans[sp] || 0) + 1;
+    if (!zero && Math.abs(c) / m >= 1) moves.push({ r, c, k: Math.abs(c) / m, sp });
+  }
+  const span = Object.entries(spans).sort((a, b) => b[1] - a[1])[0]?.[0];
+  const say = mv => { const { r, c, sp } = mv, v0 = trkFmt(r.prev5.v, r.o), v1 = trkFmt(r.last.v, r.o);
+    const unit = r.o.pct || /^%|WGI|0–|1 =|t CO|count|births|years|months|per /.test(r.unit) ? "" : ` ${r.unit}`;
+    const lab = /^[A-Z][a-z]/.test(r.lab) && !/^Corruption Perceptions/.test(r.lab) ? r.lab.charAt(0).toLowerCase() + r.lab.slice(1) : /^Corruption Perceptions/.test(r.lab) ? "the " + r.lab : r.lab;
+    return `${lab} ${c > 0 ? "rose" : "fell"} from ${v0} to ${v1}${unit}${r.o.pct ? ` (${c > 0 ? "+" : "−"}${Math.abs(c).toFixed(0)}%)` : ""}${sp !== span ? ` (${sp})` : ""}`; };
+  const list = a => a.length === 1 ? a[0] : a.slice(0, -1).join("; ") + "; and " + a[a.length - 1];
+  if (n) out.push(`<b>Overall.</b> Of the ${n} tracked indicators with a clear direction, ${up} moved the way usually read as an improvement and ${dn} the other way.`);
+  const good = moves.filter(m => m.r.o.g && m.c * m.r.o.g > 0).sort((a, b) => b.k - a.k).slice(0, 4);
+  const bad = moves.filter(m => m.r.o.g && m.c * m.r.o.g < 0).sort((a, b) => b.k - a.k).slice(0, 4);
+  const neu = moves.filter(m => !m.r.o.g && m.k >= 1.5).sort((a, b) => b.k - a.k).slice(0, 3);
+  if (good.length) out.push(`<b>Notable improvements.</b> ${list(good.map(say)).replace(/^./, ch => ch.toUpperCase())}.`);
+  if (bad.length) out.push(`<b>Notable deteriorations.</b> ${list(bad.map(say)).replace(/^./, ch => ch.toUpperCase())}.`);
+  if (neu.length) out.push(`<b>Other large shifts.</b> ${list(neu.map(say)).replace(/^./, ch => ch.toUpperCase())}.`);
+  return { lines: out, span };
 }
 function trackerHTML(code) {
   const { cols, rows, lastY } = trkData(code);
