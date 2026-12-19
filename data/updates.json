@@ -1,0 +1,10 @@
+{
+  "note": "What's new on the Home page, newest first. Add a line when a page or panel is added; data refreshes are added automatically from data/meta.json.",
+  "updates": [
+    {"date": "2026-12-19", "kind": "New", "text": "Home page and grouped navigation; every page and economy now has its own link", "link": "#home"},
+    {"date": "2026-12-19", "kind": "New", "text": "Policy horizons: short- versus long-term policy effort, with coded responses to past shocks", "link": "#policy-horizons"},
+    {"date": "2026-12-19", "kind": "New", "text": "Growth diagnostics: which constraint most likely holds each economy back", "link": "#diagnostics"},
+    {"date": "2026-12-19", "kind": "Case", "text": "Shock watch: US–China trade conflict and the 2026 Middle East energy shock", "link": "#shock-watch"},
+    {"date": "2026-12-19", "kind": "New", "text": "Speed of change and turning points on the Structural breaks page", "link": "#breaks/sp-panel"}
+  ]
+}
