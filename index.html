@@ -258,7 +258,7 @@
       </div>
       <figure class="hm-heat">
         <div id="hm-heat"></div>
-        <figcaption class="meta">Structural breaks by economy and year: darker means a larger share of the indicators that could be tested that year broke (shares, not counts, because many series only start in the 1990s); dashed lines mark major shocks. Click a row to open that economy's break tests. <a href="#breaks">All breaks</a></figcaption>
+        <figcaption class="meta">Structural breaks by economy and year: darker means a larger share of the indicators that could be tested that year broke (shares, not counts, because many series only start in the 1990s), shown only for years with at least 15 testable series; dashed lines mark major shocks. Click a row to open that economy's break tests. <a href="#breaks">All breaks</a></figcaption>
       </figure>
     </div>
     <div class="hm-kpis" id="hm-kpis"></div>
@@ -702,8 +702,8 @@
     <p class="lead">Automated structural-break tests, re-run after every data refresh. They are <b>flags for analysts to review, not findings</b>: annual series are short and serially correlated, so the tests have limited power and can over-detect. Analysts confirm or reject each Bai–Perron flag in <code>data/breaks_review.csv</code>.</p>
     <div class="panel">
       <h2 id="cb-title">Common break years across economies</h2>
-      <p class="meta">Significant Bai–Perron breaks only (rejected breaks excluded). Years when many economies break together point to shared external shocks. Shaded bands: oil shocks (1973–74, 1979–80), Plaza Accord and commodity slump (1985–86), Asian Financial Crisis (1997–98), Global Financial Crisis (2008–09), COVID-19 (2020). A break year is the first year of the new regime, and annual break dates are imprecise by a year or so. Breaks cannot be dated in the first or last five years of a series (more for long series), so the ends of the timeline are always empty.</p>
-      <p class="meta">Both charts show <b>shares, not counts</b>: breaks divided by the number of series in which a break could have been dated that year. Many indicators only start in the 1990s, so raw counts rise over time simply because more series are tested; the share removes that. Hover for the raw counts. Lighter bars rest on fewer than 20 testable series and are noisy.</p>
+      <p class="meta">Significant Bai–Perron breaks only (rejected breaks excluded). Years when many economies break together point to shared external shocks. Shaded bands: oil shocks (1973–74, 1979–80), Plaza Accord and commodity slump (1985–86), Asian Financial Crisis (1997–98), Global Financial Crisis (2008–09), COVID-19 (2020). A break year is the first year of the new regime, and annual break dates are imprecise by a year or so. Breaks cannot be dated in the first or last five years of a series (more for long series).</p>
+      <p class="meta">Both charts show <b>shares, not counts</b>: breaks divided by the number of series in which a break could have been dated that year. Many indicators only start in the 1990s, so raw counts rise over time simply because more series are tested; the share removes that. Hover for the raw counts. The timeline covers only the years in which at least half the economies have 15 or more series that could break; outlined cells have fewer and are left unshaded. Lighter bars rest on fewer than 20 testable series and are noisy.</p>
       <div class="controls">
         <label>Sub-module <select id="cb-mod"></select></label>
         <label>Indicator <select id="cb-ind"></select></label>
@@ -1827,16 +1827,16 @@ function drawHome() {
 }
 function drawHomeHeat() {
   const el = $("hm-heat"); if (!S.breaks || !el.clientWidth) return;
-  const cnt = new Map(), tst = brkTestable(); let y0 = 1960, y1 = 0;
+  const cnt = new Map(), tst = brkTestable(), [y0, y1] = brkRange(tst);
   for (const b of S.breaks.results) { if (!b.bp || !b.bp.significant) continue;
     for (const y of b.bp.breaks) { if ((S.review.get(`${b.country}|${b.indicator}|${y}`) || "") === "rejected") continue;
-      const key = b.country + "|" + y; cnt.set(key, (cnt.get(key) || 0) + 1); y1 = Math.max(y1, y); } }
+      const key = b.country + "|" + y; cnt.set(key, (cnt.get(key) || 0) + 1); } }
   const cs = S.cat.countries, W = el.clientWidth, lw = 78, rh = 16, H = cs.length * rh + 18, n = y1 - y0 + 1, cw = (W - lw) / n;
   let g = "";
   cs.forEach((c, i) => {
     g += `<g class="hm-row" data-c="${c.code}" role="link" tabindex="0" aria-label="${esc(c.name)}: open break tests"><rect x="0" y="${i * rh}" width="${W}" height="${rh}" fill="transparent"/><text x="0" y="${i * rh + 12}" font-size="11">${esc(c.name)}</text>`;
     for (let y = y0; y <= y1; y++) { const v = cnt.get(c.code + "|" + y) || 0, nt = tst.get(c.code + "|" + y) || 0, b = brkShade(v, nt);
-      g += `<rect x="${(lw + (y - y0) * cw + 0.5).toFixed(1)}" y="${i * rh + 1.5}" width="${Math.max(1, cw - 1).toFixed(1)}" height="${rh - 3}" rx="1" fill="var(--seq-${b})"><title>${esc(c.name)} ${y}: ${nt ? `${pct(v / nt)} of testable series (${v} of ${nt})` : "no series testable"}</title></rect>`; }
+      g += `<rect x="${(lw + (y - y0) * cw + 0.5).toFixed(1)}" y="${i * rh + 1.5}" width="${Math.max(1, cw - 1).toFixed(1)}" height="${rh - 3}" rx="1" fill="${nt >= BRK_MIN ? `var(--seq-${b})` : "transparent"}"${nt >= BRK_MIN ? "" : ` stroke="var(--border)"`}><title>${esc(c.name)} ${y}: ${brkTip(v, nt)}</title></rect>`; }
     g += `</g>`; });
   for (const [a] of SHOCKS) { const x = lw + (a - y0 + 0.5) * cw; g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${cs.length * rh}" stroke="var(--text-secondary)" stroke-dasharray="2 3" pointer-events="none"/>`; }
   for (let y = Math.ceil(y0 / 10) * 10; y <= y1; y += 10) { const x = lw + (y - y0 + 0.5) * cw; g += `<text x="${Math.min(x, W - 1).toFixed(1)}" y="${H - 3}" text-anchor="${x > W - 16 ? "end" : "middle"}" font-size="10">${y}</text>`; }
@@ -2830,16 +2830,23 @@ function brkWindow(b) { const h = Math.max(5, Math.ceil(0.15 * b.n)); return [b.
 // economy|year -> number of series testable that year; 0-4 shade for a share of them breaking
 function brkTestable() { const m = new Map(); for (const b of S.breaks.results) { const [a, z] = brkWindow(b);
   for (let y = a; y <= z; y++) { const k = b.country + "|" + y; m.set(k, (m.get(k) || 0) + 1); } } return m; }
+// a cell is shaded only if at least BRK_MIN series could break that year (else a share is too coarse to read);
+// the heatmaps cover the years in which at least half the economies meet that bar
+const BRK_MIN = 15;
+function brkRange(tst) { const cs = S.cat.countries, ys = [...new Set([...tst.keys()].map(k => +k.split("|")[1]))].sort((a, b) => a - b)
+  .filter(y => cs.filter(c => (tst.get(c.code + "|" + y) || 0) >= BRK_MIN).length >= cs.length / 2);
+  return ys.length ? [ys[0], ys[ys.length - 1]] : [1970, 2020]; }
+const brkTip = (v, nt, min = BRK_MIN) => nt >= min ? `${pct(v / nt)} of testable series (${v} of ${nt})` : `too few series to test (${nt})`;
 const brkShade = (v, nt) => { const s = nt ? v / nt : 0; return !s ? 0 : s < 0.04 ? 1 : s < 0.08 ? 2 : s < 0.15 ? 3 : 4; };
 const pct = v => v == null ? "–" : (100 * v < 10 ? (100 * v).toFixed(1) : (100 * v).toFixed(0)) + "%";
 
 // decorative header: economy x year grid of structural breaks, drawn from the live break-test results
 function drawHero() {
   const el = $("hero"); if (!el || !S.breaks) return;
-  const cnt = new Map(), tst = brkTestable(); let y0 = 9999, y1 = 0;
+  const cnt = new Map(), tst = brkTestable(); let [y0, y1] = brkRange(tst);
   for (const b of S.breaks.results) { if (!b.bp || !b.bp.significant) continue;
     for (const y of b.bp.breaks) { if ((S.review.get(`${b.country}|${b.indicator}|${y}`) || "") === "rejected") continue;
-      const k = b.country + "|" + y; cnt.set(k, (cnt.get(k) || 0) + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
+      const k = b.country + "|" + y; cnt.set(k, (cnt.get(k) || 0) + 1); } }
   if (!cnt.size) return;
   const W = el.clientWidth || 1200, H = 96, cs = S.cat.countries, rh = H / cs.length;
   y0 = Math.max(y0, y1 - Math.floor(W / 9) + 1);
@@ -2848,7 +2855,7 @@ function drawHero() {
   let g = `<rect width="${W}" height="${H}" fill="var(--surface-0)"/>`;
   for (let j = 0; j < n; j++) { const y = y0 + j, x = W - (y1 - y + 1) * cw; if (x + cw < 0) continue;
     cs.forEach((c, i) => { const v = cnt.get(c.code + "|" + y) || 0, nt = tst.get(c.code + "|" + y) || 0, b = brkShade(v, nt);
-      g += `<rect x="${(x + 1).toFixed(1)}" y="${(i * rh + 1).toFixed(1)}" width="${(cw - 2).toFixed(1)}" height="${(rh - 2).toFixed(1)}" rx="1.5" fill="var(--seq-${b})"/>`;
+      g += `<rect x="${(x + 1).toFixed(1)}" y="${(i * rh + 1).toFixed(1)}" width="${(cw - 2).toFixed(1)}" height="${(rh - 2).toFixed(1)}" rx="1.5" fill="${nt >= BRK_MIN ? `var(--seq-${b})` : "var(--surface-0)"}"/>`;
       if (evs.has(c.code + "|" + y)) g += `<circle cx="${(x + cw / 2).toFixed(1)}" cy="${(i * rh + rh / 2).toFixed(1)}" r="${Math.min(3, rh / 3).toFixed(1)}" fill="var(--surface-1)" stroke="var(--text-primary)" stroke-width="1.2"/>`; });
     if (SHOCKS.some(([a]) => a === y)) g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${H}" stroke="var(--text-secondary)" stroke-dasharray="3 3" stroke-width="1"/>`; }
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" focusable="false"><title>Structural breaks by economy and year</title>${g}</svg>`;
@@ -2859,8 +2866,8 @@ function drawCommon() {
   if (!S.breaks || $("view-breaks").hidden) return;
   const m = $("cb-mod").value, id = $("cb-ind").value;
   const inds = new Set(S.cat.indicators.filter(i => (!m || i.submodule === m) && (!id || i.id === id)).map(i => i.id));
-  const yrs = S.breaks.results.flatMap(b => [b.first, b.last]);
-  const y0 = Math.min(...yrs) + 1, y1 = Math.max(...yrs);
+  const [y0, y1] = brkRange(brkTestable());  // well-tested years, from all series whatever the filter
+  const thr = Math.min(BRK_MIN, Math.max(1, Math.ceil(0.25 * inds.size)));  // fewer indicators selected: lower bar
   const cells = new Map();   // "C|year" -> [indicator names]
   const testable = new Map(); // "C|year" -> number of series in which a break could be dated that year
   for (const b of S.breaks.results) {
@@ -2925,13 +2932,14 @@ function drawCommon() {
     sh += `<text x="${L - 6}" y="${yy + rh / 2 + 3}" text-anchor="end" style="fill:var(--text-primary);font-size:11px">${esc(c.name)}</text>`;
     years.forEach(y => { const list = cells.get(c.code + "|" + y) || [], nt = testable.get(c.code + "|" + y) || 0;
       const ev = evCell.get(c.code + "|" + y) || [];
-      sh += `<rect class="hit" data-tip="${esc(`<b>${c.name}, ${y}</b>: ` + (nt ? `${pct(list.length / nt)} of testable series (${list.length} of ${nt} indicator${nt === 1 ? "" : "s"})` : "no series testable") + (list.length ? `<br>${list.join("<br>")}` : "") + (ev.length ? `<br><br><b>Events</b><br>${ev.map(evLine).join("<br>")}` : ""))}" x="${xs(y) + 1}" y="${yy + 1}" width="${Math.max(1, cw - 2)}" height="${rh - 2}" rx="2" fill="${nt ? shade(list.length / nt) : "var(--surface-0)"}"/>`;
+      sh += `<rect class="hit" data-tip="${esc(`<b>${c.name}, ${y}</b>: ` + brkTip(list.length, nt, thr) + (list.length ? `<br>${list.join("<br>")}` : "") + (ev.length ? `<br><br><b>Events</b><br>${ev.map(evLine).join("<br>")}` : ""))}" x="${xs(y) + 1}" y="${yy + 1}" width="${Math.max(1, cw - 2)}" height="${rh - 2}" rx="2" fill="${nt >= thr ? shade(list.length / nt) : "transparent"}"${nt >= thr ? "" : ` stroke="var(--border)"`}/>`;
       if (ev.length) sh += `<circle cx="${xs(y) + cw / 2}" cy="${yy + rh / 2}" r="3.5" fill="var(--surface-1)" stroke="var(--text-primary)" stroke-width="1.5" pointer-events="none"/>`; });
   });
   sh += SHOCKS.map(([a, b]) => a > y1 || b < y0 ? "" : `<rect x="${xs(a)}" y="12" width="${(b - a + 1) * cw}" height="${countries.length * rh + 4}" rx="3" fill="none" stroke="var(--text-secondary)" stroke-dasharray="3 2"/>`).join("");
   sh += axis(HT - 6) + `</svg>`;
   $("cb-heat").outerHTML = sh.replace("<svg ", `<svg id="cb-heat" role="img" aria-label="Heatmap of indicator breaks by economy and year" `);
   $("cb-legend").innerHTML = "Share of testable series breaking: " + [["none", "var(--seq-0)"], ["under 4%", "var(--seq-1)"], ["4–8%", "var(--seq-2)"], ["8–15%", "var(--seq-3)"], ["15%+", "var(--seq-4)"]].map(([l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")
+    + `<span><i style="background:transparent;outline:1px solid var(--border);outline-offset:-1px"></i>fewer than ${thr} series testable</span>`
     + (showEv ? `<span>◆ event annotation (timeline, all events)</span><span>○ event in that economy (heatmap)</span>` : "");
 
   // shared tooltip for both
