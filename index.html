@@ -109,6 +109,9 @@
   .fw-k { border: 2px solid; background: var(--surface-1) !important; } .fw-k-slow { border-color: var(--seq-3); } .fw-k-fast { border-color: var(--ga-2); } .fw-k-med { border-color: var(--ga-4); border-style: dashed; }
   .cr-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; } .cr-charts h3 { margin: 0 0 2px; font-size: 13px; }
   table.cr-v td.l { min-width: 230px; } table.cr-v td.num { min-width: 64px; } table.cr-v td.ns { background: var(--surface-0); color: var(--text-secondary); } table.cr-v tr.cr-tot td { border-top: 2px solid var(--text-primary); font-weight: 600; }
+  table.sw-hm td, table.sw-hm th { padding: 4px 7px; font-size: 12px; white-space: nowrap; } table.sw-hm th.sw-col { white-space: normal; min-width: 84px; max-width: 120px; vertical-align: bottom; font-size: 11.5px; cursor: help; }
+  table.sw-hm th.sw-grp { text-align: center; border-bottom: 2px solid var(--text-secondary); color: var(--text-primary); } table.sw-hm td.sw-na { color: var(--text-secondary); }
+  table.sw-hm .sw-start { border-left: 3px solid var(--text-primary); } table.sw-hm th.sw-sel { outline: 2px solid var(--text-primary); outline-offset: -2px; }
   ul.refs { font-size: 12.5px; padding-left: 18px; } ul.refs li { margin: 4px 0; text-indent: -12px; padding-left: 12px; list-style: none; }
 </style>
 </head>
@@ -127,6 +130,7 @@
     <button role="tab" data-view="external" aria-selected="false">External drivers</button>
     <button role="tab" data-view="breaks" aria-selected="false">Structural breaks</button>
     <button role="tab" data-view="crisis" aria-selected="false">Crises</button>
+    <button role="tab" data-view="shock" aria-selected="false">Shock watch</button>
     <button role="tab" data-view="events" aria-selected="false">Event annotations</button>
     <button role="tab" data-view="methods" aria-selected="false">Methods &amp; sources</button>
     <button role="tab" data-view="data" aria-selected="false">Data &amp; download</button>
@@ -544,6 +548,86 @@
     </div>
   </section>
 
+  <section id="view-shock" hidden>
+    <p class="lead">Dated case studies of large external shocks, compared across Southeast Asia. Each case combines what the monthly data already show (prices, consumer inflation, trade) with <b>scenarios</b> built from the structure of each economy: energy trade, production networks, fuel subsidies, remittances and fiscal buffers. Annual national accounts for the shock year arrive a year or more later, so the scenario results are <b>exposure and first-round effects, not measured impacts</b>.</p>
+    <div id="sw-empty" class="banner" hidden>Shock watch data has not been loaded yet. It appears after the "Update shock watch" workflow runs.</div>
+    <div class="controls"><label>Case <select id="sw-case"></select></label></div>
+    <div class="panel">
+      <h2 id="sw-title">Case</h2>
+      <p class="meta" id="sw-dates"></p>
+      <p id="sw-summary" class="lead" style="margin:6px 0"></p>
+      <h3 class="sub" style="margin-top:12px">Summary</h3>
+      <ul class="sct-list" id="sw-key"></ul>
+    </div>
+    <div class="panel">
+      <h2>1. The shock so far: world prices</h2>
+      <p class="meta">IMF primary commodity prices, monthly (index, 2016 = 100). Shading marks the months since the shock began; the dashed line is the average of the pre-shock months used as the baseline. The table gives the change from that baseline.</p>
+      <div class="grid" id="sw-prices"></div>
+      <div class="scroll-x" style="margin-top:10px"><table class="ep" id="sw-price-table"></table></div>
+    </div>
+    <div class="panel">
+      <h2>2. Scenario settings</h2>
+      <p class="meta">These settings drive the heatmaps in sections 3, 4 and 6. Price changes default to the observed change in world prices on the chosen basis; you can override them. Mining and energy imports (crude oil, LNG, coal) follow the IMF energy index; refined fuels follow crude oil. <b>Retail fuel pass-through</b> is the share of the world refined-fuel price change that reaches domestic users: 100% is market pricing, 0% means prices are held and the government or state oil companies absorb the difference.</p>
+      <div class="controls">
+        <label>Price basis <select id="sw-basis"><option value="chg_avg">Average since the shock began</option><option value="chg_latest">Latest month</option><option value="chg_peak">Peak month</option></select></label>
+        <label>Mining and energy imports, % change <input type="number" id="sw-s2" step="1" style="min-width:110px"></label>
+        <label>Refined fuels, % change <input type="number" id="sw-s8" step="1" style="min-width:110px"></label>
+        <label>Retail fuel pass-through, % <input type="number" id="sw-pt" min="0" max="100" step="5" value="100" style="min-width:110px"></label>
+        <label>Fall in Gulf remittances, % <input type="number" id="sw-rem" min="0" max="100" step="5" value="10" style="min-width:110px"></label>
+        <label>Fall in exports to the Gulf, % <input type="number" id="sw-xg" min="0" max="100" step="5" value="20" style="min-width:110px"></label>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>3. Comparative impact across Southeast Asia</h2>
+      <p class="meta">Each column is shaded on its own scale. <b>Orange</b>: more exposed or a larger loss; <b>blue</b>: a gain or a stronger buffer. Exposure and buffers are data; scenario columns change with the settings above. Hover over a column heading for its definition and over a cell for details. Myanmar and Timor-Leste are not in the ADB input-output tables, so the input-output columns are blank for them.</p>
+      <div class="scroll-x"><table class="ep sw-hm" id="sw-heat"></table></div>
+      <div class="legend" id="sw-heat-legend"></div>
+      <p class="meta" id="sw-heat-note"></p>
+    </div>
+    <div class="panel">
+      <h2>4. Which industries are hit: rise in production costs by sector</h2>
+      <p class="meta">Rise in each industry's unit costs under the scenario, directly and through every chain of domestic suppliers, if costs are passed on in full and input mixes do not change (Leontief price model on the latest ADB input-output table). Sectors are ordered by the average across economies. Refined petroleum itself moves by the retail fuel price change.</p>
+      <div class="controls"><label>Show <select id="sw-sec-n"><option value="15">15 most affected sectors</option><option value="35">All sectors</option></select></label></div>
+      <div class="scroll-x"><table class="ep sw-hm" id="sw-sec"></table></div>
+    </div>
+    <div class="panel">
+      <h2>5. Inflation: what has happened so far</h2>
+      <p class="meta">Consumer prices, % change on a year earlier, monthly (IMF CPI from national statistical offices). The heavy line marks the first month of the shock. The last columns compare the latest reading with the pre-shock average and with the first-round estimate from section 6 under the current settings. Price controls, subsidies, food prices, exchange rates and base effects all move these numbers, so the change is not all due to the shock.</p>
+      <div class="controls"><label>Price group <select id="sw-cpi-g"></select></label></div>
+      <div class="scroll-x"><table class="ep sw-hm" id="sw-cpi"></table></div>
+      <div class="legend" id="sw-cpi-legend"></div>
+    </div>
+    <div class="panel">
+      <h2>6. Subsidies or inflation: the trade-off</h2>
+      <p class="meta">Holding retail fuel prices down limits first-round inflation but moves the cost to the budget or to state oil companies. Left: first-round rise in consumer prices (percentage points) at each pass-through share. Right: the cost of holding fuel prices below world prices (% of GDP a year) at the same shares, if the gap is paid on all refined fuel used in the economy. Both use the price changes set in section 2. The fiscal cost is an upper bound: not all fuels are price-controlled, and some of the cost falls on state oil companies before it reaches the budget.</p>
+      <div class="two-col">
+        <div><h3>Consumer prices, first round, pp</h3><div class="scroll-x"><table class="ep sw-hm" id="sw-to-cpi"></table></div></div>
+        <div><h3>Cost of holding fuel prices, % of GDP</h3><div class="scroll-x"><table class="ep sw-hm" id="sw-to-fis"></table></div></div>
+      </div>
+      <h3 class="sub" style="margin-top:14px">Starting point: fuel subsidies and fiscal room</h3>
+      <p class="meta">Explicit fossil-fuel subsidies and retail prices relative to supply cost are IMF estimates for 2022, the last year estimated rather than projected in the IMF database; a negative gap means fuel sold below its supply cost. Fiscal balance and government debt: IMF World Economic Outlook.</p>
+      <div class="scroll-x"><table class="ep sw-hm" id="sw-fiscal"></table></div>
+    </div>
+    <div class="panel">
+      <h2>7. Trade with the Gulf so far</h2>
+      <p class="meta">Merchandise trade with Saudi Arabia, the UAE, Qatar, Kuwait, Oman, Bahrain, Iran and Iraq, % change on the same month a year earlier (IMF International Trade in Goods; partly estimated by the IMF from partner data). Imports from the Gulf are mostly crude oil, LNG and refined fuels, so a fall can mean shortages or rerouting, and a rise can mean higher prices.</p>
+      <div class="controls"><label>Flow <select id="sw-tr-f"><option value="m">Imports from the Gulf</option><option value="x">Exports to the Gulf</option></select></label></div>
+      <div class="scroll-x"><table class="ep sw-hm" id="sw-trade"></table></div>
+    </div>
+    <div class="panel">
+      <h2>What this case study cannot show yet</h2>
+      <ul class="sct-list" id="sw-limits">
+        <li><b>Realised effects on GDP and jobs.</b> Annual national accounts for the shock year arrive with a lag of a year or more. The income effects in section 3 are first-round only: no multipliers, policy responses or changes in demand.</li>
+        <li><b>Shipping costs and supply shortages.</b> Freight rates, insurance and physical shortages of fuel are not in open data that the site can redistribute. Section 7 shows trade values only.</li>
+        <li><b>The mix inside "mining".</b> The ADB tables combine crude oil, natural gas, coal and metal ores in one sector, so one price change is applied to all of it. Exporters of coal or ores (Indonesia) may look better or worse than they are.</li>
+        <li><b>Remittances by origin</b> are World Bank/KNOMAD model estimates for 2021, allocated by migrant numbers and incomes in host countries, not reported flows.</li>
+        <li><b>Fuel pricing regimes</b> differ by product and change often. The pass-through setting applies one share to all refined fuels; electricity tariffs, which several governments also control, follow costs in the model.</li>
+        <li><b>Exchange rates and monetary policy</b> are not modelled. A weaker currency adds to the local-currency price shock.</li>
+      </ul>
+      <p class="meta" id="sw-note"></p>
+    </div>
+  </section>
+
   <section id="view-events" hidden>
     <div class="controls">
       <label>Search <input id="ev-q" type="search" placeholder="Words in title or text"></label>
@@ -559,7 +643,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-framework">Analytical framework</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-framework">Analytical framework</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-framework">Analytical framework</h2>
     <p>SEASC is the public dashboard of the MASC-SEA programme (Monitoring and Assessing Structural Change in Southeast Asia) at the ISEAS – Yusof Ishak Institute. This section sets out the framework from the programme's research proposal that decides which variables the site tracks and how its analysis reads them. The full reference list is at the end of the section.</p>
@@ -698,6 +782,8 @@
     <h2 id="m-sources">Sources and licences</h2>
     <ul>
       <li><b>World Bank, World Development Indicators</b> (WDI), via the World Bank API. CC BY 4.0. Labour force participation rates are ILO modelled estimates published in WDI.</li>
+      <li><b>World Bank/KNOMAD</b> remittance inflows and Bilateral Remittance Estimates (2021), via the World Bank Data360 API (dataset WB_KNOMAD). CC BY 4.0. Used on Shock watch.</li>
+      <li><b>IMF</b> Consumer Price Index (monthly), International Trade in Goods by partner (IMTS) and Fossil Fuel Subsidies databases, via the IMF SDMX API, reused with attribution under the IMF's terms. Used on Shock watch.</li>
       <li><b>World Bank, Worldwide Governance Indicators</b> (WGI), 2026 update (data to 2025), full dataset from <a href="https://www.worldbank.org/en/publication/worldwide-governance-indicators">worldbank.org/en/publication/worldwide-governance-indicators</a>. CC BY 4.0.</li>
       <li><b>Transparency International, Corruption Perceptions Index</b> (CPI), latest results workbook from <a href="https://www.transparency.org/en/cpi">transparency.org/en/cpi</a>. CC BY 4.0. Source: Transparency International. Scores are shown as published; changes are SEASC calculations.</li>
       <li><b>Penn World Table 11.0</b> (Feenstra, Inklaar and Timmer 2015, <i>American Economic Review</i> 105(10)), <a href="https://www.ggdc.net/pwt">www.ggdc.net/pwt</a>. CC BY 4.0.</li>
@@ -889,6 +975,33 @@
     </ul>
     </details>
 
+    <h2 id="m-shock">Shock watch: case studies of external shocks</h2>
+    <p>The Shock watch tab holds dated case studies of large external shocks, starting with the <b>Middle East conflict 2026</b> (US and Israeli strikes on Iran from 28 February 2026 and disruption of shipping through the Strait of Hormuz). Each case is an entry in <code>scripts/shock_watch.py</code> (<code>CASES</code>), so later shocks (tariffs, a slowdown in China) can be added without changing the page. Data are rebuilt monthly by the "Update shock watch" workflow (<code>data/shock_watch.json</code>); the input-output components come from the ADB MRIO workflow (<code>data/shock_energy.csv</code>, <code>data/shock_energy_sectors.csv</code>). Results are <b>exposure and first-round scenario effects, not measured impacts</b>: annual national accounts for 2026 are not yet available.</p>
+    <ul>
+      <li><b>Shock size.</b> IMF Primary Commodity Prices (crude oil average of Brent, WTI and Dubai; Japan LNG import price; Australian coal; energy and food indices). The baseline is the average of the three months before the shock (December 2025 to February 2026). The scenario uses the average change since the first full month of the shock by default, or the latest or peak month; users can type their own values. Mining and energy imports follow the IMF energy index, refined fuels follow crude oil.</li>
+      <li><b>Cost push (Leontief price model).</b> For each economy, the domestic 35-sector block of the latest ADB Multiregional Input-Output table is used with imports and the refined-fuel price set from outside (Miller and Blair 2009, ch. 2). Two channels add up: a rise in the price of imported mining products (ADB sector c2: crude oil, natural gas, coal and ores, from all foreign regions including the rest of the world) passed through domestic supply chains with the refined-fuel price held fixed, and a rise in the price of refined fuel (c8, domestic and imported) reaching every user. Each is computed per 10% price rise and scaled by the scenario. Costs are passed on in full and input mixes do not change, so results are first-round upper bounds for cost push and ignore substitution, margins and wages.</li>
+      <li><b>Consumer prices, first round.</b> The sector price changes weighted by household final consumption (ADB final-demand column F1), including imported energy bought directly by households at the world price change. This is the direct and indirect pass-through before second-round wage and exchange-rate effects, which the literature finds are larger where inflation expectations are less anchored and energy weighs more in the CPI (Gelos and Ustyugova 2017; Choi et al. 2018; Kpodar and Liu 2022).</li>
+      <li><b>Subsidies or inflation.</b> The retail fuel pass-through share scales only the refined-fuel channel. The cost of holding prices is (1 − pass-through) × the refined-fuel price change × refined fuel used by all domestic industries and final users (% of GDP, ADB table): an upper bound for one year at those prices, since not all fuels are controlled and state oil companies may carry part of the cost. Starting points are explicit fossil-fuel subsidies and retail prices relative to supply cost by fuel from the IMF Fossil Fuel Subsidies database (Black et al. 2023; method in Coady et al. 2019), for 2022, the last estimated year; later years in the database are projections and are not used. Fiscal balance, government debt and the inflation forecast come from the IMF World Economic Outlook.</li>
+      <li><b>Income effects, first round.</b> Energy terms of trade: −(price change × net imports) for mining products and refined fuels, % of GDP, from ADB imports and exports of the two sectors. Remittances: inflows (World Bank/KNOMAD, latest year, % of GDP using IMF WEO GDP in US$) × the share sent from the eight Gulf economies in the World Bank/KNOMAD Bilateral Remittance Estimates for 2021 × the assumed fall. Exports to the Gulf: IMF IMTS merchandise exports to the eight Gulf economies (% of GDP) × the assumed fall, gross rather than value added. The sum is a rough first-round hit before multipliers and policy responses; oil shocks differ in their effects depending on whether they come from supply or demand (Hamilton 2003; Kilian 2009).</li>
+      <li><b>Gulf.</b> Saudi Arabia, the United Arab Emirates, Qatar, Kuwait, Oman, Bahrain, Iran and Iraq. Imports from the Gulf as a share of all imports (IMF IMTS, 2025) stand in for reliance on supply through Hormuz, since most of them are energy.</li>
+      <li><b>Monthly signals.</b> Consumer prices: IMF CPI dataset, % change on a year earlier, headline and three COICOP groups (food; housing, water, electricity and gas; transport); Myanmar has no recent monthly data there. Trade with the Gulf: IMF International Trade in Goods by partner, monthly, % change on the same month a year earlier; some values are IMF estimates from partner data. These show what has happened but do not separate the shock from other influences.</li>
+      <li><b>Buffers.</b> Reserves in months of imports (World Bank WDI), IMF WEO 2026 fiscal balance, debt and current account, and the severe-shock growth loss from the Economic potential tab. Heatmap shading is relative within each column, centred on a neutral value (0, or 3 months of reserves, a −3% fiscal balance, 60% debt, 0.6 pp growth loss).</li>
+      <li><b>Not covered:</b> realised GDP and employment effects, freight and insurance costs, physical fuel shortages, exchange-rate and monetary-policy responses, separate prices for oil, gas, coal and ores inside the ADB mining sector, and economies outside the ADB tables (Myanmar, Timor-Leste) for the input-output columns.</li>
+    </ul>
+    <details class="method"><summary>References for Shock watch</summary>
+    <ul class="refs">
+      <li>Black, Simon, Antung A. Liu, Ian Parry, and Nate Vernon. 2023. “IMF Fossil Fuel Subsidies Data: 2023 Update.” IMF Working Paper 23/169.</li>
+      <li>Choi, Sangyup, Davide Furceri, Prakash Loungani, Saurabh Mishra, and Marcos Poplawski-Ribeiro. 2018. “Oil Prices and Inflation Dynamics: Evidence from Advanced and Developing Economies.” Journal of International Money and Finance 82: 71–96.</li>
+      <li>Coady, David, Ian Parry, Nghia-Piotr Le, and Baoping Shang. 2019. “Global Fossil Fuel Subsidies Remain Large: An Update Based on Country-Level Estimates.” IMF Working Paper 19/89.</li>
+      <li>Gelos, Gaston, and Yulia Ustyugova. 2017. “Inflation Responses to Commodity Price Shocks: How and Why Do Countries Differ?” Journal of International Money and Finance 72: 28–47.</li>
+      <li>Hamilton, James D. 2003. “What Is an Oil Shock?” Journal of Econometrics 113 (2): 363–98.</li>
+      <li>Kilian, Lutz. 2009. “Not All Oil Price Shocks Are Alike: Disentangling Demand and Supply Shocks in the Crude Oil Market.” American Economic Review 99 (3): 1053–69.</li>
+      <li>Kpodar, Kangni, and Boya Liu. 2022. “The Distributional Implications of the Impact of Fuel Price Increases on Inflation.” Energy Economics 108: 105909.</li>
+      <li>Miller, Ronald E., and Peter D. Blair. 2009. Input-Output Analysis: Foundations and Extensions. 2nd ed. Cambridge: Cambridge University Press.</li>
+      <li>World Bank/KNOMAD. Remittance inflows and Bilateral Remittance Estimates (2021). World Bank Data360, dataset WB_KNOMAD. CC BY 4.0.</li>
+    </ul>
+    </details>
+
     <h2 id="m-events">Event annotations</h2>
     <p>Policy, crisis and institutional events are drafted with AI assistance from public sources, checked by the SEASC team, and published only once approved. Each annotation links to its source where available.</p>
     </div>
@@ -981,6 +1094,10 @@ async function load() {
   S.extMeta = exMeta;
   S.gaCsv = gaCsv; S.gaMeta = gaMeta.economies || {};
   S.ga = gaCsv.trim().split("\n").slice(1).filter(Boolean).map(l => { const f = l.split(","); return { c: f[0], y: +f[1], g: +f[2], k: +f[3], l: +f[4], h: +f[5], t: +f[6] }; });
+  const [swJ, swE, swS] = await Promise.all([fetch("data/shock_watch.json").then(r => r.ok ? r.json() : null).catch(() => null)].concat(["data/shock_energy.csv", "data/shock_energy_sectors.csv"].map(u => fetch(u).then(r => r.ok ? r.text() : "").catch(() => ""))));
+  S.sw = swJ;
+  S.swE = rowsOf(swE).map(([c, y, gdp, ppi2, ppi8, cpi2, cpi8, m2, m8, x2, x8, fuel, hhf]) => ({ c, y: +y, ppi2: +ppi2, ppi8: +ppi8, cpi2: nn(cpi2), cpi8: nn(cpi8), m2: +m2, m8: +m8, x2: +x2, x8: +x8, fuel_gdp: +fuel, hh_fuel: nn(hhf) }));
+  S.swS = rowsOf(swS).map(([c, y, k, p2, p8, sh]) => ({ c, y: +y, k, p2: +p2, p8: +p8, sh: +sh }));
   S.tp = await fetch("data/turning_points.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.cr = await fetch("data/crisis.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.breaks = breaks; S.breaksCsv = breaksCsv;
@@ -1086,6 +1203,7 @@ function setup() {
   exSetup(opts);
   nwSetup(opts);
   crisisSetup();
+  swSetup();
   drawOverview(); drawCountry(); drawBreaks(); drawEvents(); drawCatalogue();
 }
 
@@ -1099,6 +1217,7 @@ function show(view) {
   if (view === "potential") drawPotential();
   if (view === "external") drawExternal();
   if (view === "crisis") drawCrisis();
+  if (view === "shock") drawShock();
 }
 
 // ---- line chart with crosshair tooltip ----
@@ -2981,6 +3100,187 @@ function drawNetwork() {
   const keys = sec.filter(r => r.key);
   li.push(`<b>Potential:</b> ${keys.length ? `${keys.length} key sector${keys.length > 1 ? "s" : ""} (${keys.slice(0, 6).map(r => esc(nwSec(r.k).toLowerCase())).join(", ")}${keys.length > 6 ? ", …" : ""}), where growth spreads furthest through domestic links` : "no sector has above-average backward and forward links"}. Domestic depth is ${E.dd.toFixed(0)}% (${rankOf("dd", 1)} of ${n9}), upstreamness ${E.up.toFixed(2)} (${rankOf("up", 1)} of ${n9}, 1 = furthest from final buyers).`);
   $("nw-summary").innerHTML = li.map(l => `<li>${l}</li>`).join("");
+}
+
+// ---- Shock watch: dated case studies of external shocks (data/shock_watch.json, shock_energy*.csv) ----
+const SW_ECON = ["BRN", "KHM", "IDN", "LAO", "MYS", "MMR", "PHL", "SGP", "THA", "TLS", "VNM"];
+const SW_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const swMon = p => `${SW_MON[+p.slice(5, 7) - 1]} ${p.slice(2, 4)}`;
+const swMonLong = p => `${SW_MON[+p.slice(5, 7) - 1]} ${p.slice(0, 4)}`;
+const swAddM = (p, k) => { let y = +p.slice(0, 4), m = +p.slice(5, 7) - 1 + k; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return `${y}-${String(m + 1).padStart(2, "0")}`; };
+function swCase() { if (!S.sw || !S.sw.cases || !S.sw.cases.length) return null; return S.sw.cases.find(c => c.id === $("sw-case").value) || S.sw.cases[0]; }
+function swIO(c) { const r = (S.swE || []).filter(q => q.c === c); return r.length ? r.reduce((a, b) => b.y > a.y ? b : a) : null; }
+function swSetup() {
+  if (!S.sw || !S.sw.cases || !S.sw.cases.length) { $("sw-empty").hidden = false; return; }
+  $("sw-case").innerHTML = S.sw.cases.map(c => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("");
+  $("sw-cpi-g").innerHTML = Object.entries(S.sw.cpi_groups || { _T: "Headline" }).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("");
+  const reset = () => { swSetPrices(); drawShock(); };
+  $("sw-case").onchange = reset; $("sw-basis").onchange = reset;
+  ["sw-s2", "sw-s8", "sw-pt", "sw-rem", "sw-xg"].forEach(id => $(id).oninput = drawShock);
+  ["sw-sec-n", "sw-cpi-g", "sw-tr-f"].forEach(id => $(id).onchange = drawShock);
+  swSetPrices();
+}
+function swSetPrices() {
+  const cs = swCase(); if (!cs) return; const b = $("sw-basis").value, cm = cs.commodities || {};
+  $("sw-s2").value = cm.PNRG && cm.PNRG[b] != null ? Math.round(cm.PNRG[b]) : 50;
+  $("sw-s8").value = cm.PPOIL && cm.PPOIL[b] != null ? Math.round(cm.PPOIL[b]) : 20;
+}
+function swPar() {
+  const n = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) ? v : d; };
+  return { s2: n("sw-s2", 0), s8: n("sw-s8", 0), pt: Math.min(100, Math.max(0, n("sw-pt", 100))) / 100, rem: n("sw-rem", 0), xg: n("sw-xg", 0) };
+}
+// first-round scenario for one economy
+function swScen(c, P, cs, ptOverride) {
+  const io = swIO(c), e = (cs.econ || {})[c] || {}, pt = ptOverride != null ? ptOverride : P.pt, o = { io };
+  if (io) {
+    o.ppi = P.s2 / 10 * io.ppi2 + pt * P.s8 / 10 * io.ppi8;
+    o.cpi = io.cpi2 == null ? null : P.s2 / 10 * io.cpi2 + pt * P.s8 / 10 * io.cpi8;
+    o.fis = (1 - pt) * P.s8 / 100 * io.fuel_gdp;
+    o.netE = io.m2 + io.m8 - io.x2 - io.x8;
+    o.tot = -(P.s2 * (io.m2 - io.x2) + P.s8 * (io.m8 - io.x8)) / 100;
+  }
+  const r = e.remit || {};
+  o.remG = r.gdp != null && r.gulf_share != null ? r.gdp * r.gulf_share / 100 : null;
+  o.remL = o.remG == null ? null : -P.rem / 100 * o.remG;
+  o.xgL = e.x_gulf_gdp == null ? null : -P.xg / 100 * e.x_gulf_gdp;
+  o.inc = o.tot == null ? null : o.tot + (o.remL || 0) + (o.xgL || 0);
+  return o;
+}
+// heat cell: d = +1 if higher is worse, -1 if higher is better; ref = neutral value
+function swCell(v, scale, d, txt, tip, ref = 0, extra = "") {
+  if (v == null || !isFinite(v)) return `<td class="num sw-na"${tip ? ` title="not available"` : ""}>–</td>`;
+  const bad = d * (v - ref), p = Math.round(Math.min(1, Math.abs(v - ref) / (scale || 1)) * 80);
+  const col = bad > 0 ? "--ga-2" : "--ga-1", ink = p >= 50 ? "color:#fff;" : "";
+  return `<td class="num hit${extra}" ${tip ? `data-tip="${esc(tip)}"` : ""} style="background:color-mix(in srgb, var(${col}) ${p}%, var(--surface-1));${ink}">${txt}</td>`;
+}
+const swF = (v, dp = 1, sign = false) => v == null || !isFinite(v) ? "–" : (sign && v > 0 ? "+" : "") + v.toFixed(dp).replace("-", "−");
+const swScale = (vals, ref = 0) => { const a = vals.filter(v => v != null && isFinite(v)).map(v => Math.abs(v - ref)).sort((x, y) => x - y); if (!a.length) return 1; return Math.max(1e-6, a[Math.min(a.length - 1, Math.floor(a.length * 0.9))]); };
+
+function drawShock() {
+  if ($("view-shock").hidden) return;
+  const cs = swCase(); if (!cs) { $("sw-empty").hidden = false; return; }
+  const P = swPar(), W = S.sw.weo_release ? ` (WEO ${S.sw.weo_release.slice(0, 7)})` : "";
+  $("sw-title").textContent = `Shock watch: ${cs.title}`;
+  $("sw-dates").textContent = `Shock began ${cs.start}. Baseline for price comparisons: ${cs.baseline.map(swMonLong).join(", ")}. Data updated ${S.sw.updated}.`;
+  $("sw-summary").textContent = cs.summary;
+  const econ = SW_ECON.filter(c => cs.econ && cs.econ[c]);
+  const R = Object.fromEntries(econ.map(c => [c, swScen(c, P, cs)]));
+  // 1. prices
+  const cm = cs.commodities || {}, keys = ["PPOIL", "PNGASJP", "PCOALAU", "PNRG", "PFOOD"].filter(k => cm[k]);
+  $("sw-prices").innerHTML = keys.map(k => `<div class="card"><h3>${esc(cm[k].name)}</h3><div class="sub">Change from baseline: ${swF(cm[k].chg_avg, 0, true)}% on average since the shock, ${swF(cm[k].chg_latest, 0, true)}% in ${swMonLong(cm[k].latest)}</div><div id="sw-pc-${k}"></div></div>`).join("");
+  for (const k of keys) swPriceChart($("sw-pc-" + k), cm[k], cs);
+  $("sw-price-table").innerHTML = `<thead><tr><th>Price</th><th class="num">Baseline index</th><th class="num">Average since shock, %</th><th class="num">Latest month, %</th><th class="num">Peak, %</th></tr></thead><tbody>` +
+    keys.map(k => { const c = cm[k]; return `<tr><td class="l">${esc(c.name)}</td><td class="num">${c.base.toFixed(1)}</td><td class="num">${swF(c.chg_avg, 1, true)}</td><td class="num">${swF(c.chg_latest, 1, true)} <span class="sub">${swMon(c.latest)}</span></td><td class="num">${swF(c.chg_peak, 1, true)} <span class="sub">${c.peak ? swMon(c.peak) : ""}</span></td></tr>`; }).join("") + "</tbody>";
+  // 3. comparative heatmap
+  const latestW = (c, id, y) => { const s = ((cs.econ[c].weo || {})[id]) || {}; return s[y] != null ? s[y] : null; };
+  const yB = String((cs.trade_base_year || 2025));
+  const COLS = [
+    ["Exposure", "netE", "Net energy imports, % GDP", 1, 0, c => R[c].netE, "Imports minus exports of mining products (crude oil, gas, coal, ores) and refined fuels, intermediate and final use, % of GDP (ADB input-output table). Negative = net exporter."],
+    ["Exposure", "mg", `Imports from the Gulf, % of imports (${yB})`, 1, 0, c => cs.econ[c].m_gulf_share, "Merchandise imports from Saudi Arabia, UAE, Qatar, Kuwait, Oman, Bahrain, Iran and Iraq, % of all merchandise imports (IMF IMTS). Mostly energy: a proxy for reliance on supply through Hormuz."],
+    ["Exposure", "xg", `Exports to the Gulf, % GDP (${yB})`, 1, 0, c => cs.econ[c].x_gulf_gdp, "Merchandise exports to the eight Gulf economies, % of GDP (IMF IMTS, IMF WEO GDP)."],
+    ["Exposure", "rg", "Remittances from the Gulf, % GDP", 1, 0, c => R[c].remG, "Remittance inflows (latest year, % of GDP) × share sent from the eight Gulf economies in the World Bank/KNOMAD bilateral estimates for 2021."],
+    ["Scenario: prices", "ppi", "Producer costs, %", 1, 0, c => R[c] && R[c].ppi, "Output-weighted average rise in industries' unit costs, direct and through domestic supply chains (Leontief price model)."],
+    ["Scenario: prices", "cpi", "Consumer prices, first round, pp", 1, 0, c => R[c] && R[c].cpi, "Household-consumption-weighted rise in prices of domestic and imported goods: first round only, before wage and exchange-rate effects."],
+    ["Scenario: fiscal", "fis", "Cost of holding fuel prices, % GDP", 1, 0, c => R[c] && R[c].fis, "(1 − pass-through) × refined-fuel price change × refined fuel used in the economy (% of GDP). Upper bound, a year at these prices."],
+    ["Scenario: income", "tot", "Energy terms of trade, % GDP", -1, 0, c => R[c].tot, "Change in the cost of net energy imports at the scenario prices, % of GDP, with the sign of an income effect (negative = loss). Net exporters gain."],
+    ["Scenario: income", "remL", "Gulf remittances, % GDP", -1, 0, c => R[c].remL, "Loss of income if remittances from the Gulf fall by the share set above."],
+    ["Scenario: income", "xgL", "Exports to the Gulf, % GDP", -1, 0, c => R[c].xgL, "Gross exports lost if exports to the Gulf fall by the share set above (value added is smaller)."],
+    ["Scenario: income", "inc", "First-round income effect, % GDP", -1, 0, c => R[c].inc, "Sum of the three income columns: a rough first-round hit to national income, before multipliers and policy responses."],
+    ["Buffers", "res", "Reserves, months of imports", -1, 3, c => { const b = cs.econ[c].buffers || {}; return b.reserves_m ? b.reserves_m[1] : null; }, "Total reserves in months of imports (World Bank WDI, latest year). Shaded against 3 months, a common adequacy mark."],
+    ["Buffers", "fb", "Fiscal balance 2026, % GDP" + W, -1, -3, c => latestW(c, "GGXCNL_NGDP", "2026"), "General government net lending/borrowing, IMF WEO projection for 2026. Shaded against −3% of GDP."],
+    ["Buffers", "debt", "Government debt 2026, % GDP", 1, 60, c => latestW(c, "GGXWDG_NGDP", "2026"), "General government gross debt, IMF WEO projection for 2026. Shaded against 60% of GDP. Singapore's debt is matched by assets."],
+    ["Buffers", "ca", "Current account 2026, % GDP", -1, 0, c => latestW(c, "BCA_NGDPD", "2026"), "Current account balance, IMF WEO projection for 2026."],
+    ["Buffers", "sev", "Severe-shock growth loss, pp", 1, 0.6, c => { const b = cs.econ[c].buffers || {}; return b.severe_loss5 != null ? b.severe_loss5 : null; }, "Average yearly growth lost over five years after a severe external shock, given debt, ageing and credit conditions (severe-shock line on the Economic potential tab). Shaded against 0.6 pp."]
+  ];
+  const groups = []; for (const col of COLS) { const g = groups[groups.length - 1]; if (g && g[0] === col[0]) g[1]++; else groups.push([col[0], 1]); }
+  const scales = COLS.map(col => swScale(econ.map(col[5]), col[4]));
+  const dp = k => ["res", "debt", "mg"].includes(k) ? 1 : ["sev"].includes(k) ? 2 : ["ppi", "cpi", "fis", "tot", "remL", "xgL", "inc"].includes(k) ? 2 : 1;
+  $("sw-heat").innerHTML = `<thead><tr><th></th>${groups.map(([g, n]) => `<th colspan="${n}" class="sw-grp">${esc(g)}</th>`).join("")}</tr><tr><th>Economy</th>${COLS.map(col => `<th class="num sw-col hit" data-tip="${esc(`<b>${col[2]}</b><br>${col[6]}`)}">${esc(col[2])}</th>`).join("")}</tr></thead><tbody>` +
+    econ.map(c => `<tr><td>${esc(countryName(c))}</td>${COLS.map((col, j) => { const v = col[5](c); const sg = ["tot", "remL", "xgL", "inc", "fb", "ca", "netE"].includes(col[1]);
+      return swCell(v, scales[j], col[3], swF(v, dp(col[1]), sg), `<b>${esc(countryName(c))}</b><br>${col[2]}: ${swF(v, dp(col[1]), sg)}<br><span class=sub>${col[6]}</span>`, col[4]); }).join("")}</tr>`).join("") + "</tbody>";
+  bindTips($("sw-heat"));
+  $("sw-heat-legend").innerHTML = `<span><i style="background:color-mix(in srgb, var(--ga-2) 80%, var(--surface-1))"></i>more exposed or a larger loss</span><span><i style="background:color-mix(in srgb, var(--ga-2) 30%, var(--surface-1))"></i></span><span><i style="background:var(--surface-1);outline:1px solid var(--border)"></i>neutral</span><span><i style="background:color-mix(in srgb, var(--ga-1) 30%, var(--surface-1))"></i></span><span><i style="background:color-mix(in srgb, var(--ga-1) 80%, var(--surface-1))"></i>a gain or a stronger buffer</span>`;
+  const ioY = Math.max(...(S.swE || []).map(r => r.y));
+  $("sw-heat-note").innerHTML = `Scenario: mining and energy imports ${swF(P.s2, 0, true)}%, refined fuels ${swF(P.s8, 0, true)}%, retail pass-through ${Math.round(P.pt * 100)}%, Gulf remittances −${P.rem}%, exports to the Gulf −${P.xg}%. Input-output table: ADB MRIO ${isFinite(ioY) ? ioY : "(not loaded)"}. Each column is shaded relative to its own spread (90th percentile of distances from the neutral value).`;
+  // 4. sectors
+  const io9 = econ.filter(c => swIO(c)), secRows = {};
+  for (const r of (S.swS || [])) { const io = swIO(r.c); if (!io || r.y !== io.y) continue; (secRows[r.k] = secRows[r.k] || {})[r.c] = P.s2 / 10 * r.p2 + P.pt * P.s8 / 10 * r.p8; }
+  const secs = Object.entries(secRows).map(([k, m]) => ({ k, m, avg: mean(Object.values(m)) })).sort((a, b) => b.avg - a.avg).slice(0, +$("sw-sec-n").value);
+  const ss = swScale(secs.flatMap(s => Object.values(s.m)));
+  $("sw-sec").innerHTML = !secs.length ? `<tbody><tr><td class="meta">Input-output results not loaded yet: they appear after the "Update value chains (ADB MRIO)" workflow runs.</td></tr></tbody>` :
+    `<thead><tr><th>Sector</th>${io9.map(c => `<th class="num">${esc(countryName(c))}</th>`).join("")}<th class="num">Average</th></tr></thead><tbody>` +
+    secs.map(s => `<tr><td class="l">${esc(nwSec(s.k))}</td>${io9.map(c => swCell(s.m[c], ss, 1, swF(s.m[c], 1), `<b>${esc(countryName(c))}: ${esc(nwSec(s.k))}</b><br>Unit costs ${swF(s.m[c], 2, true)}%`)).join("")}<td class="num"><b>${swF(s.avg, 1)}</b></td></tr>`).join("") + "</tbody>";
+  bindTips($("sw-sec"));
+  // 5. CPI
+  const g = $("sw-cpi-g").value, cpi = cs.cpi || {};
+  const allM = [...new Set(Object.values(cpi).flatMap(o => Object.keys(o[g] || {})))].sort();
+  const m0 = swAddM(cs.first_month, -8), months = allM.filter(p => p >= m0);
+  const cpiE = SW_ECON.filter(c => cpi[c] && cpi[c][g]);
+  const cv = months.flatMap(p => cpiE.map(c => cpi[c][g][p])).filter(v => v != null);
+  const cs5 = swScale(cv), base = c => { const v = cs.baseline.map(p => cpi[c][g][p]).filter(v => v != null); return v.length ? mean(v) : null; };
+  const last = c => { const ks = Object.keys(cpi[c][g]).sort(); return ks.length ? [ks[ks.length - 1], cpi[c][g][ks[ks.length - 1]]] : [null, null]; };
+  const chg = cpiE.map(c => { const b = base(c), [, l] = last(c); return b == null || l == null ? null : l - b; }), chs = swScale(chg);
+  $("sw-cpi").innerHTML = !cpiE.length ? `<tbody><tr><td class="meta">No consumer price data for this group.</td></tr></tbody>` :
+    `<thead><tr><th>Economy</th>${months.map(p => `<th class="num${p === cs.first_month ? " sw-start" : ""}">${swMon(p)}</th>`).join("")}<th class="num">Pre-shock avg</th><th class="num">Latest</th><th class="num">Change, pp</th>${g === "_T" ? '<th class="num">Model first round, pp</th>' : ""}</tr></thead><tbody>` +
+    cpiE.map((c, i) => { const b = base(c), [lp, l] = last(c);
+      return `<tr><td>${esc(countryName(c))}</td>${months.map(p => { const v = cpi[c][g][p]; return swCell(v, cs5, 1, swF(v, 1), `<b>${esc(countryName(c))}, ${swMonLong(p)}</b><br>${esc(S.sw.cpi_groups[g])}: ${swF(v, 2)}% on a year earlier`, 0, p === cs.first_month ? " sw-start" : ""); }).join("")}<td class="num">${swF(b, 1)}</td><td class="num">${swF(l, 1)} <span class="sub">${lp ? swMon(lp) : ""}</span></td>${swCell(chg[i], chs, 1, swF(chg[i], 1, true), `<b>${esc(countryName(c))}</b><br>Latest minus pre-shock average: ${swF(chg[i], 2, true)} pp`)}${g === "_T" ? `<td class="num">${R[c] && R[c].cpi != null ? swF(R[c].cpi, 2, true) : "–"}</td>` : ""}</tr>`; }).join("") + "</tbody>";
+  bindTips($("sw-cpi"));
+  $("sw-cpi-legend").innerHTML = `<span><i style="background:color-mix(in srgb, var(--ga-2) 70%, var(--surface-1))"></i>higher inflation</span><span><i style="background:color-mix(in srgb, var(--ga-1) 70%, var(--surface-1))"></i>falling prices</span><span><i style="border-left:3px solid var(--text-primary);background:none"></i>first month of the shock</span>`;
+  // 6. trade-off
+  const pts = [0, 0.25, 0.5, 0.75, 1];
+  const toC = io9.map(c => pts.map(pt => swScen(c, P, cs, pt))), sC = swScale(toC.flat().map(o => o.cpi)), sF = swScale(toC.flat().map(o => o.fis));
+  const hdr = `<thead><tr><th>Economy</th>${pts.map(pt => `<th class="num${Math.abs(pt - P.pt) < 1e-9 ? " sw-sel" : ""}">${pt * 100}%</th>`).join("")}</tr><tr><th></th><th colspan="5" class="sub" style="font-weight:400">pass-through of world fuel prices</th></tr></thead>`;
+  $("sw-to-cpi").innerHTML = hdr + "<tbody>" + io9.map((c, i) => `<tr><td>${esc(countryName(c))}</td>${toC[i].map((o, j) => swCell(o.cpi, sC, 1, swF(o.cpi, 2), `<b>${esc(countryName(c))}, pass-through ${pts[j] * 100}%</b><br>Consumer prices +${swF(o.cpi, 2)} pp<br>Fiscal cost ${swF(o.fis, 2)}% of GDP`)).join("")}</tr>`).join("") + "</tbody>";
+  $("sw-to-fis").innerHTML = hdr + "<tbody>" + io9.map((c, i) => `<tr><td>${esc(countryName(c))}</td>${toC[i].map((o, j) => swCell(o.fis, sF, 1, swF(o.fis, 2), `<b>${esc(countryName(c))}, pass-through ${pts[j] * 100}%</b><br>Fiscal cost ${swF(o.fis, 2)}% of GDP<br>Consumer prices +${swF(o.cpi, 2)} pp<br><span class=sub>Refined fuel used: ${swF(o.io.fuel_gdp, 1)}% of GDP</span>`)).join("")}</tr>`).join("") + "</tbody>";
+  bindTips($("sw-to-cpi")); bindTips($("sw-to-fis"));
+  const FC = [["ex_all", "Explicit fuel subsidies, % GDP", 1, 0, 2], ["ex_oil", "of which oil products", 1, 0, 2], ["gap_gso", "Gasoline price vs supply cost, %", -1, 0, 0], ["gap_die", "Diesel price vs supply cost, %", -1, 0, 0], ["gap_lpg", "LPG price vs supply cost, %", -1, 0, 0]];
+  const WC = [["GGXCNL_NGDP", "2026", "Fiscal balance 2026, % GDP", -1, -3], ["GGXWDG_NGDP", "2026", "Government debt 2026, % GDP", 1, 60], ["PCPIPCH", "2026", "IMF inflation forecast 2026, %", 1, 3]];
+  const fs = FC.map(f => swScale(econ.map(c => (cs.econ[c].ffs || {})[f[0]]), f[3])), ws = WC.map(w => swScale(econ.map(c => latestW(c, w[0], w[1])), w[4]));
+  $("sw-fiscal").innerHTML = `<thead><tr><th>Economy</th>${FC.map(f => `<th class="num">${f[1]}</th>`).join("")}${WC.map(w => `<th class="num">${w[2]}</th>`).join("")}</tr></thead><tbody>` +
+    econ.map(c => { const f = cs.econ[c].ffs || {}; return `<tr><td>${esc(countryName(c))}</td>${FC.map((q, j) => swCell(f[q[0]], fs[j], q[2], swF(f[q[0]], q[4], q[0].startsWith("gap")), `<b>${esc(countryName(c))}</b><br>${q[1]} (IMF, ${f.year || 2022})`, q[3])).join("")}${WC.map((w, j) => { const v = latestW(c, w[0], w[1]); return swCell(v, ws[j], w[3], swF(v, 1, w[0] === "GGXCNL_NGDP"), `<b>${esc(countryName(c))}</b><br>${w[2]}${W}`, w[4]); }).join("")}</tr>`; }).join("") + "</tbody>";
+  bindTips($("sw-fiscal"));
+  // 7. trade
+  const f = $("sw-tr-f").value, tr = cs.trade || {};
+  const tM = [...new Set(Object.values(tr).flatMap(o => Object.keys(o[f] || {})))].sort().filter(p => p >= swAddM(cs.first_month, -6));
+  const trE = SW_ECON.filter(c => tr[c] && tr[c][f]);
+  const yoy = (c, p) => { const a = tr[c][f][p], b = tr[c][f][swAddM(p, -12)]; return a && b && b[0] > 0.5 ? 100 * (a[0] / b[0] - 1) : null; };
+  const since = c => { let a = 0, b = 0, n = 0; for (const p of tM) if (p >= cs.first_month) { const x = tr[c][f][p], y = tr[c][f][swAddM(p, -12)]; if (x && y) { a += x[0]; b += y[0]; n++; } } return n && b > 0.5 ? [100 * (a / b - 1), n] : [null, 0]; };
+  const tv = tM.flatMap(p => trE.map(c => yoy(c, p))), ts = Math.min(100, swScale(tv));
+  $("sw-trade").innerHTML = `<thead><tr><th>Economy</th>${tM.map(p => `<th class="num${p === cs.first_month ? " sw-start" : ""}">${swMon(p)}</th>`).join("")}<th class="num">Since the shock, %</th><th class="num">US$ m, latest month</th></tr></thead><tbody>` +
+    trE.map(c => { const [sv, n] = since(c), lk = Object.keys(tr[c][f]).sort().pop();
+      return `<tr><td>${esc(countryName(c))}</td>${tM.map(p => { const v = yoy(c, p), a = tr[c][f][p]; return swCell(v, ts, -1, v == null ? (a ? "·" : "–") : Math.abs(v) >= 100 ? swF(v, 0, true) : swF(v, 0, true), `<b>${esc(countryName(c))}, ${swMonLong(p)}</b><br>${f === "m" ? "Imports from" : "Exports to"} the Gulf: ${a ? "US$ " + fmt(a[0]) + " m" : "not reported"}${v == null ? "" : `<br>${swF(v, 1, true)}% on a year earlier`}${a && a[1] ? `<br>${(100 * a[0] / a[1]).toFixed(1)}% of all ${f === "m" ? "imports" : "exports"}` : ""}`, 0, p === cs.first_month ? " sw-start" : ""); }).join("")}${swCell(sv, ts, -1, swF(sv, 0, true), `<b>${esc(countryName(c))}</b><br>${n} months since the shock against the same months a year earlier: ${swF(sv, 1, true)}%`)}<td class="num">${lk ? fmt(tr[c][f][lk][0]) + ` <span class="sub">${swMon(lk)}</span>` : "–"}</td></tr>`; }).join("") + "</tbody>";
+  bindTips($("sw-trade"));
+  // summary
+  const top = (k, dir = 1, list = econ) => list.filter(c => R[c] && R[c][k] != null && isFinite(R[c][k])).sort((a, b) => dir * (R[b][k] - R[a][k]));
+  const nm = c => esc(countryName(c)), li = [];
+  if (cm.PNRG && cm.PPOIL) li.push(`<b>The shock:</b> since ${swMonLong(cs.first_month)} the IMF energy index has averaged ${swF(cm.PNRG.chg_avg, 0, true)}% against the pre-shock baseline, driven by LNG (${swF((cm.PNGASJP || {}).chg_avg, 0, true)}%) and coal (${swF((cm.PCOALAU || {}).chg_avg, 0, true)}%); crude oil has averaged ${swF(cm.PPOIL.chg_avg, 0, true)}% (${swF(cm.PPOIL.chg_latest, 0, true)}% in ${swMonLong(cm.PPOIL.latest)}).`);
+  const ci = top("cpi"); if (ci.length) li.push(`<b>Inflation, first round:</b> under the current settings consumer prices rise most in ${ci.slice(0, 3).map(c => `${nm(c)} (${swF(R[c].cpi, 1, true)} pp)`).join(", ")} and least in ${nm(ci[ci.length - 1])} (${swF(R[ci[ci.length - 1]].cpi, 1, true)} pp).`);
+  const ri = cpiE.map((c, i) => [c, chg[i]]).filter(x => x[1] != null).sort((a, b) => b[1] - a[1]);
+  if (ri.length && g === "_T") li.push(`<b>Inflation so far:</b> headline inflation is up most since before the shock in ${ri.slice(0, 3).map(([c, v]) => `${nm(c)} (${swF(v, 1, true)} pp)`).join(", ")}; it is lower or little changed in ${ri.filter(x => x[1] < 0.3).map(x => nm(x[0])).join(", ") || "none"}.`);
+  const fi = econ.filter(c => R[c].io).map(c => [c, swScen(c, P, cs, 0).fis]).sort((a, b) => b[1] - a[1]);
+  if (fi.length) li.push(`<b>Subsidies or inflation:</b> holding retail fuel prices fully fixed would cost up to ${fi.slice(0, 3).map(([c, v]) => `${nm(c)} ${swF(v, 1)}%`).join(", ")} of GDP a year at these prices.${(() => { const b = econ.filter(c => { const q = cs.econ[c].ffs || {}; return (q.gap_gso != null && q.gap_gso < 0) || (q.gap_die != null && q.gap_die < 0); }); return b.length ? ` ${b.map(nm).join(", ")} already sold gasoline or diesel below supply cost on the latest IMF estimates (section 6).` : ""; })()}`);
+  const ii = top("inc", -1); if (ii.length) li.push(`<b>Income, first round:</b> the largest losses are in ${ii.slice(0, 3).filter(c => R[c].inc < 0).map(c => `${nm(c)} (${swF(R[c].inc, 1, true)}% of GDP)`).join(", ") || "none"}; ${ii.filter(c => R[c].inc > 0).map(c => `${nm(c)} (${swF(R[c].inc, 1, true)}%)`).join(", ") || "no economy"} gain${ii.filter(c => R[c].inc > 0).length === 1 ? "s" : ""} as net energy exporters.`);
+  const rr = econ.filter(c => R[c].remG != null).sort((a, b) => R[b].remG - R[a].remG); if (rr.length && R[rr[0]].remG > 0.3) li.push(`<b>Remittances:</b> ${rr.filter(c => R[c].remG > 0.3).map(c => `${nm(c)} (${swF(R[c].remG, 1)}% of GDP from the Gulf)`).join(", ")} are the most exposed through workers in the Gulf.`);
+  $("sw-key").innerHTML = li.map(l => `<li>${l}</li>`).join("");
+  const mt = S.gvcMeta;
+  $("sw-note").innerHTML = `Sources: ${Object.values(S.sw.sources || {}).map(esc).join("; ")}. ${mt ? esc(mt.attribution) + " ADB does not endorse this analysis. " : ""}Methods: <a href="#" data-goto2="m-shock">Methods &amp; sources</a>. <a href="data/shock_watch.json" download>Case data (JSON)</a> · <a href="data/shock_energy.csv" download>Input-output scenario components (CSV)</a> · <a href="data/shock_energy_sectors.csv" download>By sector (CSV)</a>.`;
+  const gl = $("sw-note").querySelector("[data-goto2]"); if (gl) gl.onclick = e => { e.preventDefault(); show("methods"); setTimeout(() => $("m-shock").scrollIntoView({ behavior: "smooth" }), 50); };
+}
+function swPriceChart(el, c, cs) {
+  const ser = c.series || []; if (!ser.length) return;
+  const w = 260, h = 110, m = { t: 8, r: 8, b: 18, l: 32 }, n = ser.length;
+  const vs = ser.map(s => s[1]), lo = Math.min(c.base, ...vs) * 0.95, hi = Math.max(c.base, ...vs) * 1.03;
+  const X = i => m.l + i * (w - m.l - m.r) / Math.max(1, n - 1), Y = v => m.t + (hi - v) / (hi - lo) * (h - m.t - m.b);
+  const i0 = ser.findIndex(s => s[0] >= cs.first_month);
+  let g = "";
+  if (i0 >= 0) g += `<rect x="${X(i0) - 3}" y="${m.t}" width="${X(n - 1) - X(i0) + 3}" height="${h - m.t - m.b}" fill="var(--st-r-bg)" opacity=".6"/>`;
+  for (const t of [lo, (lo + hi) / 2, hi]) g += `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${m.l - 4}" y="${Y(t) + 3}" text-anchor="end">${Math.round(t)}</text>`;
+  g += `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(c.base)}" y2="${Y(c.base)}" stroke="var(--text-secondary)" stroke-dasharray="4 3"/>`;
+  g += `<path d="${ser.map((s, i) => (i ? "L" : "M") + X(i).toFixed(1) + "," + Y(s[1]).toFixed(1)).join("")}" fill="none" stroke="var(--series-1)" stroke-width="2"/>`;
+  g += `<text x="${m.l}" y="${h - 4}">${swMon(ser[0][0])}</text><text x="${w - m.r}" y="${h - 4}" text-anchor="end">${swMon(ser[n - 1][0])}</text>`;
+  ser.forEach((s, i) => { g += `<rect class="hit" data-tip="${esc(`<b>${esc(c.name)}</b><br>${swMonLong(s[0])}: ${s[1]}<br>${swF(100 * (s[1] / c.base - 1), 1, true)}% vs baseline`)}" x="${X(i) - (w - m.l - m.r) / n / 2}" y="${m.t}" width="${(w - m.l - m.r) / n}" height="${h - m.t - m.b}" fill="transparent"/>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(c.name)}, monthly">${g}</svg>`;
+  bindTips(el);
 }
 
 // ---- growth accounting ----
