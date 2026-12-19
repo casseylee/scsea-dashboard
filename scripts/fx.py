@@ -208,13 +208,13 @@ def fetch():
     wcode = {"EU": "G998"}
     weo = {}
     keys = "+".join(wcode.get(c, c) for c in SEA + PARTNERS)
-    for r in imf(f"IMF.RES,WEO/{keys}.NGDPRPPPPC+NGDPD.A?startPeriod=1980"):
+    for r in imf(f"IMF.RES,WEO/{keys}.NGDPRPPPPC+NGDPD+GGXCNL_NGDP+GGXWDG_NGDP.A?startPeriod=1980"):
         c = {v: k for k, v in wcode.items()}.get(r["COUNTRY"], r["COUNTRY"])
         weo.setdefault((c, r["INDICATOR"]), {})[int(r["TIME_PERIOD"][:4])] = float(r["OBS_VALUE"])
 
     # IIP: annual assets, liabilities, net; quarterly reserves
     iip = {}
-    for r in imf(f"IMF.STA,IIP/{'+'.join(SEA)}.A_P+L_P+NETAL_P.IIP+NIIP+R.USD.A+Q?startPeriod=1980"):
+    for r in imf(f"IMF.STA,IIP/{'+'.join(SEA)}.A_P+L_P+NETAL_P.IIP+NIIP+R+P_F3_S13_MV.USD.A+Q?startPeriod=1980"):
         k = (r["COUNTRY"], r["BOP_ACCOUNTING_ENTRY"] + "." + r["INDICATOR"], r["FREQUENCY"])
         if k in iip and r["TIME_PERIOD"] in iip[k]:
             continue
@@ -933,6 +933,487 @@ def bop_tables(bop, iip, weo, usd):
     return ann, qtr
 
 
+# ---------------------------------------------------------------- 6. domestic risk premium
+def elections():
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        from policy_horizons import ELECTIONS
+        return ELECTIONS
+    except Exception as exc:
+        print("elections calendar not loaded:", exc)
+        return {}
+
+
+RISK_LABEL = {"fisc": "Government budget balance, % of GDP", "debt": "Government debt, % of GDP",
+              "infl": "Inflation above trading partners', points", "gov": "Governance (average of five WGI scores)",
+              "elec": "Election year (or the year before a national election)", "resm": "Reserves, months of imports",
+              "fbond": "Government bonds held by non-residents, % of GDP"}
+RISK_SPEC = ["fisc", "debt", "infl", "gov", "elec", "resm"]
+VDEM_URL = "https://raw.githubusercontent.com/vdeminstitute/vdemdata/master/data/vdem.RData"   # V-Dem's own R package
+VDEM_VARS = {"v2x_rule": "Rule of law (V-Dem, 0-1)", "v2x_jucon": "Judicial constraints on the executive (V-Dem, 0-1)",
+             "v2x_horacc": "Horizontal accountability (V-Dem, z-score)", "v2x_libdem": "Liberal democracy (V-Dem, 0-1)",
+             "v2x_execorr": "Executive corruption (V-Dem, 0-1, higher = more corrupt)"}
+
+
+def fetch_vdem():
+    """V-Dem country-year data (CC BY-SA 4.0) for the 10 economies V-Dem covers; cached in data/vdem_sea.csv."""
+    cache = D("vdem_sea.csv")
+    try:
+        import pyreadr, tempfile
+        raw = urllib.request.urlopen(urllib.request.Request(VDEM_URL, headers={"User-Agent": UA}), timeout=300).read()
+        with tempfile.NamedTemporaryFile(suffix=".RData", delete=False) as f:
+            f.write(raw)
+            fn = f.name
+        df = list(pyreadr.read_r(fn).values())[0]
+        os.unlink(fn)
+        df = df[df.country_text_id.isin(SEA) & (df.year >= 1980)][["country_text_id", "year"] + list(VDEM_VARS)]
+        df = df.rename(columns={"country_text_id": "country"})
+        df["year"] = df.year.astype(int)
+        df.round(4).to_csv(cache, index=False, lineterminator="\n")
+        print("V-Dem:", len(df), "rows to", int(df.year.max()))
+    except Exception as exc:
+        print("V-Dem fetch failed, using cache:", exc)
+    return pd.read_csv(cache) if os.path.exists(cache) else pd.DataFrame(columns=["country", "year"] + list(VDEM_VARS))
+
+
+def risk_annual(df, eqres, weo, iip, ser, eer, cpi, ELEC, vdem):
+    """Two-step: misalignment from the equilibrium model regressed on domestic risk-premium drivers with economy
+    effects. Positive coefficients mean a stronger currency than fundamentals predict."""
+    path = eqres["paths"]
+    rows = []
+    for c, P in path.items():
+        for p in P:
+            if p["q"] is None or p["qs"] is None:
+                continue
+            y = p["y"]
+            rec = {"country": c, "year": y, "mis": p["q"] - p["qs"]}
+            rec["fisc"] = weo.get((c, "GGXCNL_NGDP"), {}).get(y, np.nan)
+            rec["debt"] = weo.get((c, "GGXWDG_NGDP"), {}).get(y, np.nan)
+            if c in cpi and "pstar" in eer.get(c, {}):
+                lc = 100 * np.log(cpi[c])
+                ps = eer[c]["pstar"]
+                a = lc[lc.index.year == y].mean() - lc[lc.index.year == y - 1].mean()
+                b = ps[ps.index.year == y].mean() - ps[ps.index.year == y - 1].mean()
+                rec["infl"] = a - b
+            k = (c, y)
+            if k in ser.index:
+                z = ser.loc[k]
+                w = [z.get(i, np.nan) for i in ("WGI.GE", "WGI.RL", "WGI.RQ", "WGI.CC", "WGI.PV")]
+                w = [v for v in w if np.isfinite(v)]
+                rec["gov"] = np.mean(w) if len(w) >= 4 else np.nan
+                rec["resm"] = z.get("FI.RES.TOTL.MO", np.nan)
+            ey = {e[0] for e in ELEC.get(c, []) if e[3]}
+            rec["elec"] = 1.0 if (y in ey or (y + 1) in ey) else 0.0
+            gdp = weo.get((c, "NGDPD"), {}).get(y)
+            fb = iip.get((c, "L_P.P_F3_S13_MV", "A"), {}).get(str(y))
+            rec["fbond"] = 100 * fb / gdp if gdp and fb is not None else np.nan
+            rows.append(rec)
+    R = pd.DataFrame(rows)
+    # governance and reserves: carry the last value forward one or two years (published with a lag)
+    for v in ("gov", "resm"):
+        R[v] = R.groupby("country")[v].transform(lambda s: s.ffill(limit=2))
+    out = {}
+    for name, spec in (("main", RISK_SPEC), ("bonds", RISK_SPEC + ["fbond"])):
+        d = R.dropna(subset=["mis"] + spec)
+        econs = sorted(d.country.unique())
+        if len(d) < 40:
+            continue
+        X = np.column_stack([d[spec].values] + [(d.country == c).astype(float).values for c in econs])
+        b, u = ols(d.mis.values, X)
+        se = dk_se(X, u, d.year.values, 2)
+        dm = d.mis - d.groupby("country").mis.transform("mean")
+        r2 = 1 - (u ** 2).sum() / (dm ** 2).sum()
+        k = len(spec)
+        coef = {v: {"b": r(b[i], 3), "se": r(se[i], 3), "t": r(b[i] / se[i] if se[i] > 0 else None, 2)} for i, v in enumerate(spec)}
+        fe = dict(zip(econs, b[k:]))
+        # risk-premium component of misalignment: drivers against each economy's own average
+        comp = {}
+        for c, g in d.groupby("country"):
+            mu = g[spec].mean()
+            comp[c] = [{"y": int(y), "mis": r(m, 1), "risk": r(sum(b[i] * (row[v] - mu[v]) for i, v in enumerate(spec)), 1),
+                        "by": {v: r(b[i] * (row[v] - mu[v]), 1) for i, v in enumerate(spec)}}
+                       for y, m, (_, row) in zip(g.year, g.mis, g.iterrows())]
+        out[name] = {"spec": spec, "coef": coef, "n": int(len(d)), "econs": econs, "r2_within": r(r2, 2),
+                     "years": [int(d.year.min()), int(d.year.max())], "paths": comp}
+        print(f"risk {name}: n={len(d)} r2={r2:.2f}", {v: coef[v]["b"] for v in spec}, {v: coef[v]["t"] for v in spec})
+    # which governance dimension? swap the average for each WGI score in turn (main specification)
+    dims = {}
+    vd = vdem.set_index(["country", "year"]) if len(vdem) else None
+    for i, lab in list(VDEM_VARS.items()) + [("WGI.GE", "Government effectiveness"), ("WGI.RL", "Rule of law"), ("WGI.RQ", "Regulatory quality"),
+                   ("WGI.CC", "Control of corruption"), ("WGI.PV", "Political stability"), ("WGI.VA", "Voice and accountability"),
+                   ("CPI.SCORE", "Corruption Perceptions Index (Transparency International, 0-100, /10)")]:
+        R2 = R.copy()
+        if i.startswith("v2x"):
+            if vd is None:
+                continue
+            R2["g1"] = [vd.loc[(c, y), i] if (c, y) in vd.index else np.nan for c, y in zip(R2.country, R2.year)]
+        else:
+            R2["g1"] = [ser.loc[(c, y)].get(i, np.nan) if (c, y) in ser.index else np.nan for c, y in zip(R2.country, R2.year)]
+        if i == "CPI.SCORE":
+            R2["g1"] = R2["g1"] / 10            # comparable to a WGI-sized unit
+        R2["g1"] = R2.groupby("country")["g1"].transform(lambda s: s.ffill(limit=2))
+        spec = [v if v != "gov" else "g1" for v in RISK_SPEC]
+        d = R2.dropna(subset=["mis"] + spec)
+        if len(d) < 40:
+            continue
+        econs = sorted(d.country.unique())
+        X = np.column_stack([d[spec].values] + [(d.country == c).astype(float).values for c in econs])
+        bb, uu = ols(d.mis.values, X)
+        ss = dk_se(X, uu, d.year.values, 2)
+        j = spec.index("g1")
+        dims[i] = {"label": lab, "src": "V-Dem" if i.startswith("v2x") else "TI" if i == "CPI.SCORE" else "WGI", "b": r(bb[j], 2), "se": r(ss[j], 2), "t": r(bb[j] / ss[j] if ss[j] > 0 else None, 2), "n": int(len(d))}
+    out["wgi_dims"] = dims
+    latest = {}
+    for c, g in R.groupby("country"):
+        z = g.sort_values("year").iloc[-1]
+        latest[c] = {v: r(z[v], 2) for v in RISK_SPEC + ["fbond"]}
+        latest[c]["year"] = int(z.year)
+    return out, latest
+
+
+def risk_monthly(usd, fs, ELEC, start="2005-01", fit_end="2025-12", from_="2025-12"):
+    """Global, regional and domestic parts of monthly currency moves against the US dollar.
+    Step 1 (global): d100 log(USD price) on the change in the broad dollar (BIS NEER), the US 10-year yield and log
+    crude oil, estimated per economy over 2005-2025. Step 2 (regional): the residual on the average residual of the
+    other ASEAN market currencies. What is left is the economy's own (domestic) part. Contributions are cumulated
+    from a chosen month."""
+    mk = [c for c in SEA if usd.get(c) is not None and c not in ("BRN", "MMR")]
+    idx = pd.period_range(start, max(usd[c].index.max() for c in mk), freq="M")
+    dx = pd.DataFrame({c: 100 * np.log(usd[c].reindex(idx)).diff() for c in mk})
+    g = pd.DataFrame({"dollar": 100 * np.log(fs["USDNEER"].reindex(idx)).diff(),
+                      "ust10": fs["UST10"].reindex(idx).diff(),
+                      "oil": 100 * np.log(fs["POILAPSP"].reindex(idx)).diff()}, index=idx)
+    fit = (idx <= pd.Period(fit_end, "M"))
+    res1, coefs, parts = {}, {}, {}
+    for c in mk:
+        d = pd.concat([dx[c].rename("y"), g], axis=1)
+        ok = d.notna().all(axis=1) & fit
+        if ok.sum() < 60:
+            continue
+        X = np.column_stack([np.ones(ok.sum()), d.loc[ok, ["dollar", "ust10", "oil"]].values])
+        b, u = ols(d.loc[ok, "y"].values, X)
+        se = nw_se(X, u, 3)
+        coefs[c] = {k: {"b": r(b[i + 1], 3), "se": r(se[i + 1], 3)} for i, k in enumerate(["dollar", "ust10", "oil"])}
+        coefs[c]["r2"] = r(1 - u.var() / d.loc[ok, "y"].var(), 2)
+        okall = d[["dollar", "ust10", "oil"]].notna().all(axis=1) & d.y.notna()
+        pr = pd.DataFrame({k: b[i + 1] * d[k] for i, k in enumerate(["dollar", "ust10", "oil"])})
+        res1[c] = (d.y - b[0] - pr.sum(axis=1)).where(okall)
+        parts[c] = pr.where(okall)
+    R1 = pd.DataFrame(res1)
+    out = {"coef": coefs, "from": from_, "series": {}, "since": {}}
+    for c in R1.columns:
+        others = [k for k in R1.columns if k != c and k != "TLS"]
+        reg = R1[others].mean(axis=1)
+        d = pd.concat([R1[c].rename("e"), reg.rename("reg")], axis=1)
+        ok = d.notna().all(axis=1) & fit
+        X = np.column_stack([np.ones(ok.sum()), d.loc[ok, "reg"].values])
+        b, u = ols(d.loc[ok, "e"].values, X)
+        coefs[c]["regional"] = {"b": r(b[1], 3), "se": r(nw_se(X, u, 3)[1], 3)}
+        own = d.e - b[1] * d.reg
+        P = parts[c].copy()
+        P["regional"] = b[1] * d.reg
+        P["domestic"] = own                         # includes the small constant
+        P["total"] = dx[c]
+        # cumulative from from_ and monthly series for the chart
+        f0 = pd.Period(from_, "M")
+        Z = P.loc[P.index > f0].dropna()
+        out["since"][c] = {k: r(Z[k].sum(), 1) for k in ["dollar", "ust10", "oil", "regional", "domestic", "total"]}
+        out["since"][c]["to"] = str(Z.index.max()) if len(Z) else None
+        cz = P.dropna().loc[pd.Period("2010-01", "M"):]
+        out["series"][c] = [[str(p), r(v, 2)] for p, v in cz.domestic.cumsum().items()]
+    # elections: domestic part around national elections (event study, months -6..+6)
+    ev = []
+    for c in R1.columns:
+        if c not in out["series"]:
+            continue
+        own = pd.Series({pd.Period(p, "M"): v for p, v in out["series"][c]}).diff()
+        for (y, m, kind, comp) in ELEC.get(c, []):
+            if not comp:
+                continue
+            t0 = pd.Period(f"{y}-{m:02d}", "M")
+            w = [own.get(t0 + k, np.nan) for k in range(-6, 7)]
+            if sum(np.isfinite(w)) == 13:
+                ev.append(w)
+    if len(ev) >= 8:
+        A = np.array(ev)
+        cum = np.cumsum(A, axis=1) - A[:, :1].cumsum(axis=1) * 0  # cumulative from month -6
+        mu = cum.mean(0)
+        sd = cum.std(0, ddof=1) / np.sqrt(len(cum))
+        out["elections"] = {"n": len(ev), "path": [{"k": k - 6, "b": r(mu[k], 2), "se": r(sd[k], 2)} for k in range(13)]}
+    return out
+
+
+# ---------------------------------------------------------------- 7. governance, policy credibility and horizon
+def gov_policy(ser, vdem, data_neer, comm, pol, usd, fedm, from_):
+    """Does weaker governance change how policy works? State = governance below the economy's own 1996-2025 average
+    (WGI average of five scores, previous year), so the comparison is within economies over time."""
+    gv = {}
+    for c in SEA:
+        vals = {}
+        for y in range(1996, date.today().year + 1):
+            if (c, y) in ser.index:
+                z = ser.loc[(c, y)]
+                w = [z.get(i, np.nan) for i in ("WGI.GE", "WGI.RL", "WGI.RQ", "WGI.CC", "WGI.PV")]
+                w = [v for v in w if np.isfinite(v)]
+                if len(w) >= 4:
+                    vals[y] = float(np.mean(w))
+        if vals:
+            s_ = pd.Series(vals).reindex(range(1996, date.today().year + 1)).ffill()
+            gv[c] = s_
+    def weak(c, full):
+        g = gv.get(c)
+        if g is None:
+            return np.zeros(len(full))
+        mu = g.mean()
+        return np.array([1.0 if (q.year - 1) in g.index and g[q.year - 1] < mu else 0.0 for q in full])
+    out = {"note": "weak = governance below the economy's own average since 1996 (previous year)"}
+    # pass-through
+    pt = erpt_panel({c: v for c, v in data_neer.items() if c in gv}, comm, lambda c, full, p, x: weak(c, full))
+    if pt:
+        out["passthrough"] = pt
+    # Fed following and the dollar rate
+    polser = {c: pol[c].reindex(fedm.index).ffill().loc[max(from_, pol[c].index.min()):].dropna() for c in POL4 if c in pol}
+    st = {c: pd.Series(weak(c, s_.index), index=s_.index) for c, s_ in polser.items()}
+    out["fed_policy"] = fed_panel(polser, fedm, H=12, state=st)
+    usdser = {c: (100 * np.log(usd[c])).loc[from_:].dropna() for c in SEA if usd.get(c) is not None and c not in ("BRN", "TLS") and c in gv}
+    st2 = {c: pd.Series(weak(c, s_.index), index=s_.index) for c, s_ in usdser.items()}
+    out["fed_usd"] = fed_panel(usdser, fedm, H=12, state=st2)
+    # own policy rate moves and the currency: d log USD price h months after a 1-point own hike, controls for the Fed
+    res = []
+    for h in range(13):
+        frames = []
+        for c, p_ in polser.items():
+            if usd.get(c) is None:
+                continue
+            x = (100 * np.log(usd[c])).reindex(p_.index)
+            dpol, dx = p_.diff(), x.diff()
+            f = pd.DataFrame({"s": dpol, "dep": x.shift(-h) - x.shift(1), "fed": fedm.reindex(p_.index).diff()})
+            for l in range(1, 7):
+                f[f"s{l}"] = dpol.shift(l)
+                f[f"x{l}"] = dx.shift(l)
+            f["st"] = weak(c, p_.index)
+            f["c"] = c
+            f["t"] = [q.ordinal for q in p_.index]
+            frames.append(f.dropna())
+        f = pd.concat(frames)
+        econs = sorted(f.c.unique())
+        lags = [k for k in f.columns if k[0] in "sx" and k[1:].isdigit()]
+        X = np.column_stack([f.s * (1 - f.st), f.s * f.st, f.st, f.fed, f[lags].values] + [(f.c == c).astype(float).values for c in econs])
+        b, u = ols(f.dep.values, X)
+        se = dk_se(X, u, f.t.values, h + 1)
+        res.append({"off": {"b": r(b[0], 2), "se": r(se[0], 2)}, "on": {"b": r(b[1], 2), "se": r(se[1], 2)}})
+    out["own_hike_usd"] = res
+    # fiscal horizon: log(long-term spending / transfers) on governance, economy effects
+    try:
+        ph = pd.read_csv(D("policy_horizons_panel.csv"))
+        ph = ph[ph.ratio > 0]
+        ph["lr"] = np.log(ph.ratio)
+        rows = []
+        vd = vdem.set_index(["country", "year"]) if len(vdem) else None
+        for _, z in ph.iterrows():
+            g = gv.get(z.country)
+            gval = g.get(int(z.year) - 1, np.nan) if g is not None else np.nan
+            rows.append({"c": z.country, "y": int(z.year), "lr": z.lr, "gov": gval,
+                         "rule": vd.loc[(z.country, int(z.year) - 1), "v2x_rule"] if vd is not None and (z.country, int(z.year) - 1) in vd.index else np.nan})
+        P = pd.DataFrame(rows)
+        hz = {}
+        for v, lab in (("gov", "Governance (WGI average)"), ("rule", "Rule of law (V-Dem)")):
+            d = P.dropna(subset=["lr", v])
+            econs = sorted(d.c.unique())
+            if len(d) < 40:
+                continue
+            X = np.column_stack([d[v].values] + [(d.c == c).astype(float).values for c in econs])
+            b, u = ols(d.lr.values, X)
+            se = dk_se(X, u, d.y.values, 2)
+            sd_within = (d[v] - d.groupby("c")[v].transform("mean")).std()
+            hz[v] = {"label": lab, "b": r(b[0], 3), "se": r(se[0], 3), "t": r(b[0] / se[0] if se[0] > 0 else None, 2), "n": int(len(d)),
+                     "per_sd": r(100 * (np.exp(b[0] * sd_within) - 1), 1)}
+        out["horizon"] = hz
+    except Exception as exc:
+        print("horizon regression failed:", exc)
+    gva = gov_series(ser)   # actual years only (no carry-forward to the current year)
+    out["gov_latest"] = {c: {"y": int(g.index[-1]), "y0": int(g.index[0]), "v": r(g.iloc[-1], 2), "mean": r(g.mean(), 2)} for c, g in gva.items() if len(g)}
+    return out
+
+
+# ---------------------------------------------------------------- 7. political structure, governance and the policy gap
+# Political-structure events, AI-assisted draft compiled from public sources; check before citing.
+# kind: coup | open (democratic opening or first turnover) | irregular (change of government outside elections)
+POL_EVENTS = [
+    ("KHM", 1997, 7, "coup", "Hun Sen ousts co-premier Ranariddh in armed clashes"),
+    ("IDN", 1998, 5, "open", "Suharto resigns; democratic transition begins"),
+    ("PHL", 2001, 1, "irregular", "EDSA II: Estrada removed after street protests and a court ruling"),
+    ("TLS", 2002, 5, "open", "Independence; first constitutional government"),
+    ("THA", 2006, 9, "coup", "Military coup removes the Thaksin government"),
+    ("MMR", 2011, 3, "open", "Quasi-civilian government under the 2008 constitution"),
+    ("THA", 2014, 5, "coup", "Military coup; junta rule until 2019"),
+    ("MMR", 2016, 3, "open", "First NLD-led elected government"),
+    ("MYS", 2018, 5, "open", "First change of ruling coalition since independence"),
+    ("THA", 2019, 7, "open", "Return to an elected (military-backed) government"),
+    ("MYS", 2020, 2, "irregular", "Sheraton Move: government falls through defections"),
+    ("MMR", 2021, 2, "coup", "Military coup removes the elected government"),
+    ("KHM", 2023, 8, "irregular", "Hun Manet succeeds his father as prime minister"),
+    ("THA", 2024, 8, "irregular", "Constitutional Court removes Prime Minister Srettha"),
+    ("THA", 2025, 8, "irregular", "Constitutional Court removes Prime Minister Paetongtarn"),
+]
+POL_KIND = {"coup": "Coups", "open": "Democratic openings and turnovers", "irregular": "Other changes outside elections",
+            "elec": "Competitive national elections"}
+
+
+def gov_series(ser, interp=True):
+    """WGI average of five scores (GE RL RQ CC PV) by economy-year; gaps in 1997-2001 interpolated."""
+    gv = {}
+    for c in SEA:
+        vals = {}
+        for y in range(1996, date.today().year + 1):
+            if (c, y) in ser.index:
+                z = ser.loc[(c, y)]
+                w = [z.get(i, np.nan) for i in ("WGI.GE", "WGI.RL", "WGI.RQ", "WGI.CC", "WGI.PV")]
+                w = [v for v in w if np.isfinite(v)]
+                if len(w) >= 4:
+                    vals[y] = float(np.mean(w))
+        if vals:
+            s_ = pd.Series(vals).sort_index()
+            gv[c] = s_.reindex(range(s_.index.min(), s_.index.max() + 1)).interpolate() if interp else s_
+    return gv
+
+
+def event_lp(panel, events, H=4, fe_year=True):
+    """Local projections y(t+h) - y(t-1) on event dummies (onset year), economy (and year) effects,
+    one lag of the outcome change, Driscoll-Kraay SEs. panel: {c: Series by year}. events: {kind: set((c, y))}."""
+    kinds = [k for k in events if events[k]]
+    out = {k: [] for k in kinds}
+    for h in range(H + 1):
+        rows = []
+        for c, s_ in panel.items():
+            for y in s_.index:
+                if y - 1 in s_.index and y + h in s_.index and y - 2 in s_.index:
+                    rec = {"c": c, "y": y, "dep": s_[y + h] - s_[y - 1], "lag": s_[y - 1] - s_[y - 2]}
+                    for k in kinds:
+                        rec[k] = 1.0 if (c, y) in events[k] else 0.0
+                    rows.append(rec)
+        f = pd.DataFrame(rows)
+        if f.empty:
+            continue
+        econs, yrs = sorted(f.c.unique()), sorted(f.y.unique())
+        cols = [f[k].values for k in kinds] + [f.lag.values] + [(f.c == c).astype(float).values for c in econs]
+        if fe_year:
+            cols += [(f.y == y).astype(float).values for y in yrs[1:]]
+        X = np.column_stack(cols)
+        b, u = ols(f.dep.values, X)
+        se = dk_se(X, u, f.y.values, h + 1)
+        for i, k in enumerate(kinds):
+            out[k].append({"h": h, "b": r(b[i], 3), "se": r(se[i], 3), "n_ev": int(f[k].sum())})
+    return out
+
+
+def policy_gap(ser, vdem):
+    """Gap between what Growth diagnostics says binds and what the budget does: spending on the lever(s) that match
+    the leading constraint, measured each year against economies at the same income (z, rolling three years, same
+    curve as Policy horizons). The 2015 diagnosis is applied to 2006-2015, the latest one to 2016 on. Then the gap
+    is regressed on governance in the previous year with economy effects."""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import policy_horizons as ph
+    try:
+        P = ph.world_panel()
+    except Exception as exc:
+        print("policy gap: world panel failed:", exc)
+        return None
+    al = json.load(open(D("policy_horizons.json")))["alignment"]
+    names = al.get("branch_names", {})
+    lever_of = {k: [x for x, _ in v if x in ("edu", "rd", "pubinv")] for k, v in ph.LEVERS.items()}
+    Z = {}
+    for key in ("edu", "rd", "pubinv"):
+        for y in range(2006, 2026):
+            g = ph.income_gap(P, key, y, span=3, back=3)
+            for c in SEA:
+                if c in g and g[c][2] is not None:
+                    Z[(c, key, y)] = g[c][2]
+    gv = gov_series(ser)
+    vd = vdem.set_index(["country", "year"]) if len(vdem) else None
+    rows, table = [], {}
+    for c, e in al["economies"].items():
+        then_b, now_b = e.get("first_then"), e.get("first")
+        table[c] = {"then": then_b, "now": now_b, "then_name": names.get(then_b, then_b), "now_name": names.get(now_b, now_b),
+                    "then_levers": lever_of.get(then_b, []), "now_levers": lever_of.get(now_b, [])}
+        for y in range(2006, 2026):
+            b = then_b if y <= 2015 else now_b
+            zs = [Z[(c, k, y)] for k in lever_of.get(b, []) if (c, k, y) in Z]
+            if not zs:
+                continue
+            g = gv.get(c)
+            rows.append({"c": c, "y": y, "gap": -float(np.mean(zs)), "branch": b,
+                         "gov": g.get(y - 1, np.nan) if g is not None else np.nan,
+                         "rule": vd.loc[(c, y - 1), "v2x_rule"] if vd is not None and (c, y - 1) in vd.index else np.nan})
+    f = pd.DataFrame(rows)
+    res = {}
+    for v, lab in (("gov", "Governance (WGI average)"), ("rule", "Rule of law (V-Dem)")):
+        d = f.dropna(subset=["gap", v])
+        if len(d) < 30 or d.c.nunique() < 4:
+            continue
+        econs = sorted(d.c.unique())
+        X = np.column_stack([d[v].values] + [(d.c == c).astype(float).values for c in econs])
+        b, u = ols(d.gap.values, X)
+        se = dk_se(X, u, d.y.values, 2)
+        sdw = (d[v] - d.groupby("c")[v].transform("mean")).std()
+        res[v] = {"label": lab, "b": r(b[0], 3), "se": r(se[0], 3), "t": r(b[0] / se[0] if se[0] > 0 else None, 2),
+                  "n": int(len(d)), "econ": econs, "per_sd": r(b[0] * sdw, 2)}
+        rob = {}
+        for tag in ("year", "trend") + tuple("drop_" + c for c in econs):
+            dd = d[d.c != tag[5:]] if tag.startswith("drop_") else d
+            ec = sorted(dd.c.unique())
+            cols = [dd[v].values] + [(dd.c == c).astype(float).values for c in ec]
+            if tag == "year":
+                cols += [(dd.y == y).astype(float).values for y in sorted(dd.y.unique())[1:]]
+            if tag == "trend":
+                cols += [((dd.c == c) * (dd.y - 2015)).astype(float).values for c in ec]
+            Xr = np.column_stack(cols)
+            br_, ur = ols(dd.gap.values, Xr)
+            sr = dk_se(Xr, ur, dd.y.values, 2)
+            rob[tag] = {"b": r(br_[0], 3), "t": r(br_[0] / sr[0] if sr[0] > 0 else None, 2), "n": int(len(dd))}
+        res[v]["robust"] = rob
+    # governance change on the constraint itself where appropriability (contracts, property rights) binds now
+    app = {}
+    for c, e in al["economies"].items():
+        g = gv.get(c)
+        if g is None:
+            continue
+        y1 = int(g.index.max())
+        rl = {y: ser.loc[(c, y)].get("WGI.RL", np.nan) for y in (2015, y1) if (c, y) in ser.index}
+        app[c] = {"now": e.get("first"), "gov15": r(g.get(2015, np.nan), 2), "gov_last": r(g.iloc[-1], 2), "y_last": y1,
+                  "rl15": r(rl.get(2015, np.nan), 2), "rl_last": r(rl.get(y1, np.nan), 2),
+                  "vr15": r(vd.loc[(c, 2015), "v2x_rule"], 3) if vd is not None and (c, 2015) in vd.index else None,
+                  "vr_last": r(vd.loc[(c, 2025), "v2x_rule"], 3) if vd is not None and (c, 2025) in vd.index else None}
+    series = {c: [[int(z.y), r(z.gap, 2), z.branch] for z in g.itertuples()] for c, g in f.groupby("c")}
+    print("policy gap:", {k: (v["b"], v["t"], v["n"]) for k, v in res.items()})
+    return {"reg": res, "table": table, "series": series, "app": app, "branch_names": names}
+
+
+def political_events(ser, vdem, ELEC):
+    """Do political-structure events move governance? Event LPs on WGI average and V-Dem indices."""
+    ev = {k: set() for k in ("coup", "open", "irregular", "elec")}
+    for c, y, m, k, _ in POL_EVENTS:
+        ev[k].add((c, y))
+    for c, l in ELEC.items():
+        for (y, m, k, cp) in l:
+            if cp:
+                ev["elec"].add((c, y))
+    gv = gov_series(ser)
+    out = {"events": [{"c": c, "y": y, "m": m, "kind": k, "what": w} for c, y, m, k, w in POL_EVENTS],
+           "kinds": POL_KIND, "lp": {}}
+    out["lp"]["wgi"] = {"label": "Governance (WGI average)", "irf": event_lp(gv, ev)}
+    if len(vdem):
+        for v, lab in (("v2x_rule", "Rule of law (V-Dem)"), ("v2x_libdem", "Liberal democracy (V-Dem)"),
+                       ("v2x_execorr", "Executive corruption (V-Dem)")):
+            pan = {c: g.set_index("year")[v].dropna() for c, g in vdem[vdem.year >= 1990].groupby("country")}
+            out["lp"][v] = {"label": lab, "irf": event_lp(pan, ev)}
+    for k, v in out["lp"].items():
+        print("events ->", k, {kk: (vv[-1]["b"], vv[-1]["se"], vv[-1]["n_ev"]) for kk, vv in v["irf"].items() if vv})
+    return out
+
+
 # ---------------------------------------------------------------- main
 def main():
     usd, cpi, beerb, pol, weo, iip, bop = fetch()
@@ -1166,6 +1647,20 @@ def main():
     # 5. balance of payments
     bann, bq = bop_tables(bop, iip, weo, usd)
 
+    # 6. domestic risk premium
+    ELEC = elections()
+    vdem = fetch_vdem()
+    riskA, riskL = {}, {}
+    for name in ("full", "core"):
+        if name in eq:
+            ra, rl = risk_annual(df, eq[name], weo, iip, ser, eer, cpi, ELEC, vdem)
+            riskA[name] = ra
+            riskL.update({k: v for k, v in rl.items() if k not in riskL})
+    riskM = risk_monthly(usd, fs, ELEC)
+    govpol = gov_policy(ser, vdem, data_neer, comm, pol, usd, fedm, from_)
+    pgap = policy_gap(ser, vdem)
+    polev = political_events(ser, vdem, ELEC)
+
     # monthly output file
     rows = []
     for c in SEA:
@@ -1206,7 +1701,11 @@ def main():
            "check_bis": check, "short": short, "episode_moves": eps, "crashes": crash,
            "equilibrium": eq, "labels": LABEL, "misalignment": latest,
            "passthrough": {"by": pt, "panel": panel, "states": states, "race": race},
-           "policy": mp, "bop": {"annual": bann, "quarterly": bq}}
+           "policy": mp, "bop": {"annual": bann, "quarterly": bq},
+           "risk": {"annual": riskA, "latest": riskL, "labels": RISK_LABEL, "monthly": riskM,
+                    "govpol": govpol, "gap": pgap, "polev": polev, "vdem": {c: {v: [[int(y), r(x, 3)] for y, x in zip(g.year, g[v]) if y >= 2010 and np.isfinite(x)] for v in VDEM_VARS}
+                             for c, g in vdem.groupby("country")}, "vdem_labels": VDEM_VARS,
+                    "elections": {c: [{"year": y, "month": m, "kind": k} for (y, m, k, cp) in v if cp] for c, v in ELEC.items()}}}
 
     def clean(o):
         if isinstance(o, dict):
