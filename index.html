@@ -180,6 +180,30 @@
   .hm-new { margin: 6px 0 0; padding-left: 0; list-style: none; } .hm-new li { margin: 6px 0; font-size: 13px; }
   .hm-new .chip { font-weight: 600; } .hm-new time { color: var(--text-secondary); font-size: 12px; margin-right: 6px; font-variant-numeric: tabular-nums; }
   @media (max-width: 860px) { .hm-hero, .hm-foot { grid-template-columns: 1fr; } .hm-title { font-size: 22px; } }
+
+  /* ---- Country page ---- */
+  .cp-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+  .cp-tools button { font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); border-radius: 6px; padding: 6px 10px; min-height: 34px; cursor: pointer; }
+  .cp-tools button:hover, .cp-tools button:focus-visible { border-color: var(--series-1); }
+  .cp-nav { position: sticky; top: 48px; z-index: 6; display: flex; flex-wrap: nowrap; gap: 2px; overflow-x: auto; background: var(--surface-0); border-bottom: 1px solid var(--border); margin: 0 0 16px; scrollbar-width: thin; }
+  .cp-nav a { flex: none; padding: 10px 12px; color: var(--text-secondary); text-decoration: none; font-size: 13.5px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .cp-nav a:hover { color: var(--text-primary); } .cp-nav a.on { color: var(--text-primary); font-weight: 600; border-bottom-color: var(--series-1); }
+  .cp-sec { scroll-margin-top: 100px; } .cp-sec + .cp-sec { margin-top: 28px; }
+  .cp-h { font-size: 19px; margin: 0 0 12px; padding-top: 6px; border-top: 2px solid var(--text-primary); }
+  h3.cp-g { font-size: 14px; margin: 20px 0 8px; }
+  .cp-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .cp-kpis a { display: flex; flex-direction: column; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: var(--text-primary); text-decoration: none; }
+  .cp-kpis a:hover, .cp-kpis a:focus-visible { border-color: var(--series-1); }
+  .cp-kpis span { font-size: 12px; color: var(--text-secondary); } .cp-kpis b { font-size: 21px; font-variant-numeric: tabular-nums; line-height: 1.3; } .cp-kpis i { font-style: normal; font-size: 12px; color: var(--text-secondary); }
+  .cp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 10px; }
+  .cp-cards a { display: block; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: var(--text-primary); text-decoration: none; }
+  .cp-cards a:hover, .cp-cards a:focus-visible { border-color: var(--series-1); background: var(--accent-soft); }
+  .cp-cards b { display: block; font-size: 13.5px; margin-bottom: 3px; color: var(--series-1); } .cp-cards span { display: block; font-size: 13px; color: var(--text-secondary); line-height: 1.45; }
+  @media print {
+    #hero, #navbar, #nav-sheet, #crumbs, .cp-nav, .cp-tools, .controls select, button.dl, .tip { display: none !important; }
+    header { border: 0; padding: 0; } body { background: #fff; } main { max-width: none; padding: 0; }
+    .panel, .card, .cp-kpis a, .cp-cards a { break-inside: avoid; } .cp-sec { break-before: page; } #cp-snap { break-before: auto; }
+  }
 </style>
 </head>
 <body>
@@ -242,6 +266,7 @@
   <section id="view-country" hidden>
     <div class="controls">
       <label>Economy <select id="country-select"></select></label>
+      <span class="cp-tools"><button type="button" id="cp-copy">Copy link</button><button type="button" id="cp-csv">Download this economy's data (CSV)</button><button type="button" id="cp-print">Print or save as PDF</button></span>
     </div>
     <div id="profile"></div>
   </section>
@@ -1539,6 +1564,7 @@ function setup() {
   nwSetup(opts);
   crisisSetup();
   swSetup();
+  cpTools();
   drawOverview(); drawCountry(); drawBreaks(); drawEvents(); drawCatalogue();
   routeFromHash(true);
   addEventListener("hashchange", () => routeFromHash(false));
@@ -1781,31 +1807,77 @@ function drawOverview() {
   }
 }
 
+// Country page sections: indicator groups (catalogue submodules) are placed by keyword; anything unmatched goes to the last section.
+const CP_SECS = [
+  ["cp-snap", "Snapshot", []],
+  ["cp-struct", "Structure & jobs", ["Industry structure", "Firm dynamics", "Expenditure structure"]],
+  ["cp-trade", "Trade & investment", ["Trade flows", "Investment flows", "Trade linkages"]],
+  ["cp-macro", "Macro & finance", ["Macro-fiscal", "External buffers", "Financial system"]],
+  ["cp-people", "People & institutions", ["Demographic", "Political environment", "Distributional"]],
+  ["cp-tech", "Technology & environment", ["Technology adoption", "Domestic innovation", "Environment", "Climate exposure"]],
+  ["cp-events", "Events", []]];
+function cpSnapshot(code) {
+  const name = countryName(code), L = id => lastOf(code, id, 2010);
+  const kp = [];
+  const g = L("NY.GDP.MKTP.KD.ZG"); if (g) kp.push([`Real GDP growth, ${g.y}`, f1(g.v) + "%", "", "#indicators/NY.GDP.MKTP.KD.ZG"]);
+  const pc = L("NY.GDP.PCAP.PP.KD"); if (pc) kp.push([`GDP per head, ${pc.y}`, "$" + Math.round(pc.v).toLocaleString("en"), "PPP, constant international $", "#indicators/NY.GDP.PCAP.PP.KD"]);
+  const chg = (id, unit) => { const l = L(id), p = l && serOf(code, id).find(q => q.y === l.y - 10); return p ? `${l.v - p.v >= 0 ? "+" : "−"}${Math.abs(l.v - p.v).toFixed(1)} ${unit} in 10 years` : ""; };
+  const mf = L("NV.IND.MANF.ZS"); if (mf) kp.push([`Manufacturing, % of GDP, ${mf.y}`, f1(mf.v), chg("NV.IND.MANF.ZS", "pts"), "#indicators/NV.IND.MANF.ZS"]);
+  const ag = L("SL.AGR.EMPL.ZS"); if (ag) kp.push([`Jobs in agriculture, ${ag.y}`, f1(ag.v) + "%", chg("SL.AGR.EMPL.ZS", "pts"), "#indicators/SL.AGR.EMPL.ZS"]);
+  const [p5] = S.pot && S.pot.length ? EP_PERIODS_F() : [null];
+  const pg = p5 && epAvg(code, "baseline", p5[0], p5[1]); if (pg != null) kp.push([`Potential growth, ${p5[0]}–${p5[1]}`, f1(pg) + "%", "baseline scenario, a year", `#potential/${code}`]);
+  const DG = S.dg && S.dg.economies[code], bn = id => ((S.dg.branches.find(b => b.id === id) || {}).name || id);
+  if (DG && DG.call) kp.push(["Binding constraint screen", DG.call.status === "clear" ? bn(DG.call.first) : DG.call.status === "thin" ? "Too few indicators" : "No clear call",
+    DG.call.status === "clear" ? "most likely binding" : DG.call.first && DG.call.status !== "thin" ? `leading candidate: ${bn(DG.call.first).toLowerCase()}` : "", `#diagnostics/${code}`]);
+  // results for this economy from the other pages
+  const cards = [];
+  const ga = S.ga.filter(r => r.c === code && !isNaN(r.g)); if (ga.length) { const y1 = ga[ga.length - 1].y, w = ga.filter(r => r.y > y1 - 10), m = k => mean(w.map(r => r[k]));
+    cards.push(["Growth accounting", `${w[0].y}–${y1}: GDP grew ${f1(m("g"))}% a year; capital added ${f1(m("k"))} points, labour ${f1(m("l"))}, skills ${f1(m("h"))} and productivity (TFP) ${f1(m("t"))}.`, `#growth-accounting/${code}`]); }
+  if (pg != null) { const [, p10] = EP_PERIODS_F(), rf = epAvg(code, "reform", p10[0], p10[1]), bs = epAvg(code, "baseline", p10[0], p10[1]);
+    cards.push(["Economic potential", `Baseline potential growth ${f1(pg)}% a year in ${p5[0]}–${p5[1]}, ${f1(bs)}% in ${p10[0]}–${p10[1]}` + (rf != null ? `; ${f1(rf)}% with reform.` : "."), `#potential/${code}`]); }
+  if (DG && DG.call) cards.push(["Growth diagnostics", DG.call.status === "clear" ? `${bn(DG.call.first)} is the most likely binding constraint against economies at the same income.` : DG.call.first && DG.call.status !== "thin" ? `No single constraint stands out; the leading candidate is ${bn(DG.call.first).toLowerCase()}.` : "Too few indicators for a call.", `#diagnostics/${code}`]);
+  const tx = S.top.filter(r => r.c === code && r.f === "X"), ty = tx.length ? Math.max(...tx.map(r => r.y)) : 0, top = tx.filter(r => r.y === ty).sort((a, b) => a.rk - b.rk).slice(0, 3);
+  if (top.length) cards.push(["Trade linkages", `Top export markets, ${ty}: ${top.map(r => `${esc(r.p)} ${f1(r.v)}%`).join(", ")}.`, `#trade/${code}`]);
+  let nb = 0, nc = 0; for (const b of (S.breaks && S.breaks.results) || []) { if (b.country !== code || !b.bp || !b.bp.significant) continue;
+    for (const y of b.bp.breaks) { const st = S.review.get(`${code}|${b.indicator}|${y}`) || ""; if (st !== "rejected") { nb++; if (st === "confirmed") nc++; } } }
+  if (nb) cards.push(["Structural breaks", `${nb} breaks flagged across indicators${nc ? `, ${nc} confirmed by analysts` : ""}. Speed of change and turning points are on the same page.`, `#breaks/${code}`]);
+  cards.push(["Production networks", "Which sectors matter most for the whole economy, and what a price shock in one sector does to costs.", `#networks/${code}`]);
+  cards.push(["Crises", "What past crises cost and how vulnerable the economy looks now.", `#crises/${code}`]);
+  cards.push(["Policy horizons", "Whether policy effort leans to short-term relief or long-term building.", `#policy-horizons/${code}`]);
+  return `<div class="cp-kpis">${kp.map(([l, v, d, h]) => `<a href="${h}"><span>${esc(l)}</span><b>${esc(v)}</b><i>${esc(d)}</i></a>`).join("")}</div>
+    <div class="panel"><h2>${esc(name)} across the site</h2><p class="meta">This economy's results from each analysis page. Each link opens the page with ${esc(name)} selected.</p>
+    <div class="cp-cards">${cards.map(([t, x, h]) => `<a href="${h}"><b>${t}</b><span>${x}</span></a>`).join("")}</div></div>`;
+}
 function drawCountry() {
-  const code = $("country-select").value;
-  const out = $("profile"); out.innerHTML = "";
-  out.insertAdjacentHTML("beforeend", trendsHTML(code));
-  out.insertAdjacentHTML("beforeend", trackerHTML(code));
+  const code = $("country-select").value, name = countryName(code);
+  const out = $("profile");
+  out.innerHTML = `<nav class="cp-nav" aria-label="Sections of this profile">${CP_SECS.map(([id, t]) => `<a href="#country/${id}" data-sec="${id}">${t}</a>`).join("")}</nav>` +
+    CP_SECS.map(([id, t]) => `<div class="cp-sec" id="${id}">${id === "cp-snap" ? "" : `<h2 class="cp-h">${t}</h2>`}</div>`).join("");
+  const sec = id => $(id);
+  sec("cp-snap").insertAdjacentHTML("beforeend", cpSnapshot(code));
+  sec("cp-snap").insertAdjacentHTML("beforeend", trendsHTML(code));
+  sec("cp-snap").insertAdjacentHTML("beforeend", trackerHTML(code));
   trackerBind(code); bindGoto(out);
   const secItems = secSeries(code);
   if (secItems.length > 1) {
-    out.insertAdjacentHTML("beforeend", `<div class="panel"><h2>Sectoral composition of GDP</h2><p class="meta">Value added by sector, % of GDP (World Bank WDI). Industry includes manufacturing, mining, utilities and construction; manufacturing is also shown on its own. Where services are not reported, they are taken as 100 minus agriculture and industry and drawn dashed. Shaded bands mark the shocks used in the break tests; ◆ marks event annotations. Hover a year for values.</p><div id="sec-chart"></div><div class="legend">${SEC_LINES.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("")}${secItems.some(a => a.sDerived) ? `<span><i style="background:none;border-top:2px dashed var(--ga-4);height:0;border-radius:0"></i>Services, derived</span>` : ""}</div></div>`);
+    sec("cp-struct").insertAdjacentHTML("beforeend", `<div class="panel"><h2>Sectoral composition of GDP</h2><p class="meta">Value added by sector, % of GDP (World Bank WDI). Industry includes manufacturing, mining, utilities and construction; manufacturing is also shown on its own. Where services are not reported, they are taken as 100 minus agriculture and industry and drawn dashed. Shaded bands mark the shocks used in the break tests; ◆ marks event annotations. Hover a year for values.</p><div id="sec-chart"></div><div class="legend">${SEC_LINES.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("")}${secItems.some(a => a.sDerived) ? `<span><i style="background:none;border-top:2px dashed var(--ga-4);height:0;border-radius:0"></i>Services, derived</span>` : ""}</div></div>`);
     requestAnimationFrame(() => drawSectorLines($("sec-chart"), secItems, code));
   }
   const expItems = expSeries(code);
   if (expItems.length) {
-    out.insertAdjacentHTML("beforeend", `<div class="panel"><h2>GDP by expenditure</h2><p class="meta">Y = C + G + I + (X − M), each as % of GDP (World Bank WDI). Bars above zero add up to roughly 100% of GDP; net exports below zero mean a trade deficit. Hover a year for values.</p><div id="exp-chart"></div><div class="legend">${EXP_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("")}</div></div>`);
+    sec("cp-struct").insertAdjacentHTML("beforeend", `<div class="panel"><h2>GDP by expenditure</h2><p class="meta">Y = C + G + I + (X − M), each as % of GDP (World Bank WDI). Bars above zero add up to roughly 100% of GDP; net exports below zero mean a trade deficit. Hover a year for values.</p><div id="exp-chart"></div><div class="legend">${EXP_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("")}</div></div>`);
     requestAnimationFrame(() => gaBars($("exp-chart"), expItems, 260, { parts: EXP_PARTS, mark: null, labelIf: a => +a.label % 10 === 0, unit: "% of GDP", aria: "GDP by expenditure, % of GDP",
       tip: a => `<b>${esc(countryName(code))}, ${a.label}</b>` + EXP_PARTS.map(([k, lab, col]) => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${col})"></i> ${lab} ${a[k] == null ? "–" : a[k].toFixed(1) + "%"}`).join("") + `<br>Exports ${fmt(a.x)}%, imports ${fmt(a.m)}%` + (a.disc != null ? `<br><span class="sub">Statistical discrepancy ${a.disc.toFixed(1)}%</span>` : "") }));
   }
-  out.insertAdjacentHTML("beforeend", partnersHTML(code));
+  sec("cp-trade").insertAdjacentHTML("beforeend", partnersHTML(code));
   bindTips(out);
   const groups = {};
   for (const i of S.cat.indicators) (groups[i.submodule] ||= []).push(i);
   for (const [g, list] of Object.entries(groups)) {
-    out.insertAdjacentHTML("beforeend", `<h2>${g}</h2>`);
-    if (list.some(i => i.id.startsWith("WPP."))) out.insertAdjacentHTML("beforeend", `<p class="meta">${esc(windowText(code))} Shaded, dashed segments are UN World Population Prospects 2024 projections (medium variant).</p>`);
-    const grid = document.createElement("div"); grid.className = "grid"; out.appendChild(grid);
+    const tgt = sec((CP_SECS.find(([, , keys]) => keys.some(k => g.startsWith(k))) || ["cp-tech"])[0]);
+    tgt.insertAdjacentHTML("beforeend", `<h3 class="cp-g">${g}</h3>`);
+    if (list.some(i => i.id.startsWith("WPP."))) tgt.insertAdjacentHTML("beforeend", `<p class="meta">${esc(windowText(code))} Shaded, dashed segments are UN World Population Prospects 2024 projections (medium variant).</p>`);
+    const grid = document.createElement("div"); grid.className = "grid"; tgt.appendChild(grid);
     for (const ind of list) {
       const ser = S.byKey.get(code + "|" + ind.id) || [];
       const last = ser[ser.length - 1], ten = last && ser.find(p => p.y === last.y - 10);
@@ -1819,7 +1891,22 @@ function drawCountry() {
     }
   }
   const evs = S.events.filter(e => e.countries.includes(code));
-  if (evs.length) { out.insertAdjacentHTML("beforeend", `<h2>Recent annotations</h2>`); out.insertAdjacentHTML("beforeend", evs.slice(0, 5).map(eventHTML).join("")); }
+  sec("cp-events").insertAdjacentHTML("beforeend", evs.length ? evs.slice(0, 5).map(eventHTML).join("") + `<p><a href="#timeline">All ${evs.length} events for ${esc(name)} on the timeline</a></p>` : `<p class="meta">No annotated events yet.</p>`);
+  cpSpy();
+}
+
+// highlight the section in view; links scroll within the page without a reload
+function cpSpy() {
+  const nav = document.querySelector(".cp-nav"); if (!nav) return;
+  nav.querySelectorAll("a").forEach(a => a.onclick = e => { e.preventDefault(); const t = $(a.dataset.sec); t.scrollIntoView({ behavior: "smooth" }); });
+  if (cpSpy.obs) cpSpy.obs.disconnect();
+  cpSpy.obs = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) nav.querySelectorAll("a").forEach(a => { a.classList.toggle("on", a.dataset.sec === e.target.id); if (a.dataset.sec === e.target.id) a.scrollIntoView({ block: "nearest", inline: "nearest" }); }); }, { rootMargin: "-110px 0px -70% 0px" });
+  document.querySelectorAll(".cp-sec").forEach(s => cpSpy.obs.observe(s));
+}
+function cpTools() {
+  $("cp-copy").onclick = async () => { try { await navigator.clipboard.writeText(location.href); $("cp-copy").textContent = "Link copied"; } catch { $("cp-copy").textContent = "Copy failed"; } setTimeout(() => $("cp-copy").textContent = "Copy link", 1800); };
+  $("cp-csv").onclick = () => { const c = $("country-select").value; download(`seasc-${c}.csv`, "country,indicator,year,value\n" + S.rows.filter(r => r.c === c).map(r => [r.c, r.i, r.y, r.v].join(",")).join("\n")); };
+  $("cp-print").onclick = () => window.print();
 }
 
 // ---- Economic potential ----
