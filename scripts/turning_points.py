@@ -7,6 +7,8 @@ Four parts, all re-computed after every data refresh:
   1. speed     - for every indicator: pace (years the typical annual change takes to cover
                  one cross-country standard deviation) and persistence (variance of 5-year
                  changes / 5 x variance of 1-year changes). Tiered slow / medium / fast.
+                 Also computed for each economy on the same yardstick (speed_country: how fast
+                 each economy moves relative to the region, overall and by group).
   2. turning   - growth turning points: years when average real GDP growth over the next
                  7 years differs from the previous 7 by 2 points or more (largest shift
                  within +-4 years; upward ones must reach 3.5% growth).
@@ -101,6 +103,7 @@ def load_panel():
 
 
 # ---------------------------------------------------------------- 1. speed
+LOG_SPEED = {"NY.GDP.PCAP.PP.KD", "SL.GDP.PCAP.EM.KD", "EN.GHG.CO2.PC.CE.AR5", "SCT.PAT.PM"}
 SKIP_SPEED = {"SP.POP.TOTL", "IP.PAT.RESD", "IP.PAT.NRES", "IP.JRN.ARTC.SC", "CLM.NDGAIN.EXP"}
 EXTRA = {"GA.TFP": ("TFP growth (growth accounting)", "Internal", "Growth accounting"),
          "GA.CAPITAL": ("Capital contribution to growth", "Internal", "Growth accounting")}
@@ -128,15 +131,20 @@ def speed(s, cat, ext, fin):
         if meta: name, layer, sub = meta["name"], meta["module"], meta["submodule"]
         elif ind in EXTRA: name, layer, sub = EXTRA[ind]
         else: continue
+        if ind in LOG_SPEED:   # levels that grow proportionally: measure speed in logs, or rich economies dominate the spread
+            g = g[g.value > 0].assign(value=lambda d: np.log(d.value) * 100)
         spread = g.groupby("year").value.std().median()
-        d1, vr = [], []
-        for _, x in g.groupby("country"):
+        d1, vr, by = [], [], {}
+        for c, x in g.groupby("country"):
             r = speed_one(x.set_index("year").value)
-            if r: d1.append(r[0]); vr.append(r[1])
+            if r:
+                d1.append(r[0]); vr.append(r[1])
+                if r[0] > 0:   # same yardstick (the regional spread), so economies are comparable
+                    pc = spread / r[0]; by[c] = [round(min(pc, 999), 1), round(r[1], 2), tier(pc, r[1])]
         if len(d1) < 5 or not spread or np.median(d1) == 0: continue
         pace, pers = spread / np.median(d1), float(np.median(vr))
         out.append(dict(id=ind, name=name, layer=layer, sub=sub, pace=round(pace, 1), persist=round(pers, 2),
-                        tier=tier(pace, pers), n=len(d1)))
+                        tier=tier(pace, pers), n=len(d1), by=by))
     # world environment: no cross-section, so pace uses the spread over time
     world = [("world_growth", "World GDP growth", ext.get("world_growth")),
              ("energy", "Energy prices (real)", np.log(ext["energy"]) * 100 if "energy" in ext else None),
@@ -151,6 +159,37 @@ def speed(s, cat, ext, fin):
         out.append(dict(id="W." + k, name=name, layer="External", sub="World environment", pace=round(pace, 1),
                         persist=round(r[1], 2), tier=tier(pace, r[1]), n=1, world=True))
     return sorted(out, key=lambda r: -r["pace"])
+
+
+SPEED_GROUP = [("Demography", ("Demographic",)), ("Governance", ("governance",)), ("Economic structure", ("Industry structure", "Expenditure structure", "Firm dynamics")),
+               ("Macro and finance", ("Macro-fiscal", "External buffers", "Financial system")), ("Technology and innovation", ("Technology", "innovation")),
+               ("Trade and investment links", ("Trade", "Investment")), ("Climate", ("Climate",))]
+STALLED = 100   # years per regional SD: the indicator has all but stopped moving (finished transition, floor or ceiling)
+
+
+def speed_by_country(sp):
+    """How fast each economy moves relative to the region: median ratio of its pace to the regional pace, overall and by group.
+    Ratio below 1 = faster than the region. Stalled indicators are left out of the ratios and listed separately."""
+    out = {}
+    for c in sorted({c for r in sp for c in r.get("by", {})}):
+        rel = []
+        for r in sp:
+            v = r.get("by", {}).get(c)
+            if not v or r.get("world"): continue
+            grp = next((gname for gname, keys in SPEED_GROUP if any(k in r["sub"] for k in keys)), "Other")
+            rel.append(dict(id=r["id"], grp=grp, lr=math.log10(v[0] / r["pace"]), own=v[0], reg=r["pace"], stalled=v[0] >= STALLED, diff=v[2] != r["tier"]))
+        live = [x for x in rel if not x["stalled"]]
+        if len(live) < 10: continue
+        groups = {}
+        for gname, _ in SPEED_GROUP:
+            a = [x["lr"] for x in live if x["grp"] == gname]
+            if len(a) >= 3: groups[gname] = round(10 ** float(np.median(a)), 2)
+        srt = sorted(live, key=lambda x: x["lr"])
+        out[c] = dict(overall=round(10 ** float(np.median([x["lr"] for x in live])), 2), groups=groups,
+                      faster=[[x["id"], x["own"], x["reg"]] for x in srt[:3] if x["lr"] < -0.15],
+                      slower=[[x["id"], x["own"], x["reg"]] for x in srt[::-1][:3] if x["lr"] > 0.15],
+                      stalled=[x["id"] for x in rel if x["stalled"]], tier_diff=sum(x["diff"] for x in rel), n=len(rel))
+    return out
 
 
 # ---------------------------------------------------------------- 2. turning points
@@ -457,7 +496,7 @@ def main():
     pre = precursors(F, tp)
     out = dict(generated=str(date.today()),
                note="Exploratory: about ten economies, annual data, many tests. Associations, not causal estimates.",
-               speed=sp, turning=tp, precursors=pre, interact=rows, direct=direct,
+               speed=sp, speed_country=speed_by_country(sp), turning=tp, precursors=pre, interact=rows, direct=direct,
                exposure=(ex := exposure(F, rows)), bands=bands(F), stress=stress(F, rows, direct, ex, tp, W),
                sources=dict(world_growth="IMF World Economic Outlook (datamapper)", commodities="World Bank Commodity Price Data (Pink Sheet), real indices",
                             financial="US policy rate and dollar index from data/ext_fin.csv"))

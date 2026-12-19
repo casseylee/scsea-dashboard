@@ -405,8 +405,15 @@
       <div class="controls"><label>Economy <select id="sp-country"></select></label></div>
       <h3 class="sub">1. How fast each indicator moves</h3>
       <p class="meta">Pace: years the typical annual change takes to cover the usual gap between ASEAN economies (one cross-country standard deviation). Persistence: above 1, changes keep going in the same direction and add up; below 1, shocks reverse within a few years. Click a dot to open the indicator.</p>
+      <label class="check" style="flex-direction:row;align-items:center;gap:6px;margin-bottom:4px"><input type="checkbox" id="sp-ovl" checked> Show the selected economy's own speeds</label>
       <svg id="sp-map" role="img" aria-label="Scatter of indicators by pace and persistence"></svg>
       <div class="legend" id="sp-map-legend"></div>
+      <p id="sp-cline" style="margin:10px 0 0"></p>
+      <details open style="margin-top:10px"><summary class="sub" style="cursor:pointer;font-weight:600;font-size:13px">Speed of each indicator in each economy</summary>
+        <p class="meta">Every economy is measured on the same yardstick, the regional spread, so a cell reads as "years this economy takes to move one ASEAN-wide standard deviation". Stronger colour = slower. Rows are grouped by the regional tier; a dot marks an economy whose own tier differs. Very slow cells usually mean a transition that has finished or a value near a floor or ceiling (for example farm employment in Singapore).</p>
+        <div class="scroll"><svg id="sp-heat" role="img" aria-label="Heatmap of indicator speed by economy"></svg></div>
+        <div class="legend" id="sp-heat-legend"></div>
+      </details>
       <div class="scroll" style="margin-top:10px"><table class="sct" id="sp-grid"></table></div>
       <h3 class="sub" style="margin-top:18px">2. Turning points in growth</h3>
       <p class="meta" id="sp-tl-note"></p>
@@ -421,7 +428,7 @@
       <h3 class="sub" style="margin-top:18px">4. Exposure now</h3>
       <p class="meta">Latest values of the internal conditions that the tests above link to bigger or longer-lasting damage. "High" (bold) means at least half a standard deviation worse than the 1980–2025 ASEAN average. Grey values are more than five years old and are not scored.</p>
       <div class="scroll"><table class="sct ep" id="sp-exp"></table></div>
-      <p><button class="dl" id="dl-sp">Download speed table (CSV)</button> <button class="dl" id="dl-tp">Download turning points (CSV)</button></p>
+      <p><button class="dl" id="dl-sp">Download speed table (CSV)</button> <button class="dl" id="dl-spc">Download speed by economy (CSV)</button> <button class="dl" id="dl-tp">Download turning points (CSV)</button></p>
     </div>
     <h2>Test results by series</h2>
     <div class="controls">
@@ -758,7 +765,8 @@
     <h2 id="m-turning">Speed and turning points</h2>
     <p>The panel on the Structural breaks tab is produced by <code>scripts/turning_points.py</code> after every indicator refresh. It is exploratory: about ten economies, annual data and many tests, so a few results will be chance, and all of them are associations rather than causal estimates.</p>
     <ul>
-      <li><b>Speed.</b> For each indicator and economy, the median absolute annual change and the variance ratio (variance of 5-year changes divided by five times the variance of 1-year changes). Pace = the median cross-country standard deviation of levels divided by the median absolute annual change, in years. Persistence = the median variance ratio across economies. Tiers: slow if pace is 25 years or more, or 12 or more with persistence of 2 or more; fast if pace is under 8 years, or under 12 with persistence under 0.6; medium otherwise. World series (world growth, commodity prices, US policy rate, dollar) have no cross-section, so their pace uses the spread over time; they are shown as hollow dots. Counts (population, patents, articles) are left out because their spread is driven by country size.</li>
+      <li><b>Speed.</b> For each indicator and economy, the median absolute annual change and the variance ratio (variance of 5-year changes divided by five times the variance of 1-year changes). Pace = the median cross-country standard deviation of levels divided by the median absolute annual change, in years. Persistence = the median variance ratio across economies. Tiers: slow if pace is 25 years or more, or 12 or more with persistence of 2 or more; fast if pace is under 8 years, or under 12 with persistence under 0.6; medium otherwise. World series (world growth, commodity prices, US policy rate, dollar) have no cross-section, so their pace uses the spread over time; they are shown as hollow dots. Counts (population, patents, articles) are left out because their spread is driven by country size. Levels that grow proportionally (GDP per capita, GDP per worker, CO₂ per capita, patents per million) are measured in logs, so rich economies do not dominate the spread.</li>
+      <li><b>Speed in each economy.</b> The same two measures for each economy, using the regional spread as the yardstick so economies can be compared directly. For each economy and group of indicators (demography, governance, economic structure, macro and finance, technology and innovation, trade and investment links, climate), the multiplier is the median ratio of the regional pace to the economy's own pace (2× = twice as fast; groups need at least three indicators). Indicators taking 100 years or more per regional standard deviation are listed as barely moving and left out of the multipliers: these are usually finished transitions or values near a floor or ceiling.</li>
       <li><b>Turning points.</b> Real GDP growth (WDI). For each year t, average growth in t…t+6 minus average growth in t−7…t−1. A downward turning point is a shift of −2 points or more that is the largest within four years either side; an upward one is a shift of +2 points or more, the largest within four years, with the new average at least 3.5%. Timor-Leste is left out because oil dominates its GDP. Turning points need seven years on each side, so the most recent ones cannot be dated yet.</li>
       <li><b>Before turning points.</b> Each internal condition is standardised against the economy's own history; the average over the three years before each turning point is compared with 400 sets of random dates in the same economies (permutation p-value).</li>
       <li><b>External shocks</b> (scaled to one standard deviation, positive = bad). Real: the fall in world growth below its previous five-year average (IMF World Economic Outlook) plus the fall in real commodity prices (World Bank Pink Sheet, average of the energy and non-energy indices) weighted by the economy's primary and resource-based export share (Comtrade, Lall groups; 40% where missing). Financial, from 1992: the two-year rise in the US policy rate plus the two-year appreciation of the dollar's nominal effective exchange rate.</li>
@@ -938,7 +946,8 @@ function setup() {
   if (S.tp) {
     const tpc = new Set(Object.keys(S.tp.bands));
     $("sp-country").innerHTML = S.cat.countries.filter(c => tpc.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("sp-country").value = "IDN";
-    $("sp-country").onchange = drawSpeedPanel;
+    $("sp-country").onchange = drawSpeedPanel; $("sp-ovl").onchange = drawSpeedPanel;
+    $("dl-spc").onclick = () => download("seasc-speed-by-economy.csv", "id,name,regional_tier,regional_pace_years,country,pace_years,persistence,tier\n" + S.tp.speed.filter(r => r.by).flatMap(r => Object.entries(r.by).map(([c, v]) => [r.id, r.name, r.tier, r.pace, c, v[0], v[1], v[2]].map(q).join(","))).join("\n"));
     let spWd = 0;
     new ResizeObserver(() => { const w = $("sp-panel").clientWidth; if (w !== spWd) { spWd = w; drawSpeedPanel(); } }).observe($("sp-panel"));
     const q = v => /[",]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
@@ -1997,16 +2006,26 @@ function drawSpMap() {
   g += `<text x="${(m.l + W - m.r) / 2}" y="${H - 4}" text-anchor="middle">Pace: years to move one cross-country standard deviation (log scale)</text>`;
   g += `<text transform="translate(12,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">Persistence (log scale)</text>`;
   const pts = S.tp.speed.slice().sort((a, b) => (SP_LABEL.has(a.id) ? 1 : 0) - (SP_LABEL.has(b.id) ? 1 : 0));
+  const code = $("sp-country").value, ovl = $("sp-ovl").checked && S.tp.speed_country && S.tp.speed_country[code], cn = countryName(code);
+  if (ovl) {
+    for (const r of pts) { const v = r.by && r.by[code]; if (!v) continue; g += `<line x1="${x(r.pace)}" y1="${y(r.persist)}" x2="${x(v[0])}" y2="${y(v[1])}" stroke="var(--text-secondary)" stroke-width="1" opacity=".35"/>`; }
+    for (const r of pts) { const v = r.by && r.by[code]; if (!v) continue;
+      const tip = `<b>${esc(r.name)}</b> in ${esc(cn)}<br>Pace ${v[0] >= 999 ? "999+" : v[0]} years (region ${r.pace}) · persistence ${v[1]} (region ${r.persist})<br>${v[2][0].toUpperCase() + v[2].slice(1)}${v[2] !== r.tier ? ` (region: ${r.tier})` : ""}${v[0] >= 100 ? "<br><i>Barely moving: a finished transition, or a value near a floor or ceiling</i>" : ""}`;
+      g += `<circle cx="${x(v[0])}" cy="${y(v[1])}" r="3.5" fill="var(--ga-mark)" stroke="var(--surface-1)" stroke-width="1.5"/><circle class="hit" data-tip="${esc(tip)}" cx="${x(v[0])}" cy="${y(v[1])}" r="7" fill="transparent"/>`; }
+  }
   for (const r of pts) {
     const col = r.layer === "External" ? "var(--ga-2)" : "var(--ga-1)", cx = x(r.pace), cy = y(r.persist);
     const tip = `<b>${esc(r.name)}</b><br>${esc(r.layer)} · ${esc(r.sub)}<br>Pace ${r.pace} years · persistence ${r.persist}<br>${r.tier[0].toUpperCase() + r.tier.slice(1)}${r.world ? "<br><i>World series: pace uses its spread over time</i>" : ""}`;
-    g += r.world ? `<circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--surface-1)" stroke="${col}" stroke-width="2"/>` : `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${col}" stroke="var(--surface-1)" stroke-width="2"/>`;
+    const op = ovl ? ` opacity=".55"` : "";
+    g += r.world ? `<circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--surface-1)" stroke="${col}" stroke-width="2"${op}/>` : `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${col}" stroke="var(--surface-1)" stroke-width="2"${op}/>`;
     if (SP_LABEL.has(r.id)) g += `<text x="${cx + 7}" y="${cy + 3}" style="fill:var(--text-primary)">${esc(r.name.replace(/ \(.*\)$/, ""))}</text>`;
     g += `<circle class="hit sp-dot" data-id="${esc(r.id)}" data-tip="${esc(tip)}" cx="${cx}" cy="${cy}" r="9" fill="transparent" style="cursor:${r.world || r.id.startsWith("GA.") ? "default" : "pointer"}"/>`;
   }
   el.outerHTML = `<svg id="sp-map" role="img" aria-label="Scatter of indicators by pace and persistence" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
   for (const d of $("sp-map").querySelectorAll(".sp-dot")) d.onclick = () => { const id = d.dataset.id; if (!indById(id)) return; $("tip").style.display = "none"; $("ind-select").value = id; show("overview"); drawOverview(); scrollTo({ top: 0, behavior: "smooth" }); };
-  $("sp-map-legend").innerHTML = `<span><i style="background:var(--ga-1);border-radius:50%"></i>Internal (§6)</span><span><i style="background:var(--ga-2);border-radius:50%"></i>External (§5)</span><span><i style="background:var(--surface-1);border:2px solid var(--ga-2);border-radius:50%;width:10px;height:10px"></i>World environment</span>`;
+  $("sp-map-legend").innerHTML = `<span><i style="background:var(--ga-1);border-radius:50%"></i>Internal (§6)</span><span><i style="background:var(--ga-2);border-radius:50%"></i>External (§5)</span><span><i style="background:var(--surface-1);border:2px solid var(--ga-2);border-radius:50%;width:10px;height:10px"></i>World environment</span>` +
+    (ovl ? `<span><i style="background:var(--ga-mark);border-radius:50%;width:9px;height:9px;vertical-align:-1px"></i>${esc(cn)}, linked to the regional dot</span>` : "");
+  drawSpCountryLine(code); drawSpHeat(code);
   const cell = (t, l) => { const a = S.tp.speed.filter(r => r.tier === t && r.layer === l).sort((p, q) => q.pace - p.pace);
     return a.length ? a.map(r => esc(r.name)).join("; ") : "–"; };
   $("sp-grid").innerHTML = `<thead><tr><th>Speed</th><th>Internal (§6)</th><th>External (§5)</th></tr></thead><tbody>` +
@@ -2020,6 +2039,54 @@ function spZ(code, key, xform) {
   return xform((S.tp.bands[code] || {})[key] || []).map(([yr, v]) => ({ y: yr, v, z: (v - mu) / sd }));
 }
 const spD5 = sign => a => { const mp = new Map(a); return a.filter(([yr]) => mp.has(yr - 5)).map(([yr, v]) => [yr, sign * (v - mp.get(yr - 5))]); };
+
+function drawSpCountryLine(code) {
+  const c = S.tp.speed_country && S.tp.speed_country[code], el = $("sp-cline");
+  if (!c) { el.innerHTML = ""; return; }
+  const nm = id => esc(((S.tp.speed.find(r => r.id === id) || {}).name || id).replace(/ \(.*\)$/, ""));
+  const times = m => { const f = 1 / m; return f >= 1 ? `about ${f.toFixed(1)} times as fast as` : `about ${(1 / f).toFixed(1)} times slower than`; };
+  const gs = Object.entries(c.groups), fast = gs.filter(([, m]) => m <= 0.8).sort((a, b) => a[1] - b[1]), slow = gs.filter(([, m]) => m >= 1.25).sort((a, b) => b[1] - a[1]);
+  const overall = c.overall <= 0.9 ? `moves faster than the region overall (${times(c.overall)} the typical economy)` : c.overall >= 1.11 ? `moves more slowly than the region overall (${times(c.overall)} the typical economy)` : "moves at about the regional pace overall";
+  let t = `<b>${esc(countryName(code))}</b> ${overall}.`;
+  if (fast.length) t += ` Faster on ${fast.map(([g, m]) => `${g.toLowerCase()} (${(1 / m).toFixed(1)}× as fast)`).join(", ")}.`;
+  if (slow.length) t += ` Slower on ${slow.map(([g, m]) => `${g.toLowerCase()} (${m.toFixed(1)}× slower)`).join(", ")}.`;
+  if (!fast.length && !slow.length) t += " No group of indicators stands out.";
+  if (c.faster.length) t += ` Furthest ahead of the regional pace: ${c.faster.map(([id, o, r]) => `${nm(id)} (${o} years vs ${r})`).join("; ")}.`;
+  if (c.slower.length) t += ` Furthest behind: ${c.slower.map(([id, o, r]) => `${nm(id)} (${o >= 999 ? "999+" : o} vs ${r})`).join("; ")}.`;
+  if (c.stalled.length) t += ` Barely moving: ${c.stalled.map(nm).join(", ")}.`;
+  el.innerHTML = t + ` <span class="meta">${c.tier_diff} of ${c.n} indicators fall in a different tier from the regional one. Multipliers compare the economy's pace with the regional pace, using the median across the indicators in each group.</span>`;
+}
+
+const SP_BINS = [[4, "under 4"], [8, "4–8"], [15, "8–15"], [30, "15–30"], [Infinity, "30+"]];
+function drawSpHeat(code) {
+  const el = $("sp-heat"), W = spW(el.parentElement), econ = S.cat.countries.filter(c => S.tp.speed_country && S.tp.speed_country[c.code]);
+  const rows = S.tp.speed.filter(r => r.by && !r.world), lw = Math.min(260, Math.max(150, W * 0.28)), gap = 10;
+  const cw = Math.max(16, (W - lw - gap - 8) / (econ.length + 1)), rh = 13, top = 46;
+  const bin = v => SP_BINS.findIndex(b => v < b[0]), mxc = Math.floor((lw - 8) / 5.4);
+  let g = "", yy = top;
+  const colX = k => lw + (k === -1 ? 0 : cw + gap + k * cw);
+  g += `<text x="${colX(-1) + cw / 2}" y="${top - 8}" text-anchor="middle" style="font-weight:600">Region</text>`;
+  econ.forEach((c, k) => { g += `<text transform="translate(${colX(k) + cw / 2 + 3},${top - 6}) rotate(-50)" style="${c.code === code ? "font-weight:700;fill:var(--text-primary)" : ""}">${esc(c.code)}</text>`; });
+  for (const [t, lab] of SP_TIER) {
+    const rs = rows.filter(r => r.tier === t).sort((a, b) => b.pace - a.pace); if (!rs.length) continue;
+    yy += 6; g += `<text x="0" y="${yy + 9}" style="font-weight:600;fill:var(--text-primary)">${lab} (regional tier)</text>`; yy += rh + 2;
+    for (const r of rs) {
+      g += `<text x="${lw - 6}" y="${yy + rh - 3}" text-anchor="end">${esc(r.name.length > mxc ? r.name.slice(0, mxc - 1) + "…" : r.name)}</text>`;
+      const cell = (k, v, cname) => { const b = bin(v[0]), cx = colX(k);
+        g += `<rect x="${cx + 1}" y="${yy}" width="${cw - 2}" height="${rh - 2}" rx="2" fill="var(--seq-${b})"/>`;
+        if (k >= 0 && v[2] !== r.tier) g += `<circle cx="${cx + cw / 2}" cy="${yy + rh / 2 - 1}" r="2.5" fill="var(--ga-2)" stroke="var(--surface-1)" stroke-width="1"/>`;
+        g += `<rect class="hit" data-tip="${esc(`<b>${esc(r.name)}</b>, ${esc(cname)}<br>Pace ${v[0] >= 999 ? "999+" : v[0]} years per regional SD · persistence ${v[1]}<br>${v[2][0].toUpperCase() + v[2].slice(1)}${k >= 0 && v[2] !== r.tier ? ` (regional tier: ${r.tier})` : ""}${v[0] >= 100 ? "<br><i>Barely moving</i>" : ""}`)}" x="${cx}" y="${yy}" width="${cw}" height="${rh}" fill="transparent"/>`; };
+      cell(-1, [r.pace, r.persist, r.tier], "region");
+      econ.forEach((c, k) => { const v = r.by[c.code]; if (v) cell(k, v, c.name); });
+      yy += rh;
+    }
+  }
+  const k0 = econ.findIndex(c => c.code === code);
+  if (k0 >= 0) g += `<rect x="${colX(k0)}" y="${top}" width="${cw}" height="${yy - top + 2}" fill="none" stroke="var(--text-primary)" stroke-width="1.5" rx="2"/>`;
+  const H = yy + 6;
+  el.outerHTML = `<svg id="sp-heat" role="img" aria-label="Heatmap of indicator speed by economy" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  $("sp-heat-legend").innerHTML = `<span>Years per regional SD:</span>` + SP_BINS.map((b, k) => `<span><i style="background:var(--seq-${k})"></i>${b[1]}</span>`).join("") + `<span><i style="background:var(--ga-2);border-radius:50%;width:8px;height:8px;vertical-align:0"></i>tier differs from region</span>`;
+}
 
 function drawSpTimeline(code) {
   const el = $("sp-tl"), W = spW(el), b = S.tp.bands[code];
