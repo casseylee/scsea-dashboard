@@ -76,9 +76,10 @@ try:
 except FileNotFoundError:
     pass
 
-# Series from other pipelines: UN WPP (fetch_wpp.py), UN Comtrade (fetch_comtrade.py)
-# and climate exposure from ND-GAIN and INFORM (fetch_external.py)
-for extra in ("data/wpp_series.csv", "data/trade_series.csv", "data/climate_series.csv"):
+# Series from other pipelines: UN WPP (fetch_wpp.py), UN Comtrade (fetch_comtrade.py),
+# climate exposure from ND-GAIN and INFORM (fetch_external.py), the Worldwide
+# Governance Indicators (fetch_wgi.py) and the Corruption Perceptions Index (fetch_cpi.py)
+for extra in ("data/wpp_series.csv", "data/trade_series.csv", "data/climate_series.csv", "data/wgi_series.csv", "data/cpi_series.csv"):
     try:
         with open(extra) as f:
             ext = [r for r in csv.reader(f)][1:]
@@ -89,6 +90,24 @@ for extra in ("data/wpp_series.csv", "data/trade_series.csv", "data/climate_seri
 
 if not rows:
     sys.exit("No data fetched; leaving series.csv untouched.")
+
+# SEASC calculations from the WDI series above (source "SEASC calculation from WDI"):
+# relative labour productivity = sector share of value added / sector share of
+# employment (1 = economy-wide average), and resident patent applications per
+# million people.
+rows = [r for r in rows if not str(r[1]).startswith("SCT.")]
+val = {(r[0], r[1], r[2]): r[3] for r in rows}
+derived = []
+for (c, i, y), v in list(val.items()):
+    for va, emp, out in (("NV.AGR.TOTL.ZS", "SL.AGR.EMPL.ZS", "SCT.RLP.AGR"),
+                         ("NV.IND.TOTL.ZS", "SL.IND.EMPL.ZS", "SCT.RLP.IND"),
+                         ("NV.SRV.TOTL.ZS", "SL.SRV.EMPL.ZS", "SCT.RLP.SRV")):
+        if i == va and val.get((c, emp, y)):
+            derived.append([c, out, y, round(v / val[(c, emp, y)], 4)])
+    if i == "IP.PAT.RESD" and val.get((c, "SP.POP.TOTL", y)):
+        derived.append([c, "SCT.PAT.PM", y, round(v / val[(c, "SP.POP.TOTL", y)] * 1e6, 4)])
+rows += derived
+print(f"SEASC calculations: {len(derived)} rows")
 
 rows.sort(key=lambda r: (r[0], r[1], r[2]))
 with open("data/series.csv", "w", newline="") as f:

@@ -47,6 +47,14 @@
  ],
  "indicators": [
   {
+   "id": "IC.BUS.NDNS.ZS",
+   "name": "New business density",
+   "unit": "new registrations per 1,000 people aged 15–64",
+   "module": "Internal",
+   "submodule": "Firm dynamics (6.1)",
+   "source": "WDI"
+  },
+  {
    "id": "NV.AGR.TOTL.ZS",
    "name": "Agriculture, value added",
    "unit": "% of GDP",
@@ -103,44 +111,92 @@
    "source": "WDI"
   },
   {
-   "id": "NE.TRD.GNFS.ZS",
-   "name": "Trade (exports + imports)",
-   "unit": "% of GDP",
-   "module": "External",
-   "submodule": "Trade flows (5.2)",
-   "source": "WDI"
-  },
-  {
-   "id": "BX.KLT.DINV.WD.GD.ZS",
-   "name": "FDI, net inflows",
-   "unit": "% of GDP",
-   "module": "External",
-   "submodule": "Investment flows (5.2)",
-   "source": "WDI"
-  },
-  {
-   "id": "TX.VAL.TECH.MF.ZS",
-   "name": "High-technology exports",
-   "unit": "% of manufactured exports",
+   "id": "SL.GDP.PCAP.EM.KD",
+   "name": "GDP per person employed",
+   "unit": "constant 2021 PPP $",
    "module": "Internal",
-   "submodule": "Domestic innovation (6.10)",
+   "submodule": "Industry structure (6.2)",
    "source": "WDI"
   },
   {
-   "id": "GB.XPD.RSDV.GD.ZS",
-   "name": "R&D expenditure",
-   "unit": "% of GDP",
+   "id": "SCT.RLP.AGR",
+   "name": "Relative labour productivity, agriculture",
+   "unit": "sector VA share ÷ employment share (1 = economy average)",
    "module": "Internal",
-   "submodule": "Domestic innovation (6.10)",
-   "source": "WDI"
+   "submodule": "Industry structure (6.2)",
+   "source": "SEASC calculation from WDI"
   },
   {
-   "id": "IT.NET.USER.ZS",
-   "name": "Internet users",
-   "unit": "% of population",
+   "id": "SCT.RLP.IND",
+   "name": "Relative labour productivity, industry",
+   "unit": "sector VA share ÷ employment share (1 = economy average)",
    "module": "Internal",
-   "submodule": "Technology adoption (6.7)",
-   "source": "WDI"
+   "submodule": "Industry structure (6.2)",
+   "source": "SEASC calculation from WDI"
+  },
+  {
+   "id": "SCT.RLP.SRV",
+   "name": "Relative labour productivity, services",
+   "unit": "sector VA share ÷ employment share (1 = economy average)",
+   "module": "Internal",
+   "submodule": "Industry structure (6.2)",
+   "source": "SEASC calculation from WDI"
+  },
+  {
+   "id": "WGI.VA",
+   "name": "Voice and accountability",
+   "unit": "WGI estimate, about −2.5 to +2.5",
+   "module": "Internal",
+   "submodule": "Political environment and governance (6.4)",
+   "source": "WGI (World Bank)"
+  },
+  {
+   "id": "WGI.PV",
+   "name": "Political stability and absence of violence",
+   "unit": "WGI estimate, about −2.5 to +2.5",
+   "module": "Internal",
+   "submodule": "Political environment and governance (6.4)",
+   "source": "WGI (World Bank)"
+  },
+  {
+   "id": "WGI.GE",
+   "name": "Government effectiveness",
+   "unit": "WGI estimate, about −2.5 to +2.5",
+   "module": "Internal",
+   "submodule": "Political environment and governance (6.4)",
+   "source": "WGI (World Bank)"
+  },
+  {
+   "id": "WGI.RQ",
+   "name": "Regulatory quality",
+   "unit": "WGI estimate, about −2.5 to +2.5",
+   "module": "Internal",
+   "submodule": "Political environment and governance (6.4)",
+   "source": "WGI (World Bank)"
+  },
+  {
+   "id": "WGI.RL",
+   "name": "Rule of law",
+   "unit": "WGI estimate, about −2.5 to +2.5",
+   "module": "Internal",
+   "submodule": "Political environment and governance (6.4)",
+   "source": "WGI (World Bank)"
+  },
+  {
+   "id": "WGI.CC",
+   "name": "Control of corruption",
+   "unit": "WGI estimate, about −2.5 to +2.5",
+   "module": "Internal",
+   "submodule": "Political environment and governance (6.4)",
+   "source": "WGI (World Bank)"
+  },
+  {
+   "id": "CPI.SCORE",
+   "name": "Corruption Perceptions Index",
+   "unit": "score 0–100, higher = cleaner (2012 onward)",
+   "module": "Internal",
+   "submodule": "Political environment and governance (6.4)",
+   "source": "Transparency International"
   },
   {
    "id": "SP.POP.DPND",
@@ -164,86 +220,6 @@
    "unit": "% of population",
    "module": "Internal",
    "submodule": "Demographic backdrop (6.5)",
-   "source": "WDI"
-  },
-  {
-   "id": "NY.GDP.PCAP.PP.KD",
-   "name": "GDP per capita, PPP",
-   "unit": "constant international $",
-   "module": "Internal",
-   "submodule": "Macro-fiscal (6.6)",
-   "source": "WDI"
-  },
-  {
-   "id": "NY.GDP.MKTP.KD.ZG",
-   "name": "Real GDP growth",
-   "unit": "% per year",
-   "module": "Internal",
-   "submodule": "Macro-fiscal (6.6)",
-   "source": "WDI"
-  },
-  {
-   "id": "NE.CON.PRVT.ZS",
-   "name": "Household consumption",
-   "unit": "% of GDP",
-   "module": "Internal",
-   "submodule": "Expenditure structure (6.6)",
-   "source": "WDI"
-  },
-  {
-   "id": "NE.CON.GOVT.ZS",
-   "name": "Government consumption",
-   "unit": "% of GDP",
-   "module": "Internal",
-   "submodule": "Expenditure structure (6.6)",
-   "source": "WDI"
-  },
-  {
-   "id": "NE.GDI.TOTL.ZS",
-   "name": "Investment (gross capital formation)",
-   "unit": "% of GDP",
-   "module": "Internal",
-   "submodule": "Expenditure structure (6.6)",
-   "source": "WDI"
-  },
-  {
-   "id": "NE.EXP.GNFS.ZS",
-   "name": "Exports of goods and services",
-   "unit": "% of GDP",
-   "module": "Internal",
-   "submodule": "Expenditure structure (6.6)",
-   "source": "WDI"
-  },
-  {
-   "id": "NE.IMP.GNFS.ZS",
-   "name": "Imports of goods and services",
-   "unit": "% of GDP",
-   "module": "Internal",
-   "submodule": "Expenditure structure (6.6)",
-   "source": "WDI"
-  },
-  {
-   "id": "NE.RSB.GNFS.ZS",
-   "name": "Net exports (external balance)",
-   "unit": "% of GDP",
-   "module": "Internal",
-   "submodule": "Expenditure structure (6.6)",
-   "source": "WDI"
-  },
-  {
-   "id": "SI.POV.GINI",
-   "name": "Gini index",
-   "unit": "index (0-100)",
-   "module": "Internal",
-   "submodule": "Distributional outcomes (6.11)",
-   "source": "WDI"
-  },
-  {
-   "id": "EG.FEC.RNEW.ZS",
-   "name": "Renewable energy consumption",
-   "unit": "% of final energy",
-   "module": "Internal",
-   "submodule": "Environment & transition (6.12)",
    "source": "WDI"
   },
   {
@@ -333,6 +309,302 @@
    "module": "Internal",
    "submodule": "Demographic backdrop (6.5)",
    "source": "UN WPP"
+  },
+  {
+   "id": "SP.POP.TOTL",
+   "name": "Population",
+   "unit": "persons",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "WDI"
+  },
+  {
+   "id": "SE.TER.ENRR",
+   "name": "Tertiary school enrolment",
+   "unit": "% gross",
+   "module": "Internal",
+   "submodule": "Demographic backdrop (6.5)",
+   "source": "WDI"
+  },
+  {
+   "id": "NY.GDP.PCAP.PP.KD",
+   "name": "GDP per capita, PPP",
+   "unit": "constant international $",
+   "module": "Internal",
+   "submodule": "Macro-fiscal (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "NY.GDP.MKTP.KD.ZG",
+   "name": "Real GDP growth",
+   "unit": "% per year",
+   "module": "Internal",
+   "submodule": "Macro-fiscal (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "FP.CPI.TOTL.ZG",
+   "name": "Consumer price inflation",
+   "unit": "% per year",
+   "module": "Internal",
+   "submodule": "Macro-fiscal (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "GC.TAX.TOTL.GD.ZS",
+   "name": "Tax revenue",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Macro-fiscal (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "GC.XPN.TRFT.ZS",
+   "name": "Subsidies and other transfers",
+   "unit": "% of government expense",
+   "module": "Internal",
+   "submodule": "Macro-fiscal (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "GC.DOD.TOTL.GD.ZS",
+   "name": "Central government debt",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Macro-fiscal (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "NE.CON.PRVT.ZS",
+   "name": "Household consumption",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Expenditure structure (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "NE.CON.GOVT.ZS",
+   "name": "Government consumption",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Expenditure structure (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "NE.GDI.TOTL.ZS",
+   "name": "Investment (gross capital formation)",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Expenditure structure (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "NE.EXP.GNFS.ZS",
+   "name": "Exports of goods and services",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Expenditure structure (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "NE.IMP.GNFS.ZS",
+   "name": "Imports of goods and services",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Expenditure structure (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "NE.RSB.GNFS.ZS",
+   "name": "Net exports (external balance)",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Expenditure structure (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "BN.CAB.XOKA.GD.ZS",
+   "name": "Current account balance",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "External buffers (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "FI.RES.TOTL.MO",
+   "name": "Total reserves",
+   "unit": "months of imports",
+   "module": "Internal",
+   "submodule": "External buffers (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "DT.DOD.DECT.GN.ZS",
+   "name": "External debt stocks",
+   "unit": "% of GNI",
+   "module": "Internal",
+   "submodule": "External buffers (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "DT.DOD.DSTC.IR.ZS",
+   "name": "Short-term external debt",
+   "unit": "% of total reserves",
+   "module": "Internal",
+   "submodule": "External buffers (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "FS.AST.PRVT.GD.ZS",
+   "name": "Domestic credit to the private sector",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Financial system (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "FB.AST.NPER.ZS",
+   "name": "Bank non-performing loans",
+   "unit": "% of gross loans",
+   "module": "Internal",
+   "submodule": "Financial system (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "FB.BNK.CAPA.ZS",
+   "name": "Bank capital to assets",
+   "unit": "%",
+   "module": "Internal",
+   "submodule": "Financial system (6.6)",
+   "source": "WDI"
+  },
+  {
+   "id": "IT.NET.USER.ZS",
+   "name": "Internet users",
+   "unit": "% of population",
+   "module": "Internal",
+   "submodule": "Technology adoption (6.7)",
+   "source": "WDI"
+  },
+  {
+   "id": "IT.NET.BBND.P2",
+   "name": "Fixed broadband subscriptions",
+   "unit": "per 100 people",
+   "module": "Internal",
+   "submodule": "Technology adoption (6.7)",
+   "source": "WDI"
+  },
+  {
+   "id": "IT.CEL.SETS.P2",
+   "name": "Mobile cellular subscriptions",
+   "unit": "per 100 people",
+   "module": "Internal",
+   "submodule": "Technology adoption (6.7)",
+   "source": "WDI"
+  },
+  {
+   "id": "TX.VAL.TECH.MF.ZS",
+   "name": "High-technology exports",
+   "unit": "% of manufactured exports",
+   "module": "Internal",
+   "submodule": "Domestic innovation (6.10)",
+   "source": "WDI"
+  },
+  {
+   "id": "GB.XPD.RSDV.GD.ZS",
+   "name": "R&D expenditure",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Domestic innovation (6.10)",
+   "source": "WDI"
+  },
+  {
+   "id": "SP.POP.SCIE.RD.P6",
+   "name": "Researchers in R&D",
+   "unit": "per million people",
+   "module": "Internal",
+   "submodule": "Domestic innovation (6.10)",
+   "source": "WDI"
+  },
+  {
+   "id": "IP.PAT.RESD",
+   "name": "Patent applications, residents",
+   "unit": "number",
+   "module": "Internal",
+   "submodule": "Domestic innovation (6.10)",
+   "source": "WDI"
+  },
+  {
+   "id": "IP.PAT.NRES",
+   "name": "Patent applications, non-residents",
+   "unit": "number",
+   "module": "Internal",
+   "submodule": "Domestic innovation (6.10)",
+   "source": "WDI"
+  },
+  {
+   "id": "SCT.PAT.PM",
+   "name": "Resident patent applications per million people",
+   "unit": "per million people",
+   "module": "Internal",
+   "submodule": "Domestic innovation (6.10)",
+   "source": "SEASC calculation from WDI"
+  },
+  {
+   "id": "IP.JRN.ARTC.SC",
+   "name": "Scientific and technical journal articles",
+   "unit": "number",
+   "module": "Internal",
+   "submodule": "Domestic innovation (6.10)",
+   "source": "WDI"
+  },
+  {
+   "id": "SI.POV.GINI",
+   "name": "Gini index",
+   "unit": "index (0-100)",
+   "module": "Internal",
+   "submodule": "Distributional outcomes (6.11)",
+   "source": "WDI"
+  },
+  {
+   "id": "SI.DST.10TH.10",
+   "name": "Income share held by the top 10%",
+   "unit": "% of income",
+   "module": "Internal",
+   "submodule": "Distributional outcomes (6.11)",
+   "source": "WDI"
+  },
+  {
+   "id": "EG.FEC.RNEW.ZS",
+   "name": "Renewable energy consumption",
+   "unit": "% of final energy",
+   "module": "Internal",
+   "submodule": "Environment & transition (6.12)",
+   "source": "WDI"
+  },
+  {
+   "id": "EN.GHG.CO2.PC.CE.AR5",
+   "name": "CO₂ emissions per capita (excl. LULUCF)",
+   "unit": "t CO₂e per person",
+   "module": "Internal",
+   "submodule": "Environment & transition (6.12)",
+   "source": "WDI"
+  },
+  {
+   "id": "NE.TRD.GNFS.ZS",
+   "name": "Trade (exports + imports)",
+   "unit": "% of GDP",
+   "module": "External",
+   "submodule": "Trade flows (5.2)",
+   "source": "WDI"
+  },
+  {
+   "id": "BX.KLT.DINV.WD.GD.ZS",
+   "name": "FDI, net inflows",
+   "unit": "% of GDP",
+   "module": "External",
+   "submodule": "Investment flows (5.2)",
+   "source": "WDI"
   },
   {
    "id": "TRD.X.HT",
