@@ -204,6 +204,25 @@
     header { border: 0; padding: 0; } body { background: #fff; } main { max-width: none; padding: 0; }
     .panel, .card, .cp-kpis a, .cp-cards a { break-inside: avoid; } .cp-sec { break-before: page; } #cp-snap { break-before: auto; }
   }
+
+  /* ---- search and panel footers ---- */
+  #nav-search { margin-left: auto; font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-secondary); border-radius: 8px; padding: 6px 10px; min-height: 36px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  #nav-search:hover, #nav-search:focus-visible { border-color: var(--series-1); color: var(--text-primary); }
+  #nav-search kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+  #srch { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.35); display: flex; justify-content: center; align-items: flex-start; padding: 8vh 12px 12px; }
+  #srch[hidden] { display: none !important; }
+  .sr-box { width: min(640px, 100%); background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.25); padding: 10px; max-height: 80vh; display: flex; flex-direction: column; }
+  #sr-q { width: 100%; font-size: 16px; padding: 10px 12px; min-width: 0; }
+  #sr-list { list-style: none; margin: 8px 0 0; padding: 0; overflow: auto; }
+  #sr-list li { padding: 8px 10px; border-radius: 6px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; }
+  #sr-list li[aria-selected="true"], #sr-list li:hover { background: var(--accent-soft); }
+  #sr-list .sr-k { flex: none; width: 76px; font-size: 11px; color: var(--text-secondary); } #sr-list .sr-t { font-size: 14px; } #sr-list .sr-s { display: block; font-size: 12px; color: var(--text-secondary); }
+  #sr-hint { margin: 6px 4px 0; }
+  .pf { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; border-top: 1px solid var(--border); margin-top: 12px; padding-top: 8px; font-size: 12.5px; color: var(--text-secondary); }
+  .pf button { font: inherit; border: 0; background: none; color: var(--series-1); cursor: pointer; padding: 2px 0; text-decoration: underline; }
+  .pf .pf-rel a { margin-left: 6px; }
+  @media (max-width: 860px) { #nav-search kbd { display: none; } #nav-search { margin-left: auto; } #nav-burger { margin-left: 8px; } }
+  @media print { .pf, #nav-search { display: none !important; } }
 </style>
 </head>
 <body>
@@ -215,9 +234,15 @@
 </header>
 <div id="navbar"><div class="nb-in">
   <nav id="topnav" aria-label="Main"></nav>
+  <button type="button" id="nav-search" aria-haspopup="dialog" title="Search (press /)"><span aria-hidden="true">⌕</span> Search<kbd>/</kbd></button>
   <button type="button" id="nav-burger" aria-expanded="false" aria-controls="nav-sheet">☰ Menu</button>
 </div></div>
 <div id="nav-sheet" hidden></div>
+<div id="srch" hidden role="dialog" aria-modal="true" aria-label="Search the site"><div class="sr-box">
+  <input id="sr-q" type="search" placeholder="Search economies, indicators, pages, panels…" autocomplete="off" aria-controls="sr-list" aria-describedby="sr-hint">
+  <ul id="sr-list" role="listbox"></ul>
+  <p class="meta" id="sr-hint">↑ ↓ to move · Enter to open · Esc to close</p>
+</div></div>
 
 <main>
   <div id="crumbs"></div>
@@ -1551,6 +1576,8 @@ function setup() {
   ["ev-country", "ev-tag", "ev-type", "ev-decade"].forEach(id => $(id).onchange = drawEvents);
   $("ev-q").oninput = drawEvents;
   navSetup();
+  panelFooters();
+  searchSetup();
   document.querySelectorAll(".toc a").forEach(a => a.onclick = e => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); });
   $("dl-all").onclick = () => download("seasc-all.csv", S.csv);
   $("dl-ind").onclick = () => { const id = $("ind-select").value;
@@ -1649,6 +1676,65 @@ function routeFromHash(first) {
   if (r.ind && indById(r.ind) && $("ind-select").value !== r.ind) { $("ind-select").value = r.ind; drawOverview(); }
   show(r.view, r.anchor, true);
   if (r.anchor && $(r.anchor)) setTimeout(() => $(r.anchor).scrollIntoView(), 80);
+}
+
+
+// ---- panel footers: link to the panel, its method, related pages ----
+const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", events: "m-events" };
+const PF_REL = { growth: ["potential", "diag"], potential: ["growth", "diag", "policy"], diag: ["potential", "policy"], policy: ["diag", "crisis"], trade: ["network", "external"], network: ["trade", "shock"],
+  external: ["trade", "crisis"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"] };
+const slugify = t => t.toLowerCase().replace(/^\d+\.\s*/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+function panelFooters() {
+  for (const [view, m] of Object.entries(PF_METHOD)) {
+    const sec = $("view-" + view); if (!sec) continue;
+    sec.querySelectorAll(".panel").forEach(p => {
+      const h = p.querySelector("h2"); if (!h || p.querySelector(".pf")) return;
+      if (!p.id) { let id = view + "-" + slugify(h.textContent); while (document.getElementById(id)) id += "-2"; p.id = id; }
+      const ex = p.querySelector('a[data-goto="methods"][data-anchor]'), mm = ex ? ex.dataset.anchor : m;
+      p.insertAdjacentHTML("beforeend", `<div class="pf"><button type="button" class="pf-link">Copy link to this panel</button><a href="#methods/${mm}">Method</a>` +
+        (PF_REL[view] ? `<span class="pf-rel">Related:${PF_REL[view].map(v => `<a href="#${SLUG[v]}">${navPage(v)[1]}</a>`).join("")}</span>` : "") + `</div>`);
+      const b = p.querySelector(".pf-link");
+      b.onclick = async () => { const url = location.origin + location.pathname + `#${SLUG[view]}/${p.id}`;
+        try { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; } catch { b.textContent = url; } setTimeout(() => b.textContent = "Copy link to this panel", 2500); };
+    });
+  }
+}
+// ---- search: economies, pages, panels, indicators, methods ----
+function searchIndex() {
+  const ix = [];
+  for (const c of S.cat.countries) ix.push(["Economy", c.name, "Country profile", `#country/${c.code}`]);
+  for (const g of NAV) { if (g.id) ix.push(["Page", g.name, g.desc, `#${SLUG[g.id]}`]); else for (const p of g.pages) ix.push(["Page", p[1], p[2], `#${SLUG[p[0]]}`]); }
+  for (const v of Object.keys(PF_METHOD)) { const sec = $("view-" + v); if (!sec) continue;
+    sec.querySelectorAll(".panel[id]").forEach(p => { const h = p.querySelector("h2"); if (h && h.textContent.trim() && !/^Case$/.test(h.textContent.trim())) ix.push(["Panel", h.textContent.trim().replace(/^\d+\.\s*/, ""), navPage(v)[1], `#${SLUG[v]}/${p.id}`]); }); }
+  for (const i of S.cat.indicators) ix.push(["Indicator", i.name, `${i.unit} · ${i.submodule || ""}`, `#indicators/${i.id}`]);
+  $("view-methods").querySelectorAll("h2[id^='m-']").forEach(h => ix.push(["Method", h.textContent.trim(), "Methods & sources", `#methods/${h.id}`]));
+  return ix;
+}
+function searchSetup() {
+  const box = $("srch"), q = $("sr-q"), list = $("sr-list"); let ix = null, hits = [], sel = 0, opener = null;
+  const norm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const render = () => {
+    const words = norm(q.value).split(/\s+/).filter(Boolean);
+    hits = !words.length ? ix.filter(x => x[0] === "Economy" || x[0] === "Page") : ix.map(x => { const t = norm(x[1]), d = norm(x[2]);
+      if (!words.every(w => t.includes(w) || d.includes(w))) return null;
+      return [x, (t.startsWith(words[0]) ? 0 : 2) + (words.every(w => t.includes(w)) ? 0 : 1) + ["Economy", "Page", "Panel", "Indicator", "Method"].indexOf(x[0]) * 0.1]; }).filter(Boolean).sort((a, b) => a[1] - b[1]).map(a => a[0]);
+    hits = hits.slice(0, 40); sel = Math.min(sel, Math.max(0, hits.length - 1));
+    list.innerHTML = hits.map((h, i) => `<li role="option" id="sr-${i}" aria-selected="${i === sel}" data-i="${i}"><span class="sr-k">${h[0]}</span><span><span class="sr-t">${esc(h[1])}</span><span class="sr-s">${esc(h[2])}</span></span></li>`).join("") || `<li aria-disabled="true"><span class="sr-t">No matches</span></li>`;
+    q.setAttribute("aria-activedescendant", hits.length ? "sr-" + sel : "");
+  };
+  const go = i => { const h = hits[i]; if (!h) return; close(); if (location.hash === h[3]) routeFromHash(false); else location.hash = h[3]; };
+  const open = () => { ix = ix || searchIndex(); opener = document.activeElement; box.hidden = false; q.value = ""; sel = 0; render(); q.focus(); document.body.style.overflow = "hidden"; };
+  const close = () => { box.hidden = true; document.body.style.overflow = ""; if (opener && opener.focus) opener.focus(); };
+  $("nav-search").onclick = open;
+  q.oninput = () => { sel = 0; render(); };
+  q.onkeydown = e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(sel + 1, hits.length - 1); render(); $("sr-" + sel)?.scrollIntoView({ block: "nearest" }); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(sel - 1, 0); render(); $("sr-" + sel)?.scrollIntoView({ block: "nearest" }); }
+    else if (e.key === "Enter") { e.preventDefault(); go(sel); }
+    else if (e.key === "Escape") { e.preventDefault(); close(); } };
+  list.onclick = e => { const li = e.target.closest("li[data-i]"); if (li) go(+li.dataset.i); };
+  box.onclick = e => { if (e.target === box) close(); };
+  document.addEventListener("keydown", e => { if (e.key === "/" && box.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); open(); } });
 }
 
 // ---- Home page ----

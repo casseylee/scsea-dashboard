@@ -4,6 +4,12 @@
     {
       "date": "2026-12-19",
       "kind": "New",
+      "text": "Search (press /) across economies, pages, panels, indicators and methods; every panel has a link, method and related pages",
+      "link": "#home"
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "New",
       "text": "Country profiles: a snapshot of each economy's results from every page, and a section menu",
       "link": "#country"
     },
