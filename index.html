@@ -209,9 +209,10 @@
     <div class="panel">
       <h2>Potential growth scenarios, next 5 and 10 years</h2>
       <div class="banner">Illustrative projections, not forecasts. They show what current trends in capital, labour, skills and productivity add up to under stated assumptions.</div>
-      <p class="meta">Supply-side projection built on the growth-accounting tab: potential growth = capital + labour + human capital + productivity (TFP) + gains from moving workers out of agriculture. Labour follows UN working-age population projections, so ageing is in every scenario. Reform: faster productivity, higher investment and rising participation. Downside: slower productivity, lower investment and falling participation. Severe shock: the baseline hit by an external shock in its first year (see below).</p>
+      <p class="meta">Supply-side projection built on the growth-accounting tab: potential growth = capital + labour + human capital + productivity (TFP) + gains from moving workers out of agriculture. Labour follows UN working-age population projections, so ageing is in every scenario. Reform: faster productivity, higher investment and rising participation. Targeted reform: only the reform levers tied to the economy's binding constraint on the <a href="#" data-goto="diag">Growth diagnostics</a> tab. Downside: slower productivity, lower investment and falling participation. Severe shock: the baseline hit by an external shock in its first year (see below).</p>
       <div id="ep-lines"></div>
       <div class="legend" id="ep-lines-legend"></div>
+      <p id="ep-diag" style="margin:10px 0 0;max-width:90ch"></p>
       <h3 style="margin-top:14px">Instability: what a severe shock would cost</h3>
       <p class="meta">The scenarios above assume no shocks. The dotted line shows the baseline if a severe external shock hit in the first year of the window: a world-demand and commodity-price shock, or a US interest-rate and dollar shock, of a size seen about one year in twenty. The cost depends on what the shock meets at home: public and external debt and a shrinking working-age share, the conditions that made past shocks more damaging in the site's turning-point tests (Structural breaks tab). A current credit boom adds a further drag.</p>
       <ul class="sct-list" id="ep-stress-text"></ul>
@@ -272,12 +273,13 @@
     <p class="lead">Which constraint is most likely holding back each economy's next stage of growth and structural change. The method is growth diagnostics (Hausmann, Rodrik and Velasco 2005; Rodrik 2010): instead of a reform checklist, work down a decision tree and ask which factor is scarce. Its scarcity shows up as a high price, a low quantity for the economy's income level, or firms complaining about it and working around it. Each branch below is read through a few indicators. Every indicator is compared with what economies worldwide show at the same income per head. <b>This is a screen that points to where to look, not a verdict.</b> See <a href="#" data-goto="methods" data-anchor="m-diag">Methods &amp; sources</a>.</p>
     <div class="panel" id="dg-panel">
       <h2 style="margin-top:0">Binding constraint</h2>
-      <div class="controls"><label>Economy <select id="dg-country"></select></label></div>
+      <div class="controls"><label>Economy <select id="dg-country"></select></label><label>Compare with <select id="dg-bench"><option value="income">All economies at the same income</option><option value="fast">FDI-led fast growers at the same income</option></select></label></div>
+      <p id="dg-bench-note" class="meta" hidden></p>
       <p id="dg-call" style="margin:4px 0 10px;max-width:90ch"></p>
       <div class="scroll-x"><svg id="dg-tree" viewBox="0 0 1000 342" role="img" aria-label="Growth diagnostics decision tree with a score for each branch"></svg></div>
       <div class="legend"><span><i style="background:var(--st-r-bg)"></i>Half a standard deviation or more worse than income peers: binding signal</span><span><i style="background:var(--st-a-bg)"></i>Somewhat worse</span><span><i style="background:var(--st-g-bg)"></i>As good as or better than income peers</span><span>Number: average gap in standard deviations (negative = worse). Arrow: change since ten years earlier.</span></div>
       <h3 class="sub" style="margin-top:16px">The evidence for each branch</h3>
-      <p class="meta">Value: latest within ten years. Expected: what economies worldwide at the same GDP per head (PPP) show, from a cross-country line. Gap: distance from that line in standard deviations of the spread around it, signed so that negative is always worse; capped at ±2.5. Signal says which diagnostic sign the indicator carries. Italic: more than six years old. Click a row to see the indicator against the world below.</p>
+      <p class="meta">Value: latest within ten years. Expected: what economies worldwide at the same GDP per head (PPP) show, from a cross-country line (or, with the second benchmark, what FDI-led fast growers showed at that income). Singapore columns are for reference and are not scored: Singapore's value in the year its GDP per head (constant US dollars) first reached this economy's current level, and its latest value. Gap: distance from that line in standard deviations of the spread around it, signed so that negative is always worse; capped at ±2.5. Signal says which diagnostic sign the indicator carries. Italic: more than six years old. Click a row to see the indicator against the world below.</p>
       <div class="scroll"><table class="sct ep" id="dg-ev"></table></div>
       <p><button class="dl" id="dl-dg">Download the diagnostics (CSV)</button></p>
     </div>
@@ -966,6 +968,7 @@
       <li><b>Reallocation</b>: holding each sector's productivity fixed, aggregate labour productivity is P = s<sub>a</sub> + (1 − s<sub>a</sub>)·R, where s<sub>a</sub> is agriculture's share of employment and R the ratio of non-farm to farm output per worker (from WDI value-added and employment shares). The gain is the change in ln P. The farm share of jobs is projected to keep falling at its pace of the last ten years, down to a floor of 2%, so this gain fades as fewer workers are left to move.</li>
       <li><b>α</b> is the average PWT labour share over the last ten years; 0.65 where PWT has none (Brunei, Cambodia, Myanmar, Viet Nam).</li>
       <li><b>Scenarios</b>: Reform adds 0.5 pp a year to TFP, 3 points of GDP to investment, raises participation by 0.2 points a year for 20 years and lifts human-capital growth by a quarter. Downside subtracts 0.5 pp from TFP and 2 points from investment, lowers participation by 0.1 points a year and cuts human-capital growth by a quarter.</li>
+      <li><b>Targeted reform</b>: the same reform steps, but only those tied to the economy's binding constraint on the Growth diagnostics tab (the lever map is on <a href="#m-diag">Growth diagnostics</a>); all other levers stay at baseline. Growth diagnostics holds that reforms away from the binding constraint add little, so if the diagnosis is right most of the full reform gain should come from these levers; the summary reports what share they deliver. The lever sizes are the reform scenario's, not estimates of what relaxing the constraint would achieve. Not included in the backtest.</li>
       <li>Per-person growth subtracts UN projected total population growth. Timor-Leste (not in PWT) and Myanmar (no investment series in WDI) are not projected.</li>
       <li><b>Severe shock (instability)</b>: the three scenarios are smooth paths that assume no shocks, whereas the region's history is one of sharp turning points. The severe-shock line takes the baseline and subtracts the growth that a large external shock in the first year of the window would cost, estimated from the "same shock, different damage" regressions on the Structural breaks tab (<a href="#m-turning">Speed and turning points</a>). Two shocks are tried: a real shock (world growth below its recent trend plus falling real commodity prices, weighted by the primary-export share) and a financial shock (a two-year rise in the US policy rate plus dollar appreciation). Each is set at the 95th percentile of its history, roughly a once-in-twenty-years event (about the size of 2009 for the real shock and 1998 for the financial one). For each shock and horizon (years 1–2 and years 3–8 after the shock), one panel regression relates the change in growth to the shock, interacted with the internal conditions whose interaction passed the robustness checks at that horizon: public debt and external debt for the financial shock in the short run, public debt for the financial shock in the long run, and public debt and a shrinking working-age share for the real shock in the long run (economy fixed effects, errors clustered by year). The loss for an economy is the shock size times the estimated effect at its latest exposure (z-scores against the regional history, capped at −2 and +3, set to the regional average where the latest value is more than five years old; Singapore's public debt is treated as average because its government assets exceed its debt). Losses cannot be negative. Where private credit has risen faster than usual over the last three years, the estimated direct drag of a credit boom on growth in years 3–8 is added. The worse of the two shocks is shown. Over five years the loss averages two short-run and three long-run years; over ten years, two short-run, six long-run and two unaffected years. The "odds of a break" are historical frequencies: the number of sharp slowdowns (seven-year average growth falling by 2 points or more, as defined on the Structural breaks tab) per economy-year since the 1960s, turned into the chance of at least one within five or ten years. They are the same for every economy because, on the site's tests, current exposure does not predict when a turning point starts: downturns tend to start in good times.</li>
       <li><b>Instability and resilience are kept apart</b>: the resilience index scores buffers and past volatility as a snapshot ranking, while the severe-shock line translates exposure into growth lost, using only the conditions that the turning-point tests show change the damage. Reserves are in the resilience index but not in the shock estimate, because the tests do not support them as a shock absorber; public debt appears in both, measuring fiscal space in one and shock amplification in the other. The shock estimates rest on about ten economies and a few large episodes, so read them as orders of magnitude: a full-blown crisis such as 1997–98 cost several times more.</li>
@@ -983,6 +986,9 @@
       <li><b>The tree.</b> Hausmann, Rodrik and Velasco (2005) start from low private investment and entrepreneurship and ask whether returns are low or finance is dear. Low returns split into low social returns (human capital, infrastructure, geography) and low private appropriability of those returns, from government failures (micro risks such as weak property rights, corruption and taxes; macro risks such as inflation, debt and crises) or market failures (self-discovery and coordination; Hausmann and Rodrik 2003). SEASC uses eight branches: Cost of finance; Human capital and innovation; Infrastructure; Appropriability and contracting; Macro risks and resilience; Coordination and discovery; and the two extensions in the proposal, External shocks and GVC exposure, and Demand side. The proposal's six branches all appear. Cost of finance and Infrastructure are added from the original tree, and the proposal's resilience branch is merged with macro risks, its counterpart in the original.</li>
       <li><b>Benchmark.</b> For each indicator SEASC takes every economy's latest value in the ten years to the indicator's latest year (World Bank Data360: WDI, WGI and Enterprise Surveys) and fits a line on log GDP per head (PPP, constant 2021 dollars) in that year: a quadratic where 40 or more economies have data, otherwise straight. World Bank regional and income aggregates are excluded. Values are winsorised at the 3rd and 97th percentiles before fitting so that a few extreme economies do not bend the line. Credit, reserves, R&amp;D, researchers, patents per million, broadband, outage losses, new business density, short-term debt and bad loans are fitted in logs. Four series exist on the site only for Southeast Asia (products with comparative advantage, export concentration, IMF general government debt, ND-GAIN vulnerability); their line is fitted on the pooled ASEAN history since 1995 and marked "ASEAN".</li>
       <li><b>Gap.</b> (value − expected) ÷ a robust standard deviation of the residuals (1.4826 × median absolute deviation), multiplied by −1 where lower is better, so negative always means worse than income peers. Gaps are capped at ±2.5. Values more than six years older than the indicator's latest year are used but shown in italics. The "ten years earlier" gap repeats the calculation for values around ten years before, against the same line.</li>
+      <li><b>Second benchmark: FDI-led fast growers.</b> Comparing a middle-income economy with all economies at its income can hide a middle-income trap, because being average for your income is the problem. Hausmann, Klinger and Wagner (2008) recommend comparing with economies that did grow. SEASC takes economy-years in 1995, 2000, 2005, 2010 and 2015 after which GDP per head (PPP) grew at least 3.5% a year for the next ten years and foreign direct investment inflows averaged 3–15% of GDP over that decade, so that the comparators grew the way most of Southeast Asia has, through foreign investment (Korea and Taiwan, which relied little on FDI, are not selected). Fuel exporters (fuel above 40% of goods exports), economies under one million people and the ASEAN economies themselves are left out. For each indicator the value nearest the anchor year (within two years) is fitted against GDP per head in the same way, and gaps use the same standard deviation as the all-economy line so the two are comparable. An economy is compared only where its income lies inside the fast growers' income range, leaving out the poorest 5% of their observations where the line is poorly pinned down, and the dashed line is drawn only over that range; indicators available only for ASEAN and Enterprise Survey items with too few fast-grower observations are not compared. The selection is data-driven; the list is in the CSV download.</li>
+      <li><b>Singapore reference.</b> For each economy, the year in which Singapore's GDP per head in constant US dollars first reached the economy's current level, and Singapore's value of each indicator in that year (within two years), from the World Bank series for Singapore back to 1960. Most governance, survey and innovation series start in the 1990s, after Singapore had passed the income of every other ASEAN economy, so the column is often empty; Singapore's latest values are shown beside it. Neither column enters the scores.</li>
+      <li><b>Link to Economic potential.</b> Each economy gets a "target": the branch called most likely binding (or both branches in a close call) against income peers; if nothing stands out there, the call against FDI-led fast growers; failing that, the weakest branch against fast growers, then against income peers. The targeted reform scenario on Economic potential applies only the reform levers tied to that branch, each at its reform size: finance and macro risks to investment (+3 points of GDP); human capital to human-capital growth (×1.25) and participation (+0.2 points a year); infrastructure and appropriability to investment and TFP (+0.5 points); coordination and external exposure to TFP; demand side to TFP and participation. This lever map is a SEASC judgement.</li>
       <li><b>Signals</b>, following Hausmann, Klinger and Wagner (2008): <i>price</i> (a high cost of the factor: real lending rates, interest spreads, sales lost to outages, bribes expected, inflation); <i>quantity</i> (a low level for the income); <i>complaint</i> (the share of firms naming factors in the branch as their single biggest obstacle in World Bank Enterprise Surveys, summed over the obstacles that belong to the branch); <i>workaround</i> (firms bypassing the constraint, here the share of firms financing investment through banks; few firms doing so suggests self-financing).</li>
       <li><b>Branch score and call.</b> A branch's score is the plain average of its gaps; it needs at least two indicators. The branch with the lowest score is the leading candidate. It is called "most likely binding" when its score is −0.5 or lower and at least 0.3 below the next branch, a "close call" when the next branch is also at −0.5 or lower and within 0.3, and "nothing stands out" when even the lowest score is above −0.5. Fewer than five scored branches: no call. The thresholds are SEASC choices, not from the literature.</li>
       <li><b>Demand side</b> follows the proposal's use (premature deindustrialisation and distributional ceilings): manufacturing's share of GDP and industry's share of jobs against income, and the Gini index. <b>External shocks and GVC exposure</b> uses primary-commodity exports, fuel imports and export concentration; value-chain measures are on the Trade and Production networks tabs.</li>
@@ -1484,7 +1490,7 @@ function drawCountry() {
 }
 
 // ---- Economic potential ----
-const EP_SCEN = [["baseline", "Baseline", "--ga-1"], ["reform", "Reform", "--ga-3"], ["downside", "Downside", "--ga-2"]];
+const EP_SCEN = [["baseline", "Baseline", "--ga-1"], ["reform", "Reform", "--ga-3"], ["targeted", "Targeted reform", "--ga-7"], ["downside", "Downside", "--ga-2"]];
 const EP_PARTS = [["capital", "Capital", "--ga-1"], ["labour", "Labour", "--ga-2"], ["human_capital", "Human capital", "--ga-3"], ["tfp", "TFP within sectors", "--ga-4"], ["reallocation", "Moving workers out of farming", "--ga-5"]];
 const epW0 = () => (S.potMeta && S.potMeta.window_start) || 2026, EP_PERIODS_F = () => [[epW0(), epW0() + 4], [epW0() + 5, epW0() + 9]];
 const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
@@ -1536,7 +1542,7 @@ function drawPotential() {
     if (hist != null) { g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(hist)}" y2="${y(hist)}" stroke="var(--ga-6)" stroke-width="1.5" stroke-dasharray="4 4"/>`; ends.push([y(hist), `Actual 2011–19: ${hist.toFixed(1)}%`, "--text-secondary"]); }
     for (const [k, lab, col] of EP_SCEN) {
       const r = P.filter(q => q.sc === k).sort((a, b) => a.y - b.y); if (!r.length) continue;
-      g += `<path d="M${r.map(q => x(q.y).toFixed(1) + "," + y(q.g).toFixed(1)).join("L")}" fill="none" stroke="var(${col})" stroke-width="2"/>`;
+      g += `<path d="M${r.map(q => x(q.y).toFixed(1) + "," + y(q.g).toFixed(1)).join("L")}" fill="none" stroke="var(${col})" stroke-width="2"${k === "targeted" ? ' stroke-dasharray="7 4"' : ""}/>`;
       ends.push([y(r[r.length - 1].g), `${lab} ${r[r.length - 1].g.toFixed(1)}%`, "--text-primary"]);
     }
     const sb = P.filter(q => q.sc === "baseline" && q.y >= epW0() - 1).sort((a, b) => a.y - b.y);
@@ -1564,11 +1570,26 @@ function drawPotential() {
     $("ep-bars-legend").innerHTML = EP_PARTS.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("") + `<span><i style="background:var(--ga-mark);height:3px;border-radius:0"></i>Potential growth</span>`;
   }
   // table, all economies
-  const w0 = epW0(), cols = ["baseline", "reform", "downside"].flatMap(sc => [[sc, w0, w0 + 4], [sc, w0, w0 + 9]]);
+  const w0 = epW0(), cols = ["baseline", "reform", "targeted", "downside"].flatMap(sc => [[sc, w0, w0 + 4], [sc, w0, w0 + 9]]);
   const econ = S.cat.countries.filter(c => S.pot.some(r => r.c === c.code));
   const hasSt = !!(S.tp && S.tp.stress);
   $("ep-table").innerHTML = `<thead><tr><th></th><th class="num">Actual<br>2011–19</th>${cols.map(([sc, a, b]) => `<th class="num">${sc[0].toUpperCase() + sc.slice(1)}<br>${b - a < 5 ? "5 years" : "10 years"}, ${a}–${String(b).slice(2)}</th>`).join("")}${hasSt ? `<th class="num">Severe shock<br>5 years</th><th class="num">Severe shock<br>10 years</th>` : ""}</tr></thead><tbody>` +
     econ.map(c => { const mm = S.potMeta.economies[c.code] || {}; return `<tr class="${c.code === code ? "sel" : ""}"><td>${esc(c.name)}</td><td class="num">${f1(mm.gdp_growth_2011_19)}</td>${cols.map(([sc, a, b]) => `<td class="num">${f1(epAvg(c.code, sc, a, b))}</td>`).join("")}${hasSt ? `<td class="num">${f1(epShockAvg(c.code, w0, w0 + 4))}</td><td class="num">${f1(epShockAvg(c.code, w0, w0 + 9))}</td>` : ""}</tr>`; }).join("") + `</tbody>`;
+  // link to Growth diagnostics: binding constraint and the targeted reform scenario
+  const tg = em && em.target, DG = S.dg && S.dg.economies[code];
+  if (tg && DG && S.dg) {
+    const bn = id => (S.dg.branches.find(b => b.id === id) || {}).name || id;
+    const r10 = epAvg(code, "reform", w0, w0 + 9), t10 = epAvg(code, "targeted", w0, w0 + 9), b10 = epAvg(code, "baseline", w0, w0 + 9);
+    const share = r10 != null && t10 != null && b10 != null && r10 - b10 > 0.05 ? Math.round(100 * (t10 - b10) / (r10 - b10)) : null;
+    const st = { clear: "most likely binding", close: "a close call", none: "nothing stands out", thin: "not enough data" };
+    $("ep-diag").innerHTML = `<b>Link to growth diagnostics.</b> Against economies at the same income, ${esc(name)}'s leading candidate for the binding constraint is ${esc(bn(DG.call.first).toLowerCase())} (${st[DG.call.status]})` +
+      (DG.call_f && DG.call_f.first ? `; against FDI-led fast growers it is ${esc(bn(DG.call_f.first).toLowerCase())} (${st[DG.call_f.status]})` : "") + `. ` +
+      `The <b>targeted reform</b> line (dashed green) applies only the reform levers tied to ${tg.branches.map(b => esc(bn(b).toLowerCase())).join(" and ")}, based on ${esc(DG_BASIS[tg.basis] || tg.basis)}: ${tg.levers.map(l => DG_LEV[l]).join(", ")}; the other levers stay at baseline. ` +
+      (share != null ? `It delivers ${share}% of the full reform package's extra growth over ${w0}–${String(w0 + 9).slice(2)} (${f1(t10)}% against ${f1(r10)}% a year). If the diagnosis is right, most of a broad package's gain should come from the binding lever. A low share means either that this lever works slowly in the projection (human capital builds up over decades) or that the package's other parts carry its gain, which the diagnosis would say is unlikely to materialise. The lever sizes are the reform scenario's, not estimates of what fixing the constraint would deliver. ` : "") +
+      `<a href="#" class="ep-go-dg">See the diagnosis</a>.`;
+    $("ep-diag").querySelectorAll(".ep-go-dg").forEach(a => a.onclick = ev => { ev.preventDefault(); if (S.dg.economies[code]) { show("diag"); $("dg-country").value = code; drawDiag(); } });
+  } else $("ep-diag").innerHTML = DG && S.dg ? `<b>Link to growth diagnostics.</b> ${esc(name)} has a diagnosis on the <a href="#" class="ep-go-dg">Growth diagnostics</a> tab but no projection here.` : "";
+  $("ep-diag").querySelectorAll(".ep-go-dg").forEach(a => a.onclick = ev => { ev.preventDefault(); show("diag"); $("dg-country").value = code; drawDiag(); });
   drawStress(code);
   $("ep-note").innerHTML = em ? `Assumptions for ${esc(name)}: labour share α = ${em.alpha}${/assumed/.test(em.labour_share_source || "") ? " (assumed)" : ""}; investment ${em.investment_rate}% of GDP (last 10 years); capital–output ratio ${em.k_y_start}; depreciation ${(100 * em.delta).toFixed(1)}% a year; TFP growth ${em.tfp_2011_19} pp a year in 2011–19, of which ${em.realloc_2011_19} pp came from moving workers out of farming${em.agri_emp_share != null ? `; agriculture still employs ${em.agri_emp_share}% of workers, with output per worker outside farming ${em.nonfarm_farm_productivity_ratio} times that in farming` : ""}. Timor-Leste (no Penn World Table data) and Myanmar (no investment series) are not projected.` : "";
   drawBacktest(code);
@@ -3659,20 +3680,27 @@ const dgCls = s => s == null ? "" : s <= -0.5 ? "st-r" : s < 0 ? "st-a" : "st-g"
 const dgFill = s => s == null ? "var(--surface-0)" : s <= -0.5 ? "var(--st-r-bg)" : s < 0 ? "var(--st-a-bg)" : "var(--st-g-bg)";
 const dgZ = z => z == null ? "–" : (z > 0 ? "+" : z < 0 ? "−" : "") + Math.abs(z).toFixed(2);
 const dgV = v => v == null ? "–" : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString() : Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2);
+const dgF = () => $("dg-bench") && $("dg-bench").value === "fast";
+const DGK = () => dgF() ? { z: "zf", exp: "expf", score: "score_f", then: "score_then_f", worst: "worst_f", best: "best_f", call: "call_f", n: "nf", peers: "FDI-led fast growers at the same income" } : { z: "z", exp: "exp", score: "score", then: "score_then", worst: "worst", best: "best", call: "call", n: "n", peers: "economies at the same income" };
+const DG_BASIS = { "income peers": "the call against income peers", "FDI-led fast growers": "the call against FDI-led fast growers", "weakest branch against FDI-led fast growers": "the weakest branch against FDI-led fast growers, since no branch stands out against income peers", "weakest branch against income peers": "the weakest branch against income peers, since nothing else is available" };
+const dgLc = n => /^[A-Z][A-Z&]/.test(n) ? n : n[0].toLowerCase() + n.slice(1);
+const DG_LEV = { ds: "investment +3 points of GDP", dtfp: "TFP growth +0.5 points", dlfp: "participation +0.2 points a year", hmul: "human-capital growth ×1.25" };
 function dgInit() {
   if (S.dgInit) return; S.dgInit = true;
   const D = S.dg, opts = S.cat.countries.filter(c => D.economies[c.code]).map(c => `<option value="${c.code}">${c.name}</option>`).join("");
   $("dg-country").innerHTML = opts; $("dg-country").value = "IDN";
-  $("dg-country").onchange = drawDiag;
+  $("dg-country").onchange = drawDiag; $("dg-bench").onchange = drawDiag;
+  const F = D.fast; if (F) { const ec = [...new Set(F.anchors.map(a => a.c))]; $("dg-bench-note").innerHTML = `FDI-led fast growers: economy-years (${F.rule.anchors.join(", ")}) after which GDP per head grew at least ${F.rule.growth}% a year for ten years with foreign direct investment inflows averaging ${F.rule.fdi_lo}–${F.rule.fdi_hi}% of GDP. ${F.anchors.length} such economy-years from ${ec.length} economies, ${ec.join(", ")} (ISO codes); Korea and Taiwan, which grew with little FDI, are not in it. Fuel exporters, economies under one million people and ASEAN members are left out. Indicators are compared only where the economy's income lies inside the fast growers' income range (above their poorest 5%), so Singapore cannot be compared this way. <span class="sub">Anchor years and growth rates are in the CSV download.</span>`; }
   $("dg-ind").innerHTML = D.branches.map(b => `<optgroup label="${esc(b.name)}">${b.ind.map(i => `<option value="${i}">${esc(D.indicators[i].name)}</option>`).join("")}</optgroup>`).join("");
   $("dg-ind").onchange = drawDiagScatter;
   $("dl-dg").onclick = () => {
     const q = v => /[",]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
-    const L = ["economy,branch,indicator,name,unit,signal,benchmark,year,value,expected,gap_sd,gap_sd_10y_earlier,branch_score,leading_candidate"];
+    const L = ["economy,branch,indicator,name,unit,signal,benchmark,year,value,expected,gap_sd,gap_sd_10y_earlier,branch_score,leading_candidate,expected_fdi_led_fast_growers,gap_sd_fast_growers,branch_score_fast_growers,leading_candidate_fast_growers,singapore_same_income_year,singapore_same_income_value"];
     for (const [c, e] of Object.entries(D.economies)) for (const b of D.branches) for (const i of b.ind) {
       const r = e.ind[i] || {}, I = D.indicators[i], n = r.now || {};
-      L.push([c, b.name, i, I.name, I.unit, I.signal, I.bench, n.y ?? "", n.v ?? "", n.exp ?? "", n.z ?? "", r.then ? r.then.z : "", e.branches[b.id].score ?? "", e.call.first === b.id ? 1 : 0].map(q).join(","));
+      L.push([c, b.name, i, I.name, I.unit, I.signal, I.bench, n.y ?? "", n.v ?? "", n.exp ?? "", n.z ?? "", r.then ? r.then.z : "", e.branches[b.id].score ?? "", e.call.first === b.id ? 1 : 0, n.expf ?? "", n.zf ?? "", e.branches[b.id].score_f ?? "", e.call_f && e.call_f.first === b.id ? 1 : 0, r.sgp_then ? r.sgp_then.y : "", r.sgp_then ? r.sgp_then.v : ""].map(q).join(","));
     }
+    if (D.fast) { L.push("", "fdi_led_fast_grower_anchors: economy,anchor_year,gdp_per_head_growth_next10,fdi_inflows_pct_gdp_next10"); for (const a of D.fast.anchors) L.push([a.c, a.t, a.g10, a.fdi].join(",")); }
     download("seasc-growth-diagnostics.csv", L.join("\n"));
   };
 }
@@ -3680,31 +3708,38 @@ function dgBranch(id) { return S.dg.branches.find(b => b.id === id); }
 function drawDiag() {
   if (!S.dg || $("view-diag").hidden) return;
   dgInit();
-  const D = S.dg, code = $("dg-country").value, E = D.economies[code], name = countryName(code), c = E.call;
+  const D = S.dg, K = DGK(), code = $("dg-country").value, E = D.economies[code], name = countryName(code), c = E[K.call] || { status: "thin" };
   // call sentence
-  const nm = id => dgBranch(id).name, sc = id => E.branches[id].score;
+  const nm = id => dgBranch(id).name, sc = id => E.branches[id][K.score];
   let t;
-  if (c.status === "thin") t = `Too few indicators to screen ${esc(name)}: fewer than five branches have at least two indicators.`;
+  if (c.status === "thin") t = dgF() ? `${esc(name)} cannot be compared with FDI-led fast growers: ${code === "SGP" ? "it is richer than any economy in that set was while growing fast" : "too few indicators fall inside the fast growers' income range"}. Switch back to income peers.` : `Too few indicators to screen ${esc(name)}: fewer than five branches have at least two indicators.`;
   else {
-    const b1 = E.branches[c.first], ev = b1.worst && E.ind[b1.worst].now, ce = b1.best && E.ind[b1.best].now;
-    if (c.status === "clear") t = `<b>Most likely binding constraint: ${esc(nm(c.first))}.</b> Its indicators average ${dgZ(sc(c.first))} standard deviations against economies at ${esc(name)}'s income level, ${c.margin.toFixed(2)} below the next weakest branch, ${esc(nm(c.second))} (${dgZ(sc(c.second))}).`;
+    const b1 = E.branches[c.first], ev = b1[K.worst] && E.ind[b1[K.worst]].now, ce = b1[K.best] && E.ind[b1[K.best]].now;
+    if (c.status === "clear") t = `<b>Most likely binding constraint: ${esc(nm(c.first))}.</b> Its indicators average ${dgZ(sc(c.first))} standard deviations against ${dgF() ? "FDI-led fast growers at" : "economies at"} ${esc(name)}'s income level, ${c.margin.toFixed(2)} below the next weakest branch, ${esc(nm(c.second))} (${dgZ(sc(c.second))}).`;
     else if (c.status === "close") t = `<b>Close call between ${esc(nm(c.first))} (${dgZ(sc(c.first))}) and ${esc(nm(c.second))} (${dgZ(sc(c.second))}).</b> Both are at least half a standard deviation worse than income peers and within ${MARGIN_TXT} of each other, so the indicators alone cannot separate them.`;
-    else t = `<b>Nothing stands out.</b> The weakest branch is ${esc(nm(c.first))} (${dgZ(sc(c.first))}), but it is within half a standard deviation of income peers. Either the binding constraint is one these indicators do not capture, or no single branch is clearly binding.`;
-    if (ev) t += ` Strongest evidence: ${esc(D.indicators[b1.worst].name.toLowerCase())}, ${dgV(ev.v)} against ${dgV(ev.exp)} expected (${ev.y}).`;
-    if (ce && ce.z > 0) t += ` Counter-evidence in the same branch: ${esc(D.indicators[b1.best].name.toLowerCase())} is better than expected (${dgV(ce.v)} against ${dgV(ce.exp)}, ${ce.y}).`;
+    else t = `<b>Nothing stands out.</b> The weakest branch is ${esc(nm(c.first))} (${dgZ(sc(c.first))}), but it is within half a standard deviation of ${dgF() ? "FDI-led fast growers" : "income peers"}. Either the binding constraint is one these indicators do not capture, or no single branch is clearly binding.`;
+    if (ev) t += ` Strongest evidence: ${esc(dgLc(D.indicators[b1[K.worst]].name))}, ${dgV(ev.v)} against ${dgV(ev[K.exp])} expected (${ev.y}).`;
+    if (ce && ce[K.z] > 0) t += ` Counter-evidence in the same branch: ${esc(dgLc(D.indicators[b1[K.best]].name))} is better than expected (${dgV(ce.v)} against ${dgV(ce[K.exp])}, ${ce.y}).`;
   }
+  $("dg-bench-note").hidden = !dgF();
+  const tg = E.target;
+  if (tg && tg.branches.length && S.potMeta && S.potMeta.economies && S.potMeta.economies[code]) t += `<br><span class="meta">On <a href="#" data-goto="potential" class="dg-go">Economic potential</a>, the targeted reform scenario for ${esc(name)} acts on ${tg.branches.map(b => esc(nm(b).toLowerCase())).join(" and ")} (based on ${esc(DG_BASIS[tg.basis] || tg.basis)}): ${tg.levers.map(l => DG_LEV[l]).join(", ")}.</span>`;
   $("dg-call").innerHTML = t;
+  $("dg-call").querySelectorAll(".dg-go").forEach(a => a.onclick = ev => { ev.preventDefault(); $("ep-country").value = code; show("potential"); });
   drawDiagTree(E, name);
   // evidence table
-  let h = `<thead><tr><th>Indicator</th><th>Signal</th><th class="num">Year</th><th class="num">Value</th><th class="num">Expected</th><th style="min-width:170px">Gap (SD)</th><th class="num">10 years earlier</th></tr></thead><tbody>`;
+  const SG = D.economies.SGP, sy = E.sgp_year;
+  let h = `<thead><tr><th>Indicator</th><th>Signal</th><th class="num">Year</th><th class="num">Value</th><th class="num">Expected${dgF() ? "<br>(fast growers)" : ""}</th><th style="min-width:170px">Gap (SD)</th><th class="num">10 years earlier</th><th class="num">Singapore at the<br>same income${sy ? ` (${sy})` : E.sgp_before ? `<br><span class="sub">richer already in ${E.sgp_before}</span>` : ""}</th><th class="num">Singapore<br>now</th></tr></thead><tbody>`;
   for (const b of D.branches) {
     const B = E.branches[b.id], lead = c.first === b.id && c.status !== "thin";
-    h += `<tr class="trk-group"><th colspan="7">${esc(b.name)} <span class="${dgCls(B.score)}" style="padding:1px 6px;border-radius:4px;margin-left:6px">${B.score != null ? dgZ(B.score) : "not scored"}</span>${lead ? " <span class='chip'>leading candidate</span>" : ""} <span class="sub" style="font-weight:400">${esc(b.hrv)} · Proposal: ${esc(b.prop)}</span></th></tr>`;
+    h += `<tr class="trk-group"><th colspan="9">${esc(b.name)} <span class="${dgCls(B[K.score])}" style="padding:1px 6px;border-radius:4px;margin-left:6px">${B[K.score] != null ? dgZ(B[K.score]) : "not scored"}</span>${lead ? " <span class='chip'>leading candidate</span>" : ""} <span class="sub" style="font-weight:400">${esc(b.hrv)} · Proposal: ${esc(b.prop)}</span></th></tr>`;
     for (const i of b.ind) {
-      const I = D.indicators[i], r = E.ind[i], n = r && r.now;
-      const bar = n ? (() => { const w = 150, mid = w / 2, x = mid + n.z / 2.5 * mid; return `<svg width="${w}" height="14" style="vertical-align:middle"><line x1="${mid}" x2="${mid}" y1="0" y2="14" stroke="var(--text-secondary)"/><rect x="${Math.min(mid, x)}" y="3" width="${Math.abs(x - mid)}" height="8" fill="${n.z <= -0.5 ? "var(--ga-2)" : n.z < 0 ? "var(--ga-4)" : "var(--ga-3)"}"/></svg> ${dgZ(n.z)}`; })() : "–";
+      const I = D.indicators[i], r = E.ind[i] || {}, n = r.now, z = n ? n[K.z] : null, th = r.then ? r.then[K.z] : null;
+      const sgT = r.sgp_then ? `${dgV(r.sgp_then.v)}${r.sgp_then.y !== sy ? ` <span class="sub">(${r.sgp_then.y})</span>` : ""}` : "–";
+      const sgN = code !== "SGP" && SG && SG.ind[i] && SG.ind[i].now ? dgV(SG.ind[i].now.v) : "–";
+      const bar = z != null ? (() => { const w = 150, mid = w / 2, x = mid + z / 2.5 * mid; return `<svg width="${w}" height="14" style="vertical-align:middle"><line x1="${mid}" x2="${mid}" y1="0" y2="14" stroke="var(--text-secondary)"/><rect x="${Math.min(mid, x)}" y="3" width="${Math.abs(x - mid)}" height="8" fill="${z <= -0.5 ? "var(--ga-2)" : z < 0 ? "var(--ga-4)" : "var(--ga-3)"}"/></svg> ${dgZ(z)}`; })() : `<span class="meta">${n && dgF() ? "outside fast-grower range or no world data" : "–"}</span>`;
       h += `<tr class="dg-row" data-ind="${i}" style="cursor:pointer"><td class="l">${esc(I.name)} <span class="sub">${esc(I.unit)}${I.bench === "asean" ? " · ASEAN benchmark" : ""}</span></td><td>${DG_SIG[I.signal]}</td>` +
-        (n ? `<td class="num${n.stale ? " trk-stale" : ""}">${n.y}</td><td class="num${n.stale ? " trk-stale" : ""}">${dgV(n.v)}</td><td class="num">${dgV(n.exp)}</td><td>${bar}</td><td class="num">${r.then ? dgZ(r.then.z) + ` <span class="sub">(${r.then.y})</span>` : "–"}</td>` : `<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="meta">no data</td><td class="num">–</td>`) + `</tr>`;
+        (n ? `<td class="num${n.stale ? " trk-stale" : ""}">${n.y}</td><td class="num${n.stale ? " trk-stale" : ""}">${dgV(n.v)}</td><td class="num">${n[K.exp] != null ? dgV(n[K.exp]) : "–"}</td><td>${bar}</td><td class="num">${th != null ? dgZ(th) + ` <span class="sub">(${r.then.y})</span>` : "–"}</td>` : `<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="meta">no data</td><td class="num">–</td>`) + `<td class="num">${sgT}</td><td class="num">${sgN}</td></tr>`;
     }
   }
   $("dg-ev").innerHTML = h + "</tbody>";
@@ -3712,16 +3747,17 @@ function drawDiag() {
   // heatmap
   let hm = `<thead><tr><th>Economy</th>${D.branches.map(b => `<th class="num" style="white-space:normal;min-width:84px">${esc(b.name)}</th>`).join("")}<th>Call</th></tr></thead><tbody>`;
   const ST = { clear: "most likely binding", close: "close call", none: "nothing stands out", thin: "too few indicators" };
-  for (const cc of S.cat.countries) { const e = D.economies[cc.code]; if (!e) continue;
+  for (const cc of S.cat.countries) { const e0 = D.economies[cc.code]; if (!e0) continue; const e = { branches: Object.fromEntries(Object.entries(e0.branches).map(([k, b]) => [k, { score: b[K.score] }])), call: e0[K.call] || { status: "thin" } };
     hm += `<tr data-c="${cc.code}" style="cursor:pointer"${cc.code === code ? ' class="sel"' : ""}><td>${esc(cc.name)}</td>` + D.branches.map(b => { const s = e.branches[b.id].score, lead = e.call.first === b.id && e.call.status !== "thin";
       return `<td class="num ${dgCls(s)}"${lead ? ' style="outline:2px solid var(--text-primary);outline-offset:-2px;font-weight:600"' : ""}>${s != null ? dgZ(s) : "–"}</td>`; }).join("") +
       `<td>${e.call.first ? esc(dgBranch(e.call.first).name) + ` <span class="sub">(${ST[e.call.status]})</span>` : `<span class="sub">${ST[e.call.status]}</span>`}</td></tr>`; }
   $("dg-heat").innerHTML = hm + "</tbody>";
   $("dg-heat").querySelectorAll("tr[data-c]").forEach(tr => tr.onclick = () => { $("dg-country").value = tr.dataset.c; drawDiag(); $("dg-panel").scrollIntoView({ behavior: "smooth" }); });
-  const cnt = {}; for (const e of Object.values(D.economies)) if (e.call.first && e.call.status !== "none" && e.call.status !== "thin") cnt[e.call.first] = (cnt[e.call.first] || 0) + 1;
-  const none = Object.values(D.economies).filter(e => e.call.status === "none").length;
+  const calls = Object.values(D.economies).map(e => e[K.call] || { status: "thin" });
+  const cnt = {}; for (const cl of calls) if (cl.first && cl.status !== "none" && cl.status !== "thin") cnt[cl.first] = (cnt[cl.first] || 0) + 1;
+  const none = calls.filter(cl => cl.status === "none").length;
   const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
-  $("dg-sum").innerHTML = top.length ? `Across the region, ${top.map(([k, n]) => `${esc(dgBranch(k).name.toLowerCase())} leads in ${n} ${n === 1 ? "economy" : "economies"}`).join(", ")}. In ${none} ${none === 1 ? "economy" : "economies"} no branch is clearly worse than income peers; these are mostly the economies that do better than their income on most measures, so their constraint, if there is one, is not visible in these indicators.` : "";
+  $("dg-sum").innerHTML = top.length ? `Across the region, ${top.map(([k, n]) => `${esc(dgBranch(k).name.toLowerCase())} leads in ${n} ${n === 1 ? "economy" : "economies"}`).join(", ")}. In ${none} ${none === 1 ? "economy" : "economies"} no branch is clearly worse than ${dgF() ? "FDI-led fast growers" : "income peers"}.${dgF() ? "" : " These mostly do better than their income on most measures; switch to the FDI-led fast-grower benchmark to compare them with economies that kept growing fast at the same income."}` : "";
   drawDiagScatter();
 }
 const MARGIN_TXT = "0.3 standard deviations";
@@ -3735,24 +3771,25 @@ function drawDiagTree(E, name) {
   const sym = E.symptom || {}, inv = sym["NE.GDI.TOTL.ZS"], gr = sym["NY.GDP.MKTP.KD.ZG"];
   let s = "";
   // root
-  const rx = cx("cd") - 210;
-  s += box(rx, 4, 420, 42, "Low private investment and entrepreneurship?", `${esc(name)}: investment ${inv ? inv.v.toFixed(1) + "% of GDP (" + inv.y + ")" : "–"} · growth ${gr ? gr.v.toFixed(1) + "% a year, 5-yr avg" : "–"}`);
+  const rx = cx("cd") - 170;
+  s += box(rx, 4, 340, 42, "Low private investment and entrepreneurship?", `${esc(name)}: investment ${inv ? inv.v.toFixed(1) + "% of GDP (" + inv.y + ")" : "–"} · growth ${gr ? gr.v.toFixed(1) + "% a year, 5-yr avg" : "–"}`);
   // level 1
   const lrX = (lx("hc") + lx("cd") + lw) / 2, cfX = cx("fin"), exX = (cx("ext") + cx("dem")) / 2;
   s += box(lrX - 120, 70, 240, 30, "Low return to economic activity", "") + box(cfX - 70, 70, 140, 30, "High cost of finance", "") + box(exX - 95, 70, 190, 30, "Proposal extensions", "", 'stroke-dasharray="4 3"');
-  s += ln(rx + 210, 46, lrX, 70) + ln(rx + 210, 46, cfX, 70) + ln(rx + 210, 46, exX, 70, true);
+  s += ln(rx + 170, 46, lrX, 70) + ln(rx + 170, 46, cfX, 70) + ln(rx + 170, 46, exX, 70, true);
   // level 2
   const srX = (cx("hc") + cx("inf")) / 2, apX = (cx("app") + cx("cd")) / 2;
   s += box(srX - 80, 132, 160, 30, "Low social returns", "") + box(apX - 120, 132, 240, 30, "Low appropriability", "");
   s += ln(lrX, 100, srX, 132) + ln(lrX, 100, apX, 132);
+  s += `<text x="${(cx("app") + cx("mac")) / 2}" y="${ly - 22}" text-anchor="middle" style="font-size:10.5px;font-style:italic">government failures</text><text x="${cx("cd")}" y="${ly - 22}" text-anchor="middle" style="font-size:10.5px;font-style:italic">market failures</text>`;
   for (const k of ["hc", "inf"]) s += ln(srX, 162, cx(k), ly);
   for (const k of ["app", "mac", "cd"]) s += ln(apX, 162, cx(k), ly);
   s += ln(cfX, 100, cfX, ly);
   for (const k of ["ext", "dem"]) s += ln(exX, 100, cx(k), ly, true);
-  s += `<text x="${(cx("app") + cx("mac")) / 2}" y="${ly - 6}" text-anchor="middle" style="font-size:10.5px;font-style:italic;paint-order:stroke;stroke:var(--surface-1);stroke-width:5px">government failures</text><text x="${cx("cd")}" y="${ly - 6}" text-anchor="middle" style="font-size:10.5px;font-style:italic;paint-order:stroke;stroke:var(--surface-1);stroke-width:5px">market failures</text>`;
   // leaves
   for (const k of leaves) {
-    const b = dgBranch(k), B = E.branches[k], x = lx(k), lead = E.call.first === k && E.call.status !== "thin";
+    const K = DGK(), cl = E[K.call] || { status: "thin" }, B0 = E.branches[k], B = { score: B0[K.score], score_then: B0[K.then], n: B0[K.n], of: B0.of, worst: B0[K.worst] };
+    const b = dgBranch(k), x = lx(k), lead = cl.first === k && cl.status !== "thin";
     const words = b.name.split(" "), lines = []; let cur = "";
     for (const w of words) { if ((cur + " " + w).trim().length > 15) { lines.push(cur.trim()); cur = w; } else cur += " " + w; } lines.push(cur.trim());
     const arrow = B.score != null && B.score_then != null ? (B.score - B.score_then > 0.15 ? "▲" : B.score - B.score_then < -0.15 ? "▼" : "▶") : "";
@@ -3763,15 +3800,16 @@ function drawDiagTree(E, name) {
       (lead ? `<text x="${x + lw / 2}" y="${ly + lh + 13}" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:var(--text-primary)">leading candidate</text>` : "") + `</g>`;
   }
   svg.innerHTML = s;
-  svg.querySelectorAll(".dg-leaf").forEach(g => g.onclick = () => { const b = dgBranch(g.dataset.b); if (b.ind[0]) { $("dg-ind").value = (E.branches[b.id].worst || b.ind[0]); drawDiagScatter(); } });
+  svg.querySelectorAll(".dg-leaf").forEach(g => g.onclick = () => { const b = dgBranch(g.dataset.b); if (b.ind[0]) { $("dg-ind").value = (E.branches[b.id][DGK().worst] || b.ind[0]); drawDiagScatter(); } });
 }
 function drawDiagScatter() {
   const D = S.dg, id = $("dg-ind").value, I = D.indicators[id], svg = $("dg-sc"); if (!I) return;
   const W = 900, H = 340, m = { t: 14, r: 20, b: 40, l: 56 };
   const sea = Object.entries(D.economies).map(([c, e]) => e.ind[id] && e.ind[id].now ? { c, g: e.ind[id].now.g, v: e.ind[id].now.v } : null).filter(Boolean);
   const world = (D.world[id] || []).filter(p => !D.economies[p[2]]).map(p => ({ c: p[2], g: p[0], v: p[1] }));
-  const all = world.concat(sea), logY = I.transform === "log";
-  const gx = all.map(p => Math.log(p.g)), vy = all.map(p => logY ? Math.log(p.v) : p.v).concat(I.curve.map(p => logY ? Math.log(p[1]) : p[1]));
+  const fast = (I.fast || []).map(p => ({ c: p[2], g: p[0], v: p[1], y: p[3] }));
+  const all = world.concat(sea).concat(fast), logY = I.transform === "log";
+  const gx = all.map(p => Math.log(p.g)), vy = all.map(p => logY ? Math.log(p.v) : p.v).concat(I.curve.concat(I.curve_fast || []).map(p => logY ? Math.log(p[1]) : p[1]));
   const sorted = [...vy].sort((a, b) => a - b), q = f => sorted[Math.max(0, Math.min(sorted.length - 1, Math.round(f * (sorted.length - 1))))];
   let y0 = q(0.01), y1 = q(0.99); if (y0 === y1) { y0 -= 1; y1 += 1; } const pad = (y1 - y0) * 0.06; y0 -= pad; y1 += pad;
   const x0 = Math.min(...gx) - 0.1, x1 = Math.max(...gx) + 0.1;
@@ -3782,14 +3820,16 @@ function drawDiagScatter() {
   for (let k = 0; k <= 4; k++) { const t = y0 + (y1 - y0) * k / 4, v = logY ? Math.exp(t) : t, y = H - m.b - k / 4 * (H - m.t - m.b); s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y + 3}" text-anchor="end">${dgV(v)}</text>`; }
   s += `<text x="${(W + m.l) / 2}" y="${H - 6}" text-anchor="middle">GDP per head, PPP, constant 2021 dollars (log scale)</text><text transform="translate(12,${(H - m.b + m.t) / 2}) rotate(-90)" text-anchor="middle">${esc(I.unit)}${logY ? " (log scale)" : ""}</text>`;
   for (const p of world) s += `<circle cx="${X(p.g)}" cy="${Y(p.v)}" r="2.6" fill="var(--ga-6)" fill-opacity=".55" data-tip="<b>${esc(p.c)}</b><br>${dgV(p.v)} ${esc(I.unit)}<br>GDP per head ${Math.round(p.g).toLocaleString()}"/>`;
+  for (const p of fast) s += `<circle cx="${X(p.g)}" cy="${Y(p.v)}" r="3.2" fill="none" stroke="var(--ga-2)" stroke-width="1.3" data-tip="<b>${esc(p.c)}, ${p.y}</b> (FDI-led fast grower)<br>${dgV(p.v)} ${esc(I.unit)}<br>GDP per head ${Math.round(p.g).toLocaleString()}"/>`;
   s += `<path d="${I.curve.map((p, k) => (k ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>`;
+  if (I.curve_fast) s += `<path d="${I.curve_fast.map((p, k) => (k ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="var(--ga-2)" stroke-width="2" stroke-dasharray="6 4"/>`;
   const sel = $("dg-country").value;
   for (const p of sea) { const me = p.c === sel; s += `<circle cx="${X(p.g)}" cy="${Y(p.v)}" r="${me ? 6 : 4.5}" fill="var(--ga-1)" stroke="var(--surface-1)" stroke-width="1.2" data-tip="<b>${esc(countryName(p.c))}</b><br>${dgV(p.v)} ${esc(I.unit)}<br>GDP per head ${Math.round(p.g).toLocaleString()}"/><text x="${X(p.g) + 7}" y="${Y(p.v) - 5}" style="font-size:${me ? 12 : 10.5}px;font-weight:${me ? 700 : 600};fill:var(--text-primary)">${p.c}</text>`; }
   svg.innerHTML = s;
   const tip = $("tip");
   svg.querySelectorAll("circle[data-tip]").forEach(el => { el.onmousemove = ev => { tip.style.display = "block"; tip.innerHTML = el.dataset.tip; tip.style.left = Math.min(ev.clientX + 12, innerWidth - 240) + "px"; tip.style.top = ev.clientY + 12 + "px"; }; el.onmouseleave = () => tip.style.display = "none"; });
   const dir = I.dir > 0 ? "higher is better" : "lower is better";
-  $("dg-sc-note").innerHTML = `${esc(I.name)} (${esc(I.unit)}), ${dir}. Signal: ${DG_SIG[I.signal].toLowerCase()}. ` + (I.bench === "asean" ? `This series is on the site only for Southeast Asia, so the line is fitted on the pooled ASEAN history since 1995 (${I.n} economy-years) and no world dots are shown.` : `Line fitted on ${I.n} economies, latest value in ${I.latest_year - 9}–${I.latest_year}. Values outside the 1st–99th percentile range are drawn at the edge.`);
+  $("dg-sc-note").innerHTML = `${esc(I.name)} (${esc(I.unit)}), ${dir}. Signal: ${DG_SIG[I.signal].toLowerCase()}. ` + (I.bench === "asean" ? `This series is on the site only for Southeast Asia, so the line is fitted on the pooled ASEAN history since 1995 (${I.n} economy-years) and no world dots are shown.` : `Solid line: all economies (${I.n}, latest value in ${I.latest_year - 9}–${I.latest_year}). ` + (I.curve_fast ? `Orange rings and dashed line: FDI-led fast growers in the anchor years (${I.n_fast} economy-years), drawn only over their income range. ` : `Too few FDI-led fast-grower observations for a second line. `) + `Values outside the 1st–99th percentile range are drawn at the edge.`);
 }
 
 function download(name, text) {

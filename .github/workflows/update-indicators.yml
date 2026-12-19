@@ -48,6 +48,10 @@ jobs:
         run: python scripts/demand_contrib.py
         env:
           PYTHONUNBUFFERED: "1"
+      - name: Growth diagnostics (binding-constraint screen; feeds the targeted reform scenario)
+        run: python scripts/diagnostics.py || echo "diagnostics.py failed; keeping previous diagnostics.json"
+        env:
+          PYTHONUNBUFFERED: "1"
       - name: Potential-growth scenarios
         run: python scripts/potential.py || echo "potential.py skipped (inputs missing)"
       - name: Install test libraries
@@ -58,10 +62,6 @@ jobs:
         run: python scripts/turning_points.py || echo "turning_points.py failed; keeping previous turning_points.json"
       - name: Crisis look back and vulnerability check
         run: python scripts/crisis.py || echo "crisis.py failed; keeping previous crisis.json"
-      - name: Growth diagnostics (binding-constraint screen)
-        run: python scripts/diagnostics.py || echo "diagnostics.py failed; keeping previous diagnostics.json"
-        env:
-          PYTHONUNBUFFERED: "1"
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"

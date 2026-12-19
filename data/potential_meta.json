@@ -46,7 +46,16 @@
    "nonfarm_farm_productivity_ratio": 1.03,
    "lfpr": 64.2,
    "gdp_growth_2011_19": 0.24,
-   "labour_share_source": "assumed 0.65"
+   "labour_share_source": "assumed 0.65",
+   "target": {
+    "branches": [
+     "cd"
+    ],
+    "basis": "income peers",
+    "levers": [
+     "dtfp"
+    ]
+   }
   },
   "IDN": {
    "alpha": 0.51,
@@ -63,7 +72,16 @@
    "nonfarm_farm_productivity_ratio": 2.49,
    "lfpr": 68.0,
    "gdp_growth_2011_19": 5.19,
-   "labour_share_source": "PWT labsh"
+   "labour_share_source": "PWT labsh",
+   "target": {
+    "branches": [
+     "cd"
+    ],
+    "basis": "weakest branch against FDI-led fast growers",
+    "levers": [
+     "dtfp"
+    ]
+   }
   },
   "KHM": {
    "alpha": 0.65,
@@ -80,7 +98,17 @@
    "nonfarm_farm_productivity_ratio": 2.61,
    "lfpr": 82.4,
    "gdp_growth_2011_19": 7.56,
-   "labour_share_source": "assumed 0.65"
+   "labour_share_source": "assumed 0.65",
+   "target": {
+    "branches": [
+     "app"
+    ],
+    "basis": "income peers",
+    "levers": [
+     "ds",
+     "dtfp"
+    ]
+   }
   },
   "LAO": {
    "alpha": 0.398,
@@ -97,7 +125,17 @@
    "nonfarm_farm_productivity_ratio": 10.96,
    "lfpr": 66.1,
    "gdp_growth_2011_19": 6.92,
-   "labour_share_source": "PWT labsh"
+   "labour_share_source": "PWT labsh",
+   "target": {
+    "branches": [
+     "hc"
+    ],
+    "basis": "income peers",
+    "levers": [
+     "dlfp",
+     "hmul"
+    ]
+   }
   },
   "MYS": {
    "alpha": 0.394,
@@ -114,7 +152,17 @@
    "nonfarm_farm_productivity_ratio": 1.13,
    "lfpr": 66.1,
    "gdp_growth_2011_19": 4.99,
-   "labour_share_source": "PWT labsh"
+   "labour_share_source": "PWT labsh",
+   "target": {
+    "branches": [
+     "hc"
+    ],
+    "basis": "FDI-led fast growers",
+    "levers": [
+     "dlfp",
+     "hmul"
+    ]
+   }
   },
   "PHL": {
    "alpha": 0.447,
@@ -131,7 +179,17 @@
    "nonfarm_farm_productivity_ratio": 2.74,
    "lfpr": 61.4,
    "gdp_growth_2011_19": 6.11,
-   "labour_share_source": "PWT labsh"
+   "labour_share_source": "PWT labsh",
+   "target": {
+    "branches": [
+     "hc"
+    ],
+    "basis": "weakest branch against FDI-led fast growers",
+    "levers": [
+     "dlfp",
+     "hmul"
+    ]
+   }
   },
   "SGP": {
    "alpha": 0.439,
@@ -148,7 +206,17 @@
    "nonfarm_farm_productivity_ratio": 3.88,
    "lfpr": 69.7,
    "gdp_growth_2011_19": 3.84,
-   "labour_share_source": "PWT labsh"
+   "labour_share_source": "PWT labsh",
+   "target": {
+    "branches": [
+     "app"
+    ],
+    "basis": "weakest branch against income peers",
+    "levers": [
+     "ds",
+     "dtfp"
+    ]
+   }
   },
   "THA": {
    "alpha": 0.451,
@@ -165,7 +233,17 @@
    "nonfarm_farm_productivity_ratio": 4.17,
    "lfpr": 66.7,
    "gdp_growth_2011_19": 3.14,
-   "labour_share_source": "PWT labsh"
+   "labour_share_source": "PWT labsh",
+   "target": {
+    "branches": [
+     "hc"
+    ],
+    "basis": "weakest branch against FDI-led fast growers",
+    "levers": [
+     "dlfp",
+     "hmul"
+    ]
+   }
   },
   "VNM": {
    "alpha": 0.65,
@@ -182,7 +260,17 @@
    "nonfarm_farm_productivity_ratio": 2.54,
    "lfpr": 72.8,
    "gdp_growth_2011_19": 6.38,
-   "labour_share_source": "assumed 0.65"
+   "labour_share_source": "assumed 0.65",
+   "target": {
+    "branches": [
+     "hc"
+    ],
+    "basis": "weakest branch against FDI-led fast growers",
+    "levers": [
+     "dlfp",
+     "hmul"
+    ]
+   }
   }
  },
  "note": "Illustrative supply-side scenarios, not forecasts. See the Methods & sources tab."
