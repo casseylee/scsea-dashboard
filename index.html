@@ -107,6 +107,8 @@
   #fw-svg .fw-plan rect { stroke: var(--ga-6); stroke-dasharray: 3 3; stroke-width: 1.3; } .fw-k-plan { border-color: var(--ga-6); border-style: dotted; }
   #fw-svg .fw-head { fill: var(--text-primary); }
   .fw-k { border: 2px solid; background: var(--surface-1) !important; } .fw-k-slow { border-color: var(--seq-3); } .fw-k-fast { border-color: var(--ga-2); } .fw-k-med { border-color: var(--ga-4); border-style: dashed; }
+  .cr-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; } .cr-charts h3 { margin: 0 0 2px; font-size: 13px; }
+  table.cr-v td.l { min-width: 230px; } table.cr-v td.num { min-width: 64px; } table.cr-v td.ns { background: var(--surface-0); color: var(--text-secondary); } table.cr-v tr.cr-tot td { border-top: 2px solid var(--text-primary); font-weight: 600; }
   ul.refs { font-size: 12.5px; padding-left: 18px; } ul.refs li { margin: 4px 0; text-indent: -12px; padding-left: 12px; list-style: none; }
 </style>
 </head>
@@ -123,6 +125,7 @@
     <button role="tab" data-view="trade" aria-selected="false">Trade linkages</button>
     <button role="tab" data-view="external" aria-selected="false">External drivers</button>
     <button role="tab" data-view="breaks" aria-selected="false">Structural breaks</button>
+    <button role="tab" data-view="crisis" aria-selected="false">Crises</button>
     <button role="tab" data-view="events" aria-selected="false">Event annotations</button>
     <button role="tab" data-view="methods" aria-selected="false">Methods &amp; sources</button>
     <button role="tab" data-view="data" aria-selected="false">Data &amp; download</button>
@@ -442,6 +445,43 @@
     </details>
   </section>
 
+  <section id="view-crisis" hidden>
+    <p class="lead">How hard past crises hit each economy, what they left behind, and where each economy stands today on the usual early-warning indicators. The look back measures; the check on today <b>flags vulnerability and does not predict a crisis</b>. ASEAN has had one regional financial crisis (1997–98), too few to estimate the odds or cost of the next one.</p>
+    <div class="panel" id="cr-back">
+      <h2 style="margin-top:0">Looking back: what past crises cost</h2>
+      <p class="meta">Real GDP against the path it was on before each crisis. The trend is average growth over the ten years before (earlier crisis years left out), extended forward. Orange shading is the output loss over the crisis year and the next three, the convention of Laeven and Valencia (2018). For fast growers the old trend is a demanding benchmark, because growth would have slowed anyway as incomes rose, so treat large losses and "slower growth" verdicts as upper bounds.</p>
+      <div class="controls"><label>Economy <select id="cr-country"></select></label><label>Crisis for the tables <select id="cr-crisis"></select></label></div>
+      <div class="cr-charts" id="cr-charts"></div>
+      <div class="legend" id="cr-legend"></div>
+      <p id="cr-econ" style="margin:10px 0 0"></p>
+      <h3 class="sub" style="margin-top:18px">1. Depth, cost and recovery, all economies</h3>
+      <div class="scroll"><table class="sct ep" id="cr-table"></table></div>
+      <p id="cr-sum" style="margin:10px 0 0"></p>
+      <h3 class="sub" style="margin-top:18px">2. Lasting scars: before against after</h3>
+      <p class="meta">Investment and TFP: five-year averages before the crisis and from the second to the sixth year after. Shift out of farm jobs: points of employment leaving agriculture per year, before and after. Debt and credit: the year before the crisis against three years on (five for credit and industry's share of jobs). Grey: not available.</p>
+      <div class="scroll"><table class="sct ep" id="cr-scars"></table></div>
+      <p><button class="dl" id="dl-cr-back">Download the look back (CSV)</button></p>
+    </div>
+    <div class="panel" id="cr-vuln">
+      <h2 style="margin-top:0">Vulnerability now</h2>
+      <p class="meta">Standard early-warning indicators, each with a watch mark and a high mark from the literature where one exists (hover over "basis" under each name; the full list is on Methods &amp; sources). Compare today with the eve of the Global Financial Crisis (2007) and of the Asian Financial Crisis (1996). Flags count vulnerabilities; they are not weighted into a score, and they are <b>not a forecast</b>. Grey values are more than five years old and are not counted.</p>
+      <div class="controls"><label>Show values for <select id="cr-year"><option value="latest">Latest available</option><option value="2007">2007, eve of the GFC</option><option value="1996">1996, eve of the AFC</option></select></label></div>
+      <div class="scroll"><table class="sct ep cr-v" id="cr-vtab"></table></div>
+      <div class="legend"><span><i class="st-a"></i>Watch</span><span><i class="st-r"></i>High</span><span><i style="background:var(--surface-0);border:1px solid var(--border)"></i>Not scored or stale</span><span>SEASC = estimated here (see Methods)</span></div>
+      <p id="cr-read" style="margin:12px 0 0"></p>
+      <p id="cr-check" style="margin:8px 0 0"></p>
+      <h3 class="sub" style="margin-top:16px">What this check cannot see</h3>
+      <ul class="sct-list" style="margin-top:4px">
+        <li><b>Currency mismatches</b>: how much of what banks, firms and governments owe is in foreign currency. This was the core of 1997–98 and has no consistent open source for all ten economies.</li>
+        <li><b>Risk-weighted bank capital</b>: only the unweighted capital-to-assets ratio is available, shown but not scored.</li>
+        <li><b>Property prices</b> outside Indonesia, Malaysia, the Philippines, Singapore and Thailand, and <b>corporate and household debt service</b>.</li>
+        <li><b>Capital-flow composition</b> (portfolio and bank flows against FDI), <b>public debt maturity and currency</b>, and contingent liabilities of state enterprises and banks.</li>
+        <li>Credit-to-GDP gaps from the BIS cover only Indonesia, Malaysia, Singapore and Thailand; for the others SEASC estimates the gap from World Bank bank-credit data, which is shorter and noisier.</li>
+      </ul>
+      <p><button class="dl" id="dl-cr-vuln">Download the vulnerability table (CSV)</button></p>
+    </div>
+  </section>
+
   <section id="view-events" hidden>
     <div class="controls">
       <label>Search <input id="ev-q" type="search" placeholder="Words in title or text"></label>
@@ -457,7 +497,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-framework">Analytical framework</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-framework">Analytical framework</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-framework">Analytical framework</h2>
     <p>SEASC is the public dashboard of the MASC-SEA programme (Monitoring and Assessing Structural Change in Southeast Asia) at the ISEAS – Yusof Ishak Institute. This section sets out the framework from the programme's research proposal that decides which variables the site tracks and how its analysis reads them. The full reference list is at the end of the section.</p>
@@ -494,7 +534,7 @@
     <p>The central question for the larger ASEAN economies is whether each can sustain the productivity growth needed to reach high income or will stall at middle income (Gill and Kharas 2007; Eichengreen, Park and Shin 2013; Lee and Narjoko 2015; Hutchinson and Basu Das 2016; World Bank 2024; Ma et al. 2026). A cross-cutting issue is whether politics allows the long-horizon investment that transformation needs or tilts policy toward short-term consumption (Bates 1981; Jacobs 2011). The programme takes a diagnostic approach (Hausmann, Rodrik and Velasco 2005; Rodrik 2010): the binding constraint on the next stage of structural change differs across economies, so it is identified country by country rather than through a common reform template, and country material is disciplined by a common frame in the analytic-narratives tradition (Bates et al. 1998). The diagnostic tree is extended to treat <b>resilience</b> as equal to growth, covering production-network structure, fiscal space and external balance sheets, concentration of state reach and climate exposure, because for several economies the binding question now is the ability to absorb shocks, and structural change can run in reverse where state capacity erodes (Bates 2008). This is why the site has no single overall score: it shows which constraint binds where, and which tracked variables are the evidence. So far the site's resilience index (Economic potential tab) covers export and market concentration, commodity dependence, growth volatility, recovery time after past crises, the domestic-demand share of growth, reserves, bank non-performing loans and government debt. Production-network structure and state reach are not in it yet, and climate exposure is shown separately on the External drivers tab.</p>
 
     <h3 class="sub">How the framework maps to the site</h3>
-    <p><b>Also on the site, beyond the supply-side framework above:</b> demand-side sources of growth (GDP by expenditure and contributions to growth), bilateral and intra-ASEAN trade linkages, distribution (Gini index, top 10% income share), environment and transition (CO₂ per person, renewable energy), a backtest of the projection method, structural-break tests and dated event annotations.</p>
+    <p><b>Also on the site, beyond the supply-side framework above:</b> a crisis look back and vulnerability check (Crises tab), which applies the stability side of the framework to 1997–98, 2008–09 and COVID-19; demand-side sources of growth (GDP by expenditure and contributions to growth), bilateral and intra-ASEAN trade linkages, distribution (Gini index, top 10% income share), environment and transition (CO₂ per person, renewable energy), a backtest of the projection method, structural-break tests and dated event annotations.</p>
     <p><b>In the framework but not yet measured:</b> firm-level and listed-corporate data (size distribution, concentration, state and family ownership), state–business linkages, domestic input–output network statistics, economic complexity and product-space measures, partner trade-policy and geoeconomic measures (Global Trade Alert needs a paid licence), the technology frontier (partner R&amp;D, patents, AI and semiconductor investment), skilled migration, informality and trend–cycle decomposition. These boxes are drawn with a dashed grey outline in the diagram.</p>
 
     <details class="method"><summary>References</summary>
@@ -588,7 +628,7 @@
       <li><b>Asian Development Bank, Multiregional Input–Output Tables</b> (62 economies, current prices, industry by industry), ADB Key Indicators Database, <a href="https://kidb.adb.org/globalization">kidb.adb.org/globalization</a>. Contains information from the ADB Multiregional Input–Output Database, © ADB, which is made available under a CC BY 3.0 IGO license. ADB does not endorse this analysis. Only derived indicators are published.</li>
       <li><b>International Monetary Fund</b>: <i>World Economic Outlook</i> (WEO), <i>Direct Investment Positions by Counterpart Economy</i> (formerly CDIS) and <i>Primary Commodity Price System</i> (PCPS), via the IMF data API (data.imf.org). Reused under the IMF's terms for statistical data, which allow republication with attribution. Source: International Monetary Fund. FDI shares by source are SEASC calculations from the IMF positions. WEO general government gross debt for the Southeast Asian economies (actual years only) feeds the resilience index and the Indicators tab.</li>
       <li><b>Board of Governors of the Federal Reserve System</b>, H.15 Selected Interest Rates (10-year Treasury nominal and inflation-indexed yields), from the Board's Data Download Program. Public domain. Taken from the Board directly rather than from FRED, whose terms do not allow storing and republishing its data.</li>
-      <li><b>Bank for International Settlements</b>: central bank policy rates, effective exchange rates and global liquidity indicators. Source: BIS. The BIS allows unrestricted use with citation and does not endorse this site.</li>
+      <li><b>Bank for International Settlements</b>: central bank policy rates, effective exchange rates, global liquidity indicators, credit-to-GDP gaps and residential property prices. Source: BIS. The BIS allows unrestricted use with citation and does not endorse this site.</li>
       <li><b>World Bank, Commodity Price Data (The Pink Sheet)</b>, annual real price indices, from <a href="https://www.worldbank.org/en/research/commodity-markets">worldbank.org/en/research/commodity-markets</a>. CC BY 4.0. Used for the real external shock in the Speed and turning points panel.</li>
       <li><b>Notre Dame Global Adaptation Initiative (ND-GAIN) Country Index</b>, University of Notre Dame, <a href="https://gain.nd.edu">gain.nd.edu</a>. Free and open access, used with the requested citation.</li>
       <li><b>INFORM Risk Index</b>, European Commission Joint Research Centre and the Inter-Agency Standing Committee, <a href="https://drmkc.jrc.ec.europa.eu/inform-index">drmkc.jrc.ec.europa.eu/inform-index</a>. Open data under the European Commission's reuse policy.</li>
@@ -728,6 +768,33 @@
       <li><b>Severe-shock estimates.</b> The same script also writes the shock losses used on the Economic potential tab (the <code>stress</code> block of <code>turning_points.json</code>): joint regressions with the conditions that hold at each horizon, applied to each economy's latest exposure. Details under <a href="#m-potential">Economic potential</a>.</li>
     </ul>
 
+    <h2 id="m-crisis">Crises: look back and vulnerability now</h2>
+    <p>The Crises tab is produced by <code>scripts/crisis.py</code> after every indicator refresh (<code>data/crisis.json</code>; BIS inputs cached in <code>data/crisis_bis.csv</code>). The look back measures what happened; the vulnerability check flags pressure points and is <b>not a crisis forecast</b>. ASEAN has had one regional financial crisis, so there are too few episodes to estimate crisis odds or costs, and no model is fitted.</p>
+    <ul>
+      <li><b>Crises.</b> Asian Financial Crisis (crisis year 1997), Global Financial Crisis (2008) and COVID-19 (2020), for every economy whether or not it had a financial crisis. Systemic banking crises are marked from Laeven and Valencia (2018): Indonesia, Malaysia, the Philippines, Thailand and Vietnam in 1997; none in the region in 2008 or 2020. Timor-Leste is left out of the look back because oil dominates its GDP; Myanmar's GDP data are weak.</li>
+      <li><b>Pre-crisis trend.</b> Average log real GDP growth (WDI) over the ten years to the year before the crisis, leaving out the first two years of any earlier crisis (so the GFC trend is 1999–2007), extended forward from the year before the crisis. This is a simple, transparent version of the trend used by Laeven and Valencia (2018), who apply an HP filter to the previous 20 years. For fast-growing economies the old trend is demanding, because growth would have slowed as incomes rose; losses and "slower growth" verdicts are upper bounds.</li>
+      <li><b>Output loss.</b> The sum of the gaps between trend and actual real GDP over the crisis year and the next three, each as % of trend GDP (so 74 means about three-quarters of a year's output lost in total). Negative means output stayed above its old trend.</li>
+      <li><b>Fall and recovery.</b> The largest fall in real GDP from a level between the year before the crisis and the year after it to a later low within three years of the crisis year; recovery is the number of years from that peak until real GDP is back above it.</li>
+      <li><b>Path afterwards</b>, following Cerra and Saxena (2008): the gap to the old trend five years after the crisis year (the latest year for COVID) and average growth from the second to the eleventh year after, against average growth in the trend window. Back on the old path: gap no worse than −2%. Lasting level loss: a bigger gap but growth within 1 point of its old pace. Lower level and slower growth: a bigger gap and growth more than 1 point slower. Post-COVID verdicts rest on four years and are provisional.</li>
+      <li><b>Scars.</b> Investment (gross capital formation, % of GDP) and TFP growth (Penn World Table growth accounting): five-year averages before the crisis against years 2–6 after. Shift out of farm jobs: fall in agriculture's share of employment (ILO modelled, from 1991) in points a year, before and after. Industry's share of jobs: year before against five years on. Public debt (IMF WEO general government; WDI central government debt where WEO is missing, marked), external debt (% of GNI): year before against three years on. Private credit: BIS credit to the private non-financial sector where BIS covers the economy (Indonesia, Malaysia, Singapore, Thailand), else WDI bank credit; year before against five years on.</li>
+      <li><b>Vulnerability measures and marks.</b> Credit-to-GDP gap: BIS series where available; elsewhere SEASC estimates a one-sided (real-time) HP gap from WDI bank credit to the private sector (smoothing parameter 1,600, at least ten years of data), marked SEASC. Marks of 2 and 10 points follow the Basel III countercyclical buffer guide (BCBS 2010). Credit boom: three-year rise in credit/GDP (BIS where long enough, else WDI), marks at the 75th and 90th percentiles of the pooled ASEAN history since 1980. Short-term external debt / reserves: 60 and 100% (Greenspan–Guidotti). Reserves: 4 and 3 months of imports (IMF rule of thumb). Current account: −3 and −5% of GDP (Milesi-Ferretti and Razin 1996; Freund 2005). External debt: 40 and 60% of GNI (Reinhart, Rogoff and Savastano 2003; Reinhart and Rogoff 2010). General government debt: 50 and 70% of GDP (the IMF's emerging-market debt-sustainability benchmark is 70); Singapore shown, not scored, because its debt is issued to invest savings and backed by assets. Bank NPLs: 5 and 10% (a SEASC rule of thumb; there is no agreed early-warning cut-off). Real exchange rate: BIS real broad effective rate (Indonesia, Malaysia, the Philippines, Singapore, Thailand; from 1994, so no 1996 value), % above its previous 10-year average, marks at 10 and 20% (real overvaluation is a leading indicator in Kaminsky, Lizondo and Reinhart 1998; the marks are SEASC's). Real house prices: BIS real residential property prices, three-year change, marks at the 75th and 90th percentiles since 1990. Inflation: 5 and 10% (rule of thumb). Bank capital to assets: shown, not scored, because it is unweighted.</li>
+      <li><b>Flags.</b> Each value is compared with its marks; flags are counted, not weighted into an index. Latest values more than five years older than the latest GDP year are shown grey and not counted. BIS values for the current year are the latest quarter (credit) or the year-to-date average (exchange rate, house prices). The 1996 and 2007 columns use values for exactly that year.</li>
+      <li><b>Link to the turning-point tests.</b> The last column reports, for measures that are also internal conditions in the Speed and turning points analysis, whether they deepen the damage from external shocks (verdict "holds" or "one episode") or are followed by slower growth on their own (|t| ≥ 2). It is read live from <code>turning_points.json</code>, so it stays consistent with that panel and with the severe-shock line on the Economic potential tab.</li>
+      <li><b>Not measured:</b> currency mismatches, risk-weighted bank capital, property prices outside five economies, corporate and household debt service, capital-flow composition, public debt maturity and currency, and contingent liabilities.</li>
+    </ul>
+    <details class="method"><summary>References for the Crises tab</summary>
+    <ul class="refs">
+      <li>Basel Committee on Banking Supervision. 2010. Guidance for National Authorities Operating the Countercyclical Capital Buffer. Basel: Bank for International Settlements.</li>
+      <li>Cerra, Valerie, and Sweta Chaman Saxena. 2008. “Growth Dynamics: The Myth of Economic Recovery.” American Economic Review 98 (1): 439–57.</li>
+      <li>Freund, Caroline. 2005. “Current Account Adjustment in Industrial Countries.” Journal of International Money and Finance 24 (8): 1278–98.</li>
+      <li>Kaminsky, Graciela, Saul Lizondo, and Carmen M. Reinhart. 1998. “Leading Indicators of Currency Crises.” IMF Staff Papers 45 (1): 1–48.</li>
+      <li>Laeven, Luc, and Fabián Valencia. 2018. “Systemic Banking Crises Revisited.” IMF Working Paper 18/206.</li>
+      <li>Milesi-Ferretti, Gian Maria, and Assaf Razin. 1996. Current-Account Sustainability. Princeton Studies in International Finance 81.</li>
+      <li>Reinhart, Carmen M., and Kenneth S. Rogoff. 2010. “Growth in a Time of Debt.” American Economic Review 100 (2): 573–78.</li>
+      <li>Reinhart, Carmen M., Kenneth S. Rogoff, and Miguel A. Savastano. 2003. “Debt Intolerance.” Brookings Papers on Economic Activity 2003 (1): 1–74.</li>
+    </ul>
+    </details>
+
     <h2 id="m-events">Event annotations</h2>
     <p>Policy, crisis and institutional events are drafted with AI assistance from public sources, checked by the SEASC team, and published only once approved. Each annotation links to its source where available.</p>
     </div>
@@ -816,6 +883,7 @@ async function load() {
   S.gaCsv = gaCsv; S.gaMeta = gaMeta.economies || {};
   S.ga = gaCsv.trim().split("\n").slice(1).filter(Boolean).map(l => { const f = l.split(","); return { c: f[0], y: +f[1], g: +f[2], k: +f[3], l: +f[4], h: +f[5], t: +f[6] }; });
   S.tp = await fetch("data/turning_points.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  S.cr = await fetch("data/crisis.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.breaks = breaks; S.breaksCsv = breaksCsv;
   if (breaks) for (const b of breaks.results) S.breakBy.set(b.country + "|" + b.indicator, b);
   for (const l of review.trim().split("\n").slice(1)) {
@@ -916,6 +984,7 @@ function setup() {
   $("ind-select").value = h.get("indicator") && indById(h.get("indicator")) ? h.get("indicator") : "NV.AGR.TOTL.ZS";
   if (h.get("country")) { $("country-select").value = h.get("country"); show("country"); }
   exSetup(opts);
+  crisisSetup();
   drawOverview(); drawCountry(); drawBreaks(); drawEvents(); drawCatalogue();
 }
 
@@ -927,6 +996,7 @@ function show(view) {
   if (view === "trade") drawTrade();
   if (view === "potential") drawPotential();
   if (view === "external") drawExternal();
+  if (view === "crisis") drawCrisis();
 }
 
 // ---- line chart with crosshair tooltip ----
@@ -2043,6 +2113,174 @@ function drawSpExposure(code) {
     return `<tr class="${c.code === code ? "sel" : ""}"><td>${esc(c.name)}</td>${cols.map(([k, , f]) => { const v = e.values[k];
       return `<td class="num${v && !fresh(k) ? " trk-stale" : ""}">${v ? `${hi(k) ? "<b>" : ""}${fmt(f(v[0]))}${hi(k) ? "</b>" : ""}<span class="sub"> (${v[1]})</span>` : "–"}</td>`; }).join("")}<td class="l" style="min-width:280px">${parts.length ? parts.join("; ") : "no channel stands out"}${c.code === "SGP" ? `<span class="sub"> Debt not scored: matched by government assets.</span>` : ""}</td></tr>`;
   }).join("") + `</tbody>`;
+}
+
+// ---- Crises tab: look back at past crises and vulnerability now (data/crisis.json) ----
+const CR_PATH = { back: "Back on the old path", level: "Lasting level loss; growth recovered", growth: "Lower level and slower growth" };
+const crPath = v => v.path == null ? "–" : v.path === "back" && v.gap5 > 2 ? "Above the old path" : CR_PATH[v.path];
+const crSign = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+const crPair = (a, b, opt = {}) => a == null && b == null ? `<span class="sub">–</span>` : `${a == null ? "–" : a.toFixed(1)} → ${b == null ? "–" : b.toFixed(1)}` + (a != null && b != null ? `<span class="sub"> (${crSign(b - a)})</span>` : "");
+const crLoss = v => v == null ? "–" : v < 0 ? `${crSign(v)}% (output stayed above its old trend)` : `${v.toFixed(0)}%`;
+const crRecover = v => v.peak == null ? "no fall" : v.recovered ? `${v.recover}` : `not yet (${v.not_yet}+)`;
+
+function crisisSetup() {
+  if (!S.cr) { $("view-crisis").innerHTML = `<p>Crisis data not available yet.</p>`; return; }
+  const have = new Set(Object.values(S.cr.back).flatMap(o => Object.keys(o)));
+  $("cr-country").innerHTML = S.cat.countries.filter(c => have.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("cr-country").value = "IDN";
+  $("cr-crisis").innerHTML = S.cr.crises.map(k => `<option value="${k.id}">${k.name} (${k.T})</option>`).join("");
+  ["cr-country", "cr-crisis", "cr-year"].forEach(id => $(id).onchange = drawCrisis);
+  let w0 = 0;
+  new ResizeObserver(() => { const w = $("cr-charts").clientWidth; if (w !== w0) { w0 = w; drawCrisis(); } }).observe($("cr-charts"));
+  const q = v => v == null ? "" : /[",]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
+  $("dl-cr-back").onclick = () => {
+    const head = "crisis,crisis_year,country,laeven_valencia_banking_crisis,trend_growth,output_loss_4yr_pct_trend,fall_peak_to_trough_pct,peak_year,trough_year,years_to_regain_peak,gap_to_old_trend_pct,gap_year,gap_to_old_trend_latest_pct,growth_before,growth_after,path,inv_before,inv_after,tfp_before,tfp_after,farm_shift_before,farm_shift_after,industry_jobs_before,industry_jobs_after,public_debt_before,public_debt_after,external_debt_before,external_debt_after,private_credit_before,private_credit_after";
+    const rows = S.cr.crises.flatMap(k => Object.entries(S.cr.back[k.id]).map(([c, v]) => { const s = v.scars;
+      return [k.name, k.T, c, v.lv_banking ? 1 : 0, v.trend_g, v.loss, v.fall, v.peak, v.trough, v.recovered ? v.recover : "", v.gap5, v.gap5_year, v.gap_now, v.g_before, v.g_after, crPath(v),
+        ...s.inv, ...s.tfp, ...s.agr_shift, ...s.ind_emp, ...s.debt, ...s.extdebt, ...s.credit].map(q).join(","); }));
+    download("seasc-crisis-lookback.csv", head + "\n" + rows.join("\n"));
+  };
+  $("dl-cr-vuln").onclick = () => {
+    const V = S.cr.vuln, rows = [];
+    for (const [c, vc] of Object.entries(V.values)) for (const m of V.measures) { const e = vc[m.id]; if (!e) continue;
+      for (const [y, v] of e.hist) rows.push([c, m.id, m.label, m.unit, y, v, e.src, m.watch, m.high].map(q).join(",")); }
+    download("seasc-crisis-vulnerability.csv", "country,measure,label,unit,year,value,source,watch_mark,high_mark\n" + rows.join("\n"));
+  };
+}
+
+function drawCrisis() {
+  if (!S.cr || $("view-crisis").hidden) return;
+  const code = $("cr-country").value, kid = $("cr-crisis").value;
+  drawCrCharts(code); drawCrTable(kid, code); drawCrScars(kid, code); drawCrVuln(code);
+  bindTips($("view-crisis"));
+}
+
+function drawCrCharts(code) {
+  const box = $("cr-charts"), W = Math.max(260, Math.floor((box.clientWidth - 28) / (box.clientWidth > 840 ? 3 : box.clientWidth > 560 ? 2 : 1))), H = 190, m = { t: 10, r: 10, b: 22, l: 36 };
+  box.innerHTML = S.cr.crises.map(k => {
+    const v = S.cr.back[k.id][code];
+    if (!v) return `<div><h3>${esc(k.name)}</h3><p class="meta">Not covered.</p></div>`;
+    const pts = v.chart, x0 = pts[0][0], x1 = pts[pts.length - 1][0];
+    const vals = pts.flatMap(p => [p[1], p[2]]).filter(z => z != null), lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo) * 0.06 || 5, y0 = lo - pad, y1 = hi + pad;
+    const x = yr => m.l + (yr - x0) / Math.max(1, x1 - x0) * (W - m.l - m.r), y = z => m.t + (1 - (z - y0) / (y1 - y0)) * (H - m.t - m.b);
+    let g = `<rect x="${x(k.T - 0.5)}" y="${m.t}" width="${x(Math.min(k.T + 1.5, x1)) - x(k.T - 0.5)}" height="${H - m.t - m.b}" fill="var(--band)"/>`;
+    const step = (hi - lo) > 120 ? 50 : (hi - lo) > 50 ? 20 : 10;
+    for (let t = Math.ceil(y0 / step) * step; t <= y1; t += step) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 100 ? "var(--text-secondary)" : "var(--grid)"}"${t === 100 ? ' stroke-dasharray="2 3"' : ""}/><text x="${m.l - 4}" y="${y(t) + 3}" text-anchor="end">${t}</text>`;
+    const L = pts.filter(p => p[0] >= k.T && p[0] <= k.T + 3 && p[2] != null);
+    if (L.length) g += `<path d="M${L.map(p => `${x(p[0])},${y(p[2])}`).join("L")}L${L.slice().reverse().map(p => `${x(p[0])},${y(p[1])}`).join("L")}Z" fill="var(--ga-2)" fill-opacity=".28"/>`;
+    const tr = pts.filter(p => p[2] != null);
+    g += `<path d="M${tr.map(p => `${x(p[0]).toFixed(1)},${y(p[2]).toFixed(1)}`).join("L")}" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    g += `<path d="M${pts.map(p => `${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("L")}" fill="none" stroke="var(--ga-1)" stroke-width="2" stroke-linejoin="round"/>`;
+    g += `<text x="${m.l}" y="${H - 6}">${x0}</text><text x="${x(k.T)}" y="${H - 6}" text-anchor="middle" style="fill:var(--text-primary)">${k.T}</text><text x="${W - m.r}" y="${H - 6}" text-anchor="end">${x1}</text>`;
+    const cw = (W - m.l - m.r) / Math.max(1, x1 - x0);
+    for (const p of pts) g += `<rect class="hit" data-tip="${esc(`<b>${countryName(code)}, ${p[0]}</b><br>Real GDP ${p[1].toFixed(1)} (${k.T - 1} = 100)` + (p[2] != null ? `<br>Old trend ${p[2].toFixed(1)}; gap ${crSign((p[1] / p[2] - 1) * 100)}%` : ""))}" x="${x(p[0]) - cw / 2}" y="${m.t}" width="${cw}" height="${H - m.t - m.b}" fill="transparent"/>`;
+    const sub = v.loss == null ? "loss not yet measurable" : `output loss ${v.loss.toFixed(0)}% of a year's GDP${v.loss < 0 ? " (above trend)" : ""}`;
+    return `<div><h3>${esc(k.name)}${v.lv_banking ? ' <span class="chip">banking crisis</span>' : ""}</h3><div class="meta">${sub} · ${crPath(v).toLowerCase()}</div><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(countryName(code))} real GDP around the ${esc(k.name)}">${g}</svg></div>`;
+  }).join("");
+  $("cr-legend").innerHTML = `<span><i style="background:none;border:0;border-top:2px solid var(--ga-1);border-radius:0;height:0;vertical-align:3px"></i>Real GDP (year before the crisis = 100)</span><span><i style="background:none;border:0;border-top:2px dashed var(--text-secondary);border-radius:0;height:0;vertical-align:3px"></i>Pre-crisis trend</span><span><i style="background:var(--ga-2);opacity:.4"></i>Output loss, crisis year + 3</span><span><i style="background:var(--band)"></i>Crisis years</span>`;
+  const nm = countryName(code);
+  const bits = S.cr.crises.map(k => { const v = S.cr.back[k.id][code]; if (!v) return null;
+    const f = v.peak == null ? `output did not fall (lowest growth ${v.low_g.toFixed(1)}% in ${v.low_y})` : `output fell ${Math.abs(v.fall).toFixed(1)}% from ${v.peak} to ${v.trough} and ${v.recovered ? `took ${v.recover} year${v.recover === 1 ? "" : "s"} to regain its peak` : "has not yet regained its peak"}`;
+    const p = v.gap5 == null ? "" : `; by ${v.gap5_year} it was ${Math.abs(v.gap5).toFixed(0)}% ${v.gap5 < 0 ? "below" : "above"} its old path, with growth of ${v.g_after.toFixed(1)}% a year after against ${v.g_before.toFixed(1)}% before`;
+    return `<b>${k.name}</b>: ${f}${p}.`; }).filter(Boolean);
+  $("cr-econ").innerHTML = `<b>${esc(nm)}.</b> ` + bits.join(" ");
+}
+
+function drawCrTable(kid, code) {
+  const k = S.cr.crises.find(c => c.id === kid), B = S.cr.back[kid];
+  const econ = S.cat.countries.filter(c => B[c.code]);
+  const lossMax = Math.max(1, ...econ.map(c => B[c.code].loss || 0));
+  $("cr-table").innerHTML = `<thead><tr><th>Economy</th><th>Banking crisis<br><span class="sub">Laeven–Valencia</span></th><th class="num">Lowest growth<br>%, year</th><th class="num">Fall from<br>peak, %</th><th class="num">Output loss, % of a<br>year's trend GDP, ${k.T}–${k.T + 3}</th><th class="num">Years to<br>regain peak</th><th class="num">Gap to old<br>trend after 5 yrs, %</th><th class="num">Growth before →<br>after, % a year</th><th>Path afterwards</th></tr></thead><tbody>` +
+    econ.map(c => { const v = B[c.code];
+      const bar = v.loss != null && v.loss > 0 ? `<svg width="60" height="10" style="vertical-align:-1px;margin-right:6px"><rect x="0" y="1" width="${Math.max(2, 60 * v.loss / lossMax)}" height="8" rx="2" fill="var(--ga-2)"/></svg>` : "";
+      return `<tr class="${c.code === code ? "sel" : ""}"><td>${esc(c.name)}${c.code === "MMR" ? ' <span class="sub">(data quality weak)</span>' : ""}</td><td>${v.lv_banking ? "Yes" : ""}</td>
+      <td class="num">${v.low_g.toFixed(1)} <span class="sub">(${v.low_y})</span></td><td class="num">${v.peak == null ? "no fall" : v.fall.toFixed(1)}</td>
+      <td class="num">${bar}${v.loss == null ? "–" : v.loss.toFixed(0)}</td><td class="num">${crRecover(v)}</td>
+      <td class="num">${v.gap5 == null ? "–" : crSign(v.gap5)}${v.gap5 != null && v.gap5_year < k.T + 5 ? ` <span class="sub">(${v.gap5_year})</span>` : ""}</td>
+      <td class="num">${crPair(v.g_before, v.g_after)}</td><td class="l">${crPath(v)}</td></tr>`; }).join("") + `</tbody>`;
+  // summary sentence
+  const vs = econ.map(c => ({ c: c.code, n: c.name, ...B[c.code] }));
+  const fell = vs.filter(v => v.peak != null), lv = vs.filter(v => v.lv_banking && v.loss != null);
+  const med = a => { const s = a.slice().sort((p, q) => p - q); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
+  const scarInv = vs.filter(v => v.scars.inv[0] != null && v.scars.inv[1] != null).map(v => v.scars.inv[1] - v.scars.inv[0]);
+  const byPath = p => vs.filter(v => v.path === p).map(v => v.n);
+  let t = `<b>${k.name}.</b> Output fell in ${fell.length} of ${vs.length} economies` + (fell.length ? ` (${fell.map(v => v.n).join(", ")})` : "") + ". ";
+  if (lv.length) t += `The economies with a systemic banking crisis lost ${Math.min(...lv.map(v => v.loss)).toFixed(0)}–${Math.max(...lv.map(v => v.loss)).toFixed(0)}% of a year's trend GDP over four years, against a median of ${crLoss(med(vs.filter(v => !v.lv_banking && v.loss != null).map(v => v.loss)))} for the rest. `;
+  else t += `Median output loss: ${crLoss(med(vs.filter(v => v.loss != null).map(v => v.loss)))} of a year's trend GDP over four years. `;
+  if (byPath("growth").length) t += `Lower level and slower growth afterwards: ${byPath("growth").join(", ")}. `;
+  if (byPath("level").length) t += `A lasting level loss with growth back near its old pace: ${byPath("level").join(", ")}. `;
+  if (scarInv.length) t += `The investment rate changed by a median ${crSign(med(scarInv))} points of GDP between the five years before and the five years after.`;
+  if (kid === "covid") t += ` <span class="meta">Only ${S.cr.last_year - k.T - 1} years of post-COVID growth are available, so the path verdicts are provisional.</span>`;
+  $("cr-sum").innerHTML = t;
+}
+
+function drawCrScars(kid, code) {
+  const k = S.cr.crises.find(c => c.id === kid), B = S.cr.back[kid];
+  const econ = S.cat.countries.filter(c => B[c.code]);
+  const b = k.T - 1;
+  $("cr-scars").innerHTML = `<thead><tr><th>Economy</th><th class="num">Investment,<br>% of GDP</th><th class="num">TFP growth,<br>% a year</th><th class="num">Shift out of farm<br>jobs, pts a year</th><th class="num">Industry's share<br>of jobs, %, ${b} → ${k.T + 5}</th><th class="num">Public debt,<br>% GDP, ${b} → ${k.T + 3}</th><th class="num">External debt,<br>% GNI, ${b} → ${k.T + 3}</th><th class="num">Private credit,<br>% GDP, ${b} → ${k.T + 5}</th></tr></thead><tbody>` +
+    econ.map(c => { const s = B[c.code].scars;
+      return `<tr class="${c.code === code ? "sel" : ""}"><td>${esc(c.name)}</td><td class="num">${crPair(...s.inv)}</td><td class="num">${crPair(...s.tfp)}</td><td class="num">${crPair(...s.agr_shift)}</td><td class="num">${crPair(...s.ind_emp)}</td>
+      <td class="num">${crPair(...s.debt)}${s.debt_src === "WDI" && s.debt[0] != null ? ' <span class="sub">central govt</span>' : ""}</td><td class="num">${crPair(...s.extdebt)}</td><td class="num">${crPair(...s.credit)}${s.credit[0] != null ? ` <span class="sub">${s.credit_src}</span>` : ""}</td></tr>`; }).join("") + `</tbody>`;
+}
+
+function crFlag(m, v, code) {
+  if (!m.scored || v == null || m.watch == null || (m.id === "gdebt" && code === "SGP")) return null;
+  const over = t => m.dir > 0 ? v >= t : v <= t;
+  return over(m.high) ? "high" : over(m.watch) ? "watch" : "ok";
+}
+
+function crTests(state) {
+  if (!state) return "Not in the site's tests";
+  if (!S.tp) return "–";
+  const sh = { financial: "financial", real: "real" };
+  const it = S.tp.interact.filter(r => r.state === state && (r.verdict === "holds" || r.verdict === "one episode") && r.extra_loss > 0)
+    .map(r => `deepens ${sh[r.shock]} shocks (${spHorizon(r.horizon)}${r.verdict === "one episode" ? `; ${esc(r.why)}` : ""})`);
+  const dir = S.tp.direct.filter(r => r.state === state && Math.abs(r.t) >= 2 && r.effect < 0);
+  if (dir.length) it.unshift(`slower growth afterwards, shock or not (${dir.map(r => spHorizon(r.horizon)).join(", ")})`);
+  return it.length ? it.join("; ") : "No significant link in the site's tests";
+}
+
+function drawCrVuln(code) {
+  const V = S.cr.vuln, yr = $("cr-year").value, latest = yr === "latest";
+  const econ = S.cat.countries.filter(c => V.values[c.code]);
+  const unitMark = m => m.watch == null ? "" : `watch ${m.dir > 0 ? "≥" : "≤"} ${m.watch}, high ${m.dir > 0 ? "≥" : "≤"} ${m.high}`;
+  const cell = (m, c) => { const e = V.values[c][m.id];
+    if (!e) return { html: "–", f: null };
+    const v = latest ? e.latest[0] : e[yr], y = latest ? e.latest[1] : +yr;
+    if (v == null) return { html: "–", f: null };
+    const stale = latest && y < V.last_year - V.max_age;
+    const f = stale ? null : crFlag(m, v, c);
+    return { v, y, stale, f, src: e.src, html: `${v.toFixed(1)}${latest ? `<span class="sub"> (${y})</span>` : ""}${e.src === "SEASC" ? '<span class="sub"> SEASC</span>' : ""}` };
+  };
+  const counts = Object.fromEntries(econ.map(c => [c.code, { high: [], watch: [], n: 0 }]));
+  let body = V.measures.map(m => `<tr><td class="l"><b>${esc(m.label)}</b>, ${esc(m.unit)}<br><span class="sub">${unitMark(m) || "not scored"} · <span class="hit" style="text-decoration:underline dotted;cursor:help" data-tip="${esc(esc(m.basis))}">basis</span></span></td>` +
+    econ.map(c => { const x = cell(m, c.code);
+      if (x.f) { counts[c.code].n++; if (x.f !== "ok") counts[c.code][x.f].push(m.label); }
+      const cls = x.f === "high" ? "st-r" : x.f === "watch" ? "st-a" : x.f === "ok" ? "" : x.v != null ? "ns" : "";
+      return `<td class="num ${cls}${c.code === code ? " sel" : ""}">${x.html}</td>`; }).join("") +
+    `<td class="l" style="min-width:200px;font-size:12px">${crTests(m.state)}</td></tr>`).join("");
+  body += `<tr class="cr-tot"><td class="l">Flags: high / watch<br><span class="sub">out of the measures scored</span></td>` + econ.map(c => { const k = counts[c.code];
+    return `<td class="num${c.code === code ? " sel" : ""}">${k.high.length} / ${k.watch.length}<span class="sub"> of ${k.n}</span></td>`; }).join("") + `<td></td></tr>`;
+  $("cr-vtab").innerHTML = `<thead><tr><th>Indicator</th>${econ.map(c => `<th class="num${c.code === code ? " sel" : ""}">${esc(c.name)}</th>`).join("")}<th>What the site's turning-point tests say</th></tr></thead><tbody>${body}</tbody>`;
+  // read-out for the selected economy: now against the eves of past crises
+  const nm = countryName(code), cnt = y => { let h = [], w = [], n = 0;
+    for (const m of V.measures) { const e = V.values[code] && V.values[code][m.id]; if (!e) continue;
+      const v = y === "latest" ? e.latest[0] : e[y], st = y === "latest" && e.latest[1] < V.last_year - V.max_age, f = st ? null : crFlag(m, v, code);
+      if (f) { n++; if (f === "high") h.push(m.label.toLowerCase()); else if (f === "watch") w.push(m.label.toLowerCase()); } }
+    return { h, w, n }; };
+  const now = cnt("latest"), e96 = cnt("1996"), e07 = cnt("2007");
+  const lst = a => a.length ? a.join(", ") : "none";
+  $("cr-read").innerHTML = `<b>${esc(nm)} today</b>: ${now.h.length} high and ${now.w.length} watch flag${now.w.length === 1 ? "" : "s"} out of ${now.n} measures scored. High: ${lst(now.h)}. Watch: ${lst(now.w)}. ` +
+    `On the eve of the AFC (1996): ${e96.h.length} high and ${e96.w.length} watch out of ${e96.n}${e96.h.length ? ` (high: ${lst(e96.h)})` : ""}. On the eve of the GFC (2007): ${e07.h.length} high and ${e07.w.length} watch out of ${e07.n}.` +
+    (e96.n < 4 ? ` <span class="meta">Few measures exist for 1996, so that comparison is thin.</span>` : "");
+  // does the check separate the 1997 crisis economies from the rest?
+  const afc = S.cr.crises.find(k => k.id === "afc").lv_banking;
+  const rate = codes => { let h = 0, a = 0, n = 0; for (const c of codes) for (const m of V.measures) { const e = V.values[c] && V.values[c][m.id]; if (!e || e["1996"] == null) continue; const f = crFlag(m, e["1996"], c); if (!f) continue; n++; if (f === "high") h++; if (f !== "ok") a++; } return n ? { h, a, n } : null; };
+  const others = econ.map(c => c.code).filter(c => !afc.includes(c));
+  const ra = rate(afc), ro = rate(others), pc = (x, n) => Math.round(100 * x / n) + "%";
+  $("cr-check").innerHTML = ra && ro ? `<b>Would these flags have picked out 1997?</b> Only partly. In 1996 the five economies that went on to have a banking crisis were flagged (watch or high) on ${ra.a} of ${ra.n} measures scored (${pc(ra.a, ra.n)}) and high on ${pc(ra.h, ra.n)}; the other economies were flagged on ${pc(ro.a, ro.n)} and high on ${pc(ro.h, ro.n)}. ` +
+    `Flags in Cambodia, Laos and Myanmar came mostly from low reserves, current-account deficits and external debt owed largely to official lenders, with little private money to flee; Singapore's credit boom was offset by large reserves and a current-account surplus. The crisis economies combined credit booms with short-term private foreign funding. So the flags show where the pressure points are, and whether pressure turns into a crisis depends on exposure to private capital flows and currency mismatches, which the check measures only in part. One episode is a check, not a test.` : "";
 }
 
 function drawBreaks() {
