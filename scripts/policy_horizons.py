@@ -115,6 +115,14 @@ REFORM_STEP = 0.10     # rise in an SRD area index (0-1 scale) within one year t
 BREAK_WINDOW = (0, 3)  # a break counts as following a reform if it falls 0-3 years after it
 
 
+def testable(first, last, n, y, lo=0, hi=3):
+    """True if a Bai-Perron break could be dated in every year y+lo..y+hi of a series (scripts/breaks.py trims
+    max(5, ceil(0.15 n)) years from each end). Without this, indicators that start late add break chances
+    only in later years, and raw break counts rise with coverage rather than instability."""
+    h = max(5, math.ceil(0.15 * n))
+    return first + h <= y + lo and y + hi <= last - h + 1
+
+
 def get(url, tries=4):
     for k in range(tries):
         try:
@@ -555,39 +563,59 @@ def reforms_and_breaks():
                 yrs.add(int(za["year"]))
         except Exception:  # noqa: BLE001
             pass
-        B[(r["country"], r["indicator"])] = (sorted(yrs), int(r["first"]), int(r["last"]))
+        B[(r["country"], r["indicator"])] = (sorted(yrs), int(r["first"]), int(r["last"]), int(r["n"]))
     lo, hi = BREAK_WINDOW
     hit = tot = 0
     base_hit = base_tot = 0
+    ep_ser = [0, 0]                      # (indicator series with a break 0-3 yrs later, series checked) after reforms
+    yr_ser = {}                          # year -> [hits, series] over every covered country-area-year (baseline)
+    ep_years = []
     for ep in episodes:
         ep["breaks"] = []
         covered = False
         for ind in SRD_AREAS[ep["area"]][1]:
             b = B.get((ep["c"], ind))
-            if not b or not (b[1] + 3 <= ep["year"] <= b[2] - 3):
+            if not b or not testable(b[1], b[2], b[3], ep["year"], lo, hi):
                 continue
             covered = True
-            for y in b[0]:
-                if lo <= y - ep["year"] <= hi:
-                    ep["breaks"].append([ind, y])
+            got = [y for y in b[0] if lo <= y - ep["year"] <= hi]
+            for y in got:
+                ep["breaks"].append([ind, y])
+            if ep["step"] > 0:
+                ep_ser[0] += 1 if got else 0; ep_ser[1] += 1
         ep["covered"] = covered
         if covered and ep["step"] > 0:
             tot += 1
             hit += 1 if ep["breaks"] else 0
+            ep_years.append(ep["year"])
     # baseline: the same check for every covered country-area-year 1975-2014 (any year, reform or not)
     for (c, a), s in idx.items():
         for y in range(1975, 2015):
+            if y not in s:
+                continue
             inds = [B.get((c, i)) for i in SRD_AREAS[a][1]]
-            inds = [b for b in inds if b and b[1] + 3 <= y <= b[2] - 3]
+            inds = [b for b in inds if b and testable(b[1], b[2], b[3], y, lo, hi)]
             if not inds:
                 continue
             base_tot += 1
             base_hit += 1 if any(lo <= by - y <= hi for b in inds for by in b[0]) else 0
-    print(f"reforms: {len(episodes)} episodes; break follows {hit}/{tot}; baseline {base_hit}/{base_tot}")
+            ys = yr_ser.setdefault(y, [0, 0])
+            for b in inds:
+                ys[0] += 1 if any(lo <= by - y <= hi for by in b[0]) else 0; ys[1] += 1
+    # per-series rates: the any-indicator share rises with the number of indicators covered, and coverage grows
+    # over time, so also compare per indicator series, with a baseline weighted to the reform episodes' years
+    bs = [sum(v[0] for v in yr_ser.values()), sum(v[1] for v in yr_ser.values())]
+    w = [y for y in ep_years if yr_ser.get(y, [0, 0])[1]]
+    matched = sum(yr_ser[y][0] / yr_ser[y][1] for y in w) / len(w) if w else None
+    print(f"reforms: {len(episodes)} episodes; break follows {hit}/{tot}; baseline {base_hit}/{base_tot}; "
+          f"per series {ep_ser[0]}/{ep_ser[1]} vs {bs[0]}/{bs[1]}, same years {matched}")
     return {"areas": {k: {"name": v[0], "indicators": v[1]} for k, v in SRD_AREAS.items()}, "series": series,
             "episodes": episodes, "step": REFORM_STEP, "window": list(BREAK_WINDOW),
             "follow": {"hit": hit, "n": tot, "share": r_(hit / tot if tot else None, 3)},
-            "baseline": {"hit": base_hit, "n": base_tot, "share": r_(base_hit / base_tot if base_tot else None, 3)}}
+            "baseline": {"hit": base_hit, "n": base_tot, "share": r_(base_hit / base_tot if base_tot else None, 3)},
+            "per_series": {"hit": ep_ser[0], "n": ep_ser[1], "share": r_(ep_ser[0] / ep_ser[1] if ep_ser[1] else None, 3),
+                           "base_hit": bs[0], "base_n": bs[1], "base_share": r_(bs[0] / bs[1] if bs[1] else None, 3),
+                           "base_same_years": r_(matched, 3)}}
 
 
 
@@ -635,7 +663,7 @@ def history():
                 yrs.add(int(za["year"]))
         except Exception:  # noqa: BLE001
             pass
-        B.setdefault(r["country"], []).append((r["indicator"], sorted(yrs), int(r["first"]), int(r["last"])))
+        B.setdefault(r["country"], []).append((r["indicator"], sorted(yrs), int(r["first"]), int(r["last"]), int(r["n"])))
     test = {}
     for grp in ("build_reform", "relief", "build_reform_exafc", "relief_exafc"):
         hit = n = 0
@@ -646,7 +674,7 @@ def history():
             if g != grp.replace("_exafc", ""):
                 continue
             y = int(r["date"][:4])
-            inds = [b for b in B.get(r["country"], []) if b[2] + 3 <= y <= b[3] - 3]
+            inds = [b for b in B.get(r["country"], []) if testable(b[2], b[3], b[4], y)]
             if not inds:
                 continue
             n += 1
