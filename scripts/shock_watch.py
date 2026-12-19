@@ -37,7 +37,7 @@ CPI_GROUPS = {"_T": "Headline", "CP01": "Food and non-alcoholic beverages",
 
 CASES = [{
     "id": "mideast-2026",
-    "title": "Middle East conflict 2026",
+    "title": "Middle East conflict 2026", "type": "Temporary shock",
     "start": "2026-02-28",
     "first_month": "2026-03",                       # first full month of the shock
     "baseline": ["2025-12", "2026-01", "2026-02"],  # pre-shock months for price and inflation comparisons
@@ -54,24 +54,57 @@ CASES = [{
 # Historical cases: realised transmission, compared across economies. Output losses and scars for the
 # same episodes are on the Crises tab (data/crisis.json), which these entries link to.
 HIST_CASES = [
-    {"id": "covid-2020", "crisis": "covid", "title": "COVID-19 2020", "start": "2020-01-30", "first_month": "2020-02",
+    {"id": "covid-2020", "crisis": "covid", "title": "COVID-19 2020", "type": "Temporary shock", "start": "2020-01-30", "first_month": "2020-02",
      "baseline": ["2019-08", "2019-09", "2019-10", "2019-11", "2019-12", "2020-01"], "pre_year": 2019, "hit_year": 2020,
      "summary": ("The pandemic hit through lockdowns at home and abroad, a collapse in tourism and travel, a brief "
                  "fall in demand for manufactures followed by a boom in electronics, and a short spell of capital "
                  "outflows in March 2020. Oil prices collapsed. Governments and central banks eased on a large scale.")},
-    {"id": "gfc-2008", "crisis": "gfc", "title": "Global Financial Crisis 2008", "start": "2008-09-15", "first_month": "2008-09",
+    {"id": "gfc-2008", "crisis": "gfc", "title": "Global Financial Crisis 2008", "type": "Global shock", "start": "2008-09-15", "first_month": "2008-09",
      "baseline": ["2008-03", "2008-04", "2008-05", "2008-06", "2008-07", "2008-08"], "pre_year": 2007, "hit_year": 2009,
      "summary": ("The collapse of Lehman Brothers on 15 September 2008 turned a US housing and banking crisis into a "
                  "global one. Southeast Asia was hit mainly through trade, as demand for manufactures in the US, Europe "
                  "and Japan fell sharply, and through a sudden stop in portfolio flows. Banks in the region had little "
                  "exposure to the toxic assets, and commodity prices fell from their mid-2008 peak.")},
-    {"id": "afc-1997", "crisis": "afc", "title": "Asian Financial Crisis 1997", "start": "1997-07-02", "first_month": "1997-07",
+    {"id": "afc-1997", "crisis": "afc", "title": "Asian Financial Crisis 1997", "type": "Crisis", "start": "1997-07-02", "first_month": "1997-07",
      "baseline": ["1997-01", "1997-02", "1997-03", "1997-04", "1997-05", "1997-06"], "pre_year": 1996, "hit_year": 1998,
      "summary": ("The float of the Thai baht on 2 July 1997 set off a run on currencies that had been pegged to the US "
                  "dollar, followed by banking and corporate debt crises in Thailand, Indonesia, Korea and Malaysia. The "
                  "shock came from within the region: capital flight, collapsing currencies and broken balance sheets, "
                  "rather than a fall in world demand.")},
 ]
+# Persistent shift: US-China trade conflict. Tariff rates are headline US rates by legal basis and date,
+# checked against official orders and law-firm summaries (see TARIFF_SOURCES); they exclude MFN duties,
+# Section 232 sectoral tariffs and product exemptions.
+SHIFT_CASE = {
+    "id": "us-china-2018", "title": "US–China trade conflict, 2018–present", "type": "Persistent shift",
+    "start": "2018-07-06", "phases": [
+        {"id": "tw1", "label": "First trade war (2018–19)", "from": 2017, "to": 2019},
+        {"id": "t2", "label": "Trump 2.0 tariffs (2025–)", "from": 2024, "to": 2025, "first_month": "2025-04"}],
+    "summary": ("US tariffs on China from July 2018 (25% on about US$250 billion of imports, 7.5% on a further "
+                "US$120 billion) set off trade and investment diversion towards Southeast Asia, often through "
+                "China-linked supply chains. From April 2025 the US also tariffed Southeast Asian exporters "
+                "directly. The Supreme Court struck down the IEEPA tariffs on 20 February 2026; a 10% Section 122 "
+                "tariff followed until 23 July 2026, then Section 301 forced-labour tariffs from 24 July 2026. "
+                "This is a persistent change in the rules of trade rather than a one-off shock: it works through "
+                "trade, FDI and value chains over years."),
+    "tariffs": {
+        "cols": ["Announced 2 Apr 2025 (IEEPA)", "In force 7 Aug 2025 – 20 Feb 2026 (IEEPA)",
+                 "24 Feb – 23 Jul 2026 (Section 122)", "From 24 Jul 2026 (Section 301, forced labour)"],
+        "rates": {"BRN": [24, 25, 10, None], "KHM": [49, 19, 10, 10], "IDN": [32, 19, 10, 10],
+                  "LAO": [48, 40, 10, None], "MYS": [24, 19, 10, 10], "MMR": [44, 40, 10, None],
+                  "PHL": [17, 19, 10, 12.5], "SGP": [10, 10, 10, 12.5], "THA": [36, 19, 10, 12.5],
+                  "TLS": [10, 10, 10, None], "VNM": [46, 20, 10, 12.5]},
+        "notes": ["Rates are additional to MFN duties. Goods under Section 232 tariffs (steel, aluminium, autos, "
+                  "copper and others) and listed exemptions (for example electronics in 2025) are excluded.",
+                  "Transshipped goods faced 40% under the August 2025 order.",
+                  "Blank in the last column: not among the 60 economies covered by the Section 301 forced-labour "
+                  "action, so no country-specific US tariff beyond MFN and sectoral duties.",
+                  "A separate Section 301 investigation into excess capacity may add rates in 2027."],
+        "sources": ["Executive Order 14257 (2 April 2025) and the 31 July 2025 order amending reciprocal rates, via DFDL legal update",
+                    "Learning Resources v. Trump, US Supreme Court, 20 February 2026",
+                    "USTR Section 301 forced-labour final action, 23 July 2026, via Holland & Knight (July 2026) and Global Trade Alert"]},
+}
+
 HIST_WORLD = {"POILAPSP": "Crude oil", "PALLMETA": "Metals index", "PFOOD": "Food index", "FEDPOL": "US policy rate",
               "UST10": "US 10-year Treasury yield"}
 
@@ -177,7 +210,7 @@ def trade():
 
 def weo():
     ids = ["NGDPD", "GGXCNL_NGDP", "GGXWDG_NGDP", "BCA_NGDPD", "PCPIPCH", "NGDP_RPCH"]
-    rows = imf(f"IMF.RES,WEO/{'+'.join(SEA)}.{'+'.join(ids)}.A?startPeriod=2019")
+    rows = imf(f"IMF.RES,WEO/{'+'.join(SEA)}.{'+'.join(ids)}.A?startPeriod=2015")
     out, rel = {}, None
     for r in rows:
         v = num(r["OBS_VALUE"])
@@ -424,6 +457,69 @@ def build_history(case, H):
     return {**case, "kind": "history", "quarters": quarters, "q": q, "channels": ch, "world": world, "lv_banking": lv}
 
 
+def build_shift(case, weo_):
+    """Trade, value-chain and FDI exposure to the US-China trade conflict, by economy and phase."""
+    yrs = "2015"
+    ann = {}
+    rows = imf(f"IMF.STA,IMTS/{'+'.join(SEA)}.XG_FOB_USD+MG_CIF_USD.USA+CHN+G001.A?startPeriod={yrs}")
+    rows += imf(f"IMF.STA,IMTS/USA.MG_CIF_USD.{'+'.join(SEA)}+CHN+G001.A?startPeriod={yrs}")
+    for r in rows:
+        v = num(r["OBS_VALUE"])
+        if v is not None:
+            ann[(r["COUNTRY"], r["INDICATOR"][:2], r["COUNTERPART_COUNTRY"], int(r["TIME_PERIOD"][:4]))] = v / 1e6
+    mon = {}
+    for r in imf(f"IMF.STA,IMTS/{'+'.join(SEA)}.XG_FOB_USD+MG_CIF_USD.USA+CHN.M?startPeriod=2023-01"):
+        v = num(r["OBS_VALUE"])
+        if v is not None:
+            mon.setdefault(r["COUNTRY"], {}).setdefault(r["INDICATOR"][:2] + "_" + r["COUNTERPART_COUNTRY"], {})[month(r["TIME_PERIOD"])] = round(v / 1e6, 1)
+    years = sorted({k[3] for k in ann})
+    a = lambda *k: ann.get(k)
+    us = {}
+    for y in years:
+        tot = a("USA", "MG", "G001", y)
+        if tot:
+            us[y] = {c: r2(100 * a("USA", "MG", c, y) / tot, 2) for c in SEA + ["CHN"] if a("USA", "MG", c, y)}
+    def gdp(c, y):
+        g = (weo_.get(c, {}).get("NGDPD") or {}).get(str(y))
+        return g / 1e6 if g else None          # US$ million
+    net = {}
+    for r in csv.DictReader(open(D("net_partners.csv"))):
+        if r["partner"] in ("USA", "CHN"):
+            net[(r["country"], r["partner"], int(r["year"]))] = num(r["demand_gdp"])
+    gvc = {}
+    for r in csv.DictReader(open(D("gvc_partners.csv"))):
+        if r["partner"] in ("USA", "CHN"):
+            gvc[(r["country"], r["partner"], int(r["year"]))] = (num(r["fva_from_share"]), num(r["vax_to_share"]))
+    fdi = {}
+    for r in csv.DictReader(open(D("ext_fdi.csv"))):
+        if r["source"] in ("CHN", "HKG", "USA"):
+            fdi[(r["country"], r["source"], int(r["year"]))] = num(r["share"])
+    econ = {}
+    for c in SEA:
+        e = {"years": {}}
+        for y in years:
+            x_us, x_w, m_cn, m_w = a(c, "XG", "USA", y), a(c, "XG", "G001", y), a(c, "MG", "CHN", y), a(c, "MG", "G001", y)
+            g = gdp(c, y)
+            d = {"x_us": r2(x_us, 0), "x_us_sh": r2(100 * x_us / x_w, 1) if x_us and x_w else None,
+                 "x_us_gdp": r2(100 * x_us / g, 1) if x_us and g else None,
+                 "m_cn": r2(m_cn, 0), "m_cn_sh": r2(100 * m_cn / m_w, 1) if m_cn and m_w else None,
+                 "m_cn_gdp": r2(100 * m_cn / g, 1) if m_cn and g else None,
+                 "us_sh": (us.get(y) or {}).get(c)}
+            if (c, "USA", y) in net:
+                d["dem_us"] = r2(net[(c, "USA", y)], 1)
+                d["dem_cn"] = r2(net.get((c, "CHN", y)), 1)
+            if (c, "CHN", y) in gvc:
+                d["cn_va"] = r2(gvc[(c, "CHN", y)][0], 1)
+                d["va_to_us"] = r2((gvc.get((c, "USA", y)) or (None, None))[1], 1)
+            if (c, "CHN", y) in fdi or (c, "HKG", y) in fdi:
+                d["fdi_cn"] = r2((fdi.get((c, "CHN", y)) or 0) + (fdi.get((c, "HKG", y)) or 0), 1)
+                d["fdi_us"] = r2(fdi.get((c, "USA", y)), 1)
+            e["years"][str(y)] = {k: v for k, v in d.items() if v is not None}
+        e["monthly"] = mon.get(c, {})
+        econ[c] = e
+    return {**case, "kind": "shift", "years": years, "us_share": {str(y): v for y, v in us.items()}, "econ": econ}
+
+
 def buffers():
     last = {}
     for f in ("series.csv", "imf_series.csv"):
@@ -479,6 +575,7 @@ def main():
             econ[c] = e
         cases.append({**case, "kind": "live", "commodities": commodities(case), "cpi": cp or prev.get("cpi", {}),
                       "trade": tm or prev.get("trade", {}), "econ": econ, "remit": rem})
+    cases.append(build_shift(SHIFT_CASE, w))
     H = history_inputs()
     for case in HIST_CASES:
         cases.append(build_history(case, H))
