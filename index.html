@@ -113,6 +113,41 @@
   table.sw-hm th.sw-grp { text-align: center; border-bottom: 2px solid var(--text-secondary); color: var(--text-primary); } table.sw-hm td.sw-na { color: var(--text-secondary); }
   table.sw-hm .sw-start { border-left: 3px solid var(--text-primary); } table.sw-hm .sw-prop { border-left: 2px dashed var(--text-secondary); font-style: italic; } table.sw-hm th.sw-sel { outline: 2px solid var(--text-primary); outline-offset: -2px; }
   ul.refs { font-size: 12.5px; padding-left: 18px; } ul.refs li { margin: 4px 0; text-indent: -12px; padding-left: 12px; list-style: none; }
+
+  /* ---- site navigation (grouped menu, mobile sheet, breadcrumbs) ---- */
+  header { padding-bottom: 4px; }
+  #navbar { position: sticky; top: 0; z-index: 30; background: var(--surface-1); border-bottom: 1px solid var(--border); }
+  #navbar .nb-in { max-width: none; display: flex; align-items: center; padding: 0 16px; min-height: 48px; }
+  #topnav { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+  #topnav > div { position: relative; }
+  #topnav button.ni { border: 0; background: none; font: inherit; color: var(--text-secondary); padding: 12px 12px; cursor: pointer; border-bottom: 2px solid transparent; }
+  #topnav button.ni:hover { color: var(--text-primary); }
+  #topnav button.ni.on { color: var(--text-primary); font-weight: 600; border-bottom-color: var(--series-1); }
+  #topnav button.ni:focus-visible, .dd button:focus-visible, #nav-sheet button:focus-visible, #crumbs button:focus-visible { outline: 2px solid var(--series-1); outline-offset: -2px; }
+  #topnav .caret { font-size: 10px; margin-left: 4px; }
+  .dd { position: absolute; top: 100%; left: 0; z-index: 31; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.14); padding: 8px; min-width: 300px; }
+  .dd button { display: block; width: 100%; text-align: left; border: 0; background: none; font: inherit; color: var(--text-primary); padding: 8px 10px; border-radius: 6px; cursor: pointer; font-weight: 500; }
+  .dd button:hover, .dd button.on { background: var(--accent-soft); }
+  .dd button span, #nav-sheet button span { display: block; font-weight: 400; font-size: 12px; color: var(--text-secondary); line-height: 1.35; }
+  #nav-burger { display: none; margin-left: auto; font: inherit; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); border-radius: 8px; padding: 6px 12px; min-height: 40px; cursor: pointer; }
+  #nav-sheet { position: fixed; left: 0; right: 0; bottom: 0; top: 49px; z-index: 29; background: var(--surface-1); overflow: auto; padding: 8px 18px 40px; }
+  #nav-sheet h4 { margin: 16px 0 4px; font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+  #nav-sheet button.si { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--border); background: none; font: inherit; font-size: 15px; color: var(--text-primary); padding: 10px 0; cursor: pointer; }
+  #nav-sheet button.si.on { color: var(--series-1); font-weight: 600; }
+  #nav-sheet .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  #nav-sheet .chips button { font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); border-radius: 16px; padding: 6px 12px; cursor: pointer; }
+  #crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: -4px 0 16px; }
+  #crumbs .cr-path { font-size: 12px; color: var(--text-secondary); }
+  #crumbs .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  #crumbs .pills button { font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); border-radius: 16px; padding: 4px 12px; cursor: pointer; }
+  #crumbs .pills button.on { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+  #crumbs .cr-desc { flex-basis: 100%; font-size: 12.5px; color: var(--text-secondary); margin: 0; }
+  @media (max-width: 860px) {
+    #topnav { display: none; }
+    #nav-burger { display: block; }
+    #navbar .nb-in::before { content: "SEASC"; font-weight: 700; }
+    header h1 { font-size: 17px; }
+  }
 </style>
 </head>
 <body>
@@ -120,26 +155,16 @@
   <div id="hero" aria-hidden="true"></div>
   <h1>SEASC: Southeast Asia Structural Change Observatory</h1>
   <p>Regional Economic Studies Programme · ISEAS – Yusof Ishak Institute</p>
-  <nav role="tablist">
-    <button role="tab" data-view="overview" aria-selected="true">Indicators</button>
-    <button role="tab" data-view="country" aria-selected="false">Country profiles</button>
-    <button role="tab" data-view="growth" aria-selected="false">Growth accounting</button>
-    <button role="tab" data-view="potential" aria-selected="false">Economic potential</button>
-    <button role="tab" data-view="diag" aria-selected="false">Growth diagnostics</button>
-    <button role="tab" data-view="policy" aria-selected="false">Policy horizons</button>
-    <button role="tab" data-view="trade" aria-selected="false">Trade linkages</button>
-    <button role="tab" data-view="network" aria-selected="false">Production networks</button>
-    <button role="tab" data-view="external" aria-selected="false">External drivers</button>
-    <button role="tab" data-view="breaks" aria-selected="false">Structural breaks</button>
-    <button role="tab" data-view="crisis" aria-selected="false">Crises</button>
-    <button role="tab" data-view="shock" aria-selected="false">Shock watch</button>
-    <button role="tab" data-view="events" aria-selected="false">Event annotations</button>
-    <button role="tab" data-view="methods" aria-selected="false">Methods &amp; sources</button>
-    <button role="tab" data-view="data" aria-selected="false">Data &amp; download</button>
-  </nav>
+
 </header>
+<div id="navbar"><div class="nb-in">
+  <nav id="topnav" aria-label="Main"></nav>
+  <button type="button" id="nav-burger" aria-expanded="false" aria-controls="nav-sheet">☰ Menu</button>
+</div></div>
+<div id="nav-sheet" hidden></div>
 
 <main>
+  <div id="crumbs"></div>
   <div id="banner" class="banner" hidden></div>
 
   <section id="view-overview">
@@ -1425,7 +1450,7 @@ function setup() {
   $("tr-country").innerHTML = opts; $("tr-country").value = "IDN";
   drawHero();
   $("ep-country").innerHTML = opts; $("ep-country").value = "IDN"; $("ep-country").onchange = drawPotential; $("bt-h").onchange = () => drawBacktest($("ep-country").value);
-  document.querySelectorAll("[data-goto]").forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.goto); const t = a.dataset.anchor && document.getElementById(a.dataset.anchor); if (t) setTimeout(() => t.scrollIntoView({ behavior: "smooth" }), 50); });
+  document.querySelectorAll("[data-goto]").forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.goto, a.dataset.anchor); const t = a.dataset.anchor && document.getElementById(a.dataset.anchor); if (t) setTimeout(() => t.scrollIntoView({ behavior: "smooth" }), 50); });
   $("tr-country").onchange = () => { S.blPair = null; drawTrade(); }; $("tr-flow").onchange = drawTrade;
   $("bl-period").innerHTML = blPeriods().map(([a, b]) => `<option value="${a}-${b}">${a}–${b}</option>`).join("");
   $("bl-measure").onchange = drawBilateral; $("bl-period").onchange = drawBilateral;
@@ -1438,26 +1463,112 @@ function setup() {
   new ResizeObserver(() => { const w = $("ga-chart").parentElement.clientWidth; if (w !== gaW) { gaW = w; drawGrowth(); } }).observe($("ga-chart").parentElement);
   ["ev-country", "ev-tag", "ev-type", "ev-decade"].forEach(id => $(id).onchange = drawEvents);
   $("ev-q").oninput = drawEvents;
-  document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.view));
+  navSetup();
   document.querySelectorAll(".toc a").forEach(a => a.onclick = e => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); });
   $("dl-all").onclick = () => download("seasc-all.csv", S.csv);
   $("dl-ind").onclick = () => { const id = $("ind-select").value;
     download(`seasc-${id}.csv`, "country,indicator,year,value\n" + S.rows.filter(r => r.i === id).map(r => [r.c, r.i, r.y, r.v].join(",")).join("\n")); };
 
-  // deep links: #country=MYS or #indicator=NV.IND.MANF.ZS
-  const h = new URLSearchParams(location.hash.slice(1));
-  $("ind-select").value = h.get("indicator") && indById(h.get("indicator")) ? h.get("indicator") : "NV.AGR.TOTL.ZS";
-  if (h.get("country")) { $("country-select").value = h.get("country"); show("country"); }
+  // deep links: #country/MYS, #potential/IDN, #indicators/NV.IND.MANF.ZS, #methods/m-diag (old #country=MYS and #indicator=... still work)
+  const r0 = parseHash();
+  $("ind-select").value = r0.ind && indById(r0.ind) ? r0.ind : "NV.AGR.TOTL.ZS";
+  if (r0.econ && [...$("country-select").options].some(o => o.value === r0.econ)) $("country-select").value = r0.econ;
   exSetup(opts);
   nwSetup(opts);
   crisisSetup();
   swSetup();
   drawOverview(); drawCountry(); drawBreaks(); drawEvents(); drawCatalogue();
+  routeFromHash(true);
+  addEventListener("hashchange", () => routeFromHash(false));
 }
 
-function show(view) {
-  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
+// ---- site navigation: grouped menu, addresses for every page, economy remembered across pages ----
+const NAV = [
+  { id: "country", name: "Country profiles", desc: "Everything for one economy" },
+  { name: "Long-run change", pages: [
+    ["overview", "Indicators", "Any series, all 11 economies, since 1960"],
+    ["growth", "Growth accounting", "Where growth came from: capital, labour, skills, productivity"],
+    ["breaks", "Structural breaks", "When economies shifted gear; speed and turning points"],
+    ["events", "Timeline of events", "Annotated history of reforms, crises and agreements"]] },
+  { name: "Prospects & policy", pages: [
+    ["potential", "Economic potential", "Growth scenarios, drivers scorecard, resilience"],
+    ["diag", "Growth diagnostics", "Which constraint most likely holds growth back"],
+    ["policy", "Policy horizons", "Short-term relief versus long-term building"]] },
+  { name: "Linkages", pages: [
+    ["trade", "Trade linkages", "Partners, technology mix, value chains"],
+    ["network", "Production networks", "Key sectors, exposure, shock simulator"],
+    ["external", "External drivers", "Partner economies, FDI, global finance, climate"]] },
+  { name: "Shocks & resilience", pages: [
+    ["crisis", "Crises", "What past crises cost; vulnerability now"],
+    ["shock", "Shock watch", "Case studies of live external shocks"]] },
+  { id: "methods", name: "Methods & sources", desc: "Framework, methods, licences" },
+  { id: "data", name: "Data & download", desc: "Indicator catalogue and CSV files" }];
+const SLUG = { overview: "indicators", country: "country", growth: "growth-accounting", potential: "potential", diag: "diagnostics", policy: "policy-horizons",
+  trade: "trade", network: "networks", external: "external", breaks: "breaks", crisis: "crises", shock: "shock-watch", events: "timeline", methods: "methods", data: "data" };
+const VIEW_OF = Object.fromEntries(Object.entries(SLUG).map(([v, k]) => [k, v]));
+// Economy pickers kept in step: pick an economy once and every page opens on it (the event and break filters keep their own "All").
+const ECON_SEL = ["country-select", "ga-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "sp-country", "cr-country"];
+function navGroupOf(view) { return NAV.find(g => g.id === view || (g.pages || []).some(p => p[0] === view)); }
+function navPage(view) { for (const g of NAV) { if (g.id === view) return [g.id, g.name, g.desc]; const p = (g.pages || []).find(p => p[0] === view); if (p) return p; } return [view, view, ""]; }
+function navSetup() {
+  const top = $("topnav");
+  top.innerHTML = NAV.map((g, i) => g.id
+    ? `<div><button type="button" class="ni" data-view="${g.id}">${g.name}</button></div>`
+    : `<div><button type="button" class="ni" data-grp="${i}" aria-expanded="false" aria-haspopup="true">${g.name}<span class="caret">▾</span></button>
+        <div class="dd" hidden>${g.pages.map(p => `<button type="button" data-view="${p[0]}">${p[1]}<span>${p[2]}</span></button>`).join("")}</div></div>`).join("");
+  const closeAll = except => top.querySelectorAll("[data-grp]").forEach(b => { if (b !== except) { b.setAttribute("aria-expanded", "false"); b.nextElementSibling.hidden = true; } });
+  top.querySelectorAll("[data-grp]").forEach(b => b.onclick = e => { e.stopPropagation(); const open = b.getAttribute("aria-expanded") !== "true"; closeAll(b); b.setAttribute("aria-expanded", open); b.nextElementSibling.hidden = !open; if (open) b.nextElementSibling.querySelector("button").focus(); });
+  top.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { closeAll(); show(b.dataset.view); });
+  document.addEventListener("click", e => { if (!top.contains(e.target)) closeAll(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { const o = top.querySelector('[aria-expanded="true"]'); closeAll(); if (o) o.focus(); if (!$("nav-sheet").hidden) toggleSheet(false); } });
+  const sheet = $("nav-sheet");
+  sheet.innerHTML = `<h4>Pick an economy</h4><div class="chips">${S.cat.countries.map(c => `<button type="button" data-econ="${c.code}">${c.name}</button>`).join("")}</div>` +
+    NAV.map(g => g.id ? `<button type="button" class="si" data-view="${g.id}">${g.name}<span>${g.desc}</span></button>`
+      : `<h4>${g.name}</h4>` + g.pages.map(p => `<button type="button" class="si" data-view="${p[0]}">${p[1]}<span>${p[2]}</span></button>`).join("")).join("");
+  sheet.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { toggleSheet(false); show(b.dataset.view); });
+  sheet.querySelectorAll("[data-econ]").forEach(b => b.onclick = () => { toggleSheet(false); S.econ = b.dataset.econ; show("country"); });
+  $("nav-burger").onclick = () => toggleSheet(sheet.hidden);
+  ECON_SEL.forEach(id => $(id).addEventListener("change", e => { if (e.detail === "sync") return; if (/^[A-Z]{3}$/.test(e.target.value)) { S.econ = e.target.value; setHash(true); } }));
+}
+function toggleSheet(open) { if (open) scrollTo({ top: Math.max(scrollY, document.querySelector("header").offsetHeight) }); $("nav-sheet").hidden = !open; $("nav-burger").setAttribute("aria-expanded", open); $("nav-burger").textContent = open ? "✕ Close" : "☰ Menu"; document.body.style.overflow = open ? "hidden" : ""; }
+function drawCrumbs(view) {
+  const g = navGroupOf(view), p = navPage(view);
+  $("crumbs").innerHTML = g && g.pages ? `<span class="cr-path">${g.name} ›</span><div class="pills">${g.pages.map(q => `<button type="button" data-view="${q[0]}" class="${q[0] === view ? "on" : ""}" aria-pressed="${q[0] === view}">${q[1]}</button>`).join("")}</div><p class="cr-desc">${p[2]}.</p>` : "";
+  $("crumbs").querySelectorAll("[data-view]").forEach(b => b.onclick = () => show(b.dataset.view));
+}
+function parseHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (/^(country|indicator)=/.test(h)) { const q = new URLSearchParams(h); return q.get("country") ? { view: "country", econ: q.get("country") } : { view: "overview", ind: q.get("indicator") }; }
+  const [slug, arg] = h.split("/"); const view = VIEW_OF[slug] || (SLUG[slug] ? slug : null);
+  if (!view) return {};
+  return { view, econ: arg && /^[A-Z]{3}$/.test(arg) ? arg : null, ind: view === "overview" ? arg : null, anchor: view === "methods" ? arg : null };
+}
+function currentHash() {
+  const v = S.view, slug = SLUG[v] || v;
+  if (v === "overview") return `#${slug}/${$("ind-select").value}`;
+  if (v === "methods" && S.anchor) return `#${slug}/${S.anchor}`;
+  const sels = ECON_SEL.map(id => $(id)).filter(el => $("view-" + v).contains(el));
+  const e = S.econ && sels.some(el => [...el.options].some(o => o.value === S.econ)) ? S.econ : sels[0] && sels[0].value;
+  return e && /^[A-Z]{3}$/.test(e) ? `#${slug}/${e}` : `#${slug}`;
+}
+function setHash(replace) { const h = currentHash(); if (location.hash === h) return; history[replace ? "replaceState" : "pushState"](null, "", h); }
+function routeFromHash(first) {
+  const r = parseHash();
+  if (!r.view) { if (first) show("overview", null, true, true); return; }
+  if (r.econ) S.econ = r.econ;
+  if (r.ind && indById(r.ind) && $("ind-select").value !== r.ind) { $("ind-select").value = r.ind; drawOverview(); }
+  show(r.view, r.anchor, true);
+  if (r.anchor && $(r.anchor)) setTimeout(() => $(r.anchor).scrollIntoView(), 80);
+}
+
+function show(view, anchor, fromHash, noHash) {
+  const changed = S.view !== view;
+  S.view = view; S.anchor = anchor || null;
+  document.querySelectorAll("#topnav button.ni").forEach(b => b.classList.toggle("on", b.dataset.view === view || (b.dataset.grp != null && NAV[b.dataset.grp].pages.some(p => p[0] === view))));
+  document.querySelectorAll("#topnav .dd button, #nav-sheet button.si").forEach(b => b.classList.toggle("on", b.dataset.view === view));
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "view-" + view);
+  drawCrumbs(view);
+  document.title = navPage(view)[1] + " · SEASC: Southeast Asia Structural Change Observatory";
   if (view === "breaks") { drawCommon(); drawSpeedPanel(); }
   if (view === "growth") drawGrowth();
   if (view === "trade") drawTrade();
@@ -1468,6 +1579,12 @@ function show(view) {
   if (view === "external") drawExternal();
   if (view === "crisis") drawCrisis();
   if (view === "shock") drawShock();
+  // carry the chosen economy into this page's pickers
+  if (S.econ) $("view-" + view).querySelectorAll("select").forEach(sel => {
+    if (ECON_SEL.includes(sel.id) && sel.value !== S.econ && [...sel.options].some(o => o.value === S.econ)) { sel.value = S.econ; sel.dispatchEvent(new CustomEvent("change", { detail: "sync" })); }
+  });
+  if (!noHash) setHash(fromHash || !changed);
+  if (changed && !anchor) scrollTo({ top: Math.min(scrollY, document.querySelector("header").offsetHeight) });
 }
 
 // ---- line chart with crosshair tooltip ----
@@ -1535,7 +1652,7 @@ function breakMarks(code, id) {
 
 function drawOverview() {
   const id = $("ind-select").value, ind = indById(id), from = +$("from-select").value;
-  location.hash = "indicator=" + id;
+  if (S.view === "overview") setHash(true);
   $("ind-meta").textContent = `${ind.unit} · Source: ${ind.source} (${id})`;
   const all = S.rows.filter(r => r.i === id && r.y >= from);
   const vals = all.map(r => r.v);
@@ -2311,7 +2428,7 @@ function trackerBind(code) {
   };
 }
 function bindGoto(el) {
-  el.querySelectorAll("[data-goto]").forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.goto); const t = a.dataset.anchor && document.getElementById(a.dataset.anchor); if (t) setTimeout(() => t.scrollIntoView({ behavior: "smooth" }), 50); });
+  el.querySelectorAll("[data-goto]").forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.goto, a.dataset.anchor); const t = a.dataset.anchor && document.getElementById(a.dataset.anchor); if (t) setTimeout(() => t.scrollIntoView({ behavior: "smooth" }), 50); });
 }
 const SEC_LINES = [["a", "Agriculture", "--ga-1"], ["ind", "Industry", "--ga-2"], ["mf", "Manufacturing", "--ga-3"], ["s", "Services", "--ga-4"]];
 function drawSectorLines(el, items, code) {
