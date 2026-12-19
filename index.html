@@ -84,6 +84,7 @@
   .trk-r1 { background: color-mix(in srgb, var(--st-r-bg) 40%, transparent); } .trk-r2 { background: color-mix(in srgb, var(--st-r-bg) 80%, transparent); } .trk-r3 { background: var(--st-r-bg); color: var(--st-r-ink); font-weight: 600; }
   .trk-legend i { margin-right: 1px; } .trk-legend span i:last-of-type { margin-right: 4px; }
   table.trk td.trk-stale { color: var(--text-secondary); font-style: italic; }
+  #sp-exp td.trk-stale { color: var(--text-secondary); font-style: italic; }
   table.sct td, table.sct th { padding: 5px 10px; font-size: 13px; } td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .prose { max-width: 860px; } .prose h2 { margin-top: 28px; scroll-margin-top: 16px; } .prose li { margin: 6px 0; } .prose p, .prose li { line-height: 1.55; }
   .toc { font-size: 14px; line-height: 1.8; color: var(--text-secondary); margin: 8px 0 8px; }
@@ -368,6 +369,30 @@
       <svg id="cb-heat" role="img" aria-label="Heatmap of indicator breaks by economy and year"></svg>
       <div class="legend" id="cb-legend"></div>
     </div>
+    <div class="panel" id="sp-panel">
+      <h2 style="margin-top:0">Speed and turning points</h2>
+      <p class="meta">Indicators change at very different speeds. Slow ones (demographics, productivity levels, economic structure) set an economy's potential and how much shock it can absorb. Fast ones (growth, credit, reserves, the current account, the world economy) move the path around that potential. This panel places every indicator by speed and by layer (internal §6 or external §5), dates the turning points in each economy's growth, and tests how external shocks interact with internal conditions. <b>Exploratory statistics on about ten economies: associations, not causal estimates.</b> Details on <a href="#" data-goto="methods" data-anchor="m-turning">Methods &amp; sources</a>.</p>
+      <div class="controls"><label>Economy <select id="sp-country"></select></label></div>
+      <h3 class="sub">1. How fast each indicator moves</h3>
+      <p class="meta">Pace: years the typical annual change takes to cover the usual gap between ASEAN economies (one cross-country standard deviation). Persistence: above 1, changes keep going in the same direction and add up; below 1, shocks reverse within a few years. Click a dot to open the indicator.</p>
+      <svg id="sp-map" role="img" aria-label="Scatter of indicators by pace and persistence"></svg>
+      <div class="legend" id="sp-map-legend"></div>
+      <div class="scroll" style="margin-top:10px"><table class="sct" id="sp-grid"></table></div>
+      <h3 class="sub" style="margin-top:18px">2. Turning points in growth</h3>
+      <p class="meta" id="sp-tl-note"></p>
+      <svg id="sp-tl" role="img" aria-label="Real GDP growth with turning points, internal conditions and external shocks"></svg>
+      <div class="legend" id="sp-tl-legend"></div>
+      <p id="sp-pre" style="margin:10px 0 0"></p>
+      <h3 class="sub" style="margin-top:18px">3. Same shock, different damage</h3>
+      <p class="meta">How much more growth is lost when an external shock of one standard deviation meets an internal condition one standard deviation weaker than average. Economy fixed effects; errors clustered by year; Myanmar and Timor-Leste left out. Robustness: the result is re-estimated without each economy and without each global crisis.</p>
+      <div class="scroll"><table class="sct" id="sp-int"></table></div>
+      <p id="sp-direct" style="margin:10px 0 0"></p>
+      <p class="meta" id="sp-reverse"></p>
+      <h3 class="sub" style="margin-top:18px">4. Exposure now</h3>
+      <p class="meta">Latest values of the internal conditions that the tests above link to bigger or longer-lasting damage. "High" (bold) means at least half a standard deviation worse than the 1980–2025 ASEAN average. Grey values are more than five years old and are not scored.</p>
+      <div class="scroll"><table class="sct ep" id="sp-exp"></table></div>
+      <p><button class="dl" id="dl-sp">Download speed table (CSV)</button> <button class="dl" id="dl-tp">Download turning points (CSV)</button></p>
+    </div>
     <h2>Test results by series</h2>
     <div class="controls">
       <label>Economy <select id="br-country"></select></label>
@@ -405,7 +430,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-sources">Sources and licences</h2>
     <ul>
@@ -419,6 +444,7 @@
       <li><b>International Monetary Fund</b>: <i>World Economic Outlook</i> (WEO), <i>Direct Investment Positions by Counterpart Economy</i> (formerly CDIS) and <i>Primary Commodity Price System</i> (PCPS), via the IMF data API (data.imf.org). Reused under the IMF's terms for statistical data, which allow republication with attribution. Source: International Monetary Fund. FDI shares by source are SEASC calculations from the IMF positions. WEO general government gross debt for the Southeast Asian economies (actual years only) feeds the resilience index and the Indicators tab.</li>
       <li><b>Board of Governors of the Federal Reserve System</b>, H.15 Selected Interest Rates (10-year Treasury nominal and inflation-indexed yields), from the Board's Data Download Program. Public domain. Taken from the Board directly rather than from FRED, whose terms do not allow storing and republishing its data.</li>
       <li><b>Bank for International Settlements</b>: central bank policy rates, effective exchange rates and global liquidity indicators. Source: BIS. The BIS allows unrestricted use with citation and does not endorse this site.</li>
+      <li><b>World Bank, Commodity Price Data (The Pink Sheet)</b>, annual real price indices, from <a href="https://www.worldbank.org/en/research/commodity-markets">worldbank.org/en/research/commodity-markets</a>. CC BY 4.0. Used for the real external shock in the Speed and turning points panel.</li>
       <li><b>Notre Dame Global Adaptation Initiative (ND-GAIN) Country Index</b>, University of Notre Dame, <a href="https://gain.nd.edu">gain.nd.edu</a>. Free and open access, used with the requested citation.</li>
       <li><b>INFORM Risk Index</b>, European Commission Joint Research Centre and the Inter-Agency Standing Committee, <a href="https://drmkc.jrc.ec.europa.eu/inform-index">drmkc.jrc.ec.europa.eu/inform-index</a>. Open data under the European Commission's reuse policy.</li>
       <li>The decorative header is drawn from the live structural-break results: each row is an economy, each column a year, darker cells mean more indicators with a break, circles mark event annotations and dashed lines the shock years.</li>
@@ -541,6 +567,18 @@
     <h2 id="m-breaks">Structural breaks</h2>
     <p>Each series is tested with an intercept-and-trend model: Bai–Perron multiple breaks (number chosen by BIC, minimum regime 5 years, significance from supF against the 5% critical value), Chow tests at known shock years (1974, 1980, 1986, 1998, 2009, 2020), Zivot–Andrews unit-root test with one break, and CUSUM stability tests. F statistics are adjusted for AR(1) serial correlation. Results are statistical flags, not verdicts: analysts confirm or reject them in a review file, and the "How the tests work" note on the Structural breaks tab has the details.</p>
 
+    <h2 id="m-turning">Speed and turning points</h2>
+    <p>The panel on the Structural breaks tab is produced by <code>scripts/turning_points.py</code> after every indicator refresh. It is exploratory: about ten economies, annual data and many tests, so a few results will be chance, and all of them are associations rather than causal estimates.</p>
+    <ul>
+      <li><b>Speed.</b> For each indicator and economy, the median absolute annual change and the variance ratio (variance of 5-year changes divided by five times the variance of 1-year changes). Pace = the median cross-country standard deviation of levels divided by the median absolute annual change, in years. Persistence = the median variance ratio across economies. Tiers: slow if pace is 25 years or more, or 12 or more with persistence of 2 or more; fast if pace is under 8 years, or under 12 with persistence under 0.6; medium otherwise. World series (world growth, commodity prices, US policy rate, dollar) have no cross-section, so their pace uses the spread over time; they are shown as hollow dots. Counts (population, patents, articles) are left out because their spread is driven by country size.</li>
+      <li><b>Turning points.</b> Real GDP growth (WDI). For each year t, average growth in t…t+6 minus average growth in t−7…t−1. A downward turning point is a shift of −2 points or more that is the largest within four years either side; an upward one is a shift of +2 points or more, the largest within four years, with the new average at least 3.5%. Timor-Leste is left out because oil dominates its GDP. Turning points need seven years on each side, so the most recent ones cannot be dated yet.</li>
+      <li><b>Before turning points.</b> Each internal condition is standardised against the economy's own history; the average over the three years before each turning point is compared with 400 sets of random dates in the same economies (permutation p-value).</li>
+      <li><b>External shocks</b> (scaled to one standard deviation, positive = bad). Real: the fall in world growth below its previous five-year average (IMF World Economic Outlook) plus the fall in real commodity prices (World Bank Pink Sheet, average of the energy and non-energy indices) weighted by the economy's primary and resource-based export share (Comtrade, Lall groups; 40% where missing). Financial, from 1992: the two-year rise in the US policy rate plus the two-year appreciation of the dollar's nominal effective exchange rate.</li>
+      <li><b>Same shock, different damage.</b> For each shock and internal condition (lagged one year, standardised over the pooled sample): change in growth = shock + condition + shock × condition + economy fixed effects, with errors clustered by year. Two horizons: average growth in the next two years, and in years 2–7 after, each minus average growth in the previous five years. The table shows the interaction as extra growth loss per standard deviation of each. Robustness: re-estimated without each economy and without each global crisis (1997–99, 2008–10, 2019–21). <i>Holds up</i>: significant (|t| ≥ 2), keeps its sign and at least a quarter of its size without any one economy, and at least 40% of its size without any one crisis. <i>One episode</i>: fails the crisis check. <i>Fragile</i>: fails the economy check. Myanmar (GDP data quality) and Timor-Leste are left out.</li>
+      <li><b>Internal conditions.</b> Public debt: IMF WEO general government gross debt. Working-age share: UN WPP 2024. Short-term external debt (% of reserves), external debt (% of GNI), private credit, current account, reserves and inflation: WDI. TFP growth: Penn World Table growth accounting (10-year average). Governance: average of WGI government effectiveness, regulatory quality and rule of law.</li>
+      <li><b>Exposure now.</b> Latest values, flagged high when at least half a standard deviation worse than the pooled 1980–2025 average (Singapore left out of the public-debt average). The real-shock channel through the workforce is listed only where the working-age share is actually falling. An economy is listed as exposed to a channel only when its condition is high and that shock × condition result holds up (or is one episode). Singapore's gross public debt is shown but not scored, because it is matched by government assets.</li>
+    </ul>
+
     <h2 id="m-events">Event annotations</h2>
     <p>Policy, crisis and institutional events are drafted with AI assistance from public sources, checked by the SEASC team, and published only once approved. Each annotation links to its source where available.</p>
     </div>
@@ -628,6 +666,7 @@ async function load() {
   S.extMeta = exMeta;
   S.gaCsv = gaCsv; S.gaMeta = gaMeta.economies || {};
   S.ga = gaCsv.trim().split("\n").slice(1).filter(Boolean).map(l => { const f = l.split(","); return { c: f[0], y: +f[1], g: +f[2], k: +f[3], l: +f[4], h: +f[5], t: +f[6] }; });
+  S.tp = await fetch("data/turning_points.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.breaks = breaks; S.breaksCsv = breaksCsv;
   if (breaks) for (const b of breaks.results) S.breakBy.set(b.country + "|" + b.indicator, b);
   for (const l of review.trim().split("\n").slice(1)) {
@@ -679,6 +718,16 @@ function setup() {
   const cbRO = new ResizeObserver(() => { const w = $("cb-bars").parentElement.clientWidth; if (w !== cbW) { cbW = w; drawCommon(); } });
   cbRO.observe($("cb-bars").parentElement);
   $("dl-breaks").onclick = () => download("seasc-breaks.csv", S.breaksCsv);
+  if (S.tp) {
+    const tpc = new Set(Object.keys(S.tp.bands));
+    $("sp-country").innerHTML = S.cat.countries.filter(c => tpc.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("sp-country").value = "IDN";
+    $("sp-country").onchange = drawSpeedPanel;
+    let spWd = 0;
+    new ResizeObserver(() => { const w = $("sp-panel").clientWidth; if (w !== spWd) { spWd = w; drawSpeedPanel(); } }).observe($("sp-panel"));
+    const q = v => /[",]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
+    $("dl-sp").onclick = () => download("seasc-speed.csv", "id,name,layer,submodule,pace_years,persistence,tier\n" + S.tp.speed.map(r => [r.id, r.name, r.layer, r.sub, r.pace, r.persist, r.tier].map(q).join(",")).join("\n"));
+    $("dl-tp").onclick = () => download("seasc-turning-points.csv", "country,year,type,shift,avg_growth_prev7,avg_growth_next7\n" + S.tp.turning.map(r => [r.country, r.year, r.type, r.shift, r.pre, r.post].join(",")).join("\n"));
+  } else $("sp-panel").hidden = true;
   $("country-select").onchange = drawCountry;
   const gaCodes = new Set(S.ga.map(r => r.c));
   $("ga-country").innerHTML = S.cat.countries.filter(c => gaCodes.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("ga-country").value = "IDN";
@@ -724,7 +773,7 @@ function setup() {
 function show(view) {
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "view-" + view);
-  if (view === "breaks") drawCommon();
+  if (view === "breaks") { drawCommon(); drawSpeedPanel(); }
   if (view === "growth") drawGrowth();
   if (view === "trade") drawTrade();
   if (view === "potential") drawPotential();
@@ -1622,6 +1671,158 @@ function drawCommon() {
       const tw = tip.offsetWidth; tip.style.left = Math.min(ev.clientX + 12, innerWidth - tw - 8) + "px"; tip.style.top = ev.clientY + 12 + "px"; };
     el.onmouseleave = () => tip.style.display = "none";
   }
+}
+
+// ---- speed and turning points ----
+const SP_TIER = [["slow", "Slow"], ["medium", "Medium"], ["fast", "Fast"]];
+const SP_LABEL = new Set(["NY.GDP.MKTP.KD.ZG", "GA.TFP", "WPP.POP.1564.ZS", "IMF.GGXWDG_NGDP", "FS.AST.PRVT.GD.ZS", "W.world_growth", "FI.RES.TOTL.MO", "W.USDNEER", "SP.URB.TOTL.IN.ZS"]);
+const SP_SHOCK = { financial: "Financial (US rates, dollar)", real: "Real (world slump, commodity prices)" };
+const SP_PRE = { gdebt: ["public debt higher", "public debt lower"], demog_weak: ["working-age share growing more slowly", "working-age share growing faster"],
+  tfp_weak: ["TFP growth weaker", "TFP growth stronger"], gov_weak: ["governance weaker", "governance stronger"], extdebt: ["external debt higher", "external debt lower"],
+  credit_boom: ["credit growing faster", "credit growing more slowly"], stdebt_res: ["short-term external debt higher relative to reserves", "short-term external debt lower relative to reserves"],
+  ca_deficit: ["current account weaker", "current account stronger"], reserves_low: ["reserves lower", "reserves higher"], inflation: ["inflation higher", "inflation lower"] };
+const spW = el => Math.max(340, el.parentElement.clientWidth - 32);
+const spHorizon = h => h === "short" ? "next 2 years" : "years 2–7 after";
+const spSigned = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+
+function drawSpeedPanel() {
+  if (!S.tp || $("view-breaks").hidden) return;
+  const code = $("sp-country").value;
+  drawSpMap(); drawSpTimeline(code); drawSpInteract(); drawSpExposure(code);
+  bindTips($("sp-panel"));
+}
+
+function drawSpMap() {
+  const el = $("sp-map"), W = spW(el), H = 340, m = { t: 26, r: 20, b: 38, l: 48 };
+  const lx = v => Math.log10(v), x0 = lx(1), x1 = lx(200), y0 = lx(0.15), y1 = lx(6);
+  const x = v => m.l + (lx(Math.min(200, Math.max(1, v))) - x0) / (x1 - x0) * (W - m.l - m.r);
+  const y = v => m.t + (1 - (lx(Math.min(6, Math.max(0.15, v))) - y0) / (y1 - y0)) * (H - m.t - m.b);
+  let g = "";
+  for (const v of [1, 2, 5, 10, 20, 50, 100, 200]) g += `<line x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--grid)"/><text x="${x(v)}" y="${H - m.b + 14}" text-anchor="middle">${v}</text>`;
+  for (const v of [0.2, 0.5, 1, 2, 5]) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(v) + 3}" text-anchor="end">${v}</text>`;
+  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(1)}" y2="${y(1)}" stroke="var(--text-secondary)" stroke-dasharray="3 3"/>`;
+  g += `<text x="${W - m.r}" y="${y(1) - 4}" text-anchor="end">changes add up ↑</text><text x="${W - m.r}" y="${y(1) + 12}" text-anchor="end">shocks reverse ↓</text>`;
+  for (const v of [8, 25]) g += `<line x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--text-secondary)" stroke-dasharray="3 3"/>`;
+  g += `<text x="${(x(1) + x(8)) / 2}" y="${m.t - 10}" text-anchor="middle" style="font-weight:600">Fast</text><text x="${(x(8) + x(25)) / 2}" y="${m.t - 10}" text-anchor="middle" style="font-weight:600">Medium</text><text x="${(x(25) + x(200)) / 2}" y="${m.t - 10}" text-anchor="middle" style="font-weight:600">Slow</text>`;
+  g += `<text x="${(m.l + W - m.r) / 2}" y="${H - 4}" text-anchor="middle">Pace: years to move one cross-country standard deviation (log scale)</text>`;
+  g += `<text transform="translate(12,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">Persistence (log scale)</text>`;
+  const pts = S.tp.speed.slice().sort((a, b) => (SP_LABEL.has(a.id) ? 1 : 0) - (SP_LABEL.has(b.id) ? 1 : 0));
+  for (const r of pts) {
+    const col = r.layer === "External" ? "var(--ga-2)" : "var(--ga-1)", cx = x(r.pace), cy = y(r.persist);
+    const tip = `<b>${esc(r.name)}</b><br>${esc(r.layer)} · ${esc(r.sub)}<br>Pace ${r.pace} years · persistence ${r.persist}<br>${r.tier[0].toUpperCase() + r.tier.slice(1)}${r.world ? "<br><i>World series: pace uses its spread over time</i>" : ""}`;
+    g += r.world ? `<circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--surface-1)" stroke="${col}" stroke-width="2"/>` : `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${col}" stroke="var(--surface-1)" stroke-width="2"/>`;
+    if (SP_LABEL.has(r.id)) g += `<text x="${cx + 7}" y="${cy + 3}" style="fill:var(--text-primary)">${esc(r.name.replace(/ \(.*\)$/, ""))}</text>`;
+    g += `<circle class="hit sp-dot" data-id="${esc(r.id)}" data-tip="${esc(tip)}" cx="${cx}" cy="${cy}" r="9" fill="transparent" style="cursor:${r.world || r.id.startsWith("GA.") ? "default" : "pointer"}"/>`;
+  }
+  el.outerHTML = `<svg id="sp-map" role="img" aria-label="Scatter of indicators by pace and persistence" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  for (const d of $("sp-map").querySelectorAll(".sp-dot")) d.onclick = () => { const id = d.dataset.id; if (!indById(id)) return; $("tip").style.display = "none"; $("ind-select").value = id; show("overview"); drawOverview(); scrollTo({ top: 0, behavior: "smooth" }); };
+  $("sp-map-legend").innerHTML = `<span><i style="background:var(--ga-1);border-radius:50%"></i>Internal (§6)</span><span><i style="background:var(--ga-2);border-radius:50%"></i>External (§5)</span><span><i style="background:var(--surface-1);border:2px solid var(--ga-2);border-radius:50%;width:10px;height:10px"></i>World environment</span>`;
+  const cell = (t, l) => { const a = S.tp.speed.filter(r => r.tier === t && r.layer === l).sort((p, q) => q.pace - p.pace);
+    return a.length ? a.map(r => esc(r.name)).join("; ") : "–"; };
+  $("sp-grid").innerHTML = `<thead><tr><th>Speed</th><th>Internal (§6)</th><th>External (§5)</th></tr></thead><tbody>` +
+    SP_TIER.map(([t, lab]) => `<tr><td><b>${lab}</b></td><td style="font-size:12px">${cell(t, "Internal")}</td><td style="font-size:12px">${cell(t, "External")}</td></tr>`).join("") + `</tbody>`;
+}
+
+function spZ(code, key, xform) {
+  // pooled z across all economies, so shading means the same in every economy
+  const all = Object.values(S.tp.bands).flatMap(b => xform(b[key] || []).map(p => p[1]));
+  const mu = mean(all), sd = Math.sqrt(mean(all.map(v => (v - mu) ** 2))) || 1;
+  return xform((S.tp.bands[code] || {})[key] || []).map(([yr, v]) => ({ y: yr, v, z: (v - mu) / sd }));
+}
+const spD5 = sign => a => { const mp = new Map(a); return a.filter(([yr]) => mp.has(yr - 5)).map(([yr, v]) => [yr, sign * (v - mp.get(yr - 5))]); };
+
+function drawSpTimeline(code) {
+  const el = $("sp-tl"), W = spW(el), b = S.tp.bands[code];
+  const tps = S.tp.turning.filter(r => r.country === code);
+  const gr = (S.byKey.get(code + "|NY.GDP.MKTP.KD.ZG") || []).map(r => ({ y: r.y, v: r.v }));
+  if (!b || !gr.length) { el.outerHTML = `<svg id="sp-tl"></svg>`; $("sp-tl-note").textContent = `${countryName(code)} is not covered: ${code === "TLS" ? "oil dominates its GDP, so growth turning points are not dated." : "no growth data."}`; $("sp-tl-legend").innerHTML = ""; $("sp-pre").innerHTML = ""; return; }
+  const strips = [
+    ["External: real shock", "real", a => a, "world slump or commodity price fall (SD)"],
+    ["External: financial shock", "financial", a => a, "US rate rise and dollar appreciation (SD)"],
+    ["Fast: credit boom", "credit_boom", a => a, "3-yr rise in private credit, pts of GDP"],
+    ["Medium: short-term debt / reserves", "stdebt_res", a => a, "short-term external debt, % of reserves"],
+    ["Medium: public debt", "gdebt", a => a, "general government gross debt, % of GDP"],
+    ["Slow: working-age share falling", "wa_share", spD5(-1), "fall in working-age share over 5 years, pts"]
+  ];
+  const narrow = W < 640, y0 = gr[0].y, y1 = gr[gr.length - 1].y, m = { t: 28, r: 16, b: 22, l: narrow ? 172 : 200 }, Hc = 170, sh = 14, sg = 4;
+  const H = m.t + Hc + 18 + strips.length * (sh + sg) + m.b, cw = (W - m.l - m.r) / Math.max(1, y1 - y0 + 1);
+  const x = yr => m.l + (yr - y0 + 0.5) * cw;
+  const vals = gr.map(p => p.v), lo = Math.max(-15, Math.min(-2, ...vals)), hi = Math.min(20, Math.max(10, ...vals));
+  const yv = v => m.t + (1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * Hc;
+  let g = SHOCKS.map(([a, c, lab]) => a > y1 || c < y0 ? "" : `<rect x="${x(Math.max(a, y0)) - cw / 2}" y="${m.t}" width="${(Math.min(c, y1) - Math.max(a, y0) + 1) * cw}" height="${H - m.t - m.b}" fill="var(--band)"/>`).join("");
+  for (const v of [lo, 0, hi].filter((v, i, a) => a.indexOf(v) === i)) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${yv(v)}" y2="${yv(v)}" stroke="${v === 0 ? "var(--text-secondary)" : "var(--grid)"}"/><text x="${m.l - 6}" y="${yv(v) + 3}" text-anchor="end">${Math.round(v)}</text>`;
+  g += `<text x="${m.l - 6}" y="${m.t - 12}" text-anchor="end">Real GDP growth, %</text>`;
+  const d = gr.map((p, k) => (k && p.y - gr[k - 1].y > 1 ? "M" : k ? "L" : "M") + x(p.y).toFixed(1) + "," + yv(p.v).toFixed(1)).join("");
+  g += `<path d="${d}" fill="none" stroke="var(--ga-1)" stroke-width="1.5" stroke-linejoin="round" opacity=".75"/>`;
+  // growth regimes between turning points
+  const cuts = [y0, ...tps.map(r => r.year).filter(yr => yr > y0 && yr <= y1), y1 + 1], regimes = [];
+  for (let k = 0; k < cuts.length - 1; k++) { const a = cuts[k], c = cuts[k + 1] - 1, seg = gr.filter(p => p.y >= a && p.y <= c);
+    if (seg.length) { const avg = mean(seg.map(p => p.v)); regimes.push({ a, c, avg }); g += `<line x1="${x(a) - cw / 2}" x2="${x(c) + cw / 2}" y1="${yv(avg)}" y2="${yv(avg)}" stroke="var(--ga-mark)" stroke-width="2.5" stroke-linecap="round"/>`; } }
+  for (const r of tps) {
+    const cx = x(r.year) - cw / 2, up = r.type === "up";
+    g += `<line x1="${cx}" x2="${cx}" y1="${m.t}" y2="${m.t + Hc}" stroke="var(--text-primary)" stroke-width="1"/>`;
+    g += `<path d="${up ? `M${cx - 5},${m.t - 3} l5,-8 l5,8 Z` : `M${cx - 5},${m.t - 11} l5,8 l5,-8 Z`}" fill="var(--text-primary)"/>` + (narrow ? "" : `<text x="${cx + 7}" y="${m.t - 4}" style="fill:var(--text-primary)">${r.year}</text>`);
+  }
+  // strips
+  let sy = m.t + Hc + 18;
+  for (const [lab, key, xf, unit] of strips) {
+    g += `<text x="${m.l - 6}" y="${sy + 10}" text-anchor="end">${lab}</text>`;
+    for (const p of spZ(code, key, xf)) {
+      if (p.y < y0 || p.y > y1) continue;
+      const op = p.z > 0 ? (0.15 + 0.85 * Math.min(1, p.z / 2)).toFixed(2) : 0;
+      g += `<rect x="${x(p.y) - cw / 2 + 0.5}" y="${sy}" width="${Math.max(1, cw - 1)}" height="${sh}" fill="${p.z > 0 ? "var(--ga-2)" : "var(--grid)"}"${p.z > 0 ? ` fill-opacity="${op}"` : ""}/>`;
+      g += `<rect class="hit" data-tip="${esc(`<b>${lab}</b><br>${p.y}: ${fmt(p.v)} ${unit}<br>${p.z > 0 ? `${p.z.toFixed(1)} SD worse than the ASEAN average` : "not a source of pressure"}`)}" x="${x(p.y) - cw / 2}" y="${sy}" width="${cw}" height="${sh}" fill="transparent"/>`;
+    }
+    sy += sh + sg;
+  }
+  const step = (y1 - y0) > 30 ? 10 : 5;
+  for (let yr = Math.ceil(y0 / step) * step; yr <= y1; yr += step) g += `<text x="${x(yr)}" y="${H - 6}" text-anchor="middle">${yr}</text>`;
+  for (const p of gr) { const rg = regimes.find(q => p.y >= q.a && p.y <= q.c), tp = tps.find(q => q.year === p.y);
+    g += `<rect class="hit" data-tip="${esc(`<b>${p.y}</b>: growth ${p.v.toFixed(1)}%<br>Regime ${rg.a}–${rg.c}: average ${rg.avg.toFixed(1)}%` + (tp ? `<br><b>${tp.type === "up" ? "Upward" : "Downward"} turning point</b>: 7-yr average ${tp.pre}% → ${tp.post}%` : ""))}" x="${x(p.y) - cw / 2}" y="${m.t}" width="${cw}" height="${Hc}" fill="transparent"/>`; }
+  el.outerHTML = `<svg id="sp-tl" role="img" aria-label="Real GDP growth with turning points, internal conditions and external shocks" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  const n = S.tp.turning.length, nd = S.tp.turning.filter(r => r.type === "down").length;
+  $("sp-tl-note").innerHTML = `A turning point is a year when average growth over the next 7 years differs from the previous 7 by 2 points or more (▼ down, ▲ up). Thick lines show average growth in each regime. Below, orange cells mark pressure: darker means further worse than the ASEAN average. ${countryName(code)}: ${tps.length ? tps.map(r => `${r.type === "up" ? "▲" : "▼"} ${r.year} (${r.pre}% → ${r.post}%)`).join(", ") : "no turning point dated"}. Across the region: ${nd} downward and ${n - nd} upward.`;
+  $("sp-tl-legend").innerHTML = `<span><i style="background:none;border:0;border-top:2px solid var(--ga-1);border-radius:0;height:0;vertical-align:3px"></i>Growth</span><span><i style="background:none;border:0;border-top:3px solid var(--ga-mark);border-radius:0;height:0;vertical-align:3px"></i>Regime average</span><span><i style="background:var(--ga-2)"></i>Pressure (darker = stronger)</span><span><i style="background:var(--grid)"></i>No pressure</span><span><i style="background:var(--band)"></i>Global shock years</span>`;
+  const pre = t => S.tp.precursors.filter(r => r.type === t && r.p < 0.1).sort((a, b) => a.p - b.p)
+    .map(r => `${SP_PRE[r.state][r.mean_z > 0 ? 0 : 1]} (p ${r.p < 0.001 ? "<0.001" : r.p.toFixed(3)})`);
+  const pd = pre("down"), pu = pre("up");
+  $("sp-pre").innerHTML = `<b>What came before the turning points</b> (3 years before, compared with each economy's own history). Before downward ones: ${pd.length ? pd.join("; ") : "no clear pattern"}. Before upward ones: ${pu.length ? pu.join("; ") : "no clear pattern"}.` +
+    ` <span class="meta">Slowdowns tend to start in good times, when slow measures look healthy and fast ones such as credit are running hot. p-values compare with random dates in the same economies.</span>`;
+}
+
+function drawSpInteract() {
+  const ord = { holds: 0, "one episode": 1, fragile: 2 };
+  const rows = S.tp.interact.filter(r => r.verdict in ord && r.extra_loss > 0).sort((a, b) => ord[a.verdict] - ord[b.verdict] || b.extra_loss - a.extra_loss);
+  const mx = Math.max(1, ...rows.map(r => r.extra_loss));
+  const vtxt = r => r.verdict === "holds" ? "<b>Holds up</b>" : r.verdict === "one episode" ? `One episode: ${esc(r.why)}` : `Fragile: ${esc(r.why)}`;
+  $("sp-int").innerHTML = `<thead><tr><th>External shock</th><th>Internal condition</th><th>Speed</th><th>Horizon</th><th class="num">Extra growth loss, pts a year</th><th class="num">Without any one economy</th><th>Robustness</th></tr></thead><tbody>` +
+    (rows.map(r => `<tr><td>${SP_SHOCK[r.shock]}</td><td>${esc(r.label)}</td><td>${r.speed}</td><td>${spHorizon(r.horizon)}</td>
+      <td class="num"><svg width="70" height="10" style="vertical-align:-1px;margin-right:6px"><rect x="0" y="1" width="${Math.max(2, 70 * r.extra_loss / mx)}" height="8" rx="2" fill="var(--ga-2)"/></svg>${r.extra_loss.toFixed(2)} <span class="sub">(t ${r.t.toFixed(1)})</span></td>
+      <td class="num">${r.loo[0].toFixed(2)} to ${r.loo[1].toFixed(2)}</td><td>${vtxt(r)}</td></tr>`).join("") || `<tr><td colspan="7">No interaction passes the significance test with the current data.</td></tr>`) + `</tbody>`;
+  const dir = S.tp.direct.filter(r => Math.abs(r.t) >= 2).map(r => `a 1 SD ${esc(r.label)} goes with growth ${Math.abs(r.effect).toFixed(2)} pts a year ${r.effect < 0 ? "lower" : "higher"} over the ${spHorizon(r.horizon)} (t ${r.t.toFixed(1)})`);
+  $("sp-direct").innerHTML = dir.length ? `<b>Fast vulnerabilities also act as triggers on their own</b>, whatever the external weather: ${dir.join("; ")}.` : "";
+  const rev = S.tp.interact.filter(r => r.verdict !== "not significant" && r.extra_loss < 0);
+  $("sp-reverse").innerHTML = rev.length ? `Running the other way (a weaker state goes with <i>less</i> damage), not explained yet and probably reflecting the post-1998 recoveries: ${rev.map(r => `${r.shock} shock × ${esc(r.label)}, ${spHorizon(r.horizon)}`).join("; ")}.` : "";
+}
+
+function drawSpExposure(code) {
+  const ok = new Set(S.tp.interact.filter(r => (r.verdict === "holds" || r.verdict === "one episode") && r.extra_loss > 0).map(r => r.shock + "|" + r.state));
+  const cols = [["gdebt", "Public debt<br>% of GDP", v => v], ["demog_weak", "Working-age share<br>5-yr change, pts", v => -v], ["stdebt_res", "Short-term ext. debt<br>% of reserves", v => v],
+    ["extdebt", "External debt<br>% of GNI", v => v], ["credit_boom", "Private credit<br>3-yr change, pts", v => v]];
+  const econ = S.cat.countries.filter(c => S.tp.exposure[c.code]);
+  const spLast = Math.max(...Object.values(S.tp.exposure).flatMap(e => Object.values(e.values).filter(Boolean).map(v => v[1])));
+  $("sp-exp").innerHTML = `<thead><tr><th>Economy</th>${cols.map(c => `<th class="num">${c[1]}</th>`).join("")}<th>Most exposed to</th></tr></thead><tbody>` + econ.map(c => {
+    const e = S.tp.exposure[c.code], fresh = k => e.values[k] && e.values[k][1] >= spLast - 5;
+    const hi = k => fresh(k) && e.z[k] != null && e.z[k] >= 0.5 && !(k === "gdebt" && c.code === "SGP");
+    const fin = ["gdebt", "stdebt_res", "extdebt"].filter(k => hi(k) && ok.has("financial|" + k)).map(k => ({ gdebt: "public debt", stdebt_res: "short-term external debt", extdebt: "external debt" })[k]);
+    const real = ["demog_weak", "gdebt"].filter(k => ok.has("real|" + k) && (k === "demog_weak" ? e.values[k] && e.values[k][0] > 0 : hi(k)));
+    const parts = [];
+    if (fin.length) parts.push(`financial shocks (${fin.join(", ")})`);
+    if (real.length) parts.push(`lasting damage from real shocks (${real.map(k => k === "demog_weak" ? "shrinking workforce" : "public debt").join(", ")})`);
+    if (hi("credit_boom")) parts.push("a credit-boom slowdown");
+    return `<tr class="${c.code === code ? "sel" : ""}"><td>${esc(c.name)}</td>${cols.map(([k, , f]) => { const v = e.values[k];
+      return `<td class="num${v && !fresh(k) ? " trk-stale" : ""}">${v ? `${hi(k) ? "<b>" : ""}${fmt(f(v[0]))}${hi(k) ? "</b>" : ""}<span class="sub"> (${v[1]})</span>` : "–"}</td>`; }).join("")}<td class="l" style="min-width:280px">${parts.length ? parts.join("; ") : "no channel stands out"}${c.code === "SGP" ? `<span class="sub"> Debt not scored: matched by government assets.</span>` : ""}</td></tr>`;
+  }).join("") + `</tbody>`;
 }
 
 function drawBreaks() {

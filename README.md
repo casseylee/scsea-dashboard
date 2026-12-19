@@ -15,6 +15,7 @@ A static site served by GitHub Pages: no server, no database, no build step.
 | `data/meta.json` | Last-updated date and a flag for sample data. |
 | `scripts/fetch_wdi.py` | Pulls every indicator whose `source` is `WDI` from the World Bank API. |
 | `scripts/breaks.py` | Structural-break tests (Bai–Perron, Chow at 1998/2009/2020, Zivot–Andrews, CUSUM) on every series; writes `data/breaks.json` and `data/breaks.csv`. |
+| `scripts/turning_points.py` | Speed of change of every indicator, growth turning points and how external shocks interact with internal conditions; writes `data/turning_points.json` (Speed and turning points panel) and caches world growth (IMF WEO) and real commodity prices (World Bank Pink Sheet) in `data/tp_external.csv`. Runs in the monthly Update indicators workflow. |
 | `data/breaks_review.csv` | Analysts' verdicts on Bai–Perron flags: `confirmed` (solid line on charts) or `rejected` (hidden). |
 | `scripts/write_events.py` | Turns the spreadsheet's Events table into `events.json` (approved rows only). |
 | `.github/workflows/update-indicators.yml` | Runs the fetch on the 1st of each month, or by hand. |
