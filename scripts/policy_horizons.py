@@ -12,6 +12,8 @@ Builds data/policy_horizons.json and data/policy_horizons_panel.csv from public 
   IMF Fossil Fuel Subsidies (IMF.STA,FFS)      explicit subsidies, % of GDP (estimates to 2022).
   World Bank WDI via Data360                   education spending, R&D, government health spending, subsidies and
                                                transfers, central government expense, GDP per head; every economy.
+  data/policy_measures.csv                    hand-coded measures for past shocks (AFC, GFC, COVID-19, 2022 energy),
+                                               IMF tracker scheme plus SEASC codes, one source per row (AI-assisted drafts).
   data/series.csv, breaks.json, diagnostics.json   already on the site.
 
 Analyses
@@ -588,6 +590,81 @@ def reforms_and_breaks():
             "baseline": {"hit": base_hit, "n": base_tot, "share": r_(base_hit / base_tot if base_tot else None, 3)}}
 
 
+
+# ---------------------------------------------------------------- 7. coded history of past responses
+EPISODES = {"afc": ("Asian Financial Crisis", "1997-99"), "gfc": ("Global Financial Crisis", "2008-10"),
+            "covid": ("COVID-19", "2020-21"), "energy22": ("2022 energy price shock", "2022")}
+HIST_BREAK_IND = ["NE.GDI.TOTL.ZS", "NY.GDP.MKTP.KD.ZG", "NV.IND.MANF.ZS", "FS.AST.PRVT.GD.ZS", "NE.TRD.GNFS.ZS"]
+
+
+def history():
+    """data/policy_measures.csv: hand-coded measures for past shocks on the IMF tracker scheme (+ SEASC codes)."""
+    path = D("policy_measures.csv")
+    if not os.path.exists(path):
+        return None
+    rows = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
+    cells = {}
+    for r in rows:
+        k = (r["episode"], r["country"])
+        c = cells.setdefault(k, {"n": 0, "horizon": {}, "duration": {}})
+        c["n"] += 1
+        c["horizon"][r["horizon"]] = c["horizon"].get(r["horizon"], 0) + 1
+        c["duration"][r["duration"]] = c["duration"].get(r["duration"], 0) + 1
+    ep = {}
+    for e in EPISODES:
+        tot = {}
+        for (ee, c), v in cells.items():
+            if ee == e:
+                for h, n in v["horizon"].items():
+                    tot[h] = tot.get(h, 0) + n
+        ep[e] = tot
+    # breaks 0-3 years after long-term (build/reform) measures vs relief measures, same indicators
+    import ast
+    br = json.load(open(D("breaks.json")))
+    B = {}
+    for r in br["results"]:
+        if r["indicator"] not in HIST_BREAK_IND:
+            continue
+        yrs = set()
+        try:
+            bp = ast.literal_eval(r["bp"]) if isinstance(r["bp"], str) else r["bp"]
+            if bp and bp.get("significant"):
+                yrs |= set(bp.get("breaks", []))
+            za = ast.literal_eval(r["za"]) if isinstance(r["za"], str) else r["za"]
+            if za and za.get("p") is not None and za["p"] < 0.05 and za.get("year"):
+                yrs.add(int(za["year"]))
+        except Exception:  # noqa: BLE001
+            pass
+        B.setdefault(r["country"], []).append((r["indicator"], sorted(yrs), int(r["first"]), int(r["last"])))
+    test = {}
+    for grp in ("build_reform", "relief", "build_reform_exafc", "relief_exafc"):
+        hit = n = 0
+        for r in rows:
+            if grp.endswith("_exafc") and r["episode"] == "afc":
+                continue
+            g = "build_reform" if r["horizon"] in ("build", "reform") else "relief" if r["horizon"] == "relief" else None
+            if g != grp.replace("_exafc", ""):
+                continue
+            y = int(r["date"][:4])
+            inds = [b for b in B.get(r["country"], []) if b[2] + 3 <= y <= b[3] - 3]
+            if not inds:
+                continue
+            n += 1
+            hits = [[b[0], by] for b in inds for by in b[1] if 0 <= by - y <= 3]
+            r["_breaks"] = hits
+            hit += 1 if hits else 0
+        test[grp] = {"hit": hit, "n": n, "share": r_(hit / n if n else None, 3)}
+    print("history:", len(rows), "measures;", test)
+    return {"episodes": {k: {"name": v[0], "years": v[1], "horizon": ep.get(k, {})} for k, v in EPISODES.items()},
+            "cells": [{"episode": e, "country": c, **v} for (e, c), v in sorted(cells.items())],
+            "measures": [{k: r[k] for k in ("id", "country", "episode", "date", "measure", "code", "duration", "target", "horizon", "size", "date_precision", "source", "source_url", "status")}
+                         | {"breaks": r.get("_breaks", [])} for r in rows],
+            "break_test": test, "break_indicators": HIST_BREAK_IND,
+            "codes": {"PINV": "Public infrastructure investment (SEASC code)", "HCAP": "Education, skills and training (SEASC code)",
+                      "DIGI": "Digital economy and innovation (SEASC code)", "BKRS": "Bank restructuring and resolution (SEASC code)",
+                      "SREF": "Structural and regulatory reform (SEASC code)", "EQTY": "State equity injection (SEASC code)",
+                      "NBD": "Deposit guarantee", "OIFS": "Other increased fiscal spending"}}
+
 # ---------------------------------------------------------------- main
 def main():
     out = {"generated": date.today().isoformat()}
@@ -598,6 +675,7 @@ def main():
     out["elections"] = election_test(P)
     out["alignment"] = alignment(P)
     out["reforms"] = reforms_and_breaks()
+    out["history"] = history()
     keys = ["pubinv", "edu", "rd", "health", "trft", "ratio", "pb", "ggx", "ffs"]
     with open(D("policy_horizons_panel.csv"), "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")

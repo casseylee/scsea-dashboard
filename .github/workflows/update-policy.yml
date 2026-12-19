@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - scripts/policy_horizons.py
+      - data/policy_measures.csv
 
 permissions:
   contents: write

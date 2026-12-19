@@ -323,6 +323,14 @@
       <p id="ph-gpt-read" style="margin:10px 0 0;max-width:90ch"></p>
     </div>
     <div class="panel">
+      <h2 style="margin-top:0">Past shocks: short-term relief or long-term building?</h2>
+      <p class="meta">Measures taken in four past shocks, coded on the IMF tracker's scheme (duration, targeting, type) and grouped by horizon. SEASC adds codes for public infrastructure, skills, digital, bank restructuring and structural reform, which the 2026 tracker does not separate. Bars show the share of <b>measures</b>, not of money: one large programme counts like one small one. Each measure has a source; all are AI-assisted drafts awaiting review. Click a cell to list its measures.</p>
+      <div class="scroll"><table class="sct" id="ph-hist"></table></div>
+      <div class="legend" id="ph-hist-legend"></div>
+      <div id="ph-hist-list" style="margin-top:10px"></div>
+      <p id="ph-hist-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel">
       <h2 style="margin-top:0">Long-term effort by economy</h2>
       <div class="controls"><label>Economy <select id="ph-country"></select></label></div>
       <p class="meta">Long-term effort: public investment, education, R&amp;D and government health spending. Short-term side: subsidies and other transfers, and explicit fossil-fuel subsidies. Horizon ratio = (public investment + education spending) ÷ subsidies and other transfers, all as % of GDP; the dashed line is the world median.</p>
@@ -367,7 +375,7 @@
         <li><b>Spending is a proxy for horizon.</b> Education spending is mostly salaries; "subsidies and other transfers" includes pensions and social insurance, which are long-run commitments rather than relief. The ratio says where money goes, not whether it is spent well.</li>
         <li><b>Rules matter as much as money.</b> Reforms, regulation and industrial policy are covered only by the IMF reform indices, which stop in 2014 and cover six economies.</li>
         <li><b>Association, not cause.</b> The growth and election tests are correlations with controls. Few economies and elections mean wide error bands.</li>
-        <li><b>Coming next:</b> a measure-level history coded on the IMF tracker's scheme for past shocks (Asian Financial Crisis, Global Financial Crisis, COVID-19, the 2022 energy shock), so short-term and long-term responses can be compared across crises and economies.</li>
+        <li><b>The coded history is a first pass.</b> 85 measures from published summaries (IMF, ADB, ERIA, AMRO, ISEAS), coded by SEASC with AI assistance; coverage is thin for Cambodia, Laos, Myanmar, Brunei and Timor-Leste, and monetary measures are not yet coded. Corrections and additions go in <code>data/policy_measures.csv</code>.</li>
       </ul>
       <p class="meta" id="ph-note"></p>
     </div>
@@ -1083,6 +1091,7 @@
       <li><b>Election cycles.</b> National legislative and presidential elections 1990&ndash;2026, compiled by the SEASC team from election-commission records and IFES ElectionGuide (AI-assisted, reviewed; corrections welcome). Elections are coded competitive where a multiparty contest could change the government; single-party (Vietnam, Laos), hegemonic (Cambodia from 1998, Indonesia before 1999) and military-run (Myanmar 2010 and 2025&ndash;26) contests are non-competitive. Votes in January&ndash;March are counted in the previous year. Year-on-year changes in fiscal variables are regressed on an election-year and a year-before dummy with economy and year fixed effects (political budget cycles: Rogoff 1990; Brender and Drazen 2005; Shi and Svensson 2006). Brunei and Timor-Leste are left out (no elections; oil-fund budgets). Fiscal years differ (Thailand October&ndash;September; Singapore April&ndash;March), which blurs timing.</li>
       <li><b>Effort vs binding constraint.</b> Each Growth diagnostics branch is matched to the spending lever that addresses it: human capital and innovation &rarr; education and R&amp;D; infrastructure &rarr; public investment; coordination and discovery &rarr; R&amp;D; demand side &rarr; education. Cost of finance, contracting and appropriability, external exposure and macro risk depend mainly on rules, institutions and buffers and have no spending lever here. "Ten years earlier" uses the branch with the lowest score ten years before (the score Growth diagnostics keeps for its trend arrow) and spending in the window ending ten years earlier. A full backtest with diagnostics recomputed from data available at past dates is planned.</li>
       <li><b>Breaks after reforms.</b> IMF Structural Reform Database (Alesina, Furceri, Ostry, Papageorgiou and Quinn 2024) liberalisation indices for domestic finance, the capital account, trade, product markets (electricity, telecoms) and labour, 0&ndash;1, for Indonesia, Malaysia, the Philippines, Singapore, Thailand and Vietnam, 1973&ndash;2014. A reform episode is a rise of 0.1 or more in one year (a fall of 0.1 or more is a reversal). Each area is linked to related site indicators (listed on the tab). A break counts if the Bai&ndash;Perron test is significant or Zivot&ndash;Andrews has p &lt; 0.05 for a related indicator, 0&ndash;3 years after the episode, and the episode is at least three years inside that indicator's data. The baseline is the same check for every covered country-area-year. Indicators can break for many reasons; this is a screen for co-timing, not attribution.</li>
+      <li><b>Coded history of past shocks.</b> <code>data/policy_measures.csv</code> holds measures from the Asian Financial Crisis, the Global Financial Crisis, COVID-19 and the 2022 energy price shock, one row per measure with date, IMF tracker code (or a SEASC code where the tracker has none: PINV public infrastructure, HCAP education and skills, DIGI digital and innovation, BKRS bank restructuring and resolution, SREF structural and regulatory reform, EQTY state equity injection), duration and targeting as the source describes them, the horizon group, size where stated, and one source. Sources so far: Lindgren et al. (2000, IMF Occasional Paper 188) and IMF (2000) for 1997–99; ERIA (2010) and ADBI Working Paper 288 for 2008–10; Martinus and Seah (2021, ISEAS Perspective 2021/92) for COVID-19; AMRO (2022) and press reports for 2022. Rows are AI-assisted drafts until reviewed. Shares count measures, not money. The break check takes each long-term (building or reform) and each relief measure and asks whether investment, GDP growth, manufacturing, private credit or trade shows a structural break 0–3 years later; it is co-timing, not attribution, and the Asian Financial Crisis (when every series broke) is also shown left out.</li>
       <li><b>Global Trade Alert</b> (trade and industrial policy measures) was reviewed and is not used: its site data are CC BY-NC 4.0, but GTA's licensed-data terms treat recurring charts as "Derived Use" that needs express permission, and its motive-coded industrial policy data (New Industrial Policy Observatory) are paid.</li>
     </ul>
     <details><summary>References for Policy horizons</summary>
@@ -3955,9 +3964,9 @@ function phSetup() {
 function drawPolicy() {
   if (!S.ph) { $("ph-empty").hidden = false; return; }
   if (!phReady) phSetup();
-  drawPhTracker(); drawPhLines(); drawPhPeer(); drawPhGrowth(); drawPhElections(); drawPhAlign(); drawPhReforms();
+  drawPhTracker(); drawPhHistory(); drawPhLines(); drawPhPeer(); drawPhGrowth(); drawPhElections(); drawPhAlign(); drawPhReforms();
   const src = S.ph.sources || {};
-  $("ph-note").innerHTML = `Sources: ${Object.values(src).map(esc).join("; ")}. Methods: <a href="#" data-goto2="m-policy">Methods &amp; sources</a>. <a href="data/policy_horizons.json" download>All results (JSON)</a> · <a href="data/policy_horizons_panel.csv" download>Southeast Asia panel (CSV)</a>.`;
+  $("ph-note").innerHTML = `Sources: ${Object.values(src).map(esc).join("; ")}. Methods: <a href="#" data-goto2="m-policy">Methods &amp; sources</a>. <a href="data/policy_horizons.json" download>All results (JSON)</a> · <a href="data/policy_horizons_panel.csv" download>Southeast Asia panel (CSV)</a> · <a href="data/policy_measures.csv" download>Coded measures for past shocks (CSV)</a>.`;
   $("ph-note").querySelectorAll("[data-goto2]").forEach(a => a.onclick = e => { e.preventDefault(); show("methods"); setTimeout(() => $(a.dataset.goto2).scrollIntoView({ behavior: "smooth" }), 50); });
 }
 function drawPhTracker() {
@@ -3990,6 +3999,30 @@ function drawPhTracker() {
   const sh = (o, k) => o[k] ? 100 * o[k] / Object.values(o).reduce((a, b) => a + b, 0) : 0;
   const glob = { T: 0, P: 0, O: 0, _U: 0 }; PH_REG.forEach(k => { const d = T.regions[k] ? T.regions[k].duration : {}; for (const q in glob) glob[q] += d[q] || 0; });
   $("ph-gpt-read").innerHTML = `In Asia and the Pacific, <b>${sh(ap.duration, "T").toFixed(0)}%</b> of measures are tagged temporary and <b>${sh(ap.duration, "P").toFixed(0)}%</b> permanent (world: ${sh(glob, "T").toFixed(0)}% and ${sh(glob, "P").toFixed(0)}%). Only ${Math.round(ap.horizon.build || 0)} measure types in the region invest in energy security or the green transition, against ${Math.round(ap.horizon.relief || 0)} that give short-term relief. That is what a first response to a price shock looks like; the test is whether permanent and investment measures follow if prices stay high.`;
+}
+function drawPhHistory() {
+  const Hh = S.ph.history; if (!Hh) { $("ph-hist").innerHTML = "<tr><td>No coded history yet.</td></tr>"; return; }
+  const parts = PH_HOR.filter(p => p[0] !== "other").concat([["reform", "Structural reform", "--ga-7"], ["other", "Other", "--ga-6"]]);
+  const eps = Object.keys(Hh.episodes);
+  const cell = (e, c) => Hh.cells.find(x => x.episode === e && x.country === c);
+  const bar = h => { const n = Object.values(h).reduce((a, b) => a + b, 0) || 1; return `<svg viewBox="0 0 160 14" width="160" height="14">${(() => { let x = 0, o = ""; for (const [k, , col] of parts) { const w = (h[k] || 0) / n * 160; if (w) o += `<rect x="${x}" y="1" width="${w}" height="12" fill="var(${col})"/>`; x += w; } return o; })()}</svg>`; };
+  let t = `<tr><th>Economy</th>${eps.map(e => `<th>${esc(Hh.episodes[e].name)}<br><span class="sub">${esc(Hh.episodes[e].years)}</span></th>`).join("")}</tr>`;
+  const codes = [...new Set(Hh.cells.map(x => x.country))];
+  for (const c of S.cat.countries.filter(q => codes.includes(q.code))) {
+    t += `<tr><td>${esc(c.name)}</td>` + eps.map(e => { const v = cell(e, c.code); return v ? `<td class="ph-hc" data-e="${e}" data-c="${c.code}" style="cursor:pointer">${bar(v.horizon)} <span class="sub">${v.n}</span></td>` : `<td class="sub">–</td>`; }).join("") + "</tr>";
+  }
+  t += `<tr><td><b>All coded</b></td>` + eps.map(e => `<td>${bar(Hh.episodes[e].horizon)} <span class="sub">${Object.values(Hh.episodes[e].horizon).reduce((a, b) => a + b, 0)}</span></td>`).join("") + "</tr>";
+  $("ph-hist").innerHTML = t;
+  $("ph-hist-legend").innerHTML = parts.map(p => `<span><i style="background:var(${p[2]})"></i>${esc(p[1])}</span>`).join("") + `<span>Number: measures coded</span>`;
+  const hn = Object.fromEntries(parts.map(p => [p[0], p[1]])), dn = { T: "Temporary", O: "One-off", P: "Permanent", _U: "Not stated" };
+  const list = (e, c) => { const ms = Hh.measures.filter(m => m.episode === e && m.country === c);
+    $("ph-hist-list").innerHTML = `<h3 class="sub">${esc(countryName(c))}, ${esc(Hh.episodes[e].name)}</h3><div class="scroll"><table class="sct"><tr><th>Date</th><th>Measure</th><th>Horizon</th><th>Duration</th><th>Size</th><th>Source</th></tr>` +
+      ms.map(m => `<tr><td>${esc(m.date)}${m.date_precision === "approximate" ? "*" : ""}</td><td>${esc(m.measure)}</td><td>${esc(hn[m.horizon] || m.horizon)}</td><td>${dn[m.duration] || ""}</td><td>${esc(m.size)}</td><td><a href="${esc(m.source_url)}" target="_blank" rel="noopener">${esc(m.source.split(",")[0])}</a></td></tr>`).join("") + `</table></div><p class="meta">* month approximate (package period given in the source). Status: ${esc(ms[0] ? ms[0].status : "")}.</p>`; };
+  $("ph-hist").querySelectorAll(".ph-hc").forEach(td => td.onclick = () => list(td.dataset.e, td.dataset.c));
+  list("covid", "IDN");
+  const sh = (e, ks) => { const h = Hh.episodes[e].horizon, n = Object.values(h).reduce((a, b) => a + b, 0) || 1; return Math.round(100 * ks.reduce((a, k) => a + (h[k] || 0), 0) / n); };
+  const bt = Hh.break_test;
+  $("ph-hist-read").innerHTML = `<b>Reading:</b> the Asian Financial Crisis response was mostly structural (${sh("afc", ["reform"])}% of coded measures were bank restructuring or reform), because the crisis was in the banks. The Global Financial Crisis packages mixed relief with investment (${sh("gfc", ["build"])}% long-term building, led by Thailand's multi-year investment plan and Malaysia's and the Philippines' infrastructure). COVID-19 responses were mostly relief (${sh("covid", ["relief"])}%), with a few green and skills items. The 2022 energy shock was answered almost wholly with subsidies and tax cuts (${sh("energy22", ["relief"])}%), and the few adjustments were price pass-through (Indonesia, Thailand) and Malaysia's plan for targeted subsidies. <b>Breaks:</b> ${bt.build_reform.hit} of ${bt.build_reform.n} long-term measures (${Math.round(100 * bt.build_reform.share)}%) are followed within 0–3 years by a structural break in investment, growth, manufacturing, private credit or trade, against ${Math.round(100 * bt.relief.share)}% for relief measures. Leaving out the Asian Financial Crisis, when everything broke at once, the gap narrows to ${Math.round(100 * bt.build_reform_exafc.share)}% against ${Math.round(100 * bt.relief_exafc.share)}%. Few measures, so read this as a pattern worth testing, not a finding.`;
 }
 function drawPhLines() {
   const c = $("ph-country").value, el = $("ph-lines"); el.innerHTML = "";
@@ -4073,7 +4106,7 @@ function drawPhElections() {
   const ev = E.event;
   const dir = (v, up, dn) => v > 0 ? up : dn;
   const anySig = Object.values(mm).some(v => v.competitive && ["E", "Pre"].some(q => v.competitive[q] && Math.abs(v.competitive[q].t) >= 1.96));
-  $("ph-el-read").innerHTML = `<b>Reading:</b> in competitive election years the primary balance ${dir(pb.E.b, "improves", "weakens")} by ${phF(Math.abs(pb.E.b), 2)} pp of GDP, subsidies and transfers ${dir(tr.E.b, "rise", "fall")} by ${phF(Math.abs(tr.E.b), 2)} pp and total spending ${dir(gx.E.b, "rises", "falls")} by ${phF(Math.abs(gx.E.b), 2)} pp relative to other years; in the year after the vote spending moves by ${phF(ev.d_ggx["1"][0], 2)} pp of GDP against the year's regional average. ${anySig ? "Some of these effects are statistically significant; see the stars in the table." : "None of these effects is statistically distinguishable from zero with this sample, and public investment and education spending show no clear election pattern."} The political-budget-cycle literature expects weaker balances and more transfers in election years. Southeast Asian election cycles look modest in annual fiscal aggregates; short-termism would show more clearly in the composition and timing of specific measures, which is what the coded measure history will test.`;
+  $("ph-el-read").innerHTML = `<b>Reading:</b> in competitive election years the primary balance ${dir(pb.E.b, "improves", "weakens")} by ${phF(Math.abs(pb.E.b), 2)} pp of GDP, subsidies and transfers ${dir(tr.E.b, "rise", "fall")} by ${phF(Math.abs(tr.E.b), 2)} pp and total spending ${dir(gx.E.b, "rises", "falls")} by ${phF(Math.abs(gx.E.b), 2)} pp relative to other years; in the year after the vote spending moves by ${phF(ev.d_ggx["1"][0], 2)} pp of GDP against the year's regional average. ${anySig ? "Some of these effects are statistically significant; see the stars in the table." : "None of these effects is statistically distinguishable from zero with this sample, and public investment and education spending show no clear election pattern."} The political-budget-cycle literature expects weaker balances and more transfers in election years. Southeast Asian election cycles look modest in annual fiscal aggregates; short-termism would show more clearly in the composition and timing of specific measures, which the coded history of past shocks above begins to document.`;
 }
 function drawPhAlign() {
   const A = S.ph.alignment;
@@ -4091,7 +4124,7 @@ function drawPhAlign() {
   }
   $("ph-al").innerHTML = h;
   $("ph-al").querySelectorAll(".ph-go-dg").forEach(a => a.onclick = e => { e.preventDefault(); show("diag"); $("dg-country").value = a.dataset.c; drawDiag(); });
-  $("ph-al-read").innerHTML = words.length ? `<b>Where effort lags the constraint:</b> ${words.map(esc).join("; ")} spend half a standard deviation or more below economies at the same income on the lever that matches their leading constraint. The leading constraint itself moves as economies develop, so the comparison is shown against the constraint ten years earlier too; a full backtest with diagnostics recomputed at past dates comes with the measure history.` : `No economy spends far below income peers on the lever matching its leading constraint. The constraint itself moves as economies develop, so it is also shown as it stood ten years earlier.`;
+  $("ph-al-read").innerHTML = words.length ? `<b>Where effort lags the constraint:</b> ${words.map(esc).join("; ")} spend half a standard deviation or more below economies at the same income on the lever that matches their leading constraint. The leading constraint itself moves as economies develop, so the comparison is shown against the constraint ten years earlier too; a full backtest with diagnostics recomputed from data available at past dates is planned.` : `No economy spends far below income peers on the lever matching its leading constraint. The constraint itself moves as economies develop, so it is also shown as it stood ten years earlier.`;
 }
 function drawPhReforms() {
   const R = S.ph.reforms, c = $("ph-rf-country").value, ser = R.series[c] || {};
