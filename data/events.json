@@ -1,5 +1,55 @@
 [
   {
+    "date": "2026-07-08",
+    "countries": [
+      "ALL"
+    ],
+    "type": "External shock",
+    "submodule": "Energy and climate (5.2)",
+    "tags": [
+      "Middle East",
+      "Oil prices",
+      "Shipping"
+    ],
+    "title": "US–Iran ceasefire collapses after Hormuz tanker attacks",
+    "body": "After a 17 June memorandum and a late-June truce, Iranian attacks on tankers near Oman lead to renewed US strikes and the return of the US blockade; the US declares the deal over. Brent jumps about 6%. Attacks on tankers and Gulf ship-to-ship transfer hubs continue into December 2026, keeping shipping risk premiums and Asian LNG prices high.",
+    "source": "https://www.aljazeera.com/news/2026/7/8/why-have-us-iran-strikes-resumed-and-what-does-it-mean-for-peace-talks",
+    "author": "SEASC team (AI-assisted draft)"
+  },
+  {
+    "date": "2026-03-24",
+    "countries": [
+      "PHL"
+    ],
+    "type": "Domestic policy reform",
+    "submodule": "Energy and climate (5.2)",
+    "tags": [
+      "Middle East",
+      "Oil prices"
+    ],
+    "title": "Philippines declares a national energy emergency",
+    "body": "President Marcos declares a state of national energy emergency over Middle East supply risks, the first country to do so; measures include fuel-saving rules such as a four-day week for government offices. Other ASEAN members respond with fuel price caps, levy cuts and work-from-home orders (Thailand, Viet Nam, Myanmar).",
+    "source": "https://fortune.com/2026/03/24/philippine-president-declares-state-emergency-energy-supply/",
+    "author": "SEASC team (AI-assisted draft)"
+  },
+  {
+    "date": "2026-02-28",
+    "countries": [
+      "ALL"
+    ],
+    "type": "External shock",
+    "submodule": "Energy and climate (5.2)",
+    "tags": [
+      "Middle East",
+      "Oil prices",
+      "Shipping"
+    ],
+    "title": "US–Israel war with Iran begins: Strait of Hormuz shut",
+    "body": "US and Israeli strikes on Iran start a regional war. Shipping through the Strait of Hormuz, which carried about a quarter of seaborne oil trade and a fifth of world LNG in 2025, nearly stops; Qatar's Ras Laffan LNG plant is hit. The IEA calls it the largest oil supply disruption in history and members release a record 400 million barrels of stocks (11 March). Brent closes at a 2026 high of $118 on 29 April. ASEAN channels: about 80% of oil and almost 90% of LNG passing Hormuz went to Asia, so the region faces fuel and LNG price spikes, larger fuel subsidy bills (Indonesia), higher freight and insurance costs, and weaker demand from Gulf and other partners. Net importers (Philippines, Thailand, Viet Nam, Cambodia, Laos, Myanmar) are hit hardest; net energy exporters such as Brunei may gain export revenue.",
+    "source": "https://www.iea.org/topics/the-middle-east-and-global-energy-markets",
+    "author": "SEASC team (AI-assisted draft)"
+  },
+  {
     "date": "2025-10-26",
     "countries": [
       "TLS"
