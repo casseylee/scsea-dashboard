@@ -504,6 +504,12 @@
       <div class="legend" id="ph-rf-legend"></div>
       <p id="ph-rf-read" style="margin:10px 0 0;max-width:90ch"></p>
     </div>
+    <div class="panel" id="ph-disaster">
+      <h2 style="margin-top:0">After natural disasters: does policy turn short-term?</h2>
+      <p class="meta">Response of fiscal measures in the six years after a major flood, storm, drought, haze episode or earthquake, from the local projections on the <a href="#disasters" data-goto="disaster">Natural disasters</a> page (economy and year effects; 90% bands). Points of GDP against the year before the disaster.</p>
+      <div class="scroll"><table class="sct" id="ph-ds"></table></div>
+      <p id="ph-ds-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
     <div class="panel">
       <h2 style="margin-top:0">What this tab cannot show</h2>
       <ul class="sct-list" style="margin-top:4px">
@@ -944,6 +950,49 @@
     </div>
 </section>
 
+  <section id="view-disaster" hidden>
+    <p class="lead">Floods, storms, drought, haze, earthquakes, tsunamis and volcanoes as shocks: how hard they hit output, whether they shift the structure of the economy, how governments respond, and <b>how long the effects last</b>. Effects are averaged across the <span id="ds-nev">94</span> country-events in the SEASC catalogue since 1990; a single disaster can do much more or much less.</p>
+    <div id="ds-empty" class="banner" hidden>Disaster results have not been produced yet. They appear after the "Update indicators" workflow runs <code>scripts/disasters.py</code>.</div>
+    <div class="panel" id="ds-record">
+      <h2 style="margin-top:0">Disasters in the record</h2>
+      <p class="meta">Real GDP growth with the major disasters in the SEASC catalogue marked at their onset. Larger markers are national-scale events (damage of about 1% of GDP or more, or about 1,000 deaths or more). Hover over a marker for details. The catalogue is an AI-assisted draft compiled from ReliefWeb (GLIDE), USGS, haze reviews by the ASEAN Specialised Meteorological Centre and government damage assessments; check entries before citing.</p>
+      <div class="controls"><label>Economy <select id="ds-country"></select></label></div>
+      <div id="ds-chart"></div>
+      <div class="legend" id="ds-legend"></div>
+      <div class="scroll"><table class="sct" id="ds-events"></table></div>
+      <h3 class="sub" style="margin-top:18px">All economies: events by type</h3>
+      <div class="scroll"><table class="sct" id="ds-counts"></table></div>
+      <p><button class="dl" id="dl-ds-cat">Download the catalogue (CSV)</button></p>
+    </div>
+    <div class="panel" id="ds-irf">
+      <h2 style="margin-top:0">How long do the effects last?</h2>
+      <p class="meta" id="ds-irf-meta"></p>
+      <div class="controls"><label>Outcome <select id="ds-outcome"></select></label><label>Compare <select id="ds-split">
+        <option value="all">All disasters</option><option value="sev">National-scale against other major events</option><option value="type">By type of disaster</option><option value="state">More farm-based against less farm-based economies</option></select></label></div>
+      <div id="ds-chart2"></div>
+      <div class="legend" id="ds-legend2"></div>
+      <p id="ds-irf-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="ds-summary">
+      <h2 style="margin-top:0">Duration of effects at a glance</h2>
+      <p class="meta">Peak response within six years and how long it lasts, per disaster (an event counted once). <b>Fades</b>: significant at some horizon but gone by years 5–6. <b>Lasting</b>: still significant at years 5 and 6. <b>–</b>: no effect distinguishable from zero at the 10% level. <span class="chip">fragile</span> means the result disappears or flips sign when one economy is left out. Click a row to draw it above.</p>
+      <div class="scroll"><table class="sct" id="ds-sum"></table></div>
+      <div class="legend"><span><i class="st-r"></i>Lasting</span><span><i class="st-a"></i>Fades</span><span><i style="background:var(--surface-0);border:1px solid var(--border)"></i>No clear effect</span></div>
+      <p id="ds-sum-read" style="margin:12px 0 0;max-width:90ch"></p>
+      <h3 class="sub" style="margin-top:16px">Real GDP: does the answer survive other choices?</h3>
+      <div class="scroll"><table class="sct" id="ds-rob"></table></div>
+      <h3 class="sub" style="margin-top:16px">What this cannot see</h3>
+      <ul class="sct-list" style="margin-top:4px">
+        <li><b>Local damage.</b> National annual data average a provincial catastrophe into a small national dip. Aceh in 2004 or Eastern Visayas in 2013 lost far more than Indonesia or the Philippines did.</li>
+        <li><b>Within-year effects.</b> Annual data cannot separate a lost quarter from a lost year; quarterly GDP would date recoveries more finely.</li>
+        <li><b>Rebuilding.</b> Reconstruction spending adds to measured GDP while the stock of houses, roads and farms is still below where it was, so output can recover before wealth does.</li>
+        <li><b>Few big events.</b> Only <span id="ds-nsev">24</span> national-scale events, clustered in Indonesia and the Philippines, so the bands are wide and some results rest on one or two economies (marked fragile).</li>
+        <li><b>Catalogue choices.</b> Which events count as major, and their onset month, are SEASC judgements; EM-DAT, the standard global database, could not be used because its licence bars redistribution on a public site.</li>
+      </ul>
+      <p class="meta" id="ds-note"></p>
+    </div>
+  </section>
+
   <section id="view-events" hidden>
     <div class="controls">
       <label>Search <input id="ev-q" type="search" placeholder="Words in title or text"></label>
@@ -959,7 +1008,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-framework">Analytical framework</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-framework">Analytical framework</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-framework">Analytical framework</h2>
     <p>SEASC is the public dashboard of the MASC-SEA programme (Monitoring and Assessing Structural Change in Southeast Asia) at the ISEAS – Yusof Ishak Institute. This section sets out the framework from the programme's research proposal that decides which variables the site tracks and how its analysis reads them. The full reference list is at the end of the section.</p>
@@ -1116,6 +1165,7 @@
       <li><b>IMF</b> Global Policy Tracker, Investment and Capital Stock Dataset and Structural Reform Database, via the IMF SDMX API, reused with attribution under the IMF's terms. Source: International Monetary Fund. Used on Policy horizons.</li>
       <li>The decorative header is drawn from the live structural-break results: each row is an economy, each column a year, darker cells mean more indicators with a break, circles mark event annotations and dashed lines the shock years.</li>
       <li>Event annotations are written by the SEASC team (AI-assisted drafts, reviewed and approved before publication).</li>
+      <li><b>Natural disaster catalogue</b> (<code>data/disasters.csv</code>): compiled by the SEASC team (AI-assisted draft) from public facts: event dates and types as recorded by ReliefWeb/GLIDE (OCHA) and the USGS earthquake catalogue (public domain), haze episodes from ASEAN Specialised Meteorological Centre reviews, and damage figures from the government and World Bank assessments named in each row. EM-DAT is not used because its licence does not allow redistribution on a public site.</li>
     </ul>
     <p>APO Productivity Database figures are not shown because APO's terms do not allow republication without written permission. For the same reason the External drivers and Policy horizons tabs leave out Global Trade Alert measures (its site data are CC BY-NC 4.0, but its licensed-data terms treat recurring charts as "Derived Use" needing express permission; rechecked December 2026), J.P. Morgan EMBI spreads (proprietary), fDi Markets greenfield announcements and EM-DAT disaster losses (licences do not allow republication), and anything taken from FRED.</p>
 
@@ -1382,6 +1432,17 @@
     </ul>
     </details>
 
+    <h2 id="m-disaster">Natural disasters as shocks</h2>
+    <p>The Natural disasters page is produced by <code>scripts/disasters.py</code> after every indicator refresh (<code>data/disasters.json</code>). The catalogue, <code>data/disasters.csv</code>, is edited by hand: one row per economy hit, with type (flood, storm, earthquake including tsunami, volcano, drought, haze), onset month, a short note, a damage estimate where a published assessment exists, and a source. It covers 1990–2025 and aims to include every disaster that was major for the economy concerned; <b>national scale</b> (severity 2) means estimated damage of about 1% of GDP or more, or about 1,000 deaths or more; the rest are severity 1. Haze is counted for the economies that declared emergencies or closed schools; drought for the El Niño and Mekong droughts of 1997–98, 2004–05, 2015–16 and 2019–20. The catalogue is an AI-assisted draft and should be checked against ReliefWeb and national records before citing individual entries.</p>
+    <p><b>Shock variable.</b> Each event counts (13 − onset month)/12 in its onset year and the rest in the following year (Noy 2009), so a December typhoon falls mostly on the next year. Events in the same economy and year add up.</p>
+    <p><b>Local projections</b> (Jordà 2005). For each horizon h = 0 to 6, the change in the outcome from the year before the shock to year t + h is regressed on the shock in year t, two lags of the shock, two lags of the outcome's annual change, a dummy for the 1997 systemic banking crises and its lag (Laeven and Valencia 2018; Indonesia, Malaysia, the Philippines, Thailand, Vietnam), and economy and year fixed effects. Year effects remove anything common to the region in a year, including oil prices, the global financial crisis and COVID-19. Real GDP and output per worker are in 100 × log levels, so responses are % of the level; shares and rates are in percentage points. Timor-Leste is left out of the GDP and productivity regressions because oil output dominates its GDP. Standard errors are Driscoll–Kraay (bandwidth h + 1), robust to correlation across economies and over time; bands are 90%.</p>
+    <p><b>Splits.</b> National-scale and other events enter together as separate shocks; the three disaster groups (storms and floods; earthquakes, tsunamis and volcanoes; drought and haze) enter together; the farm-based split interacts the shock with whether farm jobs were above the median share (ILO modelled estimates) the year before.</p>
+    <p><b>Duration verdicts.</b> "No clear effect": no horizon significant at 10%. "Fades": significant at some horizon but not at both years 5 and 6. "Lasting": significant at years 5 and 6. <b>Fragile</b>: the regression is re-run leaving out each economy in turn; a result is fragile if dropping any single economy makes every horizon insignificant or flips the sign at the peak. The real GDP response is also re-estimated without 1997–98, without Myanmar (whose official national accounts are disputed for 2008), without the Philippines, and for national-scale events only.</p>
+    <p><b>Policy outcomes</b> (public investment from the IMF Investment and Capital Stock Dataset, to 2019; subsidies and transfers from WDI; general government spending and primary balance from the IMF WEO) come from <code>data/policy_horizons_panel.csv</code> and are summarised on the Policy horizons page. The horizon ratio itself has too few observations for these regressions.</p>
+    <p><b>Event table.</b> Growth in the first full year (the onset year, or the next year for October–December onsets) and the year after, each minus the average of the five years before; and the change in agriculture's share of GDP over the two years around the event against the two years before. These are raw changes and include everything else that happened in those years.</p>
+    <p><b>Limits.</b> National annual data hide local devastation and within-year dynamics; reconstruction adds to GDP while capital is still below its old level; there are only some two dozen national-scale events, mostly in Indonesia and the Philippines; and the catalogue's choices of which events count and when they start are SEASC judgements.</p>
+    <p class="meta">References: Cavallo, E., Galiani, S., Noy, I. and Pantano, J. (2013), "Catastrophic natural disasters and economic growth", <i>Review of Economics and Statistics</i> 95(5). Driscoll, J. and Kraay, A. (1998), "Consistent covariance matrix estimation with spatially dependent panel data", <i>Review of Economics and Statistics</i> 80(4). Felbermayr, G. and Gröschl, J. (2014), "Naturally negative: the growth effects of natural disasters", <i>Journal of Development Economics</i> 111. Hsiang, S. and Jina, A. (2014), "The causal effect of environmental catastrophe on long-run economic growth: evidence from 6,700 cyclones", NBER Working Paper 20352. IMF (2017), <i>World Economic Outlook</i>, October, chapter 3. Jordà, Ò. (2005), "Estimation and inference of impulse responses by local projections", <i>American Economic Review</i> 95(1). Laeven, L. and Valencia, F. (2018), "Systemic banking crises revisited", IMF Working Paper 18/206. Loayza, N., Olaberría, E., Rigolini, J. and Christiaensen, L. (2012), "Natural disasters and growth: going beyond the averages", <i>World Development</i> 40(7). Noy, I. (2009), "The macroeconomic consequences of disasters", <i>Journal of Development Economics</i> 88(2).</p>
+
     <h2 id="m-events">Event annotations</h2>
     <p>Policy, crisis and institutional events are drafted with AI assistance from public sources, checked by the SEASC team, and published only once approved. Each annotation links to its source where available.</p>
     </div>
@@ -1480,6 +1541,7 @@ async function load() {
   S.swS = rowsOf(swS).map(([c, y, k, p2, p8, sh]) => ({ c, y: +y, k, p2: +p2, p8: +p8, sh: +sh }));
   [S.findings, S.updates] = await Promise.all(["data/findings.json", "data/updates.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)));
   S.tp = await fetch("data/turning_points.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  S.ds = await fetch("data/disasters.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.cr = await fetch("data/crisis.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.dg = await fetch("data/diagnostics.json").then(r => r.ok ? r.json() : null).catch(() => null);
   const [phJ, phC] = await Promise.all([fetch("data/policy_horizons.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/policy_horizons_panel.csv").then(r => r.ok ? r.text() : "").catch(() => "")]);
@@ -1590,6 +1652,7 @@ function setup() {
   exSetup(opts);
   nwSetup(opts);
   crisisSetup();
+  dsSetup();
   swSetup();
   cpTools();
   drawOverview(); drawCountry(); drawBreaks(); drawEvents(); drawCatalogue();
@@ -1616,14 +1679,15 @@ const NAV = [
     ["external", "External drivers", "Partner economies, FDI, global finance, climate"]] },
   { name: "Shocks & resilience", pages: [
     ["crisis", "Crises", "What past crises cost; vulnerability now"],
-    ["shock", "Shock watch", "Case studies of live external shocks"]] },
+    ["shock", "Shock watch", "Case studies of live external shocks"],
+    ["disaster", "Natural disasters", "Floods, storms, drought, haze, earthquakes: how long effects last"]] },
   { id: "methods", name: "Methods & sources", desc: "Framework, methods, licences" },
   { id: "data", name: "Data & download", desc: "Indicator catalogue and CSV files" }];
 const SLUG = { home: "home", overview: "indicators", country: "country", growth: "growth-accounting", potential: "potential", diag: "diagnostics", policy: "policy-horizons",
-  trade: "trade", network: "networks", external: "external", breaks: "breaks", crisis: "crises", shock: "shock-watch", events: "timeline", methods: "methods", data: "data" };
+  trade: "trade", network: "networks", external: "external", breaks: "breaks", crisis: "crises", shock: "shock-watch", disaster: "disasters", events: "timeline", methods: "methods", data: "data" };
 const VIEW_OF = Object.fromEntries(Object.entries(SLUG).map(([v, k]) => [k, v]));
 // Economy pickers kept in step: pick an economy once and every page opens on it (the event and break filters keep their own "All").
-const ECON_SEL = ["country-select", "ga-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "sp-country", "cr-country"];
+const ECON_SEL = ["country-select", "ga-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "sp-country", "cr-country", "ds-country"];
 function navGroupOf(view) { return NAV.find(g => g.id === view || (g.pages || []).some(p => p[0] === view)); }
 function navPage(view) { for (const g of NAV) { if (g.id === view) return [g.id, g.name, g.desc]; const p = (g.pages || []).find(p => p[0] === view); if (p) return p; } return [view, view, ""]; }
 function navSetup() {
@@ -1680,9 +1744,9 @@ function routeFromHash(first) {
 
 
 // ---- panel footers: link to the panel, its method, related pages ----
-const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", events: "m-events" };
-const PF_REL = { growth: ["potential", "diag"], potential: ["growth", "diag", "policy"], diag: ["potential", "policy"], policy: ["diag", "crisis"], trade: ["network", "external"], network: ["trade", "shock"],
-  external: ["trade", "crisis"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"] };
+const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", disaster: "m-disaster", events: "m-events" };
+const PF_REL = { growth: ["potential", "diag"], potential: ["growth", "diag", "policy"], diag: ["potential", "policy"], policy: ["diag", "crisis", "disaster"], trade: ["network", "external"], network: ["trade", "shock"],
+  external: ["trade", "crisis"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"], disaster: ["crisis", "policy"] };
 const slugify = t => t.toLowerCase().replace(/^\d+\.\s*/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 function panelFooters() {
   for (const [view, m] of Object.entries(PF_METHOD)) {
@@ -1800,6 +1864,7 @@ function show(view, anchor, fromHash, noHash) {
   if (view === "external") drawExternal();
   if (view === "crisis") drawCrisis();
   if (view === "shock") drawShock();
+  if (view === "disaster") drawDisaster();
   // carry the chosen economy into this page's pickers
   if (S.econ) $("view-" + view).querySelectorAll("select").forEach(sel => {
     if (ECON_SEL.includes(sel.id) && sel.value !== S.econ && [...sel.options].some(o => o.value === S.econ)) { sel.value = S.econ; sel.dispatchEvent(new CustomEvent("change", { detail: "sync" })); }
@@ -4363,7 +4428,7 @@ function phSetup() {
 function drawPolicy() {
   if (!S.ph) { $("ph-empty").hidden = false; return; }
   if (!phReady) phSetup();
-  drawPhTracker(); drawPhHistory(); drawPhLines(); drawPhPeer(); drawPhGrowth(); drawPhElections(); drawPhAlign(); drawPhReforms();
+  drawPhTracker(); drawPhHistory(); drawPhLines(); drawPhPeer(); drawPhGrowth(); drawPhElections(); drawPhAlign(); drawPhReforms(); drawPhDisaster();
   const src = S.ph.sources || {};
   $("ph-note").innerHTML = `Sources: ${Object.values(src).map(esc).join("; ")}. Methods: <a href="#" data-goto2="m-policy">Methods &amp; sources</a>. <a href="data/policy_horizons.json" download>All results (JSON)</a> · <a href="data/policy_horizons_panel.csv" download>Southeast Asia panel (CSV)</a> · <a href="data/policy_measures.csv" download>Coded measures for past shocks (CSV)</a>.`;
   $("ph-note").querySelectorAll("[data-goto2]").forEach(a => a.onclick = e => { e.preventDefault(); show("methods"); setTimeout(() => $(a.dataset.goto2).scrollIntoView({ behavior: "smooth" }), 50); });
@@ -4550,6 +4615,159 @@ function drawPhReforms() {
   $("ph-rf-legend").innerHTML = areas.map(a => `<span><i style="background:var(${PH_AREA_C[a]})"></i>${esc(R.areas[a].name)}</span>`).join("");
   const f = R.follow, b = R.baseline;
   $("ph-rf-read").innerHTML = `<b>Across the six economies</b>, ${f.hit} of ${f.n} reform episodes whose related indicators are covered (${(100 * f.share).toFixed(0)}%) are followed within 0–3 years by a structural break in at least one related indicator. For comparison, ${(100 * b.share).toFixed(0)}% of all country-years show such a break in the following 0–3 years. So breaks are somewhat more likely after reforms, but most breaks are not reform-driven and many reforms leave no detectable break; reforms also bunch around crises (1997–98), when breaks happen anyway. Related indicators: ${areas.map(a => esc(R.areas[a].name) + " → " + R.areas[a].indicators.map(i => esc((indById(i) || { name: i }).name)).join(", ")).join("; ")}.`;
+}
+
+// ---- natural disasters ----
+const Z90 = 1.645;
+const DS_GRP = { storm: "hydro", flood: "hydro", earthquake: "geo", volcano: "geo", drought: "clim", haze: "clim" };
+const DS_COL = { hydro: "--ga-1", geo: "--ga-2", clim: "--ga-4" };
+const DS_TYPES = [["flood", "Floods"], ["storm", "Storms"], ["earthquake", "Earthquakes, tsunamis"], ["volcano", "Volcanoes"], ["drought", "Drought"], ["haze", "Haze"]];
+const DS_SPLIT = { all: [["all", "All disasters", "--ga-1"]], sev: [["sev", "National-scale events", "--ga-2"], ["minor", "Other major events", "--ga-1"]],
+  type: [["hydro", "Storms and floods", "--ga-1"], ["geo", "Earthquakes, tsunamis, volcanoes", "--ga-2"], ["clim", "Drought and haze", "--ga-4"]],
+  state: [["agrarian", "More farm-based (farm jobs above median)", "--ga-7"], ["nonagrarian", "Less farm-based", "--ga-1"]] };
+const DS_COLS = [["all", "All"], ["sev", "National-scale"], ["hydro", "Storms, floods"], ["geo", "Quakes, tsunamis"], ["clim", "Drought, haze"]];
+const DS_VERD = { none: "no clear effect", fades: "fades", lasting: "lasting" };
+const dsLc = t => t.charAt(0).toLowerCase() + t.slice(1);
+const dsU = (o, v, d = 1) => v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}${o.unit.startsWith("%") ? "%" : " pts"}`;
+let dsReady = false;
+function dsSetup() {
+  if (!S.ds) { $("ds-empty").hidden = false; ["ds-record", "ds-irf", "ds-summary"].forEach(id => $(id).hidden = true); return; }
+  const D = S.ds, have = new Set(D.catalogue.map(r => r.country));
+  $("ds-country").innerHTML = S.cat.countries.filter(c => have.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("ds-country").value = "IDN";
+  const R = D.results, grp = {};
+  for (const [k, o] of Object.entries(R)) (grp[o.group] = grp[o.group] || []).push([k, o]);
+  $("ds-outcome").innerHTML = Object.entries(grp).map(([g, a]) => `<optgroup label="${esc(g)}">${a.map(([k, o]) => `<option value="${k}">${esc(o.label)}</option>`).join("")}</optgroup>`).join("");
+  $("ds-outcome").value = "gdp";
+  $("ds-nev").textContent = D.catalogue.length; $("ds-nsev").textContent = D.catalogue.filter(r => +r.severity === 2).length;
+  ["ds-country", "ds-outcome", "ds-split"].forEach(id => $(id).onchange = drawDisaster);
+  let w0 = 0;
+  new ResizeObserver(() => { const w = $("ds-chart").clientWidth; if (w && w !== w0) { w0 = w; drawDisaster(); } }).observe($("ds-chart"));
+  const q = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
+  $("dl-ds-cat").onclick = () => {
+    const ev = new Map(D.events.map(e => [e.id, e]));
+    const head = "id,country,type,name,onset,severity,note,damage,damage_source,source,status,first_full_year,growth_prior_5yr_avg,growth_first_year,growth_next_year,agri_share_change_pts";
+    download("seasc-natural-disasters.csv", head + "\n" + D.catalogue.map(r => { const e = ev.get(r.id) || {};
+      return [r.id, r.country, r.type, r.name, r.start, r.severity, r.note, r.damage, r.damage_source, r.source, r.status, e.first_year, e.pre_growth, e.g0, e.g1, e.agr_chg].map(q).join(","); }).join("\n"));
+  };
+  dsReady = true;
+}
+function drawDisaster() {
+  if (!S.ds || !dsReady || $("view-disaster").hidden) return;
+  drawDsRecord(); drawDsIrf(); drawDsSummary();
+  const D = S.ds;
+  $("ds-note").innerHTML = `Shock years ${D.first}–${D.last}; responses up to ${D.horizons} years. Sources: ${Object.values(D.sources).map(esc).join("; ")}. Method: <a href="#methods/m-disaster">Methods &amp; sources</a>. <a href="data/disasters.json" download>All results (JSON)</a> · <a href="data/disasters.csv" download>catalogue (CSV)</a>. Updated ${esc(D.generated)}.`;
+  bindTips($("view-disaster"));
+}
+function drawDsRecord() {
+  const D = S.ds, code = $("ds-country").value, box = $("ds-chart");
+  const W = Math.max(320, box.clientWidth), H = 300, m = { t: 64, r: 14, b: 26, l: 40 };
+  const g0 = (S.byKey.get(code + "|NY.GDP.MKTP.KD.ZG") || []).filter(r => r.y >= 1988);
+  const evs = D.catalogue.filter(r => r.country === code);
+  const x0 = 1988, x1 = Math.max(D.last, ...g0.map(r => r.y)) + 1;
+  const vals = g0.map(r => r.v), lo = Math.min(-2, ...vals), hi = Math.max(4, ...vals);
+  const X = yr => m.l + (yr - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+  let g = "";
+  const step = hi - lo > 30 ? 10 : 5;
+  for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t === 0 ? "var(--text-secondary)" : "var(--grid)"}"/><text x="${m.l - 4}" y="${Y(t) + 3}" text-anchor="end">${t}</text>`;
+  for (let yr = 1990; yr <= x1; yr += 5) g += `<text x="${X(yr)}" y="${H - 8}" text-anchor="middle">${yr}</text>`;
+  const rows = { hydro: 14, geo: 32, clim: 50 };
+  for (const [k, yy] of Object.entries(rows)) g += `<text x="${m.l - 4}" y="${yy + 3}" text-anchor="end" style="font-size:10px">${{ hydro: "Storm/flood", geo: "Quake", clim: "Drought/haze" }[k]}</text><line x1="${m.l}" x2="${W - m.r}" y1="${yy}" y2="${yy}" stroke="var(--grid)" stroke-dasharray="2 3"/>`;
+  g += `<text x="${m.l}" y="${m.t - 4}">Real GDP growth, %</text>`;
+  if (g0.length) g += `<path d="M${g0.map(r => `${X(r.y + 0.5).toFixed(1)},${Y(r.v).toFixed(1)}`).join("L")}" fill="none" stroke="var(--ga-mark)" stroke-width="1.6"/>`;
+  const byY = new Map(g0.map(r => [r.y, r.v]));
+  for (const r of evs) {
+    const gp = DS_GRP[r.type], cx = X(+r.start.slice(0, 4) + (+r.start.slice(5, 7) - 0.5) / 12), cy = rows[gp], big = +r.severity === 2;
+    if (big) g += `<line x1="${cx}" x2="${cx}" y1="${cy}" y2="${H - m.b}" stroke="var(${DS_COL[gp]})" stroke-opacity=".35"/>`;
+    const tip = `<b>${esc(r.name)}</b><br>${esc(r.start)} · ${esc(r.type)} · ${big ? "national scale" : "major"}<br>${esc(r.note)}` + (r.damage ? `<br>Damage: ${esc(r.damage)}` : "");
+    g += `<circle cx="${cx}" cy="${cy}" r="${big ? 7 : 4.5}" fill="var(${DS_COL[gp]})" fill-opacity="${big ? .9 : .65}" stroke="var(--surface-1)"/><circle class="hit" data-tip="${esc(tip)}" cx="${cx}" cy="${cy}" r="9" fill="transparent"/>`;
+  }
+  for (const r of g0) g += `<rect class="hit" data-tip="${esc(`<b>${countryName(code)}, ${r.y}</b><br>Real GDP growth ${r.v.toFixed(1)}%`)}" x="${X(r.y)}" y="${m.t}" width="${X(r.y + 1) - X(r.y)}" height="${H - m.t - m.b}" fill="transparent"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(countryName(code))}: real GDP growth with natural disasters marked">${g}</svg>`;
+  $("ds-legend").innerHTML = Object.entries(DS_COL).map(([k, c]) => `<span><i style="background:var(${c})"></i>${esc(D.groups[k])}</span>`).join("") + `<span>Large marker: national scale</span><span><i style="background:none;border:0;border-top:2px solid var(--ga-mark);border-radius:0;height:0;vertical-align:3px"></i>Real GDP growth</span>`;
+  const ev = new Map(D.events.map(e => [e.id, e]));
+  const gap = v => v == null ? "–" : `<span style="color:${v < -0.5 ? "var(--st-r-ink)" : "inherit"}">${crSign(v)}</span>`;
+  let t = `<tr><th>Onset</th><th>Disaster</th><th>Type</th><th>Scale</th><th class="num">Growth, first full year</th><th class="num">vs previous 5 years</th><th class="num">Next year vs previous 5</th><th class="num">Farm share of GDP, change over 2 years</th><th>Damage estimate</th></tr>`;
+  for (const r of evs.slice().reverse()) { const e = ev.get(r.id) || {};
+    t += `<tr><td>${esc(r.start)}</td><td>${esc(r.name)}<div class="sub">${esc(r.note)}</div></td><td>${esc(r.type)}</td><td>${+r.severity === 2 ? '<span class="chip">national</span>' : "major"}</td><td class="num">${e.g0 == null ? "–" : `${e.g0.toFixed(1)}% <span class="sub">(${e.first_year})</span>`}</td><td class="num">${gap(e.gap0)}</td><td class="num">${gap(e.gap1)}</td><td class="num">${e.agr_chg == null ? "–" : crSign(e.agr_chg)}${e.agr_prior == null ? "" : ` <span class="sub">(prior 2 yrs ${crSign(e.agr_prior)})</span>`}</td><td>${r.damage ? `${esc(r.damage)}<div class="sub">${esc(r.damage_source)}</div>` : '<span class="sub">–</span>'}</td></tr>`; }
+  t += `<tr><td colspan="9" class="sub">First full year: the onset year, or the next year for events from October. "vs previous 5 years": growth minus the average of the five years before. These are raw changes that include everything else happening that year (for example the 1997–98 crisis); the estimates below control for that.</td></tr>`;
+  $("ds-events").innerHTML = evs.length ? t : `<tr><td>No disasters in the catalogue for ${esc(countryName(code))}.</td></tr>`;
+  const C = D.counts, cs = S.cat.countries.filter(c => C[c.code] || true);
+  let h = `<tr><th>Economy</th>${DS_TYPES.map(([k, l]) => `<th class="num">${l}</th>`).join("")}<th class="num">Total</th><th class="num">National scale</th></tr>`;
+  for (const c of cs) { const o = C[c.code] || {}, tot = Object.values(o).reduce((a, b) => a + b, 0);
+    h += `<tr><td>${esc(c.name)}</td>${DS_TYPES.map(([k]) => `<td class="num">${o[k] || '<span class="sub">–</span>'}</td>`).join("")}<td class="num"><b>${tot || "–"}</b></td><td class="num">${D.catalogue.filter(r => r.country === c.code && +r.severity === 2).length || "–"}</td></tr>`; }
+  $("ds-counts").innerHTML = h;
+}
+function dsVerdictText(o, p, lab) {
+  if (!p) return "";
+  const u = v => dsU(o, v, o.unit.startsWith("%") ? 1 : 2);
+  const fr = p.fragile ? ` This rests on few economies: leaving out ${p.fragile.map(countryName).join(", ")} removes it.` : "";
+  if (p.verdict === "none") return `<b>${esc(lab)}:</b> no response distinguishable from zero (largest estimate ${u(p.peak_b)} in year ${p.peak_h}).`;
+  if (p.verdict === "fades") return `<b>${esc(lab)}:</b> peak ${u(p.peak_b)} in year ${p.peak_h}; significant until year ${p.last_sig_h}, then <b>fades</b>.${fr}`;
+  return `<b>${esc(lab)}:</b> peak ${u(p.peak_b)} in year ${p.peak_h}; <b>still there six years on</b> (${u(p.path[p.path.length - 1].b)}).${fr}`;
+}
+function drawDsIrf() {
+  const D = S.ds, k = $("ds-outcome").value, sp = $("ds-split").value, o = D.results[k], box = $("ds-chart2");
+  const ser = DS_SPLIT[sp].filter(s => o[s[0]]);
+  $("ds-irf-meta").innerHTML = `Average response of <b>${esc(dsLc(o.label))}</b> in the years after one disaster (year 0 = shock year), against the year before, in ${o.unit.startsWith("%") ? "% of its level" : "percentage points"}. Local projections with economy and year effects, so region-wide shocks (oil, the global financial crisis, COVID-19) are taken out. Shaded: 90% confidence band. ${o.n} economy-years, ${o.n_econ} economies.`;
+  const W = Math.max(320, box.clientWidth || 600), H = 280, m = { t: 14, r: 14, b: 30, l: 46 };
+  const all = ser.flatMap(s => o[s[0]].path.flatMap(p => [p.b - Z90 * p.se, p.b + Z90 * p.se]));
+  let lo = Math.min(0, ...all), hi = Math.max(0, ...all); const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const n = D.horizons, X = h => m.l + h / n * (W - m.l - m.r), Y = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+  const rng = hi - lo, st = [0.25, 0.5, 1, 2, 5, 10, 20].find(s => rng / s <= 8) || 50;
+  let g = "";
+  for (let t = Math.ceil(lo / st) * st; t <= hi; t += st) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${Math.abs(t) < 1e-9 ? "var(--text-secondary)" : "var(--grid)"}"/><text x="${m.l - 4}" y="${Y(t) + 3}" text-anchor="end">${+t.toFixed(2)}</text>`;
+  for (let h = 0; h <= n; h++) g += `<text x="${X(h)}" y="${H - 12}" text-anchor="middle">${h}</text>`;
+  g += `<text x="${(m.l + W - m.r) / 2}" y="${H - 1}" text-anchor="middle">Years after the disaster</text>`;
+  for (const [key, , col] of ser) { const P = o[key].path;
+    g += `<path d="M${P.map(p => `${X(p.h)},${Y(p.b + Z90 * p.se)}`).join("L")}L${P.slice().reverse().map(p => `${X(p.h)},${Y(p.b - Z90 * p.se)}`).join("L")}Z" fill="var(${col})" fill-opacity=".14"/>`; }
+  for (const [key, , col] of ser) { const P = o[key].path;
+    g += `<path d="M${P.map(p => `${X(p.h).toFixed(1)},${Y(p.b).toFixed(1)}`).join("L")}" fill="none" stroke="var(${col})" stroke-width="2.2"/>` + P.map(p => `<circle cx="${X(p.h)}" cy="${Y(p.b)}" r="${Math.abs(p.b) > Z90 * p.se ? 3.5 : 2.5}" fill="${Math.abs(p.b) > Z90 * p.se ? `var(${col})` : "var(--surface-1)"}" stroke="var(${col})" stroke-width="1.5"/>`).join(""); }
+  const cw = (W - m.l - m.r) / n;
+  for (let h = 0; h <= n; h++) g += `<rect class="hit" data-tip="${esc(`<b>Year ${h}</b><br>` + ser.map(([key, lab]) => { const p = o[key].path[h]; return `${esc(lab)}: ${dsU(o, p.b, 2)} (90% band ${dsU(o, p.b - Z90 * p.se, 2)} to ${dsU(o, p.b + Z90 * p.se, 2)})`; }).join("<br>"))}" x="${X(h) - cw / 2}" y="${m.t}" width="${cw}" height="${H - m.t - m.b}" fill="transparent"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Response of ${esc(o.label)} after natural disasters">${g}</svg>`;
+  $("ds-legend2").innerHTML = ser.map(([, lab, col]) => `<span><i style="background:var(${col})"></i>${esc(lab)}</span>`).join("") + `<span>Filled dot: significant at 10%</span>`;
+  $("ds-irf-read").innerHTML = ser.map(([key, lab]) => dsVerdictText(o, o[key], lab)).join("<br>") + (sp === "state" ? `<br><span class="sub">Farm jobs above or below the median share across economy-years (${D.agrarian_median}% of employment), measured the year before.</span>` : "");
+}
+function dsCell(o, p) {
+  if (!p) return `<td class="sub">–</td>`;
+  const cls = p.verdict === "lasting" ? "st-r" : p.verdict === "fades" ? "st-a" : "";
+  const txt = p.verdict === "none" ? "–" : `<b>${dsU(o, p.peak_b, o.unit.startsWith("%") ? 1 : 2)}</b><br><span class="sub">yr ${p.peak_h}, ${DS_VERD[p.verdict]}</span>`;
+  return `<td class="num ${cls}"${p.fragile ? ` title="Fragile: goes away without ${esc(p.fragile.map(countryName).join(", "))}"` : ""}>${txt}${p.fragile ? '<br><span class="chip">fragile</span>' : ""}</td>`;
+}
+function drawDsSummary() {
+  const D = S.ds, R = D.results;
+  let h = `<tr><th>Outcome</th>${DS_COLS.map(([, l]) => `<th class="num">${l}</th>`).join("")}</tr>`, last = "";
+  for (const [k, o] of Object.entries(R)) {
+    if (o.group !== last) { h += `<tr><td colspan="${DS_COLS.length + 1}" style="font-weight:600;background:var(--surface-0)">${esc(o.group)}</td></tr>`; last = o.group; }
+    h += `<tr class="ds-row" data-k="${k}" style="cursor:pointer"><td>${esc(o.label)}</td>${DS_COLS.map(([c]) => dsCell(o, o[c])).join("")}</tr>`;
+  }
+  $("ds-sum").innerHTML = h;
+  $("ds-sum").querySelectorAll(".ds-row").forEach(r => r.onclick = () => { $("ds-outcome").value = r.dataset.k; drawDsIrf(); bindTips($("ds-irf")); $("ds-irf").scrollIntoView({ behavior: "smooth" }); });
+  // reading
+  const solid = [];
+  for (const [k, o] of Object.entries(R)) for (const [c, l] of DS_COLS) { const p = o[c]; if (p && p.verdict !== "none" && !p.fragile) solid.push([o, p, l, c]); }
+  const g = R.gdp, li = [];
+  if (g && g.all) li.push(`<b>Output:</b> ${g.all.verdict === "none" || g.all.fragile ? "averaged over all events, national real GDP shows no robust loss" : g.all.peak_b < 0 ? `real GDP is ${dsU(g, g.all.peak_b)} lower at the peak` : `real GDP ends up ${dsU(g, g.all.peak_b)} higher at the peak, consistent with rebuilding`}; national-scale events ${g.sev && g.sev.verdict !== "none" ? `${g.sev.peak_b < 0 ? "cut" : "raise"} GDP by ${dsU(g, Math.abs(g.sev.peak_b))} at the peak (${DS_VERD[g.sev.verdict]})` : "also show no clear national effect, because damage is concentrated in a few provinces and is followed by reconstruction"}.`);
+  const sc = solid.filter(([o]) => o.group === "Structural change" && o.label);
+  if (sc.length) li.push(`<b>Structural change:</b> ${sc.slice(0, 5).map(([o, p, l]) => `${esc(dsLc(o.label))} ${dsU(o, p.peak_b, 2)} after ${l === "All" ? "disasters overall" : l.toLowerCase()} (${DS_VERD[p.verdict]})`).join("; ")}.`);
+  else li.push(`<b>Structural change:</b> no robust shift in sector shares.`);
+  const po = solid.filter(([o]) => o.group === "Policy");
+  li.push(`<b>Policy:</b> ${po.length ? po.slice(0, 4).map(([o, p, l]) => `${esc(dsLc(o.label))} ${dsU(o, p.peak_b, 2)} after ${l === "All" ? "disasters overall" : l.toLowerCase()} (${DS_VERD[p.verdict]})`).join("; ") + ". These are associations: national-scale disasters cluster in the Philippines and Indonesia in the 2000s, years of fiscal consolidation in both" : "no robust shift in spending, transfers or public investment"}. See <a href="#policy-horizons/ph-disaster">Policy horizons</a>.`);
+  $("ds-sum-read").innerHTML = li.join("<br>");
+  // robustness
+  const rb = D.robust || {};
+  $("ds-rob").innerHTML = `<tr><th>Version</th>${[0, 2, 4, 6].map(hh => `<th class="num">Year ${hh}</th>`).join("")}<th>Verdict</th><th class="num">Economy-years</th></tr>` +
+    Object.entries(rb).map(([nm, v]) => `<tr><td>${esc(nm)}</td>${[0, 2, 4, 6].map(hh => { const p = v.path[hh]; return `<td class="num"${Math.abs(p.b) > Z90 * p.se ? ' style="font-weight:600"' : ""}>${dsU(g, p.b)} <span class="sub">±${(Z90 * p.se).toFixed(1)}</span></td>`; }).join("")}<td>${DS_VERD[v.verdict]}</td><td class="num">${v.n}</td></tr>`).join("") +
+    `<tr><td colspan="7" class="sub">Real GDP, % of its level against the year before the disaster; ± is the 90% band. Bold: significant at 10%. "National-scale events only" shows the response to a national-scale event with other events controlled for.</td></tr>`;
+}
+function drawPhDisaster() {
+  const el = $("ph-ds"); if (!el) return;
+  if (!S.ds) { el.innerHTML = `<tr><td>Disaster results not available yet.</td></tr>`; return; }
+  const R = S.ds.results, ks = Object.keys(R).filter(k => R[k].group === "Policy");
+  el.innerHTML = `<tr><th>Measure</th>${DS_COLS.map(([, l]) => `<th class="num">${l}</th>`).join("")}</tr>` + ks.map(k => `<tr><td>${esc(R[k].label)}</td>${DS_COLS.map(([c]) => dsCell(R[k], R[k][c])).join("")}</tr>`).join("");
+  const sev = k => R[k] && R[k].sev;
+  const pi = sev("pubinv"), tr = sev("trft");
+  $("ph-ds-read").innerHTML = `<b>Reading:</b> if disasters pulled policy toward short-term relief, subsidies and transfers would rise and public investment fall. ${tr && tr.verdict !== "none" ? `After national-scale events, transfers move ${dsU(R.trft, tr.peak_b, 2)} at the peak` : "Transfers show no clear rise after disasters"}, and public investment ${pi && pi.verdict !== "none" ? `moves ${dsU(R.pubinv, pi.peak_b, 2)}` : "shows no clear change"}. So the annual fiscal data <b>do not show disasters shortening the policy horizon</b> on average${R.ggx && R.ggx.sev && R.ggx.sev.verdict !== "none" ? `; total spending and the primary balance move in the direction of consolidation after national-scale events, but those events fall mostly in Philippine and Indonesian consolidation years, so this is association, not effect` : ""}. Relief is often financed by reallocating within budgets and by donors, which these totals do not show. Full results: <a href="#disasters">Natural disasters</a>.`;
 }
 
 function download(name, text) {
