@@ -1034,10 +1034,107 @@
     <div id="event-list"></div>
   </section>
 
+  <section id="view-fx" hidden>
+    <p class="lead">Exchange rates over the short and the long run: how currencies move in global shocks, whether the <b>equilibrium</b> real exchange rate shifts as economies integrate through trade and finance, how much of a depreciation reaches <b>consumer prices</b>, how closely central banks follow the <b>US Federal Reserve</b>, and what the <b>balance of payments</b> shows about capital flows and reserves. Monthly and quarterly data for the short run; annual data for the long run.</p>
+    <div id="fx-empty" class="banner" hidden>Exchange rate results have not been produced yet. They appear after the "Update exchange rates" workflow runs <code>scripts/fx.py</code>.</div>
+    <div class="panel" id="fx-find">
+      <h2 style="margin-top:0">What the numbers say</h2>
+      <div class="controls"><label>Economy <select id="fx-country"></select></label></div>
+      <ul class="sct-list" id="fx-find-list" style="margin-top:4px"></ul>
+    </div>
+    <div class="panel" id="fx-swings">
+      <h2 style="margin-top:0">Short swings and long trends</h2>
+      <p class="meta" id="fx-swings-meta"></p>
+      <div class="controls"><label>Measure <select id="fx-measure"><option value="reer">Real effective exchange rate</option><option value="neer">Nominal effective exchange rate</option><option value="usd">Against the US dollar</option></select></label>
+        <label class="check"><input type="checkbox" id="fx-bis" checked> Show the BIS index where published</label></div>
+      <div id="fx-swings-chart"></div>
+      <div class="legend" id="fx-swings-legend"></div>
+      <div class="scroll"><table class="sct" id="fx-swings-tab"></table></div>
+    </div>
+    <div class="panel" id="fx-horizon">
+      <h2 style="margin-top:0">Over months the nominal rate drives the real rate; over decades prices do</h2>
+      <p class="meta">Share of the variation in the real effective exchange rate that comes from the nominal rate, at horizons from one month to ten years (Engel 1999). The rest comes from inflation differences with trading partners. A share that falls with the horizon means short-run swings are mostly currency moves, while long-run change in competitiveness works through prices, wages and productivity. Grey lines: other economies.</p>
+      <div id="fx-horizon-chart"></div>
+      <div class="legend" id="fx-horizon-legend"></div>
+    </div>
+    <div class="panel" id="fx-episodes">
+      <h2 style="margin-top:0">Currencies in global shocks</h2>
+      <p class="meta">Largest fall in the value of each currency within 12 months of the start of each shock, in % (a fall of 50% means the currency bought half as many dollars or partner currencies). Hover for the month of the low point, the change after 12 months and how long it took to get back within 1% of the pre-shock level.</p>
+      <div class="controls"><label>Against <select id="fx-ep-against"><option value="usd">US dollar</option><option value="neer">Trading partners (nominal effective rate)</option></select></label></div>
+      <div class="scroll"><table class="sct" id="fx-ep-tab"></table></div>
+      <div class="legend" id="fx-ep-legend"></div>
+      <p id="fx-crash" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="fx-eq">
+      <h2 style="margin-top:0">Does the equilibrium exchange rate shift with structural change?</h2>
+      <p class="meta" id="fx-eq-meta"></p>
+      <div class="controls"><label>Model <select id="fx-eq-spec"><option value="full">With external assets and liabilities (7 economies)</option><option value="core">Without (10 economies)</option></select></label></div>
+      <div id="fx-eq-chart"></div>
+      <div class="legend" id="fx-eq-legend"></div>
+      <p id="fx-eq-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <h3 class="sub" style="margin-top:16px">Level shifts in the real exchange rate and how much the fundamentals explain</h3>
+      <div class="scroll"><table class="sct" id="fx-eq-shifts"></table></div>
+      <h3 class="sub" style="margin-top:16px">What moved the equilibrium: early years against recent years</h3>
+      <div id="fx-eq-decomp"></div>
+      <h3 class="sub" style="margin-top:16px">Estimated long-run relationship (all economies together)</h3>
+      <div class="scroll"><table class="sct" id="fx-eq-coef"></table></div>
+    </div>
+    <div class="panel" id="fx-pt">
+      <h2 style="margin-top:0">How much of a depreciation reaches consumer prices?</h2>
+      <p class="meta" id="fx-pt-meta"></p>
+      <div class="controls"><label>Exchange rate <select id="fx-pt-ex"><option value="neer">Trading partners (nominal effective rate)</option><option value="usd">US dollar</option></select></label></div>
+      <div id="fx-pt-chart"></div>
+      <div class="legend" id="fx-pt-legend"></div>
+      <h3 class="sub" style="margin-top:16px">Has pass-through fallen? Ten-year rolling windows, after 12 months</h3>
+      <div id="fx-pt-roll"></div>
+      <h3 class="sub" style="margin-top:16px">All economies</h3>
+      <div class="scroll"><table class="sct" id="fx-pt-tab"></table></div>
+      <h3 class="sub" style="margin-top:16px">When is pass-through higher? All economies pooled, after 12 months</h3>
+      <div class="scroll"><table class="sct" id="fx-pt-states"></table></div>
+      <p id="fx-pt-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="fx-fed">
+      <h2 style="margin-top:0">Following the Fed in the short run</h2>
+      <p class="meta">Central bank policy rates in the four economies that set one and publish it with the BIS, against the US federal funds rate. Singapore steers its exchange rate instead of an interest rate; Brunei's currency board and Timor-Leste's use of the US dollar import US monetary policy directly; Cambodia, Laos and Myanmar are largely dollarised, and Vietnam's policy rates are not in the BIS or IMF series used here.</p>
+      <div id="fx-fed-rates"></div>
+      <div class="legend" id="fx-fed-rates-legend"></div>
+      <h3 class="sub" style="margin-top:16px">After a 1-point rise in the federal funds rate</h3>
+      <p class="meta" id="fx-fed-meta"></p>
+      <div class="fx-grid" id="fx-fed-lp"></div>
+      <p id="fx-fed-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <h3 class="sub" style="margin-top:16px">How closely each central bank tracks the Fed: rolling five-year slope</h3>
+      <p class="meta">Change in the policy rate per point of change in the federal funds rate over the same quarter, estimated over five-year windows. 1 means one-for-one; 0 means no relation.</p>
+      <div id="fx-fed-beta"></div>
+      <div class="legend" id="fx-fed-beta-legend"></div>
+    </div>
+    <div class="panel" id="fx-bop">
+      <h2 style="margin-top:0">Balance of payments: who finances what</h2>
+      <p class="meta">Annual flows, % of GDP. Above zero: a current account surplus, net capital inflows, or reserves drawn down. Below zero: a deficit, net outflows, or reserves built up. The bars add up to about zero by accounting identity (the small capital account is left out).</p>
+      <div id="fx-bop-chart"></div>
+      <div class="legend" id="fx-bop-legend"></div>
+      <h3 class="sub" style="margin-top:16px">Foreign money coming in, and when it surged or stopped</h3>
+      <p class="meta">Gross inflows from non-residents over the past four quarters, % of GDP. Shaded: surges and sudden stops in portfolio and bank (other investment) inflows, dated as in Forbes and Warnock (2012): the four-quarter change departs from its five-year average by more than one standard deviation, and by two at some point.</p>
+      <div id="fx-bop-gross"></div>
+      <div class="legend" id="fx-bop-gross-legend"></div>
+      <h3 class="sub" style="margin-top:16px">Exchange market pressure: absorbed by the currency or by reserves?</h3>
+      <p class="meta">Quarterly. Pressure is the depreciation against the US dollar plus reserve losses (as % of the previous quarter's reserves), each scaled by its own standard deviation (Eichengreen, Rose and Wyplosz 1996). The two parts show whether the central bank let the currency take the strain or spent reserves to hold it.</p>
+      <div id="fx-bop-emp"></div>
+      <div class="legend" id="fx-bop-emp-legend"></div>
+      <h3 class="sub" style="margin-top:16px">What this cannot see</h3>
+      <ul class="sct-list" style="margin-top:4px">
+        <li><b>Identification.</b> Fed moves respond to the same global conditions that move Asian currencies, and exchange rates respond to inflation news, so the responses here are careful associations, not clean causal effects. Market-based measures of Fed surprises would sharpen them but are not available under a licence that allows publication here.</li>
+        <li><b>Official rates.</b> Myanmar's official rate before April 2012 bore little relation to the market rate and is left out; Laos and Myanmar have had parallel market premia since 2021 that the official series do not show.</li>
+        <li><b>Short samples.</b> Consumer prices start in 1995–2002 for Brunei, Cambodia, Laos, Timor-Leste and Vietnam, and external balance sheets in the 2000s for several economies, so their long-run estimates rest on 20 years or so.</li>
+        <li><b>Equilibrium is a model.</b> The equilibrium rate is the level the chosen fundamentals predict. Each economy's average misalignment over the sample is zero by construction, and an omitted structural change shows up as misalignment.</li>
+      </ul>
+      <p class="meta" id="fx-note"></p>
+    </div>
+  </section>
+
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, quarterly and monthly fast indicators for the quarterly break tests (IMF, BIS) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-framework">Analytical framework</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-framework">Analytical framework</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-framework">Analytical framework</h2>
     <p>SEASC is the public dashboard of the MASC-SEA programme (Monitoring and Assessing Structural Change in Southeast Asia) at the ISEAS – Yusof Ishak Institute. This section sets out the framework from the programme's research proposal that decides which variables the site tracks and how its analysis reads them. The full reference list is at the end of the section.</p>
@@ -1195,6 +1292,7 @@
       <li><b>IMF</b> Global Policy Tracker, Investment and Capital Stock Dataset and Structural Reform Database, via the IMF SDMX API, reused with attribution under the IMF's terms. Source: International Monetary Fund. Used on Policy horizons.</li>
       <li>The decorative header is drawn from the live structural-break results: each row is an economy, each column a year, darker cells mean more indicators with a break, circles mark event annotations and dashed lines the shock years.</li>
       <li>Event annotations are written by the SEASC team (AI-assisted drafts, reviewed and approved before publication).</li>
+      <li><b>Exchange rates, prices, policy rates</b>: BIS statistics (WS_XRU, WS_LONG_CPI, WS_EER, WS_CBPOL), free to reuse with citation of the BIS as source; IMF CPI, WEO, International Investment Position and Balance of Payments, reusable with attribution under the IMF data terms.</li>
       <li><b>Natural disaster catalogue</b> (<code>data/disasters.csv</code>): compiled by the SEASC team (AI-assisted draft) from public facts: event dates and types as recorded by ReliefWeb/GLIDE (OCHA) and the USGS earthquake catalogue (public domain), haze episodes from ASEAN Specialised Meteorological Centre reviews, and damage figures from the government and World Bank assessments named in each row. EM-DAT is not used because its licence does not allow redistribution on a public site.</li>
     </ul>
     <p>APO Productivity Database figures are not shown because APO's terms do not allow republication without written permission. For the same reason the External drivers and Policy horizons tabs leave out Global Trade Alert measures (its site data are CC BY-NC 4.0, but its licensed-data terms treat recurring charts as "Derived Use" needing express permission; rechecked December 2026), J.P. Morgan EMBI spreads (proprietary), fDi Markets greenfield announcements and EM-DAT disaster losses (licences do not allow republication), and anything taken from FRED.</p>
@@ -1485,6 +1583,16 @@
     <p><b>Limits.</b> National annual data hide local devastation, and quarterly data exist for only some economies; reconstruction adds to GDP while capital is still below its old level; there are only some two dozen national-scale events, mostly in Indonesia and the Philippines; and the catalogue's choices of which events count and when they start are SEASC judgements.</p>
     <p class="meta">References: Cavallo, E., Galiani, S., Noy, I. and Pantano, J. (2013), "Catastrophic natural disasters and economic growth", <i>Review of Economics and Statistics</i> 95(5). Driscoll, J. and Kraay, A. (1998), "Consistent covariance matrix estimation with spatially dependent panel data", <i>Review of Economics and Statistics</i> 80(4). Felbermayr, G. and Gröschl, J. (2014), "Naturally negative: the growth effects of natural disasters", <i>Journal of Development Economics</i> 111. Hsiang, S. and Jina, A. (2014), "The causal effect of environmental catastrophe on long-run economic growth: evidence from 6,700 cyclones", NBER Working Paper 20352. IMF (2017), <i>World Economic Outlook</i>, October, chapter 3. Jordà, Ò. (2005), "Estimation and inference of impulse responses by local projections", <i>American Economic Review</i> 95(1). Laeven, L. and Valencia, F. (2018), "Systemic banking crises revisited", IMF Working Paper 18/206. Loayza, N., Olaberría, E., Rigolini, J. and Christiaensen, L. (2012), "Natural disasters and growth: going beyond the averages", <i>World Development</i> 40(7). Noy, I. (2009), "The macroeconomic consequences of disasters", <i>Journal of Development Economics</i> 88(2).</p>
 
+    <h2 id="m-fx">Exchange rates, monetary policy and the balance of payments</h2>
+    <p>The Exchange rates page is produced by <code>scripts/fx.py</code>, run monthly by the "Update exchange rates" workflow (<code>data/fx.json</code>, <code>data/fx_monthly.csv</code>). Short-run questions (shocks, pass-through, the Fed) use monthly or quarterly data; long-run questions (trends and the equilibrium exchange rate) use annual data.</p>
+    <p><b>Data.</b> Monthly average exchange rates against the US dollar for all eleven economies and nine partners (BIS WS_XRU); the euro before 1999 is the Deutsche mark at the conversion rate. Consumer prices: BIS long series (WS_LONG_CPI) for Indonesia, Malaysia, the Philippines, Singapore, Thailand and the partners (euro area before 1990: Germany); IMF CPI for Brunei, Cambodia, Laos, Myanmar, Timor-Leste and Vietnam, extended back with the IMF's year-on-year rates where the index starts late. Policy rates: BIS WS_CBPOL (Indonesia, Malaysia, the Philippines, Thailand, United States). Annual: IMF WEO real GDP per head at PPP and GDP in US dollars; IMF International Investment Position; IMF Balance of Payments (annual and quarterly); trade openness, government consumption and primary-product exports from <code>series.csv</code>; commodity prices (IMF all-commodities index, deflated by US consumer prices).</p>
+    <p><b>Effective exchange rates.</b> SEASC builds nominal and real effective rates for every economy because the BIS publishes them only for five and the IMF for three. Partners: Australia, China, the euro area, Hong Kong, India, Japan, Korea, the United Kingdom, the United States and the other ASEAN economies (Taiwan is left out: no public monthly consumer prices). Weights are each partner's average share of exports and imports in Comtrade, three-year averages, renormalised to the partners with data in each month; the index is chain-linked monthly (geometric), 2020 = 100, up = appreciation. The real rate adds the consumer price differential. Against the BIS broad indices, 12-month changes correlate at 0.93–1.00. Differences come from the narrower partner set and from trade weights that do not allow for competition in third markets. Myanmar's official rate before June 2012 is dropped (it bore little relation to the market rate). Timor-Leste uses the US dollar, so its effective rate moves only with partner currencies and prices.</p>
+    <p><b>Short and long run.</b> The long-run trend is a Hodrick-Prescott filter on the monthly log real rate (λ = 129,600). The horizon split follows Engel (1999): with q = n + (p − p*), the share of the mean squared h-month change in q due to the nominal rate n is E[Δₕn²] / (E[Δₕn²] + E[Δₕ(p − p*)²]). Exchange rate arrangements are hand-coded from IMF AREAER and central bank sources (AI-assisted draft). Shock episodes start in the month named; the largest fall is the deepest point within 12 months relative to the month before onset; recovery is the first month back within 1% of the pre-shock level (within five years). Currency crises follow Laeven and Valencia (2018): annual average depreciation against the dollar of at least 30% and at least 10 points more than the year before, with five years between episodes.</p>
+    <p><b>Equilibrium exchange rate.</b> A behavioural equilibrium exchange rate (BEER; Clark and MacDonald 1998; as in IMF EBA and Lee, Milesi-Ferretti and Ricci 2008 approaches): the annual log real effective rate is regressed on fundamentals with economy effects by panel dynamic OLS (one lead and one lag of each differenced fundamental), Driscoll-Kraay standard errors. Fundamentals: productivity relative to trading partners (log real GDP per head at PPP minus its trade-weighted partner average; Balassa-Samuelson), net foreign assets and gross external assets plus liabilities (financial integration), trade as % of GDP (trade integration), government consumption, and a commodity export price proxy (primary exports as % of GDP, held at the economy's mean, times the log real commodity price index). The full model needs external balance sheets and covers seven economies; the core model drops them and covers ten. The equilibrium path is the fitted value using the long-run coefficients; misalignment is actual minus equilibrium, which averages zero for each economy by construction. Speed of adjustment comes from a panel error-correction regression of the annual change in the real rate on last year's misalignment and the change in the equilibrium. <b>Shifts:</b> breaks in the mean of the real rate are dated per economy by least squares over all partitions (up to two breaks, at least four years apart, number chosen by BIC). For each break the change in the equilibrium over the same windows (up to six years either side) is compared with the change in the actual rate: "mostly explained" if the equilibrium accounts for 50–150% of it, "partly" for 20–50% (or 150–250%), otherwise "not explained". A Chow-type test (AR(1)-adjusted) checks whether the misalignment itself shifts. Structural breaks within two years are taken from <code>breaks.csv</code> (Bai-Perron) for trade, FDI, manufacturing, industry and farm jobs, technology exports, private credit and services. Results are sensitive to the short sample (about 20–30 years per economy) and to the choice of fundamentals; a level shift left unexplained may reflect structural change the model does not measure (for example the composition of exports or the services boom) as much as a departure from equilibrium.</p>
+    <p><b>Pass-through.</b> Local projections with instrumental variables (Jordà 2005; as in Carrière-Swallow, Gruss, Magud and Valencia 2021): 100 × [log CPI(t+h) − log CPI(t−1)] is regressed on 100 × [log e(t+h) − log e(t−1)], instrumented by the change in e in month t, where e is the trade-weighted rate (inverted, so up = depreciation) or the US dollar rate. Controls: 12 lags of monthly inflation and of the exchange rate change, current and three lags of the change in log world commodity prices, and month dummies. The coefficient is the cumulative pass-through ratio. Newey-West standard errors (bandwidth h + 1). Rolling estimates use 10-year windows moved a year at a time. The pooled estimates add economy effects and Driscoll-Kraay standard errors; conditions enter as interactions of a 0/1 state with both the instrument and the endogenous regressor: inflation above 5% over the previous 12 months, inflation targeting in force (Thailand from May 2000, the Philippines from January 2002, Indonesia from July 2005), 2010 onwards, a move of more than 10% over the previous 12 months, depreciation months, and imports above the regional median share of GDP. The dollar-versus-trade-weighted comparison enters both changes in a pooled local projection at 12 months. Exchange rates are not exogenous to prices, notably in Singapore, where the MAS adjusts the exchange rate against inflation, so these are careful associations.</p>
+    <p><b>Monetary policy and the Fed.</b> Monthly local projections from 2000: the change in the regional policy rate, in 100 × log of the local-currency price of the dollar, and in 100 × log CPI h months ahead is regressed on the month's change in the federal funds rate (BIS; upper end of the target range since 2008), with six lags of the Fed change and of the outcome's own change, economy effects, Driscoll-Kraay bands. The Fed's own path is estimated the same way. The financial-integration split interacts the Fed change with gross external assets plus liabilities above the regional median. The rolling slope regresses the quarterly change in the policy rate on the quarterly change in the federal funds rate over five-year windows. Fed rate changes are not surprises; high-frequency measures of Fed surprises would identify the effect more cleanly but none is available under a licence that allows republication here.</p>
+    <p><b>Balance of payments.</b> IMF BOP (BPM6), US dollars, divided by GDP in US dollars (WEO). Financial account items are shown as net inflows (net incurrence of liabilities minus net acquisition of assets); reserves are shown with a plus sign when they fall. Gross inflows are non-residents' direct, portfolio and other investment in the economy. Surges and sudden stops follow Forbes and Warnock (2012), applied to gross portfolio plus other investment inflows: the year-on-year change in the four-quarter sum is compared with its mean and standard deviation over the previous five years; an episode starts when it moves beyond one standard deviation, ends when it comes back, and counts if it passes two standard deviations at some point. Exchange market pressure (Eichengreen, Rose and Wyplosz 1996; Girton and Roper 1977) adds the quarterly % depreciation against the dollar and the reserve loss as % of the previous quarter's reserve assets (IIP), each divided by its standard deviation.</p>
+    <p class="meta">References: Carrière-Swallow, Y., Gruss, B., Magud, N. and Valencia, F. (2021), "Monetary policy credibility and exchange rate pass-through", <i>International Journal of Central Banking</i> 17(3). Clark, P. and MacDonald, R. (1998), "Exchange rates and economic fundamentals: a methodological comparison of BEERs and FEERs", IMF Working Paper 98/67. Eichengreen, B., Rose, A. and Wyplosz, C. (1996), "Contagious currency crises", NBER Working Paper 5681. Engel, C. (1999), "Accounting for U.S. real exchange rate changes", <i>Journal of Political Economy</i> 107(3). Forbes, K. and Warnock, F. (2012), "Capital flow waves: surges, stops, flight, and retrenchment", <i>Journal of International Economics</i> 88(2). Gopinath, G., Boz, E., Casas, C., Díez, F., Gourinchas, P.-O. and Plagborg-Møller, M. (2020), "Dominant currency paradigm", <i>American Economic Review</i> 110(3). Jordà, Ò. (2005), "Estimation and inference of impulse responses by local projections", <i>American Economic Review</i> 95(1). Laeven, L. and Valencia, F. (2018), "Systemic banking crises revisited", IMF Working Paper 18/206. Lee, J., Milesi-Ferretti, G. M. and Ricci, L. (2008), "Real exchange rates and fundamentals: a cross-country perspective", IMF Working Paper 08/13. Obstfeld, M., Ostry, J. and Qureshi, M. (2019), "A tie that binds: revisiting the trilemma in emerging market economies", <i>Review of Economics and Statistics</i> 101(2). Rey, H. (2013), "Dilemma not trilemma: the global financial cycle and monetary policy independence", Jackson Hole Symposium. Taylor, J. (2000), "Low inflation, pass-through, and the pricing power of firms", <i>European Economic Review</i> 44(7).</p>
     <h2 id="m-events">Event annotations</h2>
     <p>Policy, crisis and institutional events are drafted with AI assistance from public sources, checked by the SEASC team, and published only once approved. Each annotation links to its source where available.</p>
     </div>
@@ -1583,6 +1691,7 @@ async function load() {
   S.swS = rowsOf(swS).map(([c, y, k, p2, p8, sh]) => ({ c, y: +y, k, p2: +p2, p8: +p8, sh: +sh }));
   [S.findings, S.updates] = await Promise.all(["data/findings.json", "data/updates.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)));
   S.tp = await fetch("data/turning_points.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  S.fx = await fetch("data/fx.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.ds = await fetch("data/disasters.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.hf = await fetch("data/hf_breaks.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.cr = await fetch("data/crisis.json").then(r => r.ok ? r.json() : null).catch(() => null);
@@ -1696,6 +1805,7 @@ function setup() {
   nwSetup(opts);
   crisisSetup();
   dsSetup();
+  fxSetup();
   dsqSetup();
   hfSetup();
   swSetup();
@@ -1725,14 +1835,15 @@ const NAV = [
   { name: "Shocks & resilience", pages: [
     ["crisis", "Crises", "What past crises cost; vulnerability now"],
     ["shock", "Shock watch", "Case studies of live external shocks"],
-    ["disaster", "Natural disasters", "Floods, storms, drought, haze, earthquakes: how long effects last"]] },
+    ["disaster", "Natural disasters", "Floods, storms, drought, haze, earthquakes: how long effects last"],
+    ["fx", "Exchange rates & monetary policy", "Short and long swings, equilibrium, pass-through, the Fed, balance of payments"]] },
   { id: "methods", name: "Methods & sources", desc: "Framework, methods, licences" },
   { id: "data", name: "Data & download", desc: "Indicator catalogue and CSV files" }];
 const SLUG = { home: "home", overview: "indicators", country: "country", growth: "growth-accounting", potential: "potential", diag: "diagnostics", policy: "policy-horizons",
-  trade: "trade", network: "networks", external: "external", breaks: "breaks", crisis: "crises", shock: "shock-watch", disaster: "disasters", events: "timeline", methods: "methods", data: "data" };
+  trade: "trade", network: "networks", external: "external", breaks: "breaks", crisis: "crises", shock: "shock-watch", disaster: "disasters", fx: "exchange-rates", events: "timeline", methods: "methods", data: "data" };
 const VIEW_OF = Object.fromEntries(Object.entries(SLUG).map(([v, k]) => [k, v]));
 // Economy pickers kept in step: pick an economy once and every page opens on it (the event and break filters keep their own "All").
-const ECON_SEL = ["country-select", "ga-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "sp-country", "cr-country", "ds-country", "hf-country"];
+const ECON_SEL = ["country-select", "ga-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "sp-country", "cr-country", "ds-country", "hf-country", "fx-country"];
 function navGroupOf(view) { return NAV.find(g => g.id === view || (g.pages || []).some(p => p[0] === view)); }
 function navPage(view) { for (const g of NAV) { if (g.id === view) return [g.id, g.name, g.desc]; const p = (g.pages || []).find(p => p[0] === view); if (p) return p; } return [view, view, ""]; }
 function navSetup() {
@@ -1789,9 +1900,9 @@ function routeFromHash(first) {
 
 
 // ---- panel footers: link to the panel, its method, related pages ----
-const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", disaster: "m-disaster", events: "m-events" };
+const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", disaster: "m-disaster", fx: "m-fx", events: "m-events" };
 const PF_REL = { growth: ["potential", "diag"], potential: ["growth", "diag", "policy"], diag: ["potential", "policy"], policy: ["diag", "crisis", "disaster"], trade: ["network", "external"], network: ["trade", "shock"],
-  external: ["trade", "crisis"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"], disaster: ["crisis", "policy"] };
+  external: ["trade", "crisis"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"], disaster: ["crisis", "policy"], fx: ["crisis", "external", "shock"] };
 const slugify = t => t.toLowerCase().replace(/^\d+\.\s*/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 function panelFooters() {
   for (const [view, m] of Object.entries(PF_METHOD)) {
@@ -1910,6 +2021,7 @@ function show(view, anchor, fromHash, noHash) {
   if (view === "crisis") drawCrisis();
   if (view === "shock") drawShock();
   if (view === "disaster") drawDisaster();
+  if (view === "fx") drawFx();
   // carry the chosen economy into this page's pickers
   if (S.econ) $("view-" + view).querySelectorAll("select").forEach(sel => {
     if (ECON_SEL.includes(sel.id) && sel.value !== S.econ && [...sel.options].some(o => o.value === S.econ)) { sel.value = S.econ; sel.dispatchEvent(new CustomEvent("change", { detail: "sync" })); }
@@ -4690,6 +4802,314 @@ function drawPhReforms() {
   $("ph-rf-read").innerHTML = `<b>Across the six economies</b>, ${f.hit} of ${f.n} reform episodes whose related indicators are covered (${(100 * f.share).toFixed(0)}%) are followed within 0–3 years by a structural break in at least one related indicator. For comparison, ${(100 * b.share).toFixed(0)}% of all country-years show such a break in the following 0–3 years.${R.per_series ? ` Because more indicators are covered in later years, the same check per indicator series is fairer: ${(100 * R.per_series.share).toFixed(0)}% of related series break within 0–3 years of a reform, against ${(100 * R.per_series.base_share).toFixed(0)}% in all covered years and ${(100 * R.per_series.base_same_years).toFixed(0)}% in the same years as the reforms.` : ""} So breaks are somewhat more likely after reforms, but most breaks are not reform-driven and many reforms leave no detectable break; reforms also bunch around crises (1997–98), when breaks happen anyway. Related indicators: ${areas.map(a => esc(R.areas[a].name) + " → " + R.areas[a].indicators.map(i => esc((indById(i) || { name: i }).name)).join(", ")).join("; ")}.`;
 }
 
+// ---- exchange rates, monetary policy and the balance of payments ----
+const FX_SHORT = { rp: "Relative productivity", nfa: "Net foreign assets", fo: "Financial integration (gross external position)", open: "Trade integration (trade, % of GDP)", gov: "Government consumption", ctot: "Commodity export prices", resid: "Not explained (change in misalignment)" };
+const FX_POL_COL = { IDN: "--ga-1", MYS: "--ga-2", PHL: "--ga-3", THA: "--ga-4", USA: "--ga-mark" };
+const FX_KIND = { peg: "Peg", board: "Currency board", band: "Band or crawl", managed: "Managed float", float: "Float", dollar: "US dollar" };
+const FX_KIND_COL = { peg: "--seq-4", board: "--seq-4", dollar: "--seq-4", band: "--seq-3", managed: "--seq-2", float: "--seq-1" };
+const fxT = p => { const [y, m] = p.split(/[-Q]/).map(Number); return p.includes("Q") ? y + (m - 0.5) / 4 : y + (m - 0.5) / 12; };
+const fxS = (v, d = 1) => v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}`;
+const fxWeak = P => !P || !P[12] || P[12].F < 5 || P[12].n < 120;
+const fxSig = o => o && o.se != null && Math.abs(o.b) > Z90 * o.se;
+let fxReady = false;
+function fxSetup() {
+  if (!S.fx) { $("fx-empty").hidden = false; document.querySelectorAll("#view-fx .panel").forEach(p => p.hidden = true); return; }
+  $("fx-country").innerHTML = S.cat.countries.filter(c => S.fx.short[c.code] || S.fx.passthrough.by[c.code]).map(c => `<option value="${c.code}">${esc(c.name)}</option>`).join("");
+  $("fx-country").value = "IDN";
+  ["fx-country", "fx-measure", "fx-bis", "fx-ep-against", "fx-eq-spec", "fx-pt-ex"].forEach(id => $(id).onchange = drawFx);
+  let w0 = 0;
+  new ResizeObserver(() => { const w = $("fx-swings-chart").clientWidth; if (w && w !== w0) { w0 = w; drawFx(); } }).observe($("fx-swings-chart"));
+  fxReady = true;
+}
+async function fxLoadMonthly() {
+  if (S.fxM) return;
+  const t = await fetch("data/fx_monthly.csv").then(r => r.ok ? r.text() : "").catch(() => "");
+  S.fxM = new Map();
+  for (const l of t.trim().split("\n").slice(1)) { const [c, k, p, v] = l.split(","); const key = c + "|" + k; if (!S.fxM.has(key)) S.fxM.set(key, []); S.fxM.get(key).push([fxT(p), +v, p]); }
+}
+async function drawFx() {
+  if (!S.fx || !fxReady || $("view-fx").hidden) return;
+  await fxLoadMonthly();
+  const c = $("fx-country").value;
+  drawFxFind(c); drawFxSwings(c); drawFxHorizon(c); drawFxEpisodes(c); drawFxEq(c); drawFxPt(c); drawFxFed(c); drawFxBop(c);
+  const F = S.fx;
+  $("fx-note").innerHTML = `Sources: ${Object.values(F.sources).map(esc).join("; ")}. Exchange rate arrangements and inflation-targeting dates are hand-coded from IMF and central bank sources (AI-assisted draft). Method: <a href="#methods/m-fx">Methods &amp; sources</a>. <a href="data/fx.json" download>All results (JSON)</a> · <a href="data/fx_monthly.csv" download>monthly exchange rates, prices and policy rates (CSV)</a>. Updated ${esc(F.generated)}.`;
+  bindTips($("view-fx"));
+}
+// generic time-series frame with a hover column every few pixels
+function fxTs(box, { series, x0, x1, lo, hi, H = 280, yLabel = "", vlines = [], bands = [], strip = null, zero = false, tip, log = false, xStep }) {
+  const W = Math.max(320, box.clientWidth || 640), m = { t: strip ? 40 : 18, r: 16, b: 26, l: 46 };
+  const tr = v => log ? Math.log(v) : v;
+  const X = t => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => m.t + (1 - (tr(v) - tr(lo)) / (tr(hi) - tr(lo))) * (H - m.t - m.b);
+  let g = "";
+  for (const b of bands) g += `<rect x="${X(Math.max(x0, b[0]))}" y="${m.t}" width="${Math.max(1, X(Math.min(x1, b[1])) - X(Math.max(x0, b[0])))}" height="${H - m.t - m.b}" fill="var(${b[2] || "--band"})" opacity="${b[3] || 1}"/>`;
+  let ticks = [];
+  if (log) { for (const t of [1, 2, 5, 10, 20, 25, 50, 75, 100, 125, 150, 200, 300, 500, 1000, 2000, 5000]) if (t >= lo && t <= hi) ticks.push(t); if (ticks.length > 8) ticks = ticks.filter((t, i) => i % 2 === 0); }
+  else { const rng = hi - lo, st = [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100].find(s => rng / s <= 7) || 200; for (let t = Math.ceil(lo / st) * st; t <= hi + 1e-9; t += st) ticks.push(+t.toFixed(4)); }
+  for (const t of ticks) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${zero && Math.abs(t) < 1e-9 ? "var(--text-secondary)" : "var(--grid)"}"/><text x="${m.l - 4}" y="${Y(t) + 3}" text-anchor="end">${t}</text>`;
+  const xs = xStep || ((x1 - x0) > 25 ? 5 : (x1 - x0) > 10 ? 2 : 1);
+  for (let yr = Math.ceil(x0 / xs) * xs; yr <= x1; yr += xs) g += `<text x="${X(yr)}" y="${H - 8}" text-anchor="middle">${yr}</text>`;
+  if (yLabel) g += `<text x="${m.l}" y="${m.t - (strip ? 26 : 6)}">${esc(yLabel)}</text>`;
+  if (strip) for (const s of strip) { const a = X(Math.max(x0, s.a)), b = X(Math.min(x1, s.b)); if (b <= a) continue;
+    g += `<rect x="${a}" y="${m.t - 18}" width="${b - a - 1}" height="12" rx="2" fill="var(${s.col})"/><rect class="hit" data-tip="${esc(s.tip)}" x="${a}" y="${m.t - 20}" width="${b - a}" height="16" fill="transparent"/>`; }
+  for (const v of vlines) if (v.t >= x0 && v.t <= x1) g += `<line x1="${X(v.t)}" x2="${X(v.t)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--text-secondary)" stroke-dasharray="2 3" opacity=".6"/>` + (v.label ? `<text x="${X(v.t) + 3}" y="${m.t + 10}" style="font-size:10px">${esc(v.label)}</text>` : "");
+  for (const s of series) {
+    const pts = s.pts.filter(p => p[0] >= x0 && p[0] <= x1 && p[1] != null && isFinite(p[1]) && (!log || p[1] > 0));
+    if (!pts.length) continue;
+    let d = "", prev = null;
+    for (const p of pts) { d += (prev == null || p[0] - prev > (s.gap || 0.2) ? "M" : "L") + X(p[0]).toFixed(1) + "," + Y(Math.min(hi, Math.max(lo, p[1]))).toFixed(1); prev = p[0]; }
+    g += `<path d="${d}" fill="none" stroke="var(${s.col})" stroke-width="${s.w || 2}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ""}${s.op ? ` opacity="${s.op}"` : ""}/>`;
+  }
+  if (tip) { const n = Math.max(20, Math.floor((W - m.l - m.r) / 6)), cw = (W - m.l - m.r) / n;
+    for (let i = 0; i < n; i++) { const t = x0 + (i + 0.5) / n * (x1 - x0), html = tip(t); if (html) g += `<rect class="hit col" data-tip="${esc(html)}" x="${m.l + i * cw}" y="${m.t}" width="${cw + 0.5}" height="${H - m.t - m.b}" fill="transparent"/>`; } }
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(yLabel)}">${g}</svg>`;
+  return { X, Y, W, H, m };
+}
+const fxNear = (pts, t, tol = 0.05) => { let b = null, bd = 1e9; for (const p of pts) { const d = Math.abs(p[0] - t); if (d < bd) { bd = d; b = p; } } return bd <= tol ? b : null; };
+// impulse response chart
+function fxIrf(box, series, { H = 240, xLabel = "Months after", unit = "", W0 } = {}) {
+  const W = W0 || Math.max(260, box.clientWidth || 600), m = { t: 12, r: 12, b: 30, l: 42 };
+  const n = Math.max(...series.map(s => s.path.length)) - 1;
+  const all = series.flatMap(s => s.path.filter(Boolean).flatMap(p => [p.b - Z90 * (p.se || 0), p.b + Z90 * (p.se || 0)]));
+  let lo = Math.min(0, ...all), hi = Math.max(0, ...all); const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const X = h => m.l + h / n * (W - m.l - m.r), Y = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+  const rng = hi - lo, st = [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 25, 50].find(s => rng / s <= 6) || 100;
+  let g = "";
+  for (let t = Math.ceil(lo / st) * st; t <= hi; t += st) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${Math.abs(t) < 1e-9 ? "var(--text-secondary)" : "var(--grid)"}"/><text x="${m.l - 4}" y="${Y(t) + 3}" text-anchor="end">${+t.toFixed(2)}</text>`;
+  const hs = n > 12 ? 6 : n > 6 ? 2 : 1;
+  for (let h = 0; h <= n; h += hs) g += `<text x="${X(h)}" y="${H - 14}" text-anchor="middle">${h}</text>`;
+  g += `<text x="${(m.l + W - m.r) / 2}" y="${H - 2}" text-anchor="middle">${esc(xLabel)}</text>`;
+  for (const s of series) { const P = s.path.map((p, h) => p && p.se != null ? [h, p] : null).filter(Boolean); if (!s.band || !P.length) continue;
+    g += `<path d="M${P.map(([h, p]) => `${X(h)},${Y(p.b + Z90 * p.se)}`).join("L")}L${P.slice().reverse().map(([h, p]) => `${X(h)},${Y(p.b - Z90 * p.se)}`).join("L")}Z" fill="var(${s.col})" fill-opacity=".14"/>`; }
+  for (const s of series) { const P = s.path.map((p, h) => p ? [h, p] : null).filter(Boolean);
+    g += `<path d="M${P.map(([h, p]) => `${X(h).toFixed(1)},${Y(p.b).toFixed(1)}`).join("L")}" fill="none" stroke="var(${s.col})" stroke-width="2"${s.dash ? ` stroke-dasharray="${s.dash}"` : ""}/>`; }
+  const cw = (W - m.l - m.r) / n;
+  for (let h = 0; h <= n; h++) g += `<rect class="hit col" data-tip="${esc(`<b>${esc(xLabel.replace(/ after.*/, ""))} ${h}</b><br>` + series.map(s => { const p = s.path[h]; return p ? `${esc(s.label)}: ${fxS(p.b, 2)}${unit}` + (p.se != null ? ` (90% band ${fxS(p.b - Z90 * p.se, 2)} to ${fxS(p.b + Z90 * p.se, 2)})` : "") : ""; }).filter(Boolean).join("<br>"))}" x="${X(h) - cw / 2}" y="${m.t}" width="${cw}" height="${H - m.t - m.b}" fill="transparent"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Impulse response">${g}</svg>`;
+}
+const fxLeg = (items) => items.map(([lab, col, kind]) => kind === "line" ? `<span><i style="background:none;border:0;border-top:2px ${col.dash ? "dashed" : "solid"} var(${col.c || col});border-radius:0;height:0;vertical-align:3px"></i>${esc(lab)}</span>` : `<span><i style="background:var(${col})"></i>${esc(lab)}</span>`).join("");
+
+function drawFxFind(c) {
+  const F = S.fx, name = countryName(c), li = [];
+  const sh = F.short[c], pt = F.passthrough.by[c];
+  if (sh && sh.nominal_share) { const hs = sh.horizons, ns = sh.nominal_share, i1 = hs.indexOf(1), iL = ns.map((v, i) => v != null ? i : -1).filter(i => i >= 0).pop();
+    li.push(`<b>Short run against long run.</b> Month to month, ${ns[i1]}% of the movement in ${esc(name)}'s real exchange rate is the currency itself; over ${hs[iL] >= 12 ? hs[iL] / 12 + " years" : hs[iL] + " months"} it is ${ns[iL]}%, with the rest coming from prices and wages moving differently from trading partners'.`); }
+  const ep = F.episode_moves[c]; if (ep) { const v = Object.entries(ep).map(([k, o]) => [k, o.usd && o.usd.max_dep]).filter(x => x[1] != null).sort((a, b) => b[1] - a[1]);
+    if (v.length) { const lab = k => F.episodes.find(e => e.id === k).label; li.push(`<b>Shocks.</b> The biggest fall against the dollar after a global shock was ${v[0][1].toFixed(0)}% (${esc(lab(v[0][0]))}); since 2013 the largest was ${Math.max(...v.filter(x => !["afc", "gfc"].includes(x[0])).map(x => x[1])).toFixed(0)}%.`); } }
+  const mis = F.misalignment[c], eqs = (F.equilibrium[mis ? mis.spec : "full"] || {}).shifts || {};
+  if (mis) li.push(`<b>Equilibrium.</b> In ${mis.year} the real exchange rate was ${Math.abs(mis.mis).toFixed(0)}% ${mis.mis > 0 ? "above" : "below"} the level its fundamentals predict (${mis.mis > 0 ? "stronger" : "weaker"} than equilibrium). ` +
+    ((eqs[c] || []).length ? `Its level shifted in ${(eqs[c]).map(s => `${s.year} (${fxS(s.shift, 0)}%, ${s.verdict === "explained" ? "mostly explained by fundamentals" : s.verdict === "partly" ? "partly explained" : "not explained by the modelled fundamentals"})`).join(" and ")}.` : ""));
+  if (pt && pt.neer[12] && !fxWeak(pt.neer)) li.push(`<b>Pass-through.</b> A 10% fall in the trade-weighted currency raises consumer prices by about ${(pt.neer[12].b / 10).toFixed(1)}% within a year${pt.neer[24] ? ` and ${(pt.neer[24].b / 10).toFixed(1)}% within two` : ""}${fxSig(pt.neer[12]) ? "" : " (not statistically different from zero)"}.`);
+  const P = F.policy.lp; if (P.policy && P.fed) { const h = 12, r = P.policy[h], f = P.fed[h];
+    li.push(`<b>The Fed.</b> A year after a 1-point rise in the federal funds rate (which on average keeps rising, to ${f.b.toFixed(1)} points), policy rates in Indonesia, Malaysia, the Philippines and Thailand are ${r.b.toFixed(1)} points higher: about ${(r.b / f.b).toFixed(1)} points per point of Fed tightening.` + (F.policy.beta[c] && F.policy.beta[c].length ? ` ${esc(name)}'s recent five-year slope: ${F.policy.beta[c][F.policy.beta[c].length - 1].b.toFixed(2)}.` : c === "SGP" && P.sgp_neer ? ` Singapore tightens through the exchange rate instead: its trade-weighted dollar is ${fxS(P.sgp_neer[12].b, 1)}% stronger a year later.` : c === "BRN" ? " Brunei imports Singapore's policy through its currency board." : c === "TLS" ? " Timor-Leste uses the US dollar, so US policy applies directly." : "")); }
+  const bq = F.bop.quarterly[c]; if (bq && bq.episodes && bq.episodes.length) { const e = bq.episodes[bq.episodes.length - 1]; li.push(`<b>Capital flows.</b> The latest ${e.kind === "stop" ? "sudden stop" : "surge"} in portfolio and bank inflows ran from ${e.from} to ${e.to}.`); }
+  $("fx-find-list").innerHTML = li.map(x => `<li>${x}</li>`).join("") || `<li>No results for ${esc(name)}.</li>`;
+}
+function drawFxSwings(c) {
+  const F = S.fx, meas = $("fx-measure").value, name = countryName(c), box = $("fx-swings-chart");
+  let pts = (S.fxM.get(c + "|" + meas) || []).slice();
+  let unit = "Index, 2020 = 100 (up = stronger currency)", series = [], log = false;
+  if (meas === "usd") { pts = pts.map(p => [p[0], 100 / p[1], p[2]]); const b = pts.filter(p => p[2].startsWith("2020")); const base = b.length ? b.reduce((a, p) => a + p[1], 0) / b.length : pts[pts.length - 1][1]; pts = pts.map(p => [p[0], 100 * p[1] / base, p[2]]); unit = "US dollars per unit of currency, 2020 = 100 (up = stronger)"; }
+  if (!pts.length) { box.innerHTML = `<p class="meta">No ${meas === "usd" ? "US dollar rate" : "effective exchange rate"} for ${esc(name)}${c === "TLS" && meas === "usd" ? ": Timor-Leste uses the US dollar" : ""}.</p>`; $("fx-swings-legend").innerHTML = ""; }
+  else {
+    series.push({ pts, col: "--ga-1", w: 1.6 });
+    const bis = $("fx-bis").checked && meas !== "usd" ? S.fxM.get(c + "|bis_" + meas) || [] : [];
+    if (bis.length) series.push({ pts: bis, col: "--ga-2", w: 1.4, dash: "4 3" });
+    let trend = [];
+    if (meas === "reer") { trend = S.fxM.get(c + "|reer_trend") || []; series.push({ pts: trend, col: "--ga-mark", w: 2.2 }); }
+    const vals = series.flatMap(s => s.pts.map(p => p[1])).filter(v => v > 0);
+    let lo = Math.min(...vals), hi = Math.max(...vals); log = hi / lo > 4; if (!log) { const pd = (hi - lo) * 0.06; lo -= pd; hi += pd; } else { lo *= 0.9; hi *= 1.1; }
+    const x0 = Math.max(1990, Math.floor(pts[0][0])), x1 = Math.ceil(pts[pts.length - 1][0] + 0.1);
+    const strip = (F.regimes[c] || []).map(r => ({ a: fxT(r.from), b: r.to ? fxT(r.to) : x1, col: FX_KIND_COL[r.kind], tip: `<b>${esc(FX_KIND[r.kind])}</b>, ${esc(r.from)} to ${esc(r.to || "now")}<br>${esc(r.label)}` }));
+    const vl = F.episodes.map(e => ({ t: fxT(e.start), label: "" }));
+    if (F.it_start[c]) vl.push({ t: fxT(F.it_start[c]), label: "IT" });
+    fxTs(box, { series, x0, x1, lo, hi, H: 320, yLabel: unit, vlines: vl, strip, log, tip: t => { const p = fxNear(pts, t, 0.06); if (!p) return ""; const b = fxNear(bis, t, 0.06), tr = fxNear(trend, t, 0.06), ep = F.episodes.find(e => Math.abs(fxT(e.start) - t) < 0.12);
+      return `<b>${esc(name)}, ${p[2]}</b><br>${meas === "usd" ? "Against the US dollar" : meas.toUpperCase() + " (SEASC)"}: ${p[1].toFixed(1)}` + (b ? `<br>BIS: ${b[1].toFixed(1)}` : "") + (tr ? `<br>Long-run trend: ${tr[1].toFixed(1)}` : "") + (ep ? `<br><b>${esc(ep.label)}</b> starts` : ""); } });
+    $("fx-swings-legend").innerHTML = fxLeg([[meas === "usd" ? "Value against the US dollar" : (meas === "reer" ? "Real" : "Nominal") + " effective rate (SEASC)", "--ga-1", "line"]].concat(bis.length ? [["BIS index", { c: "--ga-2", dash: 1 }, "line"]] : []).concat(meas === "reer" ? [["Long-run trend (HP filter)", "--ga-mark", "line"]] : []))
+      + Object.entries({ peg: "Peg, board or US dollar", band: "Band or crawl", managed: "Managed float", float: "Float" }).map(([k, l]) => `<span><i style="background:var(${FX_KIND_COL[k]})"></i>${l}</span>`).join("") + `<span>Dotted lines: global shocks; IT: inflation targeting adopted</span>`;
+  }
+  $("fx-swings-meta").innerHTML = `Monthly, ${esc(name)}. Effective rates weight ${F.partners.length} major partners and the other ASEAN economies by their share in ${esc(name)}'s trade (three-year averages, Comtrade), chained monthly; the real rate adjusts for consumer prices. Up means a stronger currency. The trend is a Hodrick-Prescott filter (λ = 129,600), which is less reliable at the end of the sample. The strip on top shows the exchange rate arrangement (hover for detail).` + (F.check_bis[c] ? ` Check against the BIS index: correlation of 12-month changes ${(F.check_bis[c].reer ?? F.check_bis[c].neer).toFixed(2)}.` : "");
+  const sh = F.short[c];
+  if (!sh) { $("fx-swings-tab").innerHTML = ""; return; }
+  const per = Object.keys(sh.vol);
+  let t = `<tr><th>Volatility</th>${per.map(p => `<th class="num">${p}</th>`).join("")}</tr><tr><td>Monthly change in the nominal effective rate, standard deviation, %</td>${per.map(p => `<td class="num">${sh.vol[p] == null ? "–" : sh.vol[p].toFixed(2)}</td>`).join("")}</tr>`;
+  const td = sh.trend_decade || {};
+  if (Object.keys(td).length) t += `<tr><th>Long-run trend</th>${Object.keys(td).map(p => `<th class="num">${p}</th>`).join("")}<th colspan="${Math.max(0, per.length - Object.keys(td).length)}"></th></tr><tr><td>Real effective rate trend, % a year (+ = real appreciation)</td>${Object.values(td).map(v => `<td class="num">${fxS(v, 2)}</td>`).join("")}<td colspan="${Math.max(0, per.length - Object.keys(td).length)}"></td></tr>`;
+  if (sh.cycle_sd != null) t += `<tr><td colspan="${per.length + 1}" class="sub">Short-run swings around the trend: standard deviation ${sh.cycle_sd}%. Fast-growing economies usually see real appreciation over time as productivity in traded goods catches up (Balassa-Samuelson); this is tested in the equilibrium panel below.</td></tr>`;
+  $("fx-swings-tab").innerHTML = t;
+}
+function drawFxHorizon(c) {
+  const F = S.fx, box = $("fx-horizon-chart"), hs = (Object.values(F.short).find(s => s.horizons) || {}).horizons || [];
+  const W = Math.max(320, box.clientWidth || 600), H = 260, m = { t: 14, r: 90, b: 30, l: 42 };
+  const X = i => m.l + i / (hs.length - 1) * (W - m.l - m.r), Y = v => m.t + (1 - v / 100) * (H - m.t - m.b);
+  let g = "";
+  for (let v = 0; v <= 100; v += 25) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === 50 ? "var(--text-secondary)" : "var(--grid)"}"${v === 50 ? ' stroke-dasharray="3 3"' : ""}/><text x="${m.l - 4}" y="${Y(v) + 3}" text-anchor="end">${v}%</text>`;
+  hs.forEach((h, i) => g += `<text x="${X(i)}" y="${H - 14}" text-anchor="middle">${h < 12 ? h + "m" : h / 12 + "y"}</text>`);
+  g += `<text x="${(m.l + W - m.r) / 2}" y="${H - 1}" text-anchor="middle">Horizon</text>`;
+  const line = (code, col, w, op) => { const s = F.short[code]; if (!s || !s.nominal_share) return ""; const P = s.nominal_share.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean); return P.length ? `<path d="M${P.map(p => p.map(z => z.toFixed(1)).join(",")).join("L")}" fill="none" stroke="var(${col})" stroke-width="${w}" opacity="${op}"/>` : ""; };
+  for (const code of Object.keys(F.short)) if (code !== c && code !== "BRN" && code !== "MMR") g += line(code, "--ga-6", 1.2, 0.7);
+  g += line(c, "--ga-1", 2.6, 1);
+  const s = F.short[c];
+  if (s && s.nominal_share) { const li = s.nominal_share.map((v, i) => v == null ? -1 : i).filter(i => i >= 0).pop(); g += `<text x="${X(li) + 6}" y="${Y(s.nominal_share[li]) + 4}" style="fill:var(--text-primary)">${esc(countryName(c))}</text>`; }
+  const cw = (W - m.l - m.r) / (hs.length - 1);
+  hs.forEach((h, i) => g += `<rect class="hit col" data-tip="${esc(`<b>${h < 12 ? h + " months" : h / 12 + " years"}</b><br>` + Object.keys(F.short).filter(k => F.short[k].nominal_share && F.short[k].nominal_share[i] != null).map(k => `${k === c ? "<b>" : ""}${esc(countryName(k))}: ${F.short[k].nominal_share[i]}%${k === c ? "</b>" : ""}`).join("<br>"))}" x="${X(i) - cw / 2}" y="${m.t}" width="${cw}" height="${H - m.t - m.b}" fill="transparent"/>`);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Nominal share of real exchange rate movements by horizon">${g}</svg>`;
+  $("fx-horizon-legend").innerHTML = fxLeg([[countryName(c), "--ga-1", "line"], ["Other economies (Brunei and Myanmar left out: peg and short series)", "--ga-6", "line"]]);
+}
+function drawFxEpisodes(c) {
+  const F = S.fx, ag = $("fx-ep-against").value, E = F.episodes;
+  const fill = v => v == null ? "var(--surface-0)" : v < 5 ? "var(--seq-0)" : v < 10 ? "var(--seq-1)" : v < 20 ? "var(--seq-2)" : v < 40 ? "var(--seq-3)" : "var(--seq-4)";
+  const ink = v => v != null && v >= 20 ? "var(--ink-s3)" : "var(--text-primary)";
+  let t = `<tr><th>Economy</th>${E.map(e => `<th class="num">${esc(e.label)}<div class="sub">${e.start}</div></th>`).join("")}</tr>`;
+  for (const k of S.cat.countries.map(x => x.code).filter(k => F.episode_moves[k])) {
+    t += `<tr${k === c ? ' style="font-weight:600"' : ""}><td>${esc(countryName(k))}</td>` + E.map(e => { const o = (F.episode_moves[k][e.id] || {})[ag];
+      if (!o) return `<td class="num"><span class="sub">–</span></td>`;
+      const tip = `<b>${esc(countryName(k))}: ${esc(e.label)}</b><br>Largest fall within 12 months: ${o.max_dep.toFixed(1)}% (low point ${o.at})<br>Change after 12 months: ${fxS(o.m12)}%<br>${o.recover != null ? `Back within 1% of the pre-shock level after ${o.recover} months` : o.censored ? "Not yet back to the pre-shock level" : "Not back within five years"}`;
+      return `<td class="num hit" data-tip="${esc(tip)}" style="background:${fill(o.max_dep)};color:${ink(o.max_dep)}">${o.max_dep.toFixed(0)}</td>`; }).join("") + `</tr>`;
+  }
+  $("fx-ep-tab").innerHTML = t;
+  $("fx-ep-legend").innerHTML = `<span>Largest fall, %:</span>` + [["under 5", 2], ["5–10", 7], ["10–20", 15], ["20–40", 30], ["40 or more", 50]].map(([l, v]) => `<span><i style="background:${fill(v)}"></i>${l}</span>`).join("") + `<span>– no data (pegged, dollarised or series not yet started)</span>`;
+  const cr = Object.entries(F.crashes).filter(([k, v]) => v.length);
+  $("fx-crash").innerHTML = `<b>Currency crises</b> (annual depreciation against the dollar of 30% or more, and at least 10 points faster than the year before; Laeven and Valencia 2018): ` + cr.map(([k, v]) => `${esc(countryName(k))} ${v.map(x => x.year).join(", ")}`).join("; ")  + "." + (() => { const post = cr.flatMap(([k, v]) => v.filter(x => x.year > 1998).map(x => `${countryName(k)} (${x.year})`)); return post.length ? ` Since the Asian crisis: ${post.map(esc).join(", ")}; otherwise the region's currencies have absorbed shocks with smaller, more frequent moves.` : " None since the Asian crisis."; })() + " Myanmar's official rate before 2012 is left out.";
+}
+function drawFxEq(c) {
+  const F = S.fx, sp = $("fx-eq-spec").value, R = F.equilibrium[sp], box = $("fx-eq-chart"), name = countryName(c);
+  if (!R) { box.innerHTML = ""; return; }
+  const L = F.labels;
+  $("fx-eq-meta").innerHTML = `Annual real effective exchange rate against its <b>equilibrium</b>: the level predicted by fundamentals in a panel model of ${R.econs.length} economies, ${R.years[0]}–${R.years[1]} (behavioural equilibrium exchange rate, Clark and MacDonald 1998; dynamic OLS with economy effects). Fundamentals: ${R.spec.map(v => esc(dsLc(L[v]))).join("; ")}. Above the equilibrium line = stronger than fundamentals justify. Vertical lines: dated shifts in the level of the real exchange rate.`;
+  const ix = v => v == null ? null : Math.exp(v / 100), P0 = (R.paths[c] || []).filter(p => p.q != null), b20 = (P0.find(p => p.y === 2020) || P0[P0.length - 1] || {}).q || 0;
+  const P = P0.map(p => ({ y: p.y, q: 100 * ix(p.q - b20), qs: p.qs == null ? null : 100 * ix(p.qs - b20), mis: p.qs == null ? null : 100 * (ix(p.q - p.qs) - 1) }));
+  if (!P.length) { box.innerHTML = `<p class="meta">${esc(name)} is not in this model (no ${sp === "full" ? "external balance sheet" : "complete"} data). Try the other model.</p>`; $("fx-eq-legend").innerHTML = ""; $("fx-eq-read").innerHTML = ""; $("fx-eq-shifts").innerHTML = ""; $("fx-eq-decomp").innerHTML = ""; }
+  else {
+    const vals = P.flatMap(p => [p.q, p.qs]).filter(v => v != null), lo = Math.min(...vals) - 3, hi = Math.max(...vals) + 3;
+    const sh = R.shifts[c] || [];
+    fxTs(box, { series: [{ pts: P.map(p => [p.y, p.q]), col: "--ga-1", w: 2.2, gap: 1.5 }, { pts: P.filter(p => p.qs != null).map(p => [p.y, p.qs]), col: "--ga-2", w: 2, dash: "5 3", gap: 1.5 }],
+      x0: P[0].y - 0.5, x1: P[P.length - 1].y + 0.5, lo, hi, H: 280, yLabel: "Real effective exchange rate, index (actual in 2020 = 100)", vlines: sh.map(s => ({ t: s.year - 0.5, label: String(s.year) })),
+      bands: [], tip: t => { const p = P.find(p => Math.abs(p.y - t) < 0.5); return p ? `<b>${esc(name)}, ${p.y}</b><br>Actual: ${p.q.toFixed(1)}<br>Equilibrium: ${p.qs == null ? "–" : p.qs.toFixed(1)}<br>Misalignment: ${p.mis == null ? "–" : fxS(p.mis) + "%"}` : ""; } });
+    $("fx-eq-legend").innerHTML = fxLeg([["Actual", "--ga-1", "line"], ["Equilibrium (fundamentals)", { c: "--ga-2", dash: 1 }, "line"]]);
+    const vv = { explained: "mostly explained by fundamentals: the equilibrium moved", partly: "partly explained by fundamentals", not: "not explained by the modelled fundamentals" };
+    let t = `<tr><th>Shift</th><th class="num">Change in the real rate</th><th class="num">Change in the equilibrium</th><th class="num">Share explained</th>${R.spec.map(v => `<th class="num">${esc(FX_SHORT[v].replace(/ \(.*\)/, ""))}</th>`).join("")}<th>Verdict</th><th>Structural breaks within 2 years</th></tr>`;
+    for (const s of sh) t += `<tr><td>${s.year}<div class="sub">${s.window[0]}–${s.window[1]}</div></td><td class="num">${fxS(s.shift)}%</td><td class="num">${fxS(s.eq_shift)}%</td><td class="num">${s.share == null ? "–" : s.share + "%"}</td>${R.spec.map(v => `<td class="num">${fxS(s.contrib[v])}</td>`).join("")}<td>${vv[s.verdict]}${s.p_mis != null && s.p_mis < 0.1 && s.verdict !== "explained" ? '<div class="sub">misalignment shifts too (p < 0.1)</div>' : ""}</td><td>${s.struct.length ? s.struct.map(esc).join("; ") : '<span class="sub">none</span>'}</td></tr>`;
+    t += `<tr><td colspan="${R.spec.length + 6}" class="sub">Shifts are breaks in the mean of the annual real rate, dated by a Bai-Perron search (up to two breaks, chosen by BIC, at least four years apart). Changes compare up to six years after the break with up to six years before. The fundamentals' columns show how much each moved the equilibrium, in %. Structural breaks are from the Structural breaks page (Bai-Perron) in trade, FDI, manufacturing, jobs, technology exports, credit and services.</td></tr>`;
+    $("fx-eq-shifts").innerHTML = sh.length ? t : `<tr><td>No shift in the level of ${esc(name)}'s real exchange rate is found over the sample.</td></tr>`;
+    const D = R.decomp[c];
+    if (D) {
+      const items = R.spec.map(v => [v, D.by[v]]).concat([["resid", +(D.q - D.qs).toFixed(1)]]);
+      const W = Math.max(320, $("fx-eq-decomp").clientWidth || 600), rh = 26, H = items.length * rh + 30, lw = Math.min(260, W * 0.42);
+      const mx = Math.max(5, ...items.map(x => Math.abs(x[1] || 0)), Math.abs(D.q)), X = v => lw + 44 + (v + mx) / (2 * mx) * (W - lw - 94);
+      let g = `<line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${items.length * rh}" stroke="var(--text-secondary)"/>`;
+      items.forEach(([v, b], i) => { const lab = FX_SHORT[v]; const x = X(Math.min(0, b || 0)), w = Math.abs(X(b || 0) - X(0));
+        g += `<text x="${lw - 6}" y="${i * rh + 17}" text-anchor="end" style="font-size:11px">${esc(lab)}</text><rect x="${x}" y="${i * rh + 6}" width="${Math.max(1, w)}" height="${rh - 10}" rx="2" fill="var(${v === "resid" ? "--ga-6" : (b || 0) >= 0 ? "--ga-1" : "--ga-2"})"/><text x="${(b || 0) >= 0 ? X(b || 0) + 4 : X(b || 0) - 4}" y="${i * rh + 17}" text-anchor="${(b || 0) >= 0 ? "start" : "end"}" style="font-size:11px;fill:var(--text-primary)">${fxS(b)}</text>`; });
+      g += `<text x="${lw}" y="${H - 6}" style="font-size:11px">Real rate ${D.from[0]}–${D.from[1]} to ${D.to[0]}–${D.to[1]}: ${fxS(D.q)}%, of which equilibrium ${fxS(D.qs)}% (blue = toward appreciation)</text>`;
+      $("fx-eq-decomp").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Contributions to the change in the equilibrium exchange rate">${g}</svg>`;
+    } else $("fx-eq-decomp").innerHTML = "";
+    const big = R.spec.map(v => [v, D ? D.by[v] : null]).filter(x => x[1] != null).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0];
+    $("fx-eq-read").innerHTML = D ? `<b>Reading:</b> from ${D.from[0]}–${D.from[1]} to ${D.to[0]}–${D.to[1]} ${esc(name)}'s real exchange rate moved ${fxS(D.q)}% and its equilibrium ${fxS(D.qs)}%. The biggest single driver of the equilibrium was ${esc(dsLc(FX_SHORT[big[0]]))} (${fxS(big[1])}%). ${Math.abs(D.q - D.qs) > Math.abs(D.qs) ? "Most of the change is not accounted for by the fundamentals in the model." : "The fundamentals account for most of the change."}` : "";
+  }
+  const pr = v => { const o = R.coef[v]; return `<tr><td>${esc(L[v])}</td><td class="num">${o.b.toFixed(3)}</td><td class="num">${o.se.toFixed(3)}</td><td class="num">${Math.abs(o.t) > 1.645 ? "<b>" + o.t.toFixed(1) + "</b>" : o.t.toFixed(1)}</td></tr>`; };
+  $("fx-eq-coef").innerHTML = `<tr><th>Fundamental</th><th class="num">Long-run effect on the real rate</th><th class="num">Std. error</th><th class="num">t</th></tr>` + R.spec.map(pr).join("") +
+    `<tr><td colspan="4" class="sub">Effect in % of the real exchange rate per unit (per 1% for relative productivity, per point of GDP for the others). Driscoll-Kraay standard errors; bold = significant at 10%. ${R.n} economy-years, within R² ${R.r2_within}. Gaps close at ${Math.abs(R.ecm.alpha * 100).toFixed(0)}% a year (half-life ${R.ecm.half_life ?? "–"} years), from an error-correction regression.</td></tr>`;
+}
+function drawFxPt(c) {
+  const F = S.fx, P = F.passthrough, ex = $("fx-pt-ex").value, name = countryName(c), o = P.by[c];
+  $("fx-pt-meta").innerHTML = `Rise in consumer prices, in % of a sustained 1% depreciation, month by month after it (local projections with instrumental variables, as in Carrière-Swallow et al. 2021; monthly data). 100 would mean full pass-through. Controls: past inflation and exchange rate changes, world commodity prices and the calendar month. Shaded: 90% band.`;
+  if (o && o[ex] && fxWeak(o[ex])) { $("fx-pt-chart").innerHTML = `<p class="meta">Too few months with a market exchange rate for a reliable estimate for ${esc(name)}${c === "MMR" ? " (the official rate is used only from June 2012, and the series ends in March 2024)" : ""}.</p>`; $("fx-pt-legend").innerHTML = ""; }
+  else if (!o || !o[ex]) { $("fx-pt-chart").innerHTML = `<p class="meta">No estimate for ${esc(name)} against the ${ex === "usd" ? "US dollar" : "trade-weighted currency"}${c === "BRN" && ex === "usd" ? " (the Brunei dollar is tied to the Singapore dollar)" : c === "TLS" && ex === "usd" ? " (Timor-Leste uses the US dollar)" : ""}.</p>`; $("fx-pt-legend").innerHTML = ""; }
+  else { const pool = P.panel["all_" + ex];
+    const s2 = o.since2000 && o.since2000[ex];
+    fxIrf($("fx-pt-chart"), [{ path: o[ex], col: "--ga-1", band: true, label: name + " (full sample)" }].concat(s2 ? [{ path: s2, col: "--ga-2", band: true, dash: "5 3", label: "Since 2000" }] : []), { xLabel: "Months after the depreciation", unit: "%" });
+    $("fx-pt-legend").innerHTML = fxLeg([[name + ` (full sample, from ${o.cpi_from.slice(0, 4)})`, "--ga-1", "line"]].concat(s2 ? [["Since 2000", { c: "--ga-2", dash: 1 }, "line"]] : [])) + (pool ? `<span>All economies pooled, after 12 months: ${pool.all.b}% (± ${(Z90 * pool.all.se).toFixed(0)})</span>` : "") + `<span>Instrument strength (F) at 12 months: ${o[ex][12] ? o[ex][12].F : "–"}</span>`; }
+  const ro = (o && o.rolling) || [];
+  if (ro.length > 2) { const pts = ro.map(r => [fxT(r.mid), r.b]), lo = Math.max(-100, Math.min(0, ...ro.map(r => r.b - Z90 * r.se))), hi = Math.min(200, Math.max(10, ...ro.map(r => r.b + Z90 * r.se)));
+    const f = fxTs($("fx-pt-roll"), { series: [{ pts, col: "--ga-1", w: 2, gap: 1.5 }], x0: pts[0][0] - 0.5, x1: pts[pts.length - 1][0] + 0.5, lo, hi, H: 200, zero: true, yLabel: "% of the depreciation, window centred on the year shown (bands cut at −100 and 200)", tip: t => { const r = ro.find(r => Math.abs(fxT(r.mid) - t) < 0.5); return r ? `<b>${r.from} to ${r.to}</b><br>Pass-through after 12 months: ${r.b}% (± ${(Z90 * r.se).toFixed(0)})` : ""; } });
+    const svg = $("fx-pt-roll").querySelector("svg"); svg.insertAdjacentHTML("afterbegin", `<path d="M${ro.map(r => `${f.X(fxT(r.mid))},${f.Y(Math.min(hi, r.b + Z90 * r.se))}`).join("L")}L${ro.slice().reverse().map(r => `${f.X(fxT(r.mid))},${f.Y(Math.max(lo, r.b - Z90 * r.se))}`).join("L")}Z" fill="var(--ga-1)" fill-opacity=".14"/>`); }
+  else $("fx-pt-roll").innerHTML = `<p class="meta">Series too short for rolling windows.</p>`;
+  const cell = (q, P) => P && fxWeak(P) ? `<td class="num"><span class="sub">too short</span></td>` : q ? `<td class="num">${fxSig(q) ? "<b>" + q.b + "</b>" : q.b}<span class="sub"> ±${(Z90 * q.se).toFixed(0)}</span></td>` : `<td class="num"><span class="sub">–</span></td>`;
+  let t = `<tr><th>Economy</th><th class="num">Trade-weighted, 12 months</th><th class="num">Trade-weighted, 24 months</th><th class="num">US dollar, 12 months</th><th class="num">US dollar, 24 months</th><th class="num">Trade-weighted since 2000, 12 months</th><th class="num">Latest 10-year window, 12 months</th></tr>`;
+  for (const k of S.cat.countries.map(x => x.code).filter(k => P.by[k])) { const q = P.by[k], rl = q.rolling && q.rolling[q.rolling.length - 1];
+    t += `<tr${k === c ? ' style="font-weight:600"' : ""}><td>${esc(countryName(k))}<div class="sub">CPI from ${q.cpi_from.slice(0, 4)}</div></td>${cell(q.neer[12], q.neer)}${cell(q.neer[24], q.neer)}${cell(q.usd && q.usd[12], q.usd)}${cell(q.usd && q.usd[24], q.usd)}${cell(q.since2000 && q.since2000.neer[12], q.since2000 && q.since2000.neer)}${rl ? `<td class="num">${rl.b}<span class="sub"> (${rl.from.slice(0, 4)}–${rl.to.slice(0, 4)})</span></td>` : '<td class="num">–</td>'}</tr>`; }
+  t += `<tr><td colspan="7" class="sub">Full-sample estimates for Indonesia, Thailand, Malaysia and the Philippines are pulled up by the Asian crisis; the "since 2000" column shows the post-crisis regime. % of a 1% depreciation that shows up in consumer prices; ± is the 90% band; bold = significant at 10%. Myanmar from June 2012 only. Singapore's negative dollar estimate reflects policy: the MAS lets the Singapore dollar appreciate when imported inflation rises, so the exchange rate is not independent of prices there.</td></tr>`;
+  $("fx-pt-tab").innerHTML = t;
+  const St = P.states;
+  let s = `<tr><th>Condition</th><th class="num">When it holds</th><th class="num">When it does not</th><th class="num">p, difference</th></tr>`;
+  for (const k of ["infl", "it", "post", "large", "dep", "imp"]) { const o2 = St[k]; if (!o2) continue;
+    s += `<tr><td>${esc(o2.label_on)} <span class="sub">vs ${esc(o2.label_off.toLowerCase())}</span></td>${cell(o2.on)}${cell(o2.off)}<td class="num">${o2.p_diff == null ? "–" : o2.p_diff < 0.001 ? "<0.001" : o2.p_diff}</td></tr>`; }
+  s += `<tr><td colspan="4" class="sub">Pooled across all economies with economy effects (Driscoll-Kraay standard errors). The import split is confounded by income and policy: the economies that import most (Singapore, Malaysia, Vietnam, Cambodia) also have low inflation or tightly managed currencies.</td></tr>`;
+  $("fx-pt-states").innerHTML = s;
+  const r = P.race, inf = St.infl, it = St.it;
+  $("fx-pt-read").innerHTML = `<b>Reading:</b> pass-through is much higher when inflation is already high (${inf.on.b}% against ${inf.off.b}%), the pattern Taylor (2000) predicted: where low inflation is credible, firms treat currency moves as temporary. Under inflation targeting (Indonesia from 2005, the Philippines from 2002, Thailand from 2000) it is ${Math.abs(it.on.b) < 2 ? "about zero" : it.on.b + "%"}, against ${it.off.b}% otherwise. Large moves pass through more than small ones, which matters for resilience: the damage from a crash is not a scaled-up version of normal swings.` + (r ? ` When the dollar rate and the trade-weighted rate enter together, the dollar carries ${r.usd.b}% and the trade-weighted rate ${r.neer.b}% (both imprecise), consistent with the dominance of dollar invoicing in Asian trade (Gopinath et al. 2020).` : "");
+}
+function drawFxFed(c) {
+  const F = S.fx, M = F.policy, R = M.rates, box = $("fx-fed-rates");
+  const codes = ["USA", "IDN", "MYS", "PHL", "THA"].filter(k => R[k]);
+  const ser = codes.map(k => ({ k, pts: R[k].map(([p, v]) => [fxT(p), v, p]), col: FX_POL_COL[k], w: k === "USA" ? 2.4 : k === c ? 2.4 : 1.5, dash: k === "USA" ? "5 3" : null }));
+  const vals = ser.flatMap(s => s.pts.map(p => p[1])).filter(v => v != null && v < 40);
+  fxTs(box, { series: ser, x0: 1995, x1: Math.ceil(Math.max(...ser.map(s => s.pts[s.pts.length - 1][0])) + 0.2), lo: 0, hi: Math.min(20, Math.max(...vals) + 0.5), H: 280, yLabel: "Policy rate, %", vlines: F.episodes.filter(e => +e.start.slice(0, 4) >= 1995).map(e => ({ t: fxT(e.start) })),
+    tip: t => { const rows = ser.map(s => [s.k, fxNear(s.pts, t, 0.05)]).filter(x => x[1]); return rows.length ? `<b>${rows[0][1][2]}</b><br>` + rows.map(([k, p]) => `${k === "USA" ? "US federal funds" : esc(countryName(k))}: ${p[1].toFixed(2)}%`).join("<br>") : ""; } });
+  $("fx-fed-rates-legend").innerHTML = fxLeg(codes.map(k => [k === "USA" ? "US federal funds rate" : countryName(k), k === "USA" ? { c: FX_POL_COL[k], dash: 1 } : FX_POL_COL[k], "line"])) + `<span>Indonesia's series starts in July 2005, when Bank Indonesia adopted a policy rate</span>`;
+  const L = M.lp, wrap = $("fx-fed-lp"), Wc = Math.max(260, Math.floor((wrap.clientWidth || 900) / (wrap.clientWidth > 700 ? 3 : 1)) - 12);
+  const cards = [["policy", "Policy rates, points (IDN, MYS, PHL, THA)", [{ path: L.fed, col: "--ga-mark", dash: "5 3", label: "US federal funds rate itself" }, { path: L.policy, col: "--ga-1", band: true, label: "Regional policy rates" }]],
+    ["usd", "Value of the dollar in local currency, % (+ = local depreciation)", [{ path: L.usd, col: "--ga-2", band: true, label: "Pooled, 9 economies" }].concat(L.usd_by[c] ? [{ path: L.usd_by[c], col: "--ga-1", label: countryName(c) }] : [])],
+    ["cpi", "Consumer prices, %", [{ path: L.cpi, col: "--ga-3", band: true, label: "Pooled, 10 economies" }]]];
+  wrap.innerHTML = cards.map(([k, t]) => `<div><div class="sub" style="margin-bottom:4px">${esc(t)}</div><div id="fx-fed-${k}"></div></div>`).join("");
+  wrap.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px";
+  for (const [k, , s] of cards) fxIrf($("fx-fed-" + k), s, { H: 220, xLabel: "Months after the Fed move", unit: k === "policy" ? " pts" : "%", W0: Wc });
+  $("fx-fed-meta").innerHTML = `Monthly local projections from 2000, pooled with economy effects (Driscoll-Kraay 90% bands): the change in each variable h months after a month in which the federal funds rate rose by 1 point, holding constant six months of past Fed moves and of the variable itself. The dashed line in the first chart is the Fed's own path after such a move: rate moves come in cycles, so a 1-point step is usually followed by more.`;
+  const f12 = L.fed[12], p12 = L.policy[12], p24 = L.policy[24], f24 = L.fed[24], u12 = L.usd[12], fo = L.usd_by_fo;
+  $("fx-fed-read").innerHTML = `<b>Reading:</b> regional policy rates follow the Fed, but partly and with a lag: ${p12.b.toFixed(2)} points after a year and ${p24.b.toFixed(2)} after two, while the Fed's own rate has risen ${f12.b.toFixed(1)} and ${f24.b.toFixed(1)} points, so roughly ${(p24.b / f24.b).toFixed(2)} points per point of Fed tightening. On average the currencies do not move significantly against the dollar after a Fed move (${fxS(u12.b, 1)}% after a year${fxSig(u12) ? "" : ", not significant"}), which suggests that following the Fed partly, plus reserve sales, absorbs the pressure; consumer prices show no clear response. This is the trilemma in practice: with open capital accounts, policy rates are not fully independent of US policy even under a float (Rey 2013; Obstfeld, Ostry and Qureshi 2019).` + (fo ? ` Economies with larger external balance sheets (assets plus liabilities above ${M.fo_median}% of GDP) see ${fxS(fo[12].on.b, 1)}% against ${fxS(fo[12].off.b, 1)}% for the others after a year.` : "") + (L.sgp_neer ? ` Singapore's trade-weighted dollar is ${fxS(L.sgp_neer[12].b, 1)}% stronger a year after a Fed hike, in line with the MAS tightening through the exchange rate.` : "");
+  const B = M.beta, bc = Object.keys(B).filter(k => B[k].length);
+  if (bc.length) { const ser2 = bc.map(k => ({ k, pts: B[k].map(r => [fxT(r.mid), r.b, r]), col: FX_POL_COL[k], w: k === c ? 2.6 : 1.5, gap: 1.2 }));
+    const v2 = ser2.flatMap(s => s.pts.map(p => p[1]));
+    fxTs($("fx-fed-beta"), { series: ser2, x0: Math.floor(Math.min(...ser2.map(s => s.pts[0][0]))), x1: Math.ceil(Math.max(...ser2.map(s => s.pts[s.pts.length - 1][0]))), lo: Math.max(-1.5, Math.min(-0.25, ...v2)), hi: Math.min(2.5, Math.max(1.25, ...v2)), H: 220, zero: true, yLabel: "Policy rate change per point of Fed change, window centred on the date",
+      tip: t => { const rows = ser2.map(s => [s.k, fxNear(s.pts, t, 0.3)]).filter(x => x[1]); return rows.length ? rows.map(([k, p]) => `${esc(countryName(k))}, ${p[2].mid}: ${p[1].toFixed(2)} (correlation ${p[2].corr})`).join("<br>") : ""; } });
+    $("fx-fed-beta-legend").innerHTML = fxLeg(bc.map(k => [countryName(k), FX_POL_COL[k], "line"])); }
+}
+function drawFxBop(c) {
+  const F = S.fx, A = F.bop.annual[c] || [], name = countryName(c), box = $("fx-bop-chart");
+  const comps = [["ca", "Current account", "--ga-1"], ["fdi", "Direct investment, net", "--ga-3"], ["port", "Portfolio investment, net", "--ga-2"], ["oth", "Other investment (loans, deposits), net", "--ga-4"], ["res", "Reserves (+ = drawn down)", "--ga-5"], ["eo", "Errors, derivatives", "--ga-6"]];
+  const rows = A.filter(r => r.year >= 1990).map(r => ({ ...r, eo: (r.eo || 0) + (r.deriv || 0) }));
+  if (!rows.length) { box.innerHTML = `<p class="meta">No balance of payments data for ${esc(name)}.</p>`; $("fx-bop-legend").innerHTML = ""; }
+  else {
+    const W = Math.max(320, box.clientWidth || 640), H = 300, m = { t: 18, r: 12, b: 26, l: 42 };
+    const y0 = rows[0].year, y1 = rows[rows.length - 1].year, n = y1 - y0 + 1, cw = (W - m.l - m.r) / n;
+    let lo = 0, hi = 0; for (const r of rows) { let p = 0, q = 0; for (const [k] of comps) { const v = r[k] || 0; if (v > 0) p += v; else q += v; } hi = Math.max(hi, p); lo = Math.min(lo, q); }
+    lo = Math.max(lo, -60); hi = Math.min(hi, 60);
+    const Y = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b), X = y => m.l + (y - y0) * cw;
+    let g = ""; const rng = hi - lo, st = [1, 2, 5, 10, 20, 25].find(s => rng / s <= 7) || 50;
+    for (let t = Math.ceil(lo / st) * st; t <= hi; t += st) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t === 0 ? "var(--text-secondary)" : "var(--grid)"}"/><text x="${m.l - 4}" y="${Y(t) + 3}" text-anchor="end">${t}</text>`;
+    for (let y = Math.ceil(y0 / 5) * 5; y <= y1; y += 5) g += `<text x="${X(y) + cw / 2}" y="${H - 8}" text-anchor="middle">${y}</text>`;
+    g += `<text x="${m.l}" y="${m.t - 6}">% of GDP</text>`;
+    for (const r of rows) { let p = 0, q = 0; const x = X(r.year) + 1, w = Math.max(1, cw - 2);
+      for (const [k, , col] of comps) { const v = Math.max(lo - q, Math.min(hi - p, r[k] || 0)); if (!v) continue; const a = v > 0 ? p : q, b = a + v; g += `<rect x="${x}" y="${Y(Math.max(a, b))}" width="${w}" height="${Math.max(0.5, Math.abs(Y(a) - Y(b)) - 1)}" fill="var(${col})"/>`; if (v > 0) p = b; else q = b; }
+      g += `<rect class="hit col" data-tip="${esc(`<b>${esc(name)}, ${r.year}</b><br>` + comps.map(([k, l]) => `${l}: ${fxS(r[k], 1)}`).join("<br>") + `<br>Gross inflows: direct ${fxS(r.in_fdi, 1)}, portfolio ${fxS(r.in_port, 1)}, other ${fxS(r.in_oth, 1)}`)}" x="${X(r.year)}" y="${m.t}" width="${cw}" height="${H - m.t - m.b}" fill="transparent"/>`; }
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(name)}: balance of payments">${g}</svg>`;
+    $("fx-bop-legend").innerHTML = fxLeg(comps.map(([, l, col]) => [l, col])) + `<span>Financial flows shown as net inflows (liabilities incurred minus assets acquired)</span>`;
+  }
+  const Q = F.bop.quarterly[c];
+  if (Q && Q.gross.length) { const pts = Q.gross.map(r => [fxT(r.q), r.all, r.q]), po = Q.gross.map(r => [fxT(r.q), r.po, r.q]);
+    const vals = pts.concat(po).map(p => p[1]).filter(v => v != null), lo = Math.min(0, ...vals), hi = Math.max(...vals) * 1.05;
+    const bands = Q.episodes.map(e => [fxT(e.from) - 0.125, fxT(e.to) + 0.125, e.kind === "stop" ? "--st-r-bg" : "--st-g-bg", 0.8]);
+    fxTs($("fx-bop-gross"), { series: [{ pts, col: "--ga-1", w: 2, gap: 0.3 }, { pts: po, col: "--ga-2", w: 1.6, gap: 0.3 }], x0: Math.floor(pts[0][0]), x1: Math.ceil(pts[pts.length - 1][0]), lo, hi, bands, zero: true, H: 240, yLabel: "Gross inflows, past four quarters, % of GDP",
+      tip: t => { const p = fxNear(pts, t, 0.13), q = fxNear(po, t, 0.13), e = Q.episodes.find(e => t >= fxT(e.from) - 0.125 && t <= fxT(e.to) + 0.125); return p ? `<b>${esc(name)}, ${p[2]}</b><br>All gross inflows: ${p[1]}% of GDP<br>Portfolio and other: ${q ? q[1] : "–"}%` + (e ? `<br><b>${e.kind === "stop" ? "Sudden stop" : "Surge"}</b> ${e.from}–${e.to}` : "") : ""; } });
+    $("fx-bop-gross-legend").innerHTML = fxLeg([["All gross inflows", "--ga-1", "line"], ["Portfolio and other investment", "--ga-2", "line"], ["Surge", "--st-g-bg"], ["Sudden stop", "--st-r-bg"]]); }
+  else { $("fx-bop-gross").innerHTML = `<p class="meta">No quarterly balance of payments data for ${esc(name)}.</p>`; $("fx-bop-gross-legend").innerHTML = ""; }
+  const E = Q && Q.emp;
+  if (E && E.length) { const box2 = $("fx-bop-emp"), W = Math.max(320, box2.clientWidth || 640), H = 240, m = { t: 18, r: 12, b: 26, l: 42 };
+    const sd = a => { const v = a.filter(x => x != null), mu = v.reduce((s, x) => s + x, 0) / v.length; return Math.sqrt(v.reduce((s, x) => s + (x - mu) ** 2, 0) / v.length) || 1; };
+    const sdd = sd(E.map(e => e.dep)), sdr = sd(E.map(e => e.res));
+    const rows = E.map(e => ({ t: fxT(e.q), q: e.q, d: e.dep / sdd, r: e.res / sdr, emp: e.emp }));
+    const x0 = Math.floor(rows[0].t), x1 = Math.ceil(rows[rows.length - 1].t), cw = (W - m.l - m.r) / ((x1 - x0) * 4);
+    let lo = 0, hi = 0; for (const r of rows) { hi = Math.max(hi, Math.max(0, r.d) + Math.max(0, r.r)); lo = Math.min(lo, Math.min(0, r.d) + Math.min(0, r.r)); } lo = Math.max(lo, -8); hi = Math.min(hi, 8);
+    const X = t => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+    let g = ""; for (let t = Math.ceil(lo); t <= hi; t += hi - lo > 8 ? 2 : 1) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t === 0 ? "var(--text-secondary)" : "var(--grid)"}"/><text x="${m.l - 4}" y="${Y(t) + 3}" text-anchor="end">${t}</text>`;
+    for (let y = Math.ceil(x0 / 5) * 5; y <= x1; y += 5) g += `<text x="${X(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`;
+    g += `<text x="${m.l}" y="${m.t - 6}">Standard deviations (+ = pressure toward depreciation)</text>`;
+    for (const r of rows) { let p = 0, q = 0; for (const [v, col] of [[r.d, "--ga-1"], [r.r, "--ga-5"]]) { const vv = Math.max(lo - q, Math.min(hi - p, v)); const a = vv > 0 ? p : q, b = a + vv; g += `<rect x="${X(r.t) - cw / 2 + 0.5}" y="${Y(Math.max(a, b))}" width="${Math.max(0.8, cw - 1)}" height="${Math.max(0.3, Math.abs(Y(a) - Y(b)))}" fill="var(${col})"/>`; if (vv > 0) p = b; else q = b; }
+      const e = E.find(x => x.q === r.q); g += `<rect class="hit col" data-tip="${esc(`<b>${esc(name)}, ${r.q}</b><br>Depreciation against the US dollar: ${fxS(e.dep)}%<br>Reserve losses: ${fxS(e.res)}% of reserves<br>Pressure index: ${fxS(e.emp, 2)}`)}" x="${X(r.t) - cw / 2}" y="${m.t}" width="${cw}" height="${H - m.t - m.b}" fill="transparent"/>`; }
+    box2.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(name)}: exchange market pressure">${g}</svg>`;
+    $("fx-bop-emp-legend").innerHTML = fxLeg([["Currency depreciation", "--ga-1"], ["Reserve losses", "--ga-5"]]) + `<span>Bars below zero: appreciation or reserve build-up</span>`; }
+  else { $("fx-bop-emp").innerHTML = `<p class="meta">Not available for ${esc(name)}${c === "TLS" ? " (uses the US dollar)" : ""}: needs a market exchange rate and quarterly reserves.</p>`; $("fx-bop-emp-legend").innerHTML = ""; }
+}
 // ---- natural disasters ----
 const Z90 = 1.645;
 const DS_GRP = { storm: "hydro", flood: "hydro", earthquake: "geo", volcano: "geo", drought: "clim", haze: "clim" };
