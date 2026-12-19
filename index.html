@@ -148,6 +148,38 @@
     #navbar .nb-in::before { content: "SEASC"; font-weight: 700; }
     header h1 { font-size: 17px; }
   }
+
+  /* ---- Home page ---- */
+  main [id] { scroll-margin-top: 60px; }
+  .hm-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; margin: 4px 0 18px; }
+  .hm-title { font-size: 28px; line-height: 1.2; margin: 0 0 10px; }
+  .hm-lead { color: var(--text-secondary); font-size: 15px; margin: 0 0 16px; max-width: 62ch; }
+  .hm-econ { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hm-econ a { border: 1px solid var(--border); background: var(--surface-1); border-radius: 16px; padding: 5px 12px; color: var(--text-primary); text-decoration: none; font-size: 13px; }
+  .hm-econ a:hover, .hm-econ a:focus-visible { border-color: var(--series-1); }
+  .hm-heat { margin: 0; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .hm-heat svg { display: block; width: 100%; }
+  .hm-heat .hm-row { cursor: pointer; } .hm-heat .hm-row:hover text { fill: var(--text-primary); font-weight: 600; }
+  .hm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 8px; }
+  .hm-kpis a { display: block; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; color: var(--text-primary); text-decoration: none; }
+  .hm-kpis a:hover, .hm-kpis a:focus-visible { border-color: var(--series-1); }
+  .hm-kpis b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .hm-kpis span { font-size: 12px; color: var(--text-secondary); }
+  .hm-h { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .hm-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .hm-cards article { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .hm-cards .k { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+  .hm-cards h3 { margin: 0; font-size: 15px; line-height: 1.35; }
+  .hm-cards p { margin: 0; color: var(--text-secondary); font-size: 13px; line-height: 1.5; }
+  .hm-cards a { margin-top: auto; padding-top: 4px; font-weight: 600; font-size: 13px; }
+  .hm-q { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .hm-q a { display: block; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px; color: var(--text-primary); text-decoration: none; }
+  .hm-q a:hover, .hm-q a:focus-visible { border-color: var(--series-1); }
+  .hm-q b { display: block; font-size: 14px; margin-bottom: 4px; } .hm-q span { display: block; font-size: 13px; color: var(--text-secondary); } .hm-q i { display: block; font-style: normal; margin-top: 8px; font-size: 12px; color: var(--series-1); }
+  .hm-foot { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; margin-top: 24px; }
+  .hm-new { margin: 6px 0 0; padding-left: 0; list-style: none; } .hm-new li { margin: 6px 0; font-size: 13px; }
+  .hm-new .chip { font-weight: 600; } .hm-new time { color: var(--text-secondary); font-size: 12px; margin-right: 6px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .hm-hero, .hm-foot { grid-template-columns: 1fr; } .hm-title { font-size: 22px; } }
 </style>
 </head>
 <body>
@@ -167,7 +199,36 @@
   <div id="crumbs"></div>
   <div id="banner" class="banner" hidden></div>
 
-  <section id="view-overview">
+
+  <section id="view-home" hidden>
+    <div class="hm-hero">
+      <div>
+        <h2 class="hm-title">How Southeast Asia's economies are changing, and what could push them off course</h2>
+        <p class="hm-lead">Decades of data on the 11 economies of Southeast Asia: how their structure has shifted, where growth comes from, what holds it back, and how exposed each is to the next shock. Start with an economy, a finding or a question.</p>
+        <div class="hm-econ" id="hm-econ" aria-label="Economies"></div>
+      </div>
+      <figure class="hm-heat">
+        <div id="hm-heat"></div>
+        <figcaption class="meta">Structural breaks by economy and year: darker means more indicators broke that year; dashed lines mark major shocks. Click a row to open that economy's break tests. <a href="#breaks">All breaks</a></figcaption>
+      </figure>
+    </div>
+    <div class="hm-kpis" id="hm-kpis"></div>
+    <div class="hm-h"><h2>Key findings</h2><span class="meta" id="hm-find-asof"></span></div>
+    <div class="hm-cards" id="hm-find"></div>
+    <h2>Start with a question</h2>
+    <div class="hm-q">
+      <a href="#indicators/NV.AGR.TOTL.ZS"><b>How has the economy's structure changed?</b><span>From farms to factories to services: output, jobs and productivity over six decades.</span><i>Indicators · Structural breaks · Country profiles</i></a>
+      <a href="#growth-accounting"><b>Where will growth come from?</b><span>Sources of past growth, scenarios for the next decade, and the constraint most likely in the way.</span><i>Growth accounting · Economic potential · Growth diagnostics</i></a>
+      <a href="#trade"><b>How connected is it to the world?</b><span>Trade partners and products, value chains, foreign investment and global financial conditions.</span><i>Trade linkages · Production networks · External drivers</i></a>
+      <a href="#crises"><b>How would it cope with a shock?</b><span>What past crises cost, the buffers in place now, and live case studies.</span><i>Crises · Shock watch · Resilience</i></a>
+    </div>
+    <div class="hm-foot">
+      <div class="panel"><h2>What's new</h2><ul class="hm-new" id="hm-new"></ul></div>
+      <div class="panel"><h2>Use the data</h2><p class="meta" style="font-size:13px">Every chart's data downloads as CSV, and every page has its own link to share. Please cite as: SEASC: Southeast Asia Structural Change Observatory, ISEAS – Yusof Ishak Institute, seasc.org.</p><p><a href="#data">Data &amp; download</a> · <a href="#methods">Methods &amp; sources</a></p></div>
+    </div>
+  </section>
+
+  <section id="view-overview" hidden>
     <div class="controls">
       <label>Indicator <select id="ind-select"></select></label>
       <label>From <select id="from-select"></select></label>
@@ -196,7 +257,7 @@
       <div class="legend" id="ga-legend"></div>
       <p class="meta" id="ga-note"></p>
     </div>
-    <div class="panel">
+    <div class="panel" id="ga-compare-panel">
       <h2>Comparing economies</h2>
       <div class="controls" style="margin:8px 0 4px">
         <label>Period <select id="ga-period"></select></label>
@@ -232,7 +293,7 @@
       <p class="meta">Generated from the projections and indicators below, so it updates with each data refresh. Illustrative, not a forecast.</p>
       <div id="ep-summary"></div>
     </div>
-    <div class="panel">
+    <div class="panel" id="ep-scen-panel">
       <h2>Potential growth scenarios, next 5 and 10 years</h2>
       <div class="banner">Illustrative projections, not forecasts. They show what current trends in capital, labour, skills and productivity add up to under stated assumptions.</div>
       <p class="meta">Supply-side projection built on the growth-accounting tab: potential growth = capital + labour + human capital + productivity (TFP) + gains from moving workers out of agriculture. Labour follows UN working-age population projections, so ageing is in every scenario. Reform: faster productivity, higher investment and rising participation. Targeted reform: only the reform levers tied to the economy's binding constraint on the <a href="#" data-goto="diag">Growth diagnostics</a> tab. Downside: slower productivity, lower investment and falling participation. Severe shock: the baseline hit by an external shock in its first year (see below). Whether policy effort leans to the long term that these scenarios need is on the <a href="#" data-goto="policy">Policy horizons</a> tab.</p>
@@ -628,7 +689,7 @@
       <div class="scroll"><table class="sct ep" id="sp-exp"></table></div>
       <p><button class="dl" id="dl-sp">Download speed table (CSV)</button> <button class="dl" id="dl-spc">Download speed by economy (CSV)</button> <button class="dl" id="dl-tp">Download turning points (CSV)</button></p>
     </div>
-    <h2>Test results by series</h2>
+    <h2 id="br-results">Test results by series</h2>
     <div class="controls">
       <label>Economy <select id="br-country"></select></label>
       <label>Indicator <select id="br-ind"></select></label>
@@ -1367,6 +1428,7 @@ async function load() {
   S.sw = swJ;
   S.swE = rowsOf(swE).map(([c, y, gdp, ppi2, ppi8, cpi2, cpi8, m2, m8, x2, x8, fuel, hhf]) => ({ c, y: +y, ppi2: +ppi2, ppi8: +ppi8, cpi2: nn(cpi2), cpi8: nn(cpi8), m2: +m2, m8: +m8, x2: +x2, x8: +x8, fuel_gdp: +fuel, hh_fuel: nn(hhf) }));
   S.swS = rowsOf(swS).map(([c, y, k, p2, p8, sh]) => ({ c, y: +y, k, p2: +p2, p8: +p8, sh: +sh }));
+  [S.findings, S.updates] = await Promise.all(["data/findings.json", "data/updates.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)));
   S.tp = await fetch("data/turning_points.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.cr = await fetch("data/crisis.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.dg = await fetch("data/diagnostics.json").then(r => r.ok ? r.json() : null).catch(() => null);
@@ -1484,6 +1546,7 @@ function setup() {
 
 // ---- site navigation: grouped menu, addresses for every page, economy remembered across pages ----
 const NAV = [
+  { id: "home", name: "Home", desc: "Key findings and where to start" },
   { id: "country", name: "Country profiles", desc: "Everything for one economy" },
   { name: "Long-run change", pages: [
     ["overview", "Indicators", "Any series, all 11 economies, since 1960"],
@@ -1503,7 +1566,7 @@ const NAV = [
     ["shock", "Shock watch", "Case studies of live external shocks"]] },
   { id: "methods", name: "Methods & sources", desc: "Framework, methods, licences" },
   { id: "data", name: "Data & download", desc: "Indicator catalogue and CSV files" }];
-const SLUG = { overview: "indicators", country: "country", growth: "growth-accounting", potential: "potential", diag: "diagnostics", policy: "policy-horizons",
+const SLUG = { home: "home", overview: "indicators", country: "country", growth: "growth-accounting", potential: "potential", diag: "diagnostics", policy: "policy-horizons",
   trade: "trade", network: "networks", external: "external", breaks: "breaks", crisis: "crises", shock: "shock-watch", events: "timeline", methods: "methods", data: "data" };
 const VIEW_OF = Object.fromEntries(Object.entries(SLUG).map(([v, k]) => [k, v]));
 // Economy pickers kept in step: pick an economy once and every page opens on it (the event and break filters keep their own "All").
@@ -1528,7 +1591,7 @@ function navSetup() {
   sheet.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { toggleSheet(false); show(b.dataset.view); });
   sheet.querySelectorAll("[data-econ]").forEach(b => b.onclick = () => { toggleSheet(false); S.econ = b.dataset.econ; show("country"); });
   $("nav-burger").onclick = () => toggleSheet(sheet.hidden);
-  ECON_SEL.forEach(id => $(id).addEventListener("change", e => { if (e.detail === "sync") return; if (/^[A-Z]{3}$/.test(e.target.value)) { S.econ = e.target.value; setHash(true); } }));
+  ECON_SEL.forEach(id => $(id).addEventListener("change", e => { if (e.detail === "sync") return; if (/^[A-Z]{3}$/.test(e.target.value)) { S.econ = e.target.value; S.anchor = null; setHash(true); } }));
 }
 function toggleSheet(open) { if (open) scrollTo({ top: Math.max(scrollY, document.querySelector("header").offsetHeight) }); $("nav-sheet").hidden = !open; $("nav-burger").setAttribute("aria-expanded", open); $("nav-burger").textContent = open ? "✕ Close" : "☰ Menu"; document.body.style.overflow = open ? "hidden" : ""; }
 function drawCrumbs(view) {
@@ -1541,12 +1604,13 @@ function parseHash() {
   if (/^(country|indicator)=/.test(h)) { const q = new URLSearchParams(h); return q.get("country") ? { view: "country", econ: q.get("country") } : { view: "overview", ind: q.get("indicator") }; }
   const [slug, arg] = h.split("/"); const view = VIEW_OF[slug] || (SLUG[slug] ? slug : null);
   if (!view) return {};
-  return { view, econ: arg && /^[A-Z]{3}$/.test(arg) ? arg : null, ind: view === "overview" ? arg : null, anchor: view === "methods" ? arg : null };
+  const iso = arg && /^[A-Z]{3}$/.test(arg);
+  return { view, econ: iso ? arg : null, ind: view === "overview" ? arg : null, anchor: arg && !iso && view !== "overview" ? arg : null };
 }
 function currentHash() {
   const v = S.view, slug = SLUG[v] || v;
   if (v === "overview") return `#${slug}/${$("ind-select").value}`;
-  if (v === "methods" && S.anchor) return `#${slug}/${S.anchor}`;
+  if (S.anchor) return `#${slug}/${S.anchor}`;
   const sels = ECON_SEL.map(id => $(id)).filter(el => $("view-" + v).contains(el));
   const e = S.econ && sels.some(el => [...el.options].some(o => o.value === S.econ)) ? S.econ : sels[0] && sels[0].value;
   return e && /^[A-Z]{3}$/.test(e) ? `#${slug}/${e}` : `#${slug}`;
@@ -1554,12 +1618,56 @@ function currentHash() {
 function setHash(replace) { const h = currentHash(); if (location.hash === h) return; history[replace ? "replaceState" : "pushState"](null, "", h); }
 function routeFromHash(first) {
   const r = parseHash();
-  if (!r.view) { if (first) show("overview", null, true, true); return; }
+  if (!r.view) { if (first) show("home", null, true, true); return; }
   if (r.econ) S.econ = r.econ;
   if (r.ind && indById(r.ind) && $("ind-select").value !== r.ind) { $("ind-select").value = r.ind; drawOverview(); }
   show(r.view, r.anchor, true);
   if (r.anchor && $(r.anchor)) setTimeout(() => $(r.anchor).scrollIntoView(), 80);
 }
+
+// ---- Home page ----
+function drawHome() {
+  const cs = S.cat.countries;
+  $("hm-econ").innerHTML = cs.map(c => `<a href="#country/${c.code}">${esc(c.name)}</a>`).join("");
+  // headline figures, each opening the matching page
+  let nb = 0, nc = 0, y0 = 9999;
+  for (const b of (S.breaks && S.breaks.results) || []) { if (!b.bp || !b.bp.significant) continue;
+    for (const y of b.bp.breaks) { const st = S.review.get(`${b.country}|${b.indicator}|${y}`) || ""; if (st === "rejected") continue; nb++; if (st === "confirmed") nc++; } }
+  let y1 = 0; for (const r of S.rows) { if (r.y < y0) y0 = r.y; if (r.y > y1 && r.y <= new Date().getFullYear()) y1 = r.y; }
+  const upd = S.meta && S.meta.updated ? new Date(S.meta.updated + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const k = [["#country", cs.length, "economies covered"], ["#indicators", `${y0}–${y1}`, "years of data"], ["#data", S.cat.indicators.length, "indicators"],
+    ["#breaks", nb.toLocaleString("en"), nc ? `structural breaks flagged, ${nc} confirmed` : "structural breaks flagged"], ["#timeline", S.events.length, "annotated events"], ["#data", upd, "last data refresh"]];
+  $("hm-kpis").innerHTML = k.filter(x => x[1] !== "").map(([h, v, l]) => `<a href="${h}"><b>${esc(String(v))}</b><span>${esc(l)}</span></a>`).join("");
+  const fs = ((S.findings && S.findings.findings) || []).filter(f => f.approved === true);
+  $("hm-find").innerHTML = fs.map(f => `<article><span class="k">${esc(f.kicker || "")}</span><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p>${/^#[\w\-./]*$/.test(f.link || "") ? `<a href="${f.link}">${esc(f.cta || "See the evidence")} →</a>` : ""}</article>`).join("") || `<p class="meta">Key findings will appear here once approved.</p>`;
+  const asof = fs.map(f => f.asof).filter(Boolean).sort().pop();
+  $("hm-find-asof").textContent = asof ? `Figures as of ${new Date(asof + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}` : "";
+  const ups = ((S.updates && S.updates.updates) || []).slice();
+  if (S.meta && S.meta.updated && !S.meta.sample) ups.push({ date: S.meta.updated, kind: "Data", text: "World Bank indicators and break tests refreshed", link: "#data" });
+  ups.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  $("hm-new").innerHTML = ups.slice(0, 6).map(u => `<li><time>${esc(u.date || "")}</time><span class="chip">${esc(u.kind || "")}</span> ${/^#[\w\-./]*$/.test(u.link || "") ? `<a href="${u.link}">${esc(u.text)}</a>` : esc(u.text)}</li>`).join("");
+  drawHomeHeat();
+}
+function drawHomeHeat() {
+  const el = $("hm-heat"); if (!S.breaks || !el.clientWidth) return;
+  const cnt = new Map(); let y0 = 1960, y1 = 0;
+  for (const b of S.breaks.results) { if (!b.bp || !b.bp.significant) continue;
+    for (const y of b.bp.breaks) { if ((S.review.get(`${b.country}|${b.indicator}|${y}`) || "") === "rejected") continue;
+      const key = b.country + "|" + y; cnt.set(key, (cnt.get(key) || 0) + 1); y1 = Math.max(y1, y); } }
+  const cs = S.cat.countries, W = el.clientWidth, lw = 78, rh = 16, H = cs.length * rh + 18, n = y1 - y0 + 1, cw = (W - lw) / n;
+  let g = "";
+  cs.forEach((c, i) => {
+    g += `<g class="hm-row" data-c="${c.code}" role="link" tabindex="0" aria-label="${esc(c.name)}: open break tests"><rect x="0" y="${i * rh}" width="${W}" height="${rh}" fill="transparent"/><text x="0" y="${i * rh + 12}" font-size="11">${esc(c.name)}</text>`;
+    for (let y = y0; y <= y1; y++) { const v = cnt.get(c.code + "|" + y) || 0, b = v === 0 ? 0 : v === 1 ? 1 : v === 2 ? 2 : v <= 4 ? 3 : 4;
+      g += `<rect x="${(lw + (y - y0) * cw + 0.5).toFixed(1)}" y="${i * rh + 1.5}" width="${Math.max(1, cw - 1).toFixed(1)}" height="${rh - 3}" rx="1" fill="var(--seq-${b})"><title>${esc(c.name)} ${y}: ${v} break${v === 1 ? "" : "s"}</title></rect>`; }
+    g += `</g>`; });
+  for (const [a] of SHOCKS) { const x = lw + (a - y0 + 0.5) * cw; g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${cs.length * rh}" stroke="var(--text-secondary)" stroke-dasharray="2 3" pointer-events="none"/>`; }
+  for (let y = Math.ceil(y0 / 10) * 10; y <= y1; y += 10) { const x = lw + (y - y0 + 0.5) * cw; g += `<text x="${Math.min(x, W - 1).toFixed(1)}" y="${H - 3}" text-anchor="${x > W - 16 ? "end" : "middle"}" font-size="10">${y}</text>`; }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-label="Structural breaks by economy and year">${g}</svg>`;
+  const open = code => { $("br-country").value = code; drawBreaks(); show("breaks", "br-results"); setTimeout(() => $("br-results").scrollIntoView(), 80); };
+  el.querySelectorAll(".hm-row").forEach(r => { r.onclick = () => open(r.dataset.c); r.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(r.dataset.c); } }; });
+}
+addEventListener("resize", () => { if (S.view === "home") { clearTimeout(drawHomeHeat.t); drawHomeHeat.t = setTimeout(drawHomeHeat, 150); } });
 
 function show(view, anchor, fromHash, noHash) {
   const changed = S.view !== view;
@@ -1569,6 +1677,7 @@ function show(view, anchor, fromHash, noHash) {
   document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "view-" + view);
   drawCrumbs(view);
   document.title = navPage(view)[1] + " · SEASC: Southeast Asia Structural Change Observatory";
+  if (view === "home") drawHome();
   if (view === "breaks") { drawCommon(); drawSpeedPanel(); }
   if (view === "growth") drawGrowth();
   if (view === "trade") drawTrade();
