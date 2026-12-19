@@ -125,6 +125,7 @@
     <button role="tab" data-view="country" aria-selected="false">Country profiles</button>
     <button role="tab" data-view="growth" aria-selected="false">Growth accounting</button>
     <button role="tab" data-view="potential" aria-selected="false">Economic potential</button>
+    <button role="tab" data-view="diag" aria-selected="false">Growth diagnostics</button>
     <button role="tab" data-view="trade" aria-selected="false">Trade linkages</button>
     <button role="tab" data-view="network" aria-selected="false">Production networks</button>
     <button role="tab" data-view="external" aria-selected="false">External drivers</button>
@@ -264,6 +265,44 @@
       <div class="scroll-x"><table class="ep" id="ep-res-table"></table></div>
       <ul class="sct-list" id="ep-res-text"></ul>
       <p class="meta">The two network measures are explained on the <a href="#" data-goto="network">Production networks</a> tab, which also has partner exposure on the demand side and a shock simulator showing what a price shock in a supplier sector would do to costs.</p>
+    </div>
+  </section>
+
+  <section id="view-diag" hidden>
+    <p class="lead">Which constraint is most likely holding back each economy's next stage of growth and structural change. The method is growth diagnostics (Hausmann, Rodrik and Velasco 2005; Rodrik 2010): instead of a reform checklist, work down a decision tree and ask which factor is scarce. Its scarcity shows up as a high price, a low quantity for the economy's income level, or firms complaining about it and working around it. Each branch below is read through a few indicators. Every indicator is compared with what economies worldwide show at the same income per head. <b>This is a screen that points to where to look, not a verdict.</b> See <a href="#" data-goto="methods" data-anchor="m-diag">Methods &amp; sources</a>.</p>
+    <div class="panel" id="dg-panel">
+      <h2 style="margin-top:0">Binding constraint</h2>
+      <div class="controls"><label>Economy <select id="dg-country"></select></label></div>
+      <p id="dg-call" style="margin:4px 0 10px;max-width:90ch"></p>
+      <div class="scroll-x"><svg id="dg-tree" viewBox="0 0 1000 342" role="img" aria-label="Growth diagnostics decision tree with a score for each branch"></svg></div>
+      <div class="legend"><span><i style="background:var(--st-r-bg)"></i>Half a standard deviation or more worse than income peers: binding signal</span><span><i style="background:var(--st-a-bg)"></i>Somewhat worse</span><span><i style="background:var(--st-g-bg)"></i>As good as or better than income peers</span><span>Number: average gap in standard deviations (negative = worse). Arrow: change since ten years earlier.</span></div>
+      <h3 class="sub" style="margin-top:16px">The evidence for each branch</h3>
+      <p class="meta">Value: latest within ten years. Expected: what economies worldwide at the same GDP per head (PPP) show, from a cross-country line. Gap: distance from that line in standard deviations of the spread around it, signed so that negative is always worse; capped at ±2.5. Signal says which diagnostic sign the indicator carries. Italic: more than six years old. Click a row to see the indicator against the world below.</p>
+      <div class="scroll"><table class="sct ep" id="dg-ev"></table></div>
+      <p><button class="dl" id="dl-dg">Download the diagnostics (CSV)</button></p>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0">Comparing economies</h2>
+      <p class="meta">Average gap by branch. The outlined cell is each economy's leading candidate. Click a row to open that economy above.</p>
+      <div class="scroll"><table class="sct ep" id="dg-heat"></table></div>
+      <p id="dg-sum" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0">One indicator against the world</h2>
+      <p class="meta">Grey dots: every economy with data (latest value within ten years) against its GDP per head. Line: the expected value for each income level. Southeast Asian economies are labelled.</p>
+      <div class="controls"><label>Indicator <select id="dg-ind"></select></label></div>
+      <svg id="dg-sc" viewBox="0 0 900 340" role="img" aria-label="Scatter of the indicator against GDP per head"></svg>
+      <p id="dg-sc-note" class="meta"></p>
+    </div>
+    <div class="panel">
+      <h2 style="margin-top:0">What this screen cannot show</h2>
+      <ul class="sct-list" style="margin-top:4px">
+        <li><b>Prices that matter most are missing.</b> Growth diagnostics looks first for shadow prices: returns to schooling, the cost of land, the premium firms pay for reliable power. Open cross-country data on these are thin, so most indicators here are quantities against income, which is the weakest of the signs.</li>
+        <li><b>Two of the four diagnostic signs are only partly covered.</b> Whether the constraint moving goes with growth moving, and whether the activities that need the scarce factor are the ones that are missing (the "camels and hippos" test of Hausmann, Klinger and Wagner 2008), need country case work.</li>
+        <li><b>Firm surveys are infrequent.</b> World Bank Enterprise Surveys are run every five to ten years; Myanmar has no usable recent round. A branch with no recent survey rests on the other indicators.</li>
+        <li><b>Income peers are not ideal comparators</b> for oil exporters (Brunei, Timor-Leste), where income is high for the structure, or for Singapore, where few economies are richer.</li>
+        <li><b>The call is mechanical.</b> It averages indicators within a branch with equal weight. A country chapter should weigh the evidence, consider counter-evidence and may reach a different call.</li>
+      </ul>
     </div>
   </section>
 
@@ -709,7 +748,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-framework">Analytical framework</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-framework">Analytical framework</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-framework">Analytical framework</h2>
     <p>SEASC is the public dashboard of the MASC-SEA programme (Monitoring and Assessing Structural Change in Southeast Asia) at the ISEAS – Yusof Ishak Institute. This section sets out the framework from the programme's research proposal that decides which variables the site tracks and how its analysis reads them. The full reference list is at the end of the section.</p>
@@ -745,7 +784,7 @@
     </figure>
 
     <h3 class="sub">Diagnosis, not prescription</h3>
-    <p>The central question for the larger ASEAN economies is whether each can sustain the productivity growth needed to reach high income or will stall at middle income (Gill and Kharas 2007; Eichengreen, Park and Shin 2013; Lee and Narjoko 2015; Hutchinson and Basu Das 2016; World Bank 2024; Ma et al. 2026). A cross-cutting issue is whether politics allows the long-horizon investment that transformation needs or tilts policy toward short-term consumption (Bates 1981; Jacobs 2011). The programme takes a diagnostic approach (Hausmann, Rodrik and Velasco 2005; Rodrik 2010): the binding constraint on the next stage of structural change differs across economies, so it is identified country by country rather than through a common reform template, and country material is disciplined by a common frame in the analytic-narratives tradition (Bates et al. 1998). The diagnostic tree is extended to treat <b>resilience</b> as equal to growth, covering production-network structure, fiscal space and external balance sheets, concentration of state reach and climate exposure, because for several economies the binding question now is the ability to absorb shocks, and structural change can run in reverse where state capacity erodes (Bates 2008). This is why the site has no single overall score: it shows which constraint binds where, and which tracked variables are the evidence. So far the site's resilience index (Economic potential tab) covers export and market concentration, commodity dependence, growth volatility, recovery time after past crises, the domestic-demand share of growth, reserves, bank non-performing loans and government debt. It also covers production-network structure: network concentration and dependence on the largest foreign supplier (Production networks tab). State reach is not measured yet, and climate exposure is shown separately on the External drivers tab.</p>
+    <p>The central question for the larger ASEAN economies is whether each can sustain the productivity growth needed to reach high income or will stall at middle income (Gill and Kharas 2007; Eichengreen, Park and Shin 2013; Lee and Narjoko 2015; Hutchinson and Basu Das 2016; World Bank 2024; Ma et al. 2026). A cross-cutting issue is whether politics allows the long-horizon investment that transformation needs or tilts policy toward short-term consumption (Bates 1981; Jacobs 2011). The programme takes a diagnostic approach (Hausmann, Rodrik and Velasco 2005; Rodrik 2010): the binding constraint on the next stage of structural change differs across economies, so it is identified country by country rather than through a common reform template (a first indicator screen is on the <a href="#" data-goto="diag">Growth diagnostics</a> tab), and country material is disciplined by a common frame in the analytic-narratives tradition (Bates et al. 1998). The diagnostic tree is extended to treat <b>resilience</b> as equal to growth, covering production-network structure, fiscal space and external balance sheets, concentration of state reach and climate exposure, because for several economies the binding question now is the ability to absorb shocks, and structural change can run in reverse where state capacity erodes (Bates 2008). This is why the site has no single overall score: it shows which constraint binds where, and which tracked variables are the evidence. So far the site's resilience index (Economic potential tab) covers export and market concentration, commodity dependence, growth volatility, recovery time after past crises, the domestic-demand share of growth, reserves, bank non-performing loans and government debt. It also covers production-network structure: network concentration and dependence on the largest foreign supplier (Production networks tab). State reach is not measured yet, and climate exposure is shown separately on the External drivers tab.</p>
 
     <h3 class="sub">How the framework maps to the site</h3>
     <p><b>Also on the site, beyond the supply-side framework above:</b> a crisis look back and vulnerability check (Crises tab), which applies the stability side of the framework to 1997–98, 2008–09 and COVID-19; demand-side sources of growth (GDP by expenditure and contributions to growth), bilateral and intra-ASEAN trade linkages, distribution (Gini index, top 10% income share), environment and transition (CO₂ per person, renewable energy), a backtest of the projection method, structural-break tests and dated event annotations.</p>
@@ -848,6 +887,7 @@
     <h2 id="m-sources">Sources and licences</h2>
     <ul>
       <li><b>World Bank, World Development Indicators</b> (WDI), via the World Bank API. CC BY 4.0. Labour force participation rates are ILO modelled estimates published in WDI.</li>
+      <li><b>World Bank Data360</b>: WDI, Worldwide Governance Indicators and Enterprise Surveys for all economies, used for the income benchmarks on Growth diagnostics. CC BY 4.0.</li>
       <li><b>World Bank/KNOMAD</b> remittance inflows and Bilateral Remittance Estimates (2021), via the World Bank Data360 API (dataset WB_KNOMAD). CC BY 4.0. Used on Shock watch.</li>
       <li><b>IMF</b> Consumer Price Index (monthly), International Trade in Goods by partner (IMTS) and Fossil Fuel Subsidies databases, via the IMF SDMX API, reused with attribution under the IMF's terms. Used on Shock watch.</li>
       <li><b>World Bank, Worldwide Governance Indicators</b> (WGI), 2026 update (data to 2025), full dataset from <a href="https://www.worldbank.org/en/publication/worldwide-governance-indicators">worldbank.org/en/publication/worldwide-governance-indicators</a>. CC BY 4.0.</li>
@@ -936,6 +976,29 @@
     <p><b>Resilience index</b>: eleven measures, each scored 0–100 by min–max scaling across the economies (100 = most resilient), averaged where at least five are available. Measures: export product concentration (Herfindahl–Hirschman index of SITC 3-digit exports); share of the largest export market; commodity dependence (primary and resource-based products, % of exports); volatility of GDP growth (standard deviation over 20 years); recovery (average years to regain the pre-shock level of real GDP after 1998, 2009 and 2020, counting 0 where GDP did not fall and 8 where it had not recovered); and the share of 2011–19 growth contributed by domestic demand (consumption, government and investment, from the demand-side decomposition, capped at 150%); foreign exchange reserves in months of imports (WDI, five-year average); bank non-performing loans as % of gross loans (WDI, from the IMF Financial Soundness Indicators; average of the latest three years, provided the series reaches within six years of the latest year, because bank data are published with a lag and are missing for Laos, Myanmar and Timor-Leste); and general government gross debt as % of GDP (IMF World Economic Outlook, five-year average of actual years only, because the WDI central government debt series is missing or stale for most of the region); production-network concentration, √Σd<sub>i</sub>² over the 35 sectors' influence (Domar) weights, the GDP volatility that independent sector shocks of equal size would produce (Acemoglu et al. 2012; see Production networks below); and the largest single foreign supplier, the highest share of any one partner economy's value added in the economy's gross output, traced through all supply chains (ADB input–output tables, average of the table years in the window). The supplier measure rises with dependence on one source, not with openness in general: an economy that buys inputs from many partners scores better than one that buys the same amount from one. Singapore's government debt is shown but not scored: Singapore borrows to develop its bond market and to invest pension (CPF) savings, not to finance deficits, and its government assets exceed its debt, so gross debt says nothing about its fiscal vulnerability. Myanmar's latest actual debt figure in the WEO is for 2020, so it has no recent value. The trade, volatility and buffer measures use the latest five years. The core index (eight measures: the first four plus reserves, government debt and the two network measures) is also computed for 2003–07 on the same scale, so the two periods can be compared, and needs at least four of the eight. The ADB tables have no years between 2000 and 2007, so the network measures' 2003–07 value is the 2007 table. Myanmar and Timor-Leste are not in the ADB tables; their index averages the measures they have, and the minimum counts (five for the full index, four for the core) were kept unchanged so that they stay in. Bank non-performing loans are not in the core: before 2008 they are published only for Indonesia, Malaysia and Thailand. Brunei's debt series starts in 2006 and Timor-Leste's reserves in 2006, so their 2003–07 values rest on two years; Timor-Leste has no WEO debt before 2008. Singapore's debt is left out of both periods. Higher openness is not penalised as such: what matters here is concentration and volatility.</p>
     <p id="m-backtest"><b>Testing the method on past data (backtest)</b>: the projection is re-run from past starting years (1995, 2000, 2005, 2010, and the latest years that still leave 5 or 10 years of actual data), using only the data available up to each start: investment rate over the previous 10 years; capital growth, TFP and the reallocation gain over the previous 9 years (the live projection uses 2011–19 to avoid COVID-19); human-capital growth over the previous 10 years; farm employment and participation at the start. Two inputs are not "real-time": UN working-age growth is taken as it turned out (UN projections made at the time were close but are not in the current files), and α is today's 10-year average labour share. Before about 2001 there are not ten years of ILO farm-employment data, so 1995 and 2000 starts have no separate reallocation term (it stays inside TFP). Actual growth is Penn World Table real GDP growth in the same log-point units. Errors are baseline minus actual, averaged over the window; the naive benchmark is the previous 10 years' average growth. Windows containing 1997–98, 2008–09 or 2020–21 are labelled "crisis years" and also summarised separately, because a supply-side projection cannot anticipate demand shocks. The downside–reform range is a set of policy scenarios, not a confidence interval, so actual growth can fall outside it.</p>
     <p><b>Testing the severe-shock line</b>: for every backtest window the severe-shock line is redrawn with the same formula as the live line (see "Severe shock" above), using each economy's exposure in the start year (latest value in the three years up to the start; regional average where missing). The shock sizes and regression coefficients are estimated on the full 1960–latest sample, so the test is not strictly real-time: it checks whether the line is sized about right, not whether it could have been drawn in advance. Each window is classed as above the baseline, between the shock line and the baseline, or below the shock line, and the average shock-line loss is compared with the actual shortfall (baseline minus actual), for all windows, for windows with crisis years, and for each crisis. The result so far is that the line is too shallow for past crises: the 1997–98 and COVID-19 windows fell far below it, because the losses it predicts are driven by public debt and demography, which were favourable before 1997, while that crisis ran through private and short-term foreign debt.</p>
+
+    <h2 id="m-diag">Growth diagnostics</h2>
+    <p>The Growth diagnostics tab is produced by <code>scripts/diagnostics.py</code> after every indicator refresh (<code>data/diagnostics.json</code>). It puts into practice the country-profile frame of the MASC-SEA proposal (§4.5, §7): find the most plausible binding constraint on each economy's next stage of growth and structural change, country by country, rather than score economies against a common template.</p>
+    <ul>
+      <li><b>The tree.</b> Hausmann, Rodrik and Velasco (2005) start from low private investment and entrepreneurship and ask whether returns are low or finance is dear. Low returns split into low social returns (human capital, infrastructure, geography) and low private appropriability of those returns, from government failures (micro risks such as weak property rights, corruption and taxes; macro risks such as inflation, debt and crises) or market failures (self-discovery and coordination; Hausmann and Rodrik 2003). SEASC uses eight branches: Cost of finance; Human capital and innovation; Infrastructure; Appropriability and contracting; Macro risks and resilience; Coordination and discovery; and the two extensions in the proposal, External shocks and GVC exposure, and Demand side. The proposal's six branches all appear. Cost of finance and Infrastructure are added from the original tree, and the proposal's resilience branch is merged with macro risks, its counterpart in the original.</li>
+      <li><b>Benchmark.</b> For each indicator SEASC takes every economy's latest value in the ten years to the indicator's latest year (World Bank Data360: WDI, WGI and Enterprise Surveys) and fits a line on log GDP per head (PPP, constant 2021 dollars) in that year: a quadratic where 40 or more economies have data, otherwise straight. World Bank regional and income aggregates are excluded. Values are winsorised at the 3rd and 97th percentiles before fitting so that a few extreme economies do not bend the line. Credit, reserves, R&amp;D, researchers, patents per million, broadband, outage losses, new business density, short-term debt and bad loans are fitted in logs. Four series exist on the site only for Southeast Asia (products with comparative advantage, export concentration, IMF general government debt, ND-GAIN vulnerability); their line is fitted on the pooled ASEAN history since 1995 and marked "ASEAN".</li>
+      <li><b>Gap.</b> (value − expected) ÷ a robust standard deviation of the residuals (1.4826 × median absolute deviation), multiplied by −1 where lower is better, so negative always means worse than income peers. Gaps are capped at ±2.5. Values more than six years older than the indicator's latest year are used but shown in italics. The "ten years earlier" gap repeats the calculation for values around ten years before, against the same line.</li>
+      <li><b>Signals</b>, following Hausmann, Klinger and Wagner (2008): <i>price</i> (a high cost of the factor: real lending rates, interest spreads, sales lost to outages, bribes expected, inflation); <i>quantity</i> (a low level for the income); <i>complaint</i> (the share of firms naming factors in the branch as their single biggest obstacle in World Bank Enterprise Surveys, summed over the obstacles that belong to the branch); <i>workaround</i> (firms bypassing the constraint, here the share of firms financing investment through banks; few firms doing so suggests self-financing).</li>
+      <li><b>Branch score and call.</b> A branch's score is the plain average of its gaps; it needs at least two indicators. The branch with the lowest score is the leading candidate. It is called "most likely binding" when its score is −0.5 or lower and at least 0.3 below the next branch, a "close call" when the next branch is also at −0.5 or lower and within 0.3, and "nothing stands out" when even the lowest score is above −0.5. Fewer than five scored branches: no call. The thresholds are SEASC choices, not from the literature.</li>
+      <li><b>Demand side</b> follows the proposal's use (premature deindustrialisation and distributional ceilings): manufacturing's share of GDP and industry's share of jobs against income, and the Gini index. <b>External shocks and GVC exposure</b> uses primary-commodity exports, fuel imports and export concentration; value-chain measures are on the Trade and Production networks tabs.</li>
+      <li><b>Limits.</b> Shadow prices such as returns to schooling are mostly unavailable; Enterprise Surveys are infrequent (Myanmar has no usable recent round); income peers are imperfect comparators for oil exporters and for Singapore; equal weights are arbitrary. The call points to where a country chapter should look and is not a finding on its own. Applied diagnostics for the region include ADB's studies of the Philippines (2007) and Indonesia (ADB, ILO and IsDB 2010).</li>
+    </ul>
+    <details class="method"><summary>References for Growth diagnostics</summary>
+    <ul class="refs">
+      <li>Asian Development Bank. 2007. Philippines: Critical Development Constraints. Country Diagnostic Studies. Manila: ADB.</li>
+      <li>Asian Development Bank, International Labour Organization, and Islamic Development Bank. 2010. Indonesia: Critical Development Constraints. Country Diagnostic Studies. Manila: ADB.</li>
+      <li>Hausmann, Ricardo, Bailey Klinger, and Rodrigo Wagner. 2008. “Doing Growth Diagnostics in Practice: A ‘Mindbook’.” CID Working Paper No. 177. Cambridge, MA: Center for International Development, Harvard University.</li>
+      <li>Hausmann, Ricardo, and Dani Rodrik. 2003. “Economic Development as Self-Discovery.” Journal of Development Economics 72 (2): 603–33.</li>
+      <li>Hausmann, Ricardo, Dani Rodrik, and Andrés Velasco. 2005. “Growth Diagnostics.” Working paper, John F. Kennedy School of Government, Harvard University. Published in The Washington Consensus Reconsidered: Towards a New Global Governance, edited by Narcís Serra and Joseph E. Stiglitz, 324–55. Oxford: Oxford University Press, 2008.</li>
+      <li>Rodrik, Dani. 2010. “Diagnostics before Prescription.” Journal of Economic Perspectives 24 (3): 33–44.</li>
+      <li>World Bank. Enterprise Surveys. <a href="https://www.enterprisesurveys.org">www.enterprisesurveys.org</a>. CC BY 4.0, via World Bank Data360.</li>
+    </ul>
+    </details>
 
     <h2 id="m-trade">Trade linkages</h2>
     <p>Computed from annual merchandise trade reported to UN Comtrade by each Southeast Asian economy. Products use Comtrade's SITC conversions; partners use HS totals; end use uses BEC Rev.4.</p>
@@ -1172,6 +1235,7 @@ async function load() {
   S.swS = rowsOf(swS).map(([c, y, k, p2, p8, sh]) => ({ c, y: +y, k, p2: +p2, p8: +p8, sh: +sh }));
   S.tp = await fetch("data/turning_points.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.cr = await fetch("data/crisis.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  S.dg = await fetch("data/diagnostics.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.breaks = breaks; S.breaksCsv = breaksCsv;
   if (breaks) for (const b of breaks.results) S.breakBy.set(b.country + "|" + b.indicator, b);
   for (const l of review.trim().split("\n").slice(1)) {
@@ -1287,6 +1351,7 @@ function show(view) {
   if (view === "trade") drawTrade();
   if (view === "network") drawNetwork();
   if (view === "potential") drawPotential();
+  if (view === "diag") drawDiag();
   if (view === "external") drawExternal();
   if (view === "crisis") drawCrisis();
   if (view === "shock") drawShock();
@@ -3586,6 +3651,145 @@ function drawCatalogue() {
   $("catalogue").querySelector("tbody").innerHTML = S.cat.indicators.map(i =>
     `<tr><td><code>${i.id}</code></td><td>${i.name}</td><td>${i.unit}</td><td>${i.module} · ${i.submodule}</td><td>${i.source}</td></tr>`).join("");
   $("data-meta").textContent = `Last updated ${S.meta.updated || "unknown"}. ${S.meta.note || ""}`;
+}
+
+// ---- Growth diagnostics (binding constraint) ----
+const DG_SIG = { price: "Price", quantity: "Quantity", complaint: "Firms' complaint", workaround: "Workaround" };
+const dgCls = s => s == null ? "" : s <= -0.5 ? "st-r" : s < 0 ? "st-a" : "st-g";
+const dgFill = s => s == null ? "var(--surface-0)" : s <= -0.5 ? "var(--st-r-bg)" : s < 0 ? "var(--st-a-bg)" : "var(--st-g-bg)";
+const dgZ = z => z == null ? "–" : (z > 0 ? "+" : z < 0 ? "−" : "") + Math.abs(z).toFixed(2);
+const dgV = v => v == null ? "–" : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString() : Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2);
+function dgInit() {
+  if (S.dgInit) return; S.dgInit = true;
+  const D = S.dg, opts = S.cat.countries.filter(c => D.economies[c.code]).map(c => `<option value="${c.code}">${c.name}</option>`).join("");
+  $("dg-country").innerHTML = opts; $("dg-country").value = "IDN";
+  $("dg-country").onchange = drawDiag;
+  $("dg-ind").innerHTML = D.branches.map(b => `<optgroup label="${esc(b.name)}">${b.ind.map(i => `<option value="${i}">${esc(D.indicators[i].name)}</option>`).join("")}</optgroup>`).join("");
+  $("dg-ind").onchange = drawDiagScatter;
+  $("dl-dg").onclick = () => {
+    const q = v => /[",]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
+    const L = ["economy,branch,indicator,name,unit,signal,benchmark,year,value,expected,gap_sd,gap_sd_10y_earlier,branch_score,leading_candidate"];
+    for (const [c, e] of Object.entries(D.economies)) for (const b of D.branches) for (const i of b.ind) {
+      const r = e.ind[i] || {}, I = D.indicators[i], n = r.now || {};
+      L.push([c, b.name, i, I.name, I.unit, I.signal, I.bench, n.y ?? "", n.v ?? "", n.exp ?? "", n.z ?? "", r.then ? r.then.z : "", e.branches[b.id].score ?? "", e.call.first === b.id ? 1 : 0].map(q).join(","));
+    }
+    download("seasc-growth-diagnostics.csv", L.join("\n"));
+  };
+}
+function dgBranch(id) { return S.dg.branches.find(b => b.id === id); }
+function drawDiag() {
+  if (!S.dg || $("view-diag").hidden) return;
+  dgInit();
+  const D = S.dg, code = $("dg-country").value, E = D.economies[code], name = countryName(code), c = E.call;
+  // call sentence
+  const nm = id => dgBranch(id).name, sc = id => E.branches[id].score;
+  let t;
+  if (c.status === "thin") t = `Too few indicators to screen ${esc(name)}: fewer than five branches have at least two indicators.`;
+  else {
+    const b1 = E.branches[c.first], ev = b1.worst && E.ind[b1.worst].now, ce = b1.best && E.ind[b1.best].now;
+    if (c.status === "clear") t = `<b>Most likely binding constraint: ${esc(nm(c.first))}.</b> Its indicators average ${dgZ(sc(c.first))} standard deviations against economies at ${esc(name)}'s income level, ${c.margin.toFixed(2)} below the next weakest branch, ${esc(nm(c.second))} (${dgZ(sc(c.second))}).`;
+    else if (c.status === "close") t = `<b>Close call between ${esc(nm(c.first))} (${dgZ(sc(c.first))}) and ${esc(nm(c.second))} (${dgZ(sc(c.second))}).</b> Both are at least half a standard deviation worse than income peers and within ${MARGIN_TXT} of each other, so the indicators alone cannot separate them.`;
+    else t = `<b>Nothing stands out.</b> The weakest branch is ${esc(nm(c.first))} (${dgZ(sc(c.first))}), but it is within half a standard deviation of income peers. Either the binding constraint is one these indicators do not capture, or no single branch is clearly binding.`;
+    if (ev) t += ` Strongest evidence: ${esc(D.indicators[b1.worst].name.toLowerCase())}, ${dgV(ev.v)} against ${dgV(ev.exp)} expected (${ev.y}).`;
+    if (ce && ce.z > 0) t += ` Counter-evidence in the same branch: ${esc(D.indicators[b1.best].name.toLowerCase())} is better than expected (${dgV(ce.v)} against ${dgV(ce.exp)}, ${ce.y}).`;
+  }
+  $("dg-call").innerHTML = t;
+  drawDiagTree(E, name);
+  // evidence table
+  let h = `<thead><tr><th>Indicator</th><th>Signal</th><th class="num">Year</th><th class="num">Value</th><th class="num">Expected</th><th style="min-width:170px">Gap (SD)</th><th class="num">10 years earlier</th></tr></thead><tbody>`;
+  for (const b of D.branches) {
+    const B = E.branches[b.id], lead = c.first === b.id && c.status !== "thin";
+    h += `<tr class="trk-group"><th colspan="7">${esc(b.name)} <span class="${dgCls(B.score)}" style="padding:1px 6px;border-radius:4px;margin-left:6px">${B.score != null ? dgZ(B.score) : "not scored"}</span>${lead ? " <span class='chip'>leading candidate</span>" : ""} <span class="sub" style="font-weight:400">${esc(b.hrv)} · Proposal: ${esc(b.prop)}</span></th></tr>`;
+    for (const i of b.ind) {
+      const I = D.indicators[i], r = E.ind[i], n = r && r.now;
+      const bar = n ? (() => { const w = 150, mid = w / 2, x = mid + n.z / 2.5 * mid; return `<svg width="${w}" height="14" style="vertical-align:middle"><line x1="${mid}" x2="${mid}" y1="0" y2="14" stroke="var(--text-secondary)"/><rect x="${Math.min(mid, x)}" y="3" width="${Math.abs(x - mid)}" height="8" fill="${n.z <= -0.5 ? "var(--ga-2)" : n.z < 0 ? "var(--ga-4)" : "var(--ga-3)"}"/></svg> ${dgZ(n.z)}`; })() : "–";
+      h += `<tr class="dg-row" data-ind="${i}" style="cursor:pointer"><td class="l">${esc(I.name)} <span class="sub">${esc(I.unit)}${I.bench === "asean" ? " · ASEAN benchmark" : ""}</span></td><td>${DG_SIG[I.signal]}</td>` +
+        (n ? `<td class="num${n.stale ? " trk-stale" : ""}">${n.y}</td><td class="num${n.stale ? " trk-stale" : ""}">${dgV(n.v)}</td><td class="num">${dgV(n.exp)}</td><td>${bar}</td><td class="num">${r.then ? dgZ(r.then.z) + ` <span class="sub">(${r.then.y})</span>` : "–"}</td>` : `<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="meta">no data</td><td class="num">–</td>`) + `</tr>`;
+    }
+  }
+  $("dg-ev").innerHTML = h + "</tbody>";
+  $("dg-ev").querySelectorAll(".dg-row").forEach(tr => tr.onclick = () => { $("dg-ind").value = tr.dataset.ind; drawDiagScatter(); $("dg-sc").scrollIntoView({ behavior: "smooth", block: "center" }); });
+  // heatmap
+  let hm = `<thead><tr><th>Economy</th>${D.branches.map(b => `<th class="num" style="white-space:normal;min-width:84px">${esc(b.name)}</th>`).join("")}<th>Call</th></tr></thead><tbody>`;
+  const ST = { clear: "most likely binding", close: "close call", none: "nothing stands out", thin: "too few indicators" };
+  for (const cc of S.cat.countries) { const e = D.economies[cc.code]; if (!e) continue;
+    hm += `<tr data-c="${cc.code}" style="cursor:pointer"${cc.code === code ? ' class="sel"' : ""}><td>${esc(cc.name)}</td>` + D.branches.map(b => { const s = e.branches[b.id].score, lead = e.call.first === b.id && e.call.status !== "thin";
+      return `<td class="num ${dgCls(s)}"${lead ? ' style="outline:2px solid var(--text-primary);outline-offset:-2px;font-weight:600"' : ""}>${s != null ? dgZ(s) : "–"}</td>`; }).join("") +
+      `<td>${e.call.first ? esc(dgBranch(e.call.first).name) + ` <span class="sub">(${ST[e.call.status]})</span>` : `<span class="sub">${ST[e.call.status]}</span>`}</td></tr>`; }
+  $("dg-heat").innerHTML = hm + "</tbody>";
+  $("dg-heat").querySelectorAll("tr[data-c]").forEach(tr => tr.onclick = () => { $("dg-country").value = tr.dataset.c; drawDiag(); $("dg-panel").scrollIntoView({ behavior: "smooth" }); });
+  const cnt = {}; for (const e of Object.values(D.economies)) if (e.call.first && e.call.status !== "none" && e.call.status !== "thin") cnt[e.call.first] = (cnt[e.call.first] || 0) + 1;
+  const none = Object.values(D.economies).filter(e => e.call.status === "none").length;
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  $("dg-sum").innerHTML = top.length ? `Across the region, ${top.map(([k, n]) => `${esc(dgBranch(k).name.toLowerCase())} leads in ${n} ${n === 1 ? "economy" : "economies"}`).join(", ")}. In ${none} ${none === 1 ? "economy" : "economies"} no branch is clearly worse than income peers; these are mostly the economies that do better than their income on most measures, so their constraint, if there is one, is not visible in these indicators.` : "";
+  drawDiagScatter();
+}
+const MARGIN_TXT = "0.3 standard deviations";
+function drawDiagTree(E, name) {
+  const D = S.dg, svg = $("dg-tree");
+  const leaves = ["hc", "inf", "app", "mac", "cd", "fin", "ext", "dem"];
+  const W = 1000, lw = 112, gap = (W - 20 - leaves.length * lw) / (leaves.length - 1), ly = 215, lh = 104;
+  const lx = k => 10 + leaves.indexOf(k) * (lw + gap), cx = k => lx(k) + lw / 2;
+  const box = (x, y, w, h, title, sub, cls = "") => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="var(--surface-1)" stroke="var(--border)" ${cls}/><text x="${x + w / 2}" y="${y + (sub ? 17 : h / 2 + 4)}" text-anchor="middle" style="font-size:12px;font-weight:600;fill:var(--text-primary)">${title}</text>${sub ? `<text x="${x + w / 2}" y="${y + 32}" text-anchor="middle" style="font-size:10.5px">${sub}</text>` : ""}</g>`;
+  const ln = (x1, y1, x2, y2, dash) => `<path d="M${x1},${y1} V${(y1 + y2) / 2} H${x2} V${y2}" fill="none" stroke="var(--text-secondary)" stroke-width="1.2"${dash ? ' stroke-dasharray="4 3"' : ""}/>`;
+  const sym = E.symptom || {}, inv = sym["NE.GDI.TOTL.ZS"], gr = sym["NY.GDP.MKTP.KD.ZG"];
+  let s = "";
+  // root
+  const rx = cx("cd") - 210;
+  s += box(rx, 4, 420, 42, "Low private investment and entrepreneurship?", `${esc(name)}: investment ${inv ? inv.v.toFixed(1) + "% of GDP (" + inv.y + ")" : "–"} · growth ${gr ? gr.v.toFixed(1) + "% a year, 5-yr avg" : "–"}`);
+  // level 1
+  const lrX = (lx("hc") + lx("cd") + lw) / 2, cfX = cx("fin"), exX = (cx("ext") + cx("dem")) / 2;
+  s += box(lrX - 120, 70, 240, 30, "Low return to economic activity", "") + box(cfX - 70, 70, 140, 30, "High cost of finance", "") + box(exX - 95, 70, 190, 30, "Proposal extensions", "", 'stroke-dasharray="4 3"');
+  s += ln(rx + 210, 46, lrX, 70) + ln(rx + 210, 46, cfX, 70) + ln(rx + 210, 46, exX, 70, true);
+  // level 2
+  const srX = (cx("hc") + cx("inf")) / 2, apX = (cx("app") + cx("cd")) / 2;
+  s += box(srX - 80, 132, 160, 30, "Low social returns", "") + box(apX - 120, 132, 240, 30, "Low appropriability", "");
+  s += ln(lrX, 100, srX, 132) + ln(lrX, 100, apX, 132);
+  for (const k of ["hc", "inf"]) s += ln(srX, 162, cx(k), ly);
+  for (const k of ["app", "mac", "cd"]) s += ln(apX, 162, cx(k), ly);
+  s += ln(cfX, 100, cfX, ly);
+  for (const k of ["ext", "dem"]) s += ln(exX, 100, cx(k), ly, true);
+  s += `<text x="${(cx("app") + cx("mac")) / 2}" y="${ly - 6}" text-anchor="middle" style="font-size:10.5px;font-style:italic;paint-order:stroke;stroke:var(--surface-1);stroke-width:5px">government failures</text><text x="${cx("cd")}" y="${ly - 6}" text-anchor="middle" style="font-size:10.5px;font-style:italic;paint-order:stroke;stroke:var(--surface-1);stroke-width:5px">market failures</text>`;
+  // leaves
+  for (const k of leaves) {
+    const b = dgBranch(k), B = E.branches[k], x = lx(k), lead = E.call.first === k && E.call.status !== "thin";
+    const words = b.name.split(" "), lines = []; let cur = "";
+    for (const w of words) { if ((cur + " " + w).trim().length > 15) { lines.push(cur.trim()); cur = w; } else cur += " " + w; } lines.push(cur.trim());
+    const arrow = B.score != null && B.score_then != null ? (B.score - B.score_then > 0.15 ? "▲" : B.score - B.score_then < -0.15 ? "▼" : "▶") : "";
+    s += `<g class="dg-leaf" data-b="${k}" style="cursor:pointer"><title>${esc(b.name)}: ${B.score != null ? dgZ(B.score) + " SD" : "not scored"} (${B.n} of ${B.of} indicators)${B.score_then != null ? `; ten years earlier ${dgZ(B.score_then)}` : ""}</title><rect x="${x}" y="${ly}" width="${lw}" height="${lh}" rx="6" fill="${dgFill(B.score)}" stroke="${lead ? "var(--text-primary)" : "var(--border)"}" stroke-width="${lead ? 2.5 : 1}"/>` +
+      lines.map((l, j) => `<text x="${x + lw / 2}" y="${ly + 16 + j * 13}" text-anchor="middle" style="font-size:11px;font-weight:600;fill:var(--text-primary)">${esc(l)}</text>`).join("") +
+      `<text x="${x + lw / 2}" y="${ly + 70}" text-anchor="middle" style="font-size:20px;font-weight:600;fill:var(--text-primary)">${B.score != null ? dgZ(B.score) : "–"}</text>` +
+      `<text x="${x + lw / 2}" y="${ly + 88}" text-anchor="middle" style="font-size:10px">${arrow ? arrow + " " : ""}${B.n} of ${B.of} indicators</text>` +
+      (lead ? `<text x="${x + lw / 2}" y="${ly + lh + 13}" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:var(--text-primary)">leading candidate</text>` : "") + `</g>`;
+  }
+  svg.innerHTML = s;
+  svg.querySelectorAll(".dg-leaf").forEach(g => g.onclick = () => { const b = dgBranch(g.dataset.b); if (b.ind[0]) { $("dg-ind").value = (E.branches[b.id].worst || b.ind[0]); drawDiagScatter(); } });
+}
+function drawDiagScatter() {
+  const D = S.dg, id = $("dg-ind").value, I = D.indicators[id], svg = $("dg-sc"); if (!I) return;
+  const W = 900, H = 340, m = { t: 14, r: 20, b: 40, l: 56 };
+  const sea = Object.entries(D.economies).map(([c, e]) => e.ind[id] && e.ind[id].now ? { c, g: e.ind[id].now.g, v: e.ind[id].now.v } : null).filter(Boolean);
+  const world = (D.world[id] || []).filter(p => !D.economies[p[2]]).map(p => ({ c: p[2], g: p[0], v: p[1] }));
+  const all = world.concat(sea), logY = I.transform === "log";
+  const gx = all.map(p => Math.log(p.g)), vy = all.map(p => logY ? Math.log(p.v) : p.v).concat(I.curve.map(p => logY ? Math.log(p[1]) : p[1]));
+  const sorted = [...vy].sort((a, b) => a - b), q = f => sorted[Math.max(0, Math.min(sorted.length - 1, Math.round(f * (sorted.length - 1))))];
+  let y0 = q(0.01), y1 = q(0.99); if (y0 === y1) { y0 -= 1; y1 += 1; } const pad = (y1 - y0) * 0.06; y0 -= pad; y1 += pad;
+  const x0 = Math.min(...gx) - 0.1, x1 = Math.max(...gx) + 0.1;
+  const X = g => m.l + (Math.log(g) - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => { const t = logY ? Math.log(Math.max(v, 1e-9)) : v; return H - m.b - (Math.min(y1, Math.max(y0, t)) - y0) / (y1 - y0) * (H - m.t - m.b); };
+  let s = "";
+  for (const g of [1000, 2000, 5000, 10000, 20000, 50000, 100000]) { const gl = Math.log(g); if (gl < x0 || gl > x1) continue; const x = X(g); s += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${H - m.b}" stroke="var(--grid)"/><text x="${x}" y="${H - m.b + 14}" text-anchor="middle">${g >= 1000 ? g / 1000 + "k" : g}</text>`; }
+  for (let k = 0; k <= 4; k++) { const t = y0 + (y1 - y0) * k / 4, v = logY ? Math.exp(t) : t, y = H - m.b - k / 4 * (H - m.t - m.b); s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y + 3}" text-anchor="end">${dgV(v)}</text>`; }
+  s += `<text x="${(W + m.l) / 2}" y="${H - 6}" text-anchor="middle">GDP per head, PPP, constant 2021 dollars (log scale)</text><text transform="translate(12,${(H - m.b + m.t) / 2}) rotate(-90)" text-anchor="middle">${esc(I.unit)}${logY ? " (log scale)" : ""}</text>`;
+  for (const p of world) s += `<circle cx="${X(p.g)}" cy="${Y(p.v)}" r="2.6" fill="var(--ga-6)" fill-opacity=".55" data-tip="<b>${esc(p.c)}</b><br>${dgV(p.v)} ${esc(I.unit)}<br>GDP per head ${Math.round(p.g).toLocaleString()}"/>`;
+  s += `<path d="${I.curve.map((p, k) => (k ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="var(--text-primary)" stroke-width="1.8"/>`;
+  const sel = $("dg-country").value;
+  for (const p of sea) { const me = p.c === sel; s += `<circle cx="${X(p.g)}" cy="${Y(p.v)}" r="${me ? 6 : 4.5}" fill="var(--ga-1)" stroke="var(--surface-1)" stroke-width="1.2" data-tip="<b>${esc(countryName(p.c))}</b><br>${dgV(p.v)} ${esc(I.unit)}<br>GDP per head ${Math.round(p.g).toLocaleString()}"/><text x="${X(p.g) + 7}" y="${Y(p.v) - 5}" style="font-size:${me ? 12 : 10.5}px;font-weight:${me ? 700 : 600};fill:var(--text-primary)">${p.c}</text>`; }
+  svg.innerHTML = s;
+  const tip = $("tip");
+  svg.querySelectorAll("circle[data-tip]").forEach(el => { el.onmousemove = ev => { tip.style.display = "block"; tip.innerHTML = el.dataset.tip; tip.style.left = Math.min(ev.clientX + 12, innerWidth - 240) + "px"; tip.style.top = ev.clientY + 12 + "px"; }; el.onmouseleave = () => tip.style.display = "none"; });
+  const dir = I.dir > 0 ? "higher is better" : "lower is better";
+  $("dg-sc-note").innerHTML = `${esc(I.name)} (${esc(I.unit)}), ${dir}. Signal: ${DG_SIG[I.signal].toLowerCase()}. ` + (I.bench === "asean" ? `This series is on the site only for Southeast Asia, so the line is fitted on the pooled ASEAN history since 1995 (${I.n} economy-years) and no world dots are shown.` : `Line fitted on ${I.n} economies, latest value in ${I.latest_year - 9}–${I.latest_year}. Values outside the 1st–99th percentile range are drawn at the edge.`);
 }
 
 function download(name, text) {
