@@ -1,7 +1,7 @@
 # Pulls the headline indicators from the World Bank (WDI API and the WGI workbook) and Transparency International's CPI and IMF WEO government debt on the 1st of each month.
 # Can also be run by hand: Actions tab -> Update indicators -> Run workflow.
 # Also runs when manual_series.csv or the break-test script is changed.
-# After each data refresh it re-runs the structural-break tests and the speed / turning-point analysis.
+# After each data refresh it re-runs the structural-break tests, the speed / turning-point analysis and the crisis look back.
 name: Update indicators
 
 on:
@@ -14,6 +14,7 @@ on:
       - scripts/demand_contrib.py
       - scripts/breaks.py
       - scripts/turning_points.py
+      - scripts/crisis.py
 
 permissions:
   contents: write
@@ -54,9 +55,11 @@ jobs:
         run: python scripts/breaks.py
       - name: Speed of change, turning points and shock interactions
         run: python scripts/turning_points.py || echo "turning_points.py failed; keeping previous turning_points.json"
+      - name: Crisis look back and vulnerability check
+        run: python scripts/crisis.py || echo "crisis.py failed; keeping previous crisis.json"
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/series.csv data/meta.json data/wgi_series.csv data/wgi_meta.json data/cpi_series.csv data/cpi_meta.json data/imf_series.csv data/imf_meta.json data/breaks.json data/breaks.csv data/demand_contrib.csv data/potential.csv data/potential_meta.json data/potential_backtest.csv data/turning_points.json data/tp_external.csv
+          git add data/series.csv data/meta.json data/wgi_series.csv data/wgi_meta.json data/cpi_series.csv data/cpi_meta.json data/imf_series.csv data/imf_meta.json data/breaks.json data/breaks.csv data/demand_contrib.csv data/potential.csv data/potential_meta.json data/potential_backtest.csv data/turning_points.json data/tp_external.csv data/crisis.json data/crisis_bis.csv
           git diff --cached --quiet || (git commit -m "Update indicators and break tests" && git pull --rebase && git push)
