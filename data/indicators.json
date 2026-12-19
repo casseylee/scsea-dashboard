@@ -375,6 +375,14 @@
    "source": "WDI"
   },
   {
+   "id": "IMF.GGXWDG_NGDP",
+   "name": "General government gross debt",
+   "unit": "% of GDP (actual years)",
+   "module": "Internal",
+   "submodule": "Macro-fiscal (6.6)",
+   "source": "IMF WEO"
+  },
+  {
    "id": "NE.CON.PRVT.ZS",
    "name": "Household consumption",
    "unit": "% of GDP",
