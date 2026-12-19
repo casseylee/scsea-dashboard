@@ -28,6 +28,14 @@ falling at its last-10-year pace, to a floor of 2%.
 Scenarios: baseline as above; reform (TFP +0.5 pp, investment +3 pp of GDP,
 participation +0.2 pp a year for 20 years, human capital growth x1.25); downside
 (TFP -0.5 pp, investment -2 pp, participation -0.1 pp a year, human capital x0.75).
+Targeted reform (per economy): only the reform levers linked to the economy's binding
+constraint on the Growth diagnostics tab (data/diagnostics.json "target"), each at its
+reform size; the other levers stay at baseline. Lever map: finance and macro risks ->
+investment; human capital -> human capital growth and participation; infrastructure and
+appropriability -> investment and TFP; coordination and external exposure -> TFP; demand
+side -> TFP and participation. Under growth diagnostics, most of the gain from a broad
+package should come from the binding lever, so the gap between this line and the full
+reform line is the part of the package that the diagnosis says may not pay off.
 Ageing enters every scenario through the UN working-age projections.
 
 These are illustrative projections, not forecasts. Writes data/potential.csv and
@@ -164,13 +172,35 @@ def simulate(c, origin, end, calib, gh=None, ky_fallback=None, scens=SCEN, stric
     return out, info
 
 
+try:
+    DIAG = json.load(open("data/diagnostics.json"))["economies"]
+except (OSError, ValueError, KeyError):
+    DIAG = {}
+
+
+def targeted(c):
+    t = (DIAG.get(c) or {}).get("target") or {}
+    if not t.get("levers"):
+        return None, None
+    sc = dict(SCEN["baseline"])
+    for k in t["levers"]:
+        sc[k] = SCEN["reform"][k]
+    return sc, {"branches": t["branches"], "basis": t["basis"], "levers": t["levers"]}
+
+
 rows, meta = [], {}
 for c in sorted(ga):
     m = gmeta.get(c, {})
+    scens = dict(SCEN)
+    tsc, tinfo = targeted(c)
+    if tsc:
+        scens["targeted"] = tsc
     # live projection: pre-COVID 2011-19 calibration window, PWT 10-year human capital growth
-    r = simulate(c, START - 1, END, (2011, 2019), gh=m.get("g_h_10y") or 0.0, ky_fallback=m.get("k_y"), strict=False)
+    r = simulate(c, START - 1, END, (2011, 2019), gh=m.get("g_h_10y") or 0.0, ky_fallback=m.get("k_y"), scens=scens, strict=False)
     if r:
         rows += r[0]; meta[c] = r[1]
+        if tinfo:
+            meta[c]["target"] = tinfo
 
 with open("data/potential.csv", "w", newline="") as f:
     w = csv.writer(f)

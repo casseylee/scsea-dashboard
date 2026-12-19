@@ -25,6 +25,15 @@ STALE = 6            # values older than this (years before the latest) are show
 ZCAP = 2.5
 BIND = -0.5          # a branch reads as binding when its average gap is at or below this
 MARGIN = 0.3         # and is this far below the next branch to be called on its own
+# Second benchmark: FDI-led fast growers. Economy-years (anchors every five years) after which GDP per
+# head (PPP) grew at least FAST_G % a year for ten years, with FDI inflows averaging FDI_LO-FDI_HI % of
+# GDP over that decade (so the comparators grew the way most of Southeast Asia does, through foreign
+# investment; Korea and Taiwan, which relied little on FDI, drop out). Fuel exporters, economies under
+# one million people and the eleven ASEAN economies themselves are left out.
+ANCHORS = [1995, 2000, 2005, 2010, 2015]
+FAST_G, FDI_LO, FDI_HI, FUEL_MAX, POP_MIN = 3.5, 3.0, 15.0, 40.0, 1e6
+LEVERS = {"fin": ["ds"], "hc": ["hmul", "dlfp"], "inf": ["ds", "dtfp"], "app": ["ds", "dtfp"],
+          "cd": ["dtfp"], "mac": ["ds"], "ext": ["dtfp"], "dem": ["dtfp", "dlfp"]}
 
 ES_NAMES = {1: "access to finance", 2: "access to land", 3: "business licensing and permits", 4: "corruption",
             5: "courts", 6: "crime, theft and disorder", 7: "customs and trade regulations", 8: "electricity",
@@ -129,10 +138,10 @@ def get(url, tries=4):
     return None
 
 
-def d360(db, ind, y0):
-    """All observations from y0 on for one Data360 indicator, every economy. {(iso, year): value}."""
+def d360(db, ind, y0, area=None):
+    """All observations from y0 on for one Data360 indicator, every economy (or one). {(iso, year): value}."""
     out, skip = {}, 0
-    q = urllib.parse.urlencode({"DATABASE_ID": db, "INDICATOR": ind, "timePeriodFrom": y0})
+    q = urllib.parse.urlencode({"DATABASE_ID": db, "INDICATOR": ind, "timePeriodFrom": y0, **({"REF_AREA": area} if area else {})})
     while True:
         d = get(f"https://data360api.worldbank.org/data360/data?{q}&skip={skip}")
         if d is None:
@@ -247,11 +256,62 @@ def pred(f, g):
     return f["a"] + f["b"] * g + f["c"] * g * g
 
 
+def classify(branches, key):
+    ranked = sorted(((b[key], k) for k, b in branches.items() if key in b))
+    if len(ranked) < 5:
+        return {"status": "thin", "first": None}
+    (s1, k1), (s2, k2) = ranked[0], ranked[1]
+    st = "none" if s1 > BIND else "close" if s2 <= BIND and s2 - s1 < MARGIN else "clear"
+    return {"status": st, "first": k1, "second": k2, "margin": round(s2 - s1, 2)}
+
+
+def fast_anchors(gdp, pop, fdi, fuel):
+    out = []
+    for (a, t), g0 in gdp.items():
+        if t not in ANCHORS or a in SEA or (a, t + 10) not in gdp:
+            continue
+        g10 = 100 * (math.log(gdp[(a, t + 10)]) - math.log(g0)) / 10
+        f = [fdi[(a, y)] for y in range(t, t + 10) if (a, y) in fdi]
+        fu = latest(fuel, a, t + 2, t - 3)
+        if g10 < FAST_G or len(f) < 7 or not FDI_LO <= sum(f) / len(f) <= FDI_HI:
+            continue
+        if (fu and fu[1] > FUEL_MAX) or pop.get((a, t), 0) < POP_MIN:
+            continue
+        out.append((a, t, round(g10, 1), round(sum(f) / len(f), 1)))
+    return sorted(out)
+
+
+def sgp_long(src, kind):
+    """Singapore's own series back to 1960, for the 'Singapore at the same income' reference."""
+    t, arg = src
+    one = lambda code: d360("WB_WDI", "WB_WDI_" + code.replace(".", "_"), 1960, "SGP")
+    try:
+        if t == "wdi":
+            data = one(arg)
+        elif t == "permn":
+            p, n = one(arg), one("SP.POP.TOTL")
+            data = {k: 1e6 * v / n[k] for k, v in p.items() if n.get(k)}
+        elif t == "sum":
+            parts = [one(c) for c in arg]
+            keys = set(parts[0]).intersection(*parts[1:])
+            data = {k: sum(q[k] for q in parts) for k in keys}
+        else:
+            return {}
+    except RuntimeError:
+        return {}
+    return rolling(data, kind) if kind in ("avg5", "sd10") else data
+
+
 def main():
-    y0 = 1995
+    y0 = 1990
     print("GDP per head (PPP)…")
     gdp = wdi("NY.GDP.PCAP.PP.KD", y0)
     pop = wdi("SP.POP.TOTL", y0)
+    fdi = wdi("BX.KLT.DINV.WD.GD.ZS", y0)
+    fuel = wdi("TX.VAL.FUEL.ZS.UN", y0)
+    FA = fast_anchors(gdp, pop, fdi, fuel)
+    gkd = wdi("NY.GDP.PCAP.KD", 1960)          # constant US$, long enough to find Singapore's matching year
+    print("fast-grower anchors:", len(FA), sorted({x[0] for x in FA}))
     S = asean_series()
     raw = {}            # indicator id -> {(iso, year): value in natural units}
     for iid, (name, unit, src, d, kind, sig) in IND.items():
@@ -337,6 +397,33 @@ def main():
         inds[iid] = {"name": name, "unit": unit, "dir": d, "transform": kind, "signal": sig,
                      "bench": "asean" if asean_only else "world", "source": src[0], "n": f["n"],
                      "latest_year": ylast, "curve": curve}
+        ff, frange = None, None
+        if not asean_only:      # FDI-led fast growers: values around each anchor year (t-2..t+2)
+            fp, fpts = [], []
+            for a, t, g10, fd in FA:
+                L = None
+                for y in (t, t + 1, t - 1, t + 2, t - 2):
+                    if (a, y) in data and (a, y) in gdp:
+                        L = (y, data[(a, y)]); break
+                if not L:
+                    continue
+                tv = transform(kind, L[1])
+                if tv is None:
+                    continue
+                fp.append((math.log(gdp[(a, L[0])]), tv))
+                fpts.append([round(gdp[(a, L[0])]), round(L[1], 3), a, L[0]])
+            if len(fp) >= 12:
+                ff = fit(fp)
+            if ff:
+                gs2 = sorted(p[0] for p in fp)      # compare only inside the fast growers' incomes
+                frange = (gs2[int(0.05 * len(gs2))], gs2[-1])   # the poorest 5% pin the line down poorly
+                cf = []
+                for i in range(21):
+                    g = frange[0] + (frange[1] - frange[0]) * i / 20
+                    yv = pred(ff, g)
+                    yv = math.exp(yv) if kind == "log" else math.expm1(yv) if kind == "log1p" else yv
+                    cf.append([round(math.exp(g)), round(yv, 3)])
+                inds[iid].update(curve_fast=cf, n_fast=len(fp), fast=fpts)
         if not asean_only:
             world[iid] = wp
         for a in SEA:
@@ -355,6 +442,11 @@ def main():
                 exp_v = math.exp(exp_v) if kind == "log" else math.expm1(exp_v) if kind == "log1p" else exp_v
                 rec[tag] = {"y": L[0], "v": round(L[1], 3), "g": round(gdp[(a, L[0])]), "exp": round(exp_v, 3), "z": round(z, 2),
                             "stale": ylast - L[0] > STALE}
+                if ff and frange[0] <= g <= frange[1]:     # only inside the fast growers' income range
+                    zf = (tv - pred(ff, g)) / f["sd"] if f["sd"] else 0.0
+                    ef = pred(ff, g)
+                    ef = math.exp(ef) if kind == "log" else math.expm1(ef) if kind == "log1p" else ef
+                    rec[tag].update(zf=round(max(-ZCAP, min(ZCAP, zf)) * d, 2), expf=round(ef, 3))
             if rec:
                 zt[(iid, a)] = rec
 
@@ -379,28 +471,65 @@ def main():
                 b["best"] = max((i for i in members if i in e["ind"] and "now" in e["ind"][i]), key=lambda i: e["ind"][i]["now"]["z"])
             if len(then) >= 2:
                 b["score_then"] = round(sum(then) / len(then), 2)
+            okf = [i for i in members if i in e["ind"] and "zf" in e["ind"][i].get("now", {})]
+            b["nf"] = len(okf)
+            if len(okf) >= 2:
+                b["score_f"] = round(sum(e["ind"][i]["now"]["zf"] for i in okf) / len(okf), 2)
+                b["worst_f"] = min(okf, key=lambda i: e["ind"][i]["now"]["zf"])
+                b["best_f"] = max(okf, key=lambda i: e["ind"][i]["now"]["zf"])
+            thf = [e["ind"][i]["then"]["zf"] for i in members if i in e["ind"] and "zf" in e["ind"][i].get("then", {})]
+            if len(thf) >= 2:
+                b["score_then_f"] = round(sum(thf) / len(thf), 2)
             e["branches"][bid] = b
-        ranked = sorted(((b["score"], k) for k, b in e["branches"].items() if "score" in b))
-        scored = len(ranked)
-        if scored < 5:
-            e["call"] = {"status": "thin", "first": None}
+        e["call"] = classify(e["branches"], "score")
+        e["call_f"] = classify(e["branches"], "score_f")
+        # Branches whose levers the targeted reform scenario on Economic potential moves
+        c, cf = e["call"], e["call_f"]
+        if c["status"] in ("clear", "close"):
+            tb, basis = [c["first"]] + ([c["second"]] if c["status"] == "close" else []), "income peers"
+        elif cf["status"] in ("clear", "close"):
+            tb, basis = [cf["first"]] + ([cf["second"]] if cf["status"] == "close" else []), "FDI-led fast growers"
+        elif cf.get("first"):
+            tb, basis = [cf["first"]], "weakest branch against FDI-led fast growers"
+        elif c.get("first"):
+            tb, basis = [c["first"]], "weakest branch against income peers"
         else:
-            s1, k1 = ranked[0]
-            s2, k2 = ranked[1]
-            if s1 > BIND:
-                st = "none"
-            elif s2 <= BIND and s2 - s1 < MARGIN:
-                st = "close"
-            else:
-                st = "clear"
-            e["call"] = {"status": st, "first": k1, "second": k2, "margin": round(s2 - s1, 2)}
+            tb, basis = [], None
+        e["target"] = {"branches": tb, "basis": basis, "levers": sorted({l for b in tb for l in LEVERS[b]})}
         econ[a] = e
+
+    print("Singapore reference…")
+    sg_years = sorted((y, v) for (a, y), v in gkd.items() if a == "SGP")
+    sg_cache = {}
+    for a in SEA:
+        if a == "SGP":
+            continue
+        L = latest(gkd, a, 2100, 2015)
+        m = next((y for y, v in sg_years if v >= L[1]), None) if L else None
+        if not m or m == sg_years[0][0]:       # Singapore was already richer in its first year of data
+            econ[a]["sgp_year"] = None
+            econ[a]["sgp_before"] = sg_years[0][0] if sg_years else None
+            continue
+        econ[a]["sgp_year"] = m
+        econ[a]["sgp_gdp_kd"] = [round(L[1]), L[0]]
+        for iid, (name, unit, src, d, kind, sig) in IND.items():
+            if iid not in inds or src[0] in ("es", "asean"):
+                continue
+            if iid not in sg_cache:
+                sg_cache[iid] = sgp_long(src, kind)
+            for y in (m, m + 1, m - 1, m + 2, m - 2):
+                if ("SGP", y) in sg_cache[iid]:
+                    econ[a]["ind"].setdefault(iid, {})["sgp_then"] = {"y": y, "v": round(sg_cache[iid][("SGP", y)], 3)}
+                    break
 
     out = {
         "method": {"window": WINDOW, "stale": STALE, "zcap": ZCAP, "bind": BIND, "margin": MARGIN,
                    "benchmark": "Cross-country line on log GDP per head (PPP, constant 2021 $): quadratic where 40+ economies, "
                                 "latest value in the last 10 years per economy; residuals scaled by a robust SD."},
         "es_names": ES_NAMES,
+        "fast": {"rule": {"growth": FAST_G, "fdi_lo": FDI_LO, "fdi_hi": FDI_HI, "fuel_max": FUEL_MAX, "pop_min": POP_MIN, "anchors": ANCHORS},
+                 "anchors": [{"c": a, "t": t, "g10": g, "fdi": fd} for a, t, g, fd in FA]},
+        "levers": LEVERS,
         "branches": [{"id": b[0], "name": b[1], "hrv": b[2], "prop": b[3], "ind": [i for i in b[4] if i in inds]} for b in BRANCHES],
         "symptom": [{"id": s[0], "name": s[1], "unit": s[2]} for s in SYMPTOM],
         "indicators": inds,
@@ -413,7 +542,8 @@ def main():
     print("wrote", OUT, os.path.getsize(OUT), "bytes")
     for a in SEA:
         c = econ[a]["call"]
-        print(a, c, {k: v.get("score") for k, v in econ[a]["branches"].items()})
+        print(a, c["status"], c["first"], "| fast:", econ[a]["call_f"].get("status"), econ[a]["call_f"].get("first"), "| target", econ[a]["target"],
+              {k: (v.get("score"), v.get("score_f")) for k, v in econ[a]["branches"].items()})
 
 
 if __name__ == "__main__":
