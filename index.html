@@ -619,7 +619,8 @@
       <ul class="sct-list" id="sw-limits">
         <li><b>Realised effects on GDP and jobs.</b> Annual national accounts for the shock year arrive with a lag of a year or more. The income effects in section 3 are first-round only: no multipliers, policy responses or changes in demand.</li>
         <li><b>Shipping costs and supply shortages.</b> Freight rates, insurance and physical shortages of fuel are not in open data that the site can redistribute. Section 7 shows trade values only.</li>
-        <li><b>The mix inside "mining".</b> The ADB tables combine crude oil, natural gas, coal and metal ores in one sector, so one price change is applied to all of it. Exporters of coal or ores (Indonesia) may look better or worse than they are.</li>
+        <li><b>The mix inside "mining".</b> The ADB tables combine crude oil, natural gas, coal, metal ores and quarrying in one sector, so one price change is applied to all of it. Industries that buy quarried stone or ores, such as cement and other non-metallic minerals, therefore show cost rises that are too large. Exporters of coal or ores (Indonesia) may look better or worse than they are. While LNG leads the rise, importers whose mining imports are mostly crude oil (such as Thailand) will have their cost and income losses overstated by the energy index; setting the mining figure in section 2 to the crude-oil change gives the lower bound. Exporters of LNG and crude (Brunei) gain on the same logic.</li>
+        <li><b>Outliers in the input-output tables.</b> The ADB table for Laos shows refined-fuel use and imports above a fifth of GDP, well above what trade statistics suggest, and Brunei's energy exports are about two-thirds of GDP. Treat the price, fiscal and income results for these two economies with caution.</li>
         <li><b>Remittances by origin</b> are World Bank/KNOMAD model estimates for 2021, allocated by migrant numbers and incomes in host countries, not reported flows.</li>
         <li><b>Fuel pricing regimes</b> differ by product and change often. The pass-through setting applies one share to all refined fuels; electricity tariffs, which several governments also control, follow costs in the model.</li>
         <li><b>Exchange rates and monetary policy</b> are not modelled. A weaker currency adds to the local-currency price shock.</li>
@@ -3153,7 +3154,7 @@ function swCell(v, scale, d, txt, tip, ref = 0, extra = "") {
   const col = bad > 0 ? "--ga-2" : "--ga-1", ink = p >= 50 ? "color:#fff;" : "";
   return `<td class="num hit${extra}" ${tip ? `data-tip="${esc(tip)}"` : ""} style="background:color-mix(in srgb, var(${col}) ${p}%, var(--surface-1));${ink}">${txt}</td>`;
 }
-const swF = (v, dp = 1, sign = false) => v == null || !isFinite(v) ? "–" : (sign && v > 0 ? "+" : "") + v.toFixed(dp).replace("-", "−");
+const swF = (v, dp = 1, sign = false) => { if (v == null || !isFinite(v)) return "–"; let t = v.toFixed(dp); if (/^-0(\.0*)?$/.test(t)) t = t.slice(1); return (sign && +t > 0 ? "+" : "") + t.replace("-", "−"); };
 const swScale = (vals, ref = 0) => { const a = vals.filter(v => v != null && isFinite(v)).map(v => Math.abs(v - ref)).sort((x, y) => x - y); if (!a.length) return 1; return Math.max(1e-6, a[Math.min(a.length - 1, Math.floor(a.length * 0.9))]); };
 
 function drawShock() {
