@@ -52,10 +52,10 @@ BASKET = {
     "epart":   ("Printed circuits, capacitors, resistors", "ict", "part", ["8532", "8533", "8534"], [], FIRST),
     "cpart":   ("Computer parts", "ict", "part", ["847330"], [], FIRST),
     "hdd":     ("Storage units (hard disks)", "ict", "part", ["847170", "847193"], [], FIRST),
-    "tpart":   ("Telecom and TV parts", "ict", "part", ["851770", "851790", "852990"], [], FIRST),
+    "tpart":   ("Telecom and TV parts", "ict", "part", ["851770", "851771", "851779", "851790", "852990"], [], FIRST),
     "comp":    ("Computers and servers", "ict", "cap", ["8471"], ["847170", "847193"], FIRST),
-    "net":     ("Telephone and network equipment", "ict", "cap", ["8517"], ["851712", "851770", "851790"], FIRST),
-    "phone":   ("Mobile phones", "ict", "cons", ["851712", "852520"], [], FIRST),
+    "net":     ("Telephone and network equipment", "ict", "cap", ["8517"], ["851712", "851713", "851714", "851770", "851771", "851779", "851790"], FIRST),
+    "phone":   ("Mobile phones", "ict", "cons", ["851712", "851713", "851714", "852520"], [], FIRST),
     "tv":      ("TVs and monitors", "ict", "cons", ["8528"], [], FIRST),
     # automation
     "robot":   ("Industrial robots", "auto", "cap", ["847950"], [], 1996),
