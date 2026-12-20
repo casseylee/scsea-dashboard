@@ -1,0 +1,43 @@
+# Trade agreements: rebuild the inventory files from scripts/agreements.py and re-run the
+# tests of whether agreements change trade (scripts/agreements_effects.py). Runs monthly after
+# the Comtrade and ADB MRIO updates, on demand, or when either script changes.
+name: Update trade agreements and their effects
+
+on:
+  schedule:
+    - cron: "0 6 6 * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/agreements.py
+      - scripts/agreements_effects.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agreements-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet numpy pandas scipy pyfixest
+      - name: Build agreement inventory files
+        run: python scripts/agreements.py
+      - name: Test agreement effects
+        run: python scripts/agreements_effects.py
+        env:
+          PYTHONUNBUFFERED: "1"
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/agreements.json data/agreements.csv data/agreement_members.csv data/agreements_effects.json data/agreements_wdi_totals.csv
+          git diff --cached --quiet || (git commit -m "Update trade agreements and effect tests" && git pull --rebase && git push)

@@ -3,6 +3,12 @@
   "updates": [
     {
       "date": "2026-12-20",
+      "kind": "New",
+      "text": "Trade linkages: tests of whether trade agreements change trade, a gravity event study of bilateral trade before and after each agreement, effects by type of agreement and on value-chain links, and on each economy's trade structure",
+      "link": "#trade/ag-panel"
+    },
+    {
+      "date": "2026-12-20",
       "kind": "Update",
       "text": "Shock watch, Taiwan scenarios: trade cut-off and tourism channels added, with the IISS (2026) estimates for Malaysia as a benchmark",
       "link": "#shock"

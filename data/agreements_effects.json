@@ -1,0 +1,446 @@
+{
+ "updated": "2026-12-20",
+ "gravity": {
+  "years": [
+   1992,
+   1996,
+   2000,
+   2004,
+   2008,
+   2012,
+   2016,
+   2020,
+   2024
+  ],
+  "nobs": 2497,
+  "pairs": 374,
+  "treated_pairs": 234,
+  "never_treated_pairs": 140,
+  "switching_pairs": 191,
+  "event": [
+   {
+    "bin": "-12to-9",
+    "mid": -10.5,
+    "b": 0.1049,
+    "se": 0.073,
+    "p": 0.1507
+   },
+   {
+    "bin": "-8to-5",
+    "mid": -6.5,
+    "b": 0.1603,
+    "se": 0.0874,
+    "p": 0.0667
+   },
+   {
+    "bin": "-4to-1",
+    "mid": -2.5,
+    "b": 0.1217,
+    "se": 0.0952,
+    "p": 0.2013
+   },
+   {
+    "bin": "0to3",
+    "mid": 1.5,
+    "b": 0.1775,
+    "se": 0.1097,
+    "p": 0.1056
+   },
+   {
+    "bin": "4to7",
+    "mid": 5.5,
+    "b": 0.2341,
+    "se": 0.1309,
+    "p": 0.0737
+   },
+   {
+    "bin": "8to11",
+    "mid": 9.5,
+    "b": 0.2212,
+    "se": 0.1599,
+    "p": 0.1664
+   },
+   {
+    "bin": "12to15",
+    "mid": 13.5,
+    "b": 0.2878,
+    "se": 0.1883,
+    "p": 0.1265
+   },
+   {
+    "bin": "16plus",
+    "mid": 18,
+    "b": 0.3854,
+    "se": 0.2117,
+    "p": 0.0687
+   }
+  ],
+  "lead_test": {
+   "chi2": 4.16,
+   "df": 3,
+   "p": 0.2446
+  },
+  "phase_in": {
+   "fta": {
+    "b": 0.056,
+    "se": 0.0498,
+    "p": 0.261
+   },
+   "fta_l4": {
+    "b": 0.0482,
+    "se": 0.0521,
+    "p": 0.355
+   },
+   "fta_l8": {
+    "b": -0.0201,
+    "se": 0.0618,
+    "p": 0.7452
+   },
+   "fta_l12": {
+    "b": 0.0987,
+    "se": 0.0554,
+    "p": 0.0746
+   },
+   "fta_f4": {
+    "b": 0.012,
+    "se": 0.0558,
+    "p": 0.8302
+   },
+   "total": {
+    "b": 0.1828,
+    "se": 0.1559,
+    "p": 0.2411
+   },
+   "nobs": 2497
+  },
+  "by_class": {
+   "asean": {
+    "label": "ASEAN agreements (intra-SEA pairs)",
+    "pairs": 90,
+    "b": 0.7052,
+    "se": 0.2957,
+    "p": 0.0171
+   },
+   "plus1": {
+    "label": "ASEAN+1 FTAs",
+    "pairs": 120,
+    "b": 1.1739,
+    "se": 0.9429,
+    "p": 0.2131
+   },
+   "mega": {
+    "label": "RCEP and CPTPP",
+    "pairs": 125,
+    "b": 0.5294,
+    "se": 0.5585,
+    "p": 0.3432
+   },
+   "bilat": {
+    "label": "Bilateral FTAs (incl. EU, US, Japan, Korea)",
+    "pairs": 60,
+    "b": -0.0352,
+    "se": 0.1115,
+    "p": 0.7524
+   }
+  },
+  "depth": {
+   "any": {
+    "b": 0.4437,
+    "se": 0.1495,
+    "p": 0.003
+   },
+   "extra_deep": {
+    "b": -0.437,
+    "se": 0.1643,
+    "p": 0.0078
+   }
+  },
+  "extra_agreement": {
+   "b": 0.0324,
+   "se": 0.0572,
+   "p": 0.5706
+  }
+ },
+ "gvc": {
+  "fva_from_share": {
+   "fta": {
+    "b": 0.0089,
+    "se": 0.0537,
+    "p": 0.8689
+   },
+   "fta_l4": {
+    "b": 0.047,
+    "se": 0.0429,
+    "p": 0.2726
+   },
+   "fta_l8": {
+    "b": 0.0158,
+    "se": 0.0451,
+    "p": 0.7259
+   },
+   "fta_l12": {
+    "b": 0.0647,
+    "se": 0.0503,
+    "p": 0.1981
+   },
+   "fta_f4": {
+    "b": 0.0399,
+    "se": 0.072,
+    "p": 0.5795
+   },
+   "total": {
+    "b": 0.1364,
+    "se": 0.1165,
+    "p": 0.2416
+   },
+   "nobs": 3420,
+   "label": "Partner's share of the foreign value added in the economy's exports (backward link)",
+   "years": [
+    2000,
+    2024
+   ]
+  },
+  "vax_to_share": {
+   "fta": {
+    "b": 0.3009,
+    "se": 0.0972,
+    "p": 0.002
+   },
+   "fta_l4": {
+    "b": -0.0679,
+    "se": 0.1221,
+    "p": 0.5783
+   },
+   "fta_l8": {
+    "b": 0.1421,
+    "se": 0.1013,
+    "p": 0.1606
+   },
+   "fta_l12": {
+    "b": 0.1986,
+    "se": 0.106,
+    "p": 0.0609
+   },
+   "fta_f4": {
+    "b": 0.0458,
+    "se": 0.1059,
+    "p": 0.6652
+   },
+   "total": {
+    "b": 0.5737,
+    "se": 0.2666,
+    "p": 0.0314
+   },
+   "nobs": 3420,
+   "label": "Partner's share of the economy's value-added exports absorbed (forward link)",
+   "years": [
+    2000,
+    2024
+   ]
+  }
+ },
+ "structure": [
+  {
+   "id": "TRD.X.INT",
+   "label": "Intermediate goods, % of exports",
+   "n": 267,
+   "economies": 11,
+   "years": [
+    1995,
+    2025
+   ],
+   "total": {
+    "b": -0.4174,
+    "se": 1.213,
+    "p": 0.7308
+   },
+   "lead": {
+    "b": 0.3324,
+    "se": 0.4383,
+    "p": 0.4658
+   },
+   "boot_p_total": 0.804,
+   "sd": 20.898
+  },
+  {
+   "id": "TRD.M.INT",
+   "label": "Intermediate goods, % of imports",
+   "n": 268,
+   "economies": 11,
+   "years": [
+    1995,
+    2025
+   ],
+   "total": {
+    "b": 3.5882,
+    "se": 1.5782,
+    "p": 0.023
+   },
+   "lead": {
+    "b": 0.1789,
+    "se": 0.7151,
+    "p": 0.8075
+   },
+   "boot_p_total": 0.158,
+   "sd": 10.976
+  },
+  {
+   "id": "TRD.X.HT",
+   "label": "High-technology manufactures, % of exports",
+   "n": 295,
+   "economies": 11,
+   "years": [
+    1989,
+    2025
+   ],
+   "total": {
+    "b": 0.5882,
+    "se": 1.6959,
+    "p": 0.7287
+   },
+   "lead": {
+    "b": -0.2342,
+    "se": 1.2997,
+    "p": 0.8606
+   },
+   "boot_p_total": 0.753,
+   "sd": 20.31
+  },
+  {
+   "id": "TRD.X.MHT",
+   "label": "Medium- and high-tech manufactures, % of exports",
+   "n": 295,
+   "economies": 11,
+   "years": [
+    1989,
+    2025
+   ],
+   "total": {
+    "b": 0.8582,
+    "se": 2.3672,
+    "p": 0.717
+   },
+   "lead": {
+    "b": -1.131,
+    "se": 1.3681,
+    "p": 0.4277
+   },
+   "boot_p_total": 0.765,
+   "sd": 25.592
+  },
+  {
+   "id": "TRD.RCA.N",
+   "label": "Products with comparative advantage (RCA \u2265 1)",
+   "n": 295,
+   "economies": 11,
+   "years": [
+    1989,
+    2025
+   ],
+   "total": {
+    "b": -0.7651,
+    "se": 1.1773,
+    "p": 0.5158
+   },
+   "lead": {
+    "b": -0.4227,
+    "se": 0.8426,
+    "p": 0.6268
+   },
+   "boot_p_total": 0.553,
+   "sd": 23.089
+  },
+  {
+   "id": "TRD.HHI",
+   "label": "Export concentration (HHI, 0\u201310,000)",
+   "n": 295,
+   "economies": 11,
+   "years": [
+    1989,
+    2025
+   ],
+   "total": {
+    "b": -156.3688,
+    "se": 161.0489,
+    "p": 0.3316
+   },
+   "lead": {
+    "b": 34.3812,
+    "se": 77.5362,
+    "p": 0.6669
+   },
+   "boot_p_total": 0.489,
+   "sd": 1174.195
+  },
+  {
+   "id": "gvc_part",
+   "label": "GVC participation, % of gross exports",
+   "n": 180,
+   "economies": 9,
+   "years": [
+    2000,
+    2025
+   ],
+   "total": {
+    "b": 1.0587,
+    "se": 0.8601,
+    "p": 0.2184
+   },
+   "lead": {
+    "b": 0.3258,
+    "se": 1.1596,
+    "p": 0.7859
+   },
+   "boot_p_total": 0.329,
+   "sd": 9.185
+  },
+  {
+   "id": "fva_share",
+   "label": "Backward GVC (foreign content), % of gross exports",
+   "n": 180,
+   "economies": 9,
+   "years": [
+    2000,
+    2025
+   ],
+   "total": {
+    "b": 2.0247,
+    "se": 1.0411,
+    "p": 0.0518
+   },
+   "lead": {
+    "b": 0.1624,
+    "se": 0.8146,
+    "p": 0.8469
+   },
+   "boot_p_total": 0.193,
+   "sd": 13.049
+  },
+  {
+   "id": "dvx_share",
+   "label": "Forward GVC, % of gross exports",
+   "n": 180,
+   "economies": 9,
+   "years": [
+    2000,
+    2025
+   ],
+   "total": {
+    "b": -0.966,
+    "se": 0.5702,
+    "p": 0.0902
+   },
+   "lead": {
+    "b": 0.1633,
+    "se": 0.8864,
+    "p": 0.8584
+   },
+   "boot_p_total": 0.14,
+   "sd": 10.078
+  }
+ ],
+ "notes": {
+  "coverage_base": "Base weights: each economy's average export shares in its first three reported years (mostly 1989-1994).",
+  "flows": "Directed flows = reported share x WDI merchandise total (current US$); SEA-to-SEA flows from the exporter's report, partner-to-SEA flows from the SEA importer's report."
+ }
+}
