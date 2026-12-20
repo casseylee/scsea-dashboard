@@ -4,6 +4,12 @@
     {
       "date": "2026-12-20",
       "kind": "New",
+      "text": "Technology: who joined each technology wave and when (from trade data), new technology versus upgrading, and how foreign investment links to technology exports",
+      "link": "#technology/te-upg"
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "New",
       "text": "Technology: where each economy sits in the value chains of electronics, automation, the energy transition and AI hardware (HS 6-digit trade by stage), the electronics cycle and super-cycles in technology metals",
       "link": "#technology"
     },
