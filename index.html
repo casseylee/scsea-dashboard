@@ -1086,19 +1086,20 @@
       <div class="cr-charts" id="te-watch-grid"></div>
     </div>
     <div class="panel" id="te-history">
-      <h2 style="margin-top:0">Technology waves since the 1950s, for context</h2>
-      <p class="meta">Waves before 1990 shaped today's structure but have too little product-level data to analyse here; waves since 1990 are measured in the panels above. Vietnam was closed to most Western trade and investment until the 1986 Doi Moi reforms and the lifting of the US embargo in 1994, so it joined the early waves late. It then became one of the region's largest electronics exporters: Samsung's phone plants from 2009 made it a top world exporter of phones, and computers, components and chip testing followed. Dates are approximate.</p>
-      <div class="scroll"><table class="sct" id="te-hist-tab"><tr><th>Wave</th><th>Period in Southeast Asia</th><th>Channel to structural change</th><th>Early adopters</th><th>Later entrants</th></tr>
+      <h2 style="margin-top:0">Technology waves since the 1950s: who joined when</h2>
+      <p class="meta">Built from the same Comtrade data as the charts above. An economy counts as <b>established</b> in a product in the first year its share of world exports was at least 1% and its revealed comparative advantage at least 1, both as three-year averages and held for at least three years. "Already there" means established in the first year the data allow (1989 for most economies, 1996 for the Philippines, 2000 for Vietnam and Cambodia, later for codes that start later), so these economies joined earlier. <b>Faded</b> means the latest share is less than half its peak. Shares are three-year averages, ending in the latest year each economy reports.</p>
+      <ul class="sct-list" id="te-hist-find" style="margin-top:4px"></ul>
+      <div class="scroll"><table class="sct" id="te-hist-tab"></table></div>
+      <h3>Waves without product data</h3>
+      <p class="meta">These waves came before 1989 or are services with no product codes, so they are described from the literature, not measured. Dates are approximate.</p>
+      <div class="scroll"><table class="sct" id="te-hist-old"><tr><th>Wave</th><th>Period in Southeast Asia</th><th>Channel to structural change</th><th>Early adopters</th><th>Later adopters</th></tr>
         <tr><td>Green Revolution (high-yield rice, fertiliser, irrigation)</td><td>1966 (IRRI's IR8) to 1990s</td><td>Farm productivity freed labour for industry and kept food cheap</td><td>Philippines, Indonesia, Malaysia</td><td>Vietnam (after the 1986 Doi Moi reforms), Myanmar, Cambodia, Laos</td></tr>
         <tr><td>Electrification, radio and TV</td><td>1950s to 1990s</td><td>Precondition for factories and later digital waves</td><td>Singapore, Malaysia, Thailand</td><td>Indonesia, Philippines, Vietnam; Cambodia, Laos, Myanmar and Timor-Leste still incomplete in the 2010s</td></tr>
         <tr><td>Containerisation and air freight</td><td>1972 (Singapore's first container terminal) to 1990s</td><td>Lower trade costs made export-led manufacturing possible</td><td>Singapore, Malaysia, Thailand</td><td>Indonesia, Philippines; Vietnam from the 2000s</td></tr>
-        <tr><td>Semiconductor assembly</td><td>late 1960s to 1990s</td><td>Labour-intensive assembly and testing pulled workers into factories; first production networks</td><td>Singapore, Malaysia (Penang from 1972), Philippines</td><td>Thailand, Indonesia (Batam); Vietnam from about 2010</td></tr>
-        <tr><td>Automation and lean production</td><td>1970s to 2000s, faster after the 1985 Plaza Accord</td><td>Supplier networks moved industry from assembly toward parts</td><td>Thailand, Malaysia, Indonesia</td><td>Philippines, Vietnam (2010s)</td></tr>
-        <tr><td>Computers and hard disks</td><td>1980s to 2000s</td><td>Singapore, then Thailand and Malaysia became world hubs for hard disks</td><td>Singapore, Thailand, Malaysia</td><td>Philippines (parts, 2000s); Vietnam (computers and components, 2010s)</td></tr>
-        <tr><td>Internet and mobile telephony</td><td>mid-1990s to 2010s</td><td>Lower information and transaction costs; base for digital services; leapfrogging in late adopters</td><td>Singapore, Malaysia, Brunei</td><td>Vietnam, Indonesia, Philippines, Thailand; Myanmar after its 2014 telecom opening; Cambodia, Laos, Timor-Leste</td></tr>
-        <tr><td>Mobile phones and electronics assembly (E&amp;E)</td><td>2000s to now</td><td>Large-scale assembly of phones, computers and components moved workers into factories and raised manufactured exports</td><td>Vietnam (Samsung from 2009, now a top world phone exporter), Malaysia, Thailand</td><td>Philippines, Indonesia, Cambodia</td></tr>
-        <tr><td>Digital services: outsourcing, platforms, payments</td><td>2000s (outsourcing), 2010s (platforms)</td><td>Services exports without a factory stage; urban services jobs</td><td>Philippines (business process outsourcing), Singapore</td><td>Indonesia, Vietnam, Malaysia, Thailand</td></tr>
-        <tr><td>Robots, solar, batteries, EVs and AI hardware</td><td>2010s to now</td><td>Automation and the energy transition; data centres; new export industries and industrial policy</td><td>Singapore, Malaysia, Thailand, Vietnam (solar)</td><td>Indonesia (nickel, batteries), most others</td></tr></table></div>
+        <tr><td>Semiconductor assembly, before the data</td><td>late 1960s to 1989</td><td>Labour-intensive assembly and testing pulled workers into factories; first production networks</td><td>Singapore, Malaysia (Penang from 1972), Philippines</td><td>Thailand; Indonesia (Batam)</td></tr>
+        <tr><td>Lean production and supplier networks</td><td>1970s to 2000s, faster after the 1985 Plaza Accord</td><td>Supplier networks moved industry from assembly toward parts</td><td>Thailand, Malaysia, Indonesia</td><td>Philippines, Vietnam</td></tr>
+        <tr><td>Internet and mobile use (adoption, not production)</td><td>mid-1990s to 2010s</td><td>Lower information and transaction costs; leapfrogging in late adopters</td><td>Singapore, Malaysia, Brunei</td><td>Others; Myanmar after its 2014 telecom opening</td></tr>
+        <tr><td>Digital services: outsourcing, platforms, payments</td><td>2000s (outsourcing), 2010s (platforms)</td><td>Services exports without a factory stage; urban services jobs</td><td>Philippines (business process outsourcing), Singapore</td><td>Indonesia, Vietnam, Malaysia, Thailand</td></tr></table></div>
     </div>
     <p class="meta" id="te-note"></p>
   </section>
@@ -1717,6 +1718,7 @@
       <li><b>Trade is not value added.</b> Gross exports of finished electronics can contain mostly imported parts. The value-added view is on the Trade linkages tab (Global value chains, ADB MRIO); the "electronics, value chains and productivity" table puts the two side by side.</li>
       <li><b>Not covered.</b> Robot counts (IFR World Robotics) and EV sales (IEA Global EV Outlook) are licensed and may not be republished; robot imports and EV trade are open proxies. Services such as business process outsourcing and data-centre capacity have no product codes.</li>
     </ul>
+    <p><b>Who joined when (waves table).</b> For each product group and economy, SEASC takes three-year trailing averages of the share of world exports and of revealed comparative advantage. The economy is <i>established</i> in the first year both are at least 1 (1% of world exports; RCA 1) and stay there for three consecutive years (two if the data end sooner). Economies established in the first year with data are shown as "already there": the data cannot say when they joined (1989 for most economies; 1996 for the Philippines; 2000 for Vietnam and Cambodia; 2010 for Laos; 1996, 2007, 2012 and 2017 for robots, switches and chip-making machines, batteries and EVs). <i>Faded</i> means the latest share is less than half of the peak share. <i>Specialised but small</i> lists economies with RCA of at least 1 but under 1% of world exports (and at least 0.05%). The thresholds are SEASC's choice; 1% of world exports is roughly the share of a mid-sized exporter in a product. Waves before 1989 and services waves have no product data and are described from the literature in a separate table.</p>
     <p><b>Cycles and super-cycles.</b> Christiano and Fitzgerald (2003) asymmetric band-pass filter (random-walk with drift) on log real values. Electronics: world exports of electronics and ICT goods (from 1994, when enough economies report) and each economy's own, in US dollars deflated by the World Bank manufactures unit value (MUV) index; short cycle 2–8 years, longer swings 8–30 years. With about 35 annual observations, swings longer than 30 years cannot be identified, so the 8–30 year band picks up product eras (PCs and the internet, smartphones, cloud and AI hardware) rather than a full super-cycle. Metals: real prices of nickel, tin, copper and aluminium in 2010 US dollars from the World Bank Pink Sheet (CC BY 4.0), 1960 on; short cycle 2–8 years and super-cycle 20–70 years (Erten and Ocampo 2013), so the sample holds one to two complete super-cycles. Peaks and troughs are local extremes of each component with the right sign. Synchronisation is the correlation of an economy's short cycle with the world short cycle and with the 2–8 year cycle of its own real GDP (rebuilt from WDI growth rates). Band-pass filters are least reliable in the last few years of the sample, so the latest phase can be revised as new data arrive.</p>
     <details class="method"><summary>References for Technology</summary>
     <ul class="refs">
@@ -5005,9 +5007,61 @@ function teSetup() {
   new ResizeObserver(() => { const w = $("te-super-chart").clientWidth; if (w && w !== w0) { w0 = w; drawTech(); } }).observe($("te-super-chart"));
   teReady = true;
 }
+const TE_ECON = ["BRN", "KHM", "IDN", "LAO", "MMR", "MYS", "PHL", "SGP", "THA", "TLS", "VNM"];
+const TE_WAVES = [
+  ["Semiconductors and electronic components", "late 1960s on", ["chips", "epart"]],
+  ["Consumer electronics", "1970s on", ["tv"]],
+  ["Computers and hard disks", "1980s on", ["comp", "hdd", "cpart"]],
+  ["Internet and telecom equipment", "1990s on", ["net", "tpart"]],
+  ["Mobile phones", "1990s on", ["phone"]],
+  ["Automation", "1980s on", ["robot", "mtool", "semieq"]],
+  ["Energy transition", "2000s on", ["solar", "battery", "ev"]],
+  ["AI and data-centre hardware", "2010s on", ["server", "switch"]],
+  ["Metals for electronics and batteries", "long-standing", ["tin", "nickel"]]];
+// Smoothed (trailing 3-year) series and the year an economy became established in a product
+function teWave(c, k) {
+  const ser = teSer(c, k); if (!ser.length) return null;
+  const sm = ser.map(p => ({ y: p.y, xw: teAvg(ser, "xw", p.y), rca: teAvg(ser, "rca", p.y) })).filter(p => p.xw != null);
+  if (!sm.length) return null;
+  const ok = p => p.xw >= 1 && p.rca != null && p.rca >= 1;
+  let est = null;
+  for (let i = 0; i < sm.length; i++) { const run = sm.slice(i, i + 3); if (run.length && run.every(ok) && (run.length === 3 || i + run.length === sm.length && run.length >= 2)) { est = sm[i].y; break; } }
+  const pk = sm.reduce((a, b) => b.xw > a.xw ? b : a), L = sm[sm.length - 1];
+  return { c, k, first: sm[0].y, est, left: est != null && est === sm[0].y, peak: pk.xw, peakY: pk.y, last: L.xw, lastY: L.y, rca: L.rca, faded: est != null && L.xw < pk.xw / 2 };
+}
+function drawTeHistory(c) {
+  const nm = x => esc(countryName(x)), f1 = v => v >= 10 ? v.toFixed(0) : v.toFixed(1);
+  let h = `<tr><th>Wave and product</th><th>Already there when data begin</th><th>Joined later (year established)</th><th>Faded (peak → latest share of world exports)</th><th>Specialised but small (RCA ≥ 1, under 1% of world)</th><th>Southeast Asia, % of world exports (peak → latest)</th></tr>`;
+  const mine = { joined: [], there: [], faded: [] };
+  for (const [w, per, items] of TE_WAVES) {
+    h += `<tr><td colspan="6" style="background:var(--surface-0)"><b>${esc(w)}</b> <span class="meta">(${esc(per)} in the region)</span></td></tr>`;
+    for (const k of items) {
+      const R = TE_ECON.map(x => teWave(x, k)).filter(Boolean);
+      const there = R.filter(r => r.left).sort((a, b) => b.peak - a.peak), joined = R.filter(r => r.est != null && !r.left).sort((a, b) => a.est - b.est);
+      const faded = R.filter(r => r.faded).sort((a, b) => b.peak - a.peak);
+      const small = R.filter(r => r.est == null && r.rca != null && r.rca >= 1 && r.last >= 0.05 && r.last < 1).sort((a, b) => b.rca - a.rca);
+      const S0 = teWave("SEA", k), yr0 = Math.min(...R.map(r => r.first));
+      const cell = (a, fn) => a.length ? a.map(fn).join("; ") : `<span class="meta">none</span>`;
+      h += `<tr><td>${esc(teLab(k))} <span class="meta">(data from ${isFinite(yr0) ? yr0 : "?"})</span></td>`
+        + `<td>${cell(there, r => `${nm(r.c)} <span class="meta">(by ${r.est}, ${f1(r.last)}% now)</span>`)}</td>`
+        + `<td>${cell(joined, r => `${nm(r.c)} <b>${r.est}</b> <span class="meta">(peak ${f1(r.peak)}% in ${r.peakY}, ${f1(r.last)}% now)</span>`)}</td>`
+        + `<td>${cell(faded, r => `${nm(r.c)} <span class="meta">(${f1(r.peak)}% in ${r.peakY} → ${f1(r.last)}% in ${r.lastY})</span>`)}</td>`
+        + `<td>${cell(small, r => `${nm(r.c)} <span class="meta">(RCA ${r.rca.toFixed(1)})</span>`)}</td>`
+        + `<td>${S0 ? `${f1(S0.peak)}% in ${S0.peakY} → ${f1(S0.last)}% in ${S0.lastY}` : "–"}</td></tr>`;
+      for (const r of R.filter(r => r.c === c)) { if (r.est == null) continue; (r.left ? mine.there : mine.joined).push(r); if (r.faded) mine.faded.push(r); }
+    }
+  }
+  $("te-hist-tab").innerHTML = h;
+  const li = [], lab = r => { const t = teLab(r.k); return esc(/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t); };
+  if (mine.there.length) li.push(`<b>${nm(c)} was already established</b> when its data begin in ${mine.there.map(r => `${lab(r)} (${r.est})`).join(", ")}.`);
+  if (mine.joined.length) li.push(`<b>${nm(c)} joined later</b> in ${mine.joined.sort((a, b) => a.est - b.est).map(r => `${lab(r)} (${r.est})`).join(", ")}.`);
+  if (mine.faded.length) li.push(`<b>Faded since its peak:</b> ${mine.faded.map(r => `${lab(r)} (${f1(r.peak)}% of world exports in ${r.peakY}, ${f1(r.last)}% in ${r.lastY})`).join(", ")}.`);
+  if (!li.length) li.push(`${nm(c)} did not reach 1% of world exports with a comparative advantage in any of these products.`);
+  $("te-hist-find").innerHTML = li.map(x => `<li>${x}</li>`).join("");
+}
 function drawTech() {
   if (!S.te || !teReady || $("view-tech").hidden) return;
-  if (teHasTrade()) { const c = $("te-country").value; drawTeFind(c); drawTeChain(c); drawTeStage(c); drawTeChain2(c); drawTeChips(c); drawTeShare(c); drawTeCycle(c); drawTeImpact(c); drawTeWatch(c); }
+  if (teHasTrade()) { const c = $("te-country").value; drawTeFind(c); drawTeChain(c); drawTeStage(c); drawTeChain2(c); drawTeChips(c); drawTeShare(c); drawTeCycle(c); drawTeImpact(c); drawTeWatch(c); drawTeHistory(c); }
   drawTeSuper();
   const M = S.te.M || {};
   $("te-note").innerHTML = `Sources: UN Comtrade, HS 6-digit as reported, trade with the world (derived shares and ratios only; no trade values are published); World Bank Commodity Price Data (Pink Sheet), real 2010 US dollars and MUV index, CC BY 4.0. Stage tags are SEASC's, modelled on the UN Broad Economic Categories. Method and caveats: <a href="#methods/m-tech">Methods &amp; sources</a>. Downloads: <a href="data/tech_trade.csv" download>value-chain indicators (CSV)</a> · <a href="data/tech_cycles.csv" download>cycles (CSV)</a> · <a href="data/tech_meta.json" download>product basket and HS codes (JSON)</a>.${M.updated ? ` Updated ${esc(M.updated)}.` : ""}`;
