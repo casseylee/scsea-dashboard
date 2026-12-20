@@ -4,6 +4,12 @@
     {
       "date": "2026-12-20",
       "kind": "New",
+      "text": "Technology: supply-chain linkages across countries, a Sankey diagram of how electronics, battery and solar goods flow from upstream to downstream between economies, with a who-sells-to-whom matrix",
+      "link": "#technology/te-flow"
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "New",
       "text": "Technology: who joined each technology wave and when (from trade data), new technology versus upgrading, and how foreign investment links to technology exports",
       "link": "#technology/te-upg"
     },
