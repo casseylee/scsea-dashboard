@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-19",
+"updated":"2026-12-20",
 "weo_release":"2026-10-13",
 "gulf":{
 "SAU":"Saudi Arabia",
@@ -11087,11 +11087,8 @@ null
 "IDN":{
 "trade_year":2025,
 "m_nea":7.82,
-"m_tw":0.0,
-"x_tw":0.0,
 "x_us":2.15,
 "x_cn":4.8,
-"m_tw_sh":0.0,
 "demand":{
 "TWN":0.363,
 "CHN":3.2,
