@@ -1045,6 +1045,19 @@
       <div id="te-stage-chart"></div>
       <div class="legend" id="te-stage-legend"></div>
     </div>
+    <div class="panel" id="te-flow">
+      <h2 style="margin-top:0">Supply-chain linkages across countries</h2>
+      <p class="meta">How goods move through a technology chain, from upstream (left) to downstream (right). Each column is a stage of the chain and stacks the economies trading at that stage; each band is one economy's exports of that stage's goods to another, which uses them at the next stage (or, in the last column, buys the final goods). Band width is the flow as a share of the chain's total trade in final goods that year, so widths can be compared across stages. Pick an economy to highlight its links. Bilateral UN Comtrade data; Taiwan is mirrored from its partners' reports; the 27 EU members are one node.</p>
+      <div class="controls"><label>Chain <select id="te-flow-chain"></select></label><label>Year <select id="te-flow-year"></select></label><label>Highlight <select id="te-flow-hi"></select></label></div>
+      <ul class="sct-list" id="te-flow-find" style="margin-top:4px"></ul>
+      <div id="te-flow-chart" style="position:relative"></div>
+      <div class="legend" id="te-flow-leg"></div>
+      <h3>Who sells to whom at one stage</h3>
+      <div class="controls"><label>Stage <select id="te-flow-stage"></select></label></div>
+      <p class="meta">Rows are exporters, columns importers; each cell is the flow as a share of all trade at this stage in the diagram (%). Hover for details.</p>
+      <div class="scroll"><table class="sct te-heat" id="te-flow-mat"></table></div>
+      <div class="legend" id="te-flow-mleg"></div>
+    </div>
     <div class="panel" id="te-chain2">
       <h2 style="margin-top:0">Where in the chip supply chain?</h2>
       <p class="meta">The semiconductor supply chain in the segments and 6-digit HS lists of the OECD's <i>Mapping the semiconductor value chain</i> (OECD 2025, Annex D), from raw materials and gases through wafer-fabrication inputs, wafers, foundry optics and inspection tools and manufacturing equipment to the chips themselves. Bars: net trade ratio, average of the latest three years (right = net exporter, left = net importer); the number is the share of world exports. An economy that imports equipment, wafers and inputs but exports chips is a processing location; one that exports inputs or equipment sits upstream.</p>
@@ -1878,7 +1891,7 @@ async function load() {
   S.fx = await fetch("data/fx.json").then(r => r.ok ? r.json() : null).catch(() => null);
   const [teT, teC, teJ, teM] = await Promise.all([fetch("data/tech_trade.csv").then(r => r.ok ? r.text() : "").catch(() => ""), fetch("data/tech_cycles.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
     fetch("data/tech_cycles.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/tech_meta.json").then(r => r.ok ? r.json() : null).catch(() => null)]);
-  S.te = { trade: new Map(), cyc: new Map(), J: teJ, M: teM };
+  S.te = { trade: new Map(), cyc: new Map(), J: teJ, M: teM, F: await fetch("data/tech_flows.json").then(r => r.ok ? r.json() : null).catch(() => null) };
   const tn = v => v === "" || v == null ? null : +v;
   for (const l of teT.trim().split("\n").slice(1)) { if (!l) continue; const [c, y, k, xw, xs, ms, ntr, rca, xidx, ruv] = l.split(","); const key = c + "|" + k; if (!S.te.trade.has(key)) S.te.trade.set(key, []); S.te.trade.get(key).push({ y: +y, xw: tn(xw), xs: tn(xs), ms: tn(ms), ntr: tn(ntr), rca: tn(rca), xidx: tn(xidx), ruv: tn(ruv) }); }
   for (const a of S.te.trade.values()) a.sort((p, q) => p.y - q.y);
@@ -5031,6 +5044,7 @@ function teSetup() {
       TE_FAM.map(([f, lab]) => `<optgroup label="${esc(lab)}">${Object.entries(B).filter(([, b]) => b.family === f).map(([k, b]) => `<option value="${k}">${esc(b.label)}</option>`).join("")}</optgroup>`).join("");
   }
   ["te-country", "te-item", "te-meas", "te-metal"].forEach(id => $(id).onchange = drawTech);
+  teFlowSetup();
   let w0 = 0;
   new ResizeObserver(() => { const w = $("te-super-chart").clientWidth; if (w && w !== w0) { w0 = w; drawTech(); } }).observe($("te-super-chart"));
   teReady = true;
@@ -5159,6 +5173,80 @@ function drawTeFdi(c) {
   $("te-fdi-tab").innerHTML = h;
 }
 const TE_ECON = ["BRN", "KHM", "IDN", "LAO", "MMR", "MYS", "PHL", "SGP", "THA", "TLS", "VNM"];
+const TE_FLOW_SMALL = ["BRN", "KHM", "LAO", "MMR", "TLS"];
+const TE_FLOW_NAME = { OSEA: "Other Southeast Asia", EU: "European Union (27)", ROW: "Rest of the world", TWN: "Taiwan", HKG: "Hong Kong", KOR: "Korea", USA: "United States", MEX: "Mexico", CHN: "China", JPN: "Japan", IND: "India" };
+const teFlowName = c => TE_FLOW_NAME[c] || countryName(c);
+const teFlowCol = c => TE_ECON.includes(c) || c === "OSEA" ? "--ga-1" : { CHN: "--ga-2", TWN: "--ga-4", HKG: "--ga-7", JPN: "--ga-5", KOR: "--ga-5", USA: "--ga-mark", EU: "--ga-6", IND: "--ga-3", MEX: "--ga-3", ROW: "--grid" }[c] || "--ga-6";
+function teFlowSetup() {
+  const F = S.te.F; if (!F || !F.chains) { $("te-flow").hidden = true; return; }
+  $("te-flow-chain").innerHTML = Object.entries(F.chains).map(([k, c]) => `<option value="${k}">${esc(c.label)}</option>`).join("");
+  const hi = ["", ...TE_ECON, "CHN", "TWN", "HKG", "JPN", "KOR", "IND", "USA", "MEX", "EU"];
+  $("te-flow-hi").innerHTML = hi.map(c => `<option value="${c}">${c ? esc(teFlowName(c)) : "None"}</option>`).join("");
+  const yrs = () => { const ys = Object.keys(F.chains[$("te-flow-chain").value].years); const cur = $("te-flow-year").value; $("te-flow-year").innerHTML = ys.map(y => `<option>${y}</option>`).join(""); $("te-flow-year").value = ys.includes(cur) ? cur : ys[ys.length - 1];
+    const st = F.chains[$("te-flow-chain").value].stages; const cs = $("te-flow-stage").value; $("te-flow-stage").innerHTML = st.map((s, i) => `<option value="${i}">${esc(s)}</option>`).join(""); $("te-flow-stage").value = cs && +cs < st.length ? cs : String(st.length - 1); };
+  $("te-flow-chain").onchange = () => { yrs(); drawTeFlow(); };
+  ["te-flow-year", "te-flow-hi", "te-flow-stage"].forEach(id => $(id).onchange = () => { $("te-flow-hi").dataset.touched = "1"; drawTeFlow(); });
+  yrs();
+}
+function teFlowData() {
+  const F = S.te.F, ch = F.chains[$("te-flow-chain").value], Y = ch.years[$("te-flow-year").value]; if (!Y) return null;
+  const hi = $("te-flow-hi").value, agg = c => TE_FLOW_SMALL.includes(c) && c !== hi ? "OSEA" : c;
+  const m = new Map();
+  for (const [s, a, b, v] of Y.flows) { const k = s + "|" + agg(a) + "|" + agg(b); if (agg(a) === agg(b)) continue; m.set(k, (m.get(k) || 0) + v); }
+  const flows = [...m].map(([k, v]) => { const [s, a, b] = k.split("|"); return { s: +s, a, b, v }; });
+  const order = [...TE_ECON.filter(c => !TE_FLOW_SMALL.includes(c) || c === hi), "OSEA", "CHN", "TWN", "HKG", "JPN", "KOR", "IND", "USA", "MEX", "EU", "ROW"];
+  return { ch, Y, flows, order, hi };
+}
+function drawTeFlow() {
+  if (!S.te.F || $("te-flow").hidden) return;
+  const hiSel = $("te-flow-hi"); if (!hiSel.dataset.touched) hiSel.value = $("te-country").value;
+  const D = teFlowData(), box = $("te-flow-chart"); if (!D) { box.innerHTML = "<p class='meta'>No data for this year.</p>"; return; }
+  const { ch, flows, order, hi } = D, S0 = ch.stages.length, cols = S0 + 1;
+  const W = Math.max(340, box.clientWidth || 900), H = 560, m = { t: 36, b: 8, l: 6, r: 6 }, nw = 12, gap = 3;
+  const node = Array.from({ length: cols }, () => new Map());
+  for (const f of flows) { const o = node[f.s].get(f.a) || { i: 0, o: 0 }; o.o += f.v; node[f.s].set(f.a, o); const t = node[f.s + 1].get(f.b) || { i: 0, o: 0 }; t.i += f.v; node[f.s + 1].set(f.b, t); }
+  const cx = k => m.l + k * (W - m.l - m.r - nw) / (cols - 1);
+  let sc = Infinity;
+  for (const col of node) { const tot = [...col.values()].reduce((a, n) => a + Math.max(n.i, n.o), 0); if (tot) sc = Math.min(sc, (H - m.t - m.b - gap * (col.size - 1)) / tot); }
+  const pos = node.map((col, k) => { let y = m.t; const P = new Map(); for (const c of order) { const n = col.get(c); if (!n) continue; const h = Math.max(1, Math.max(n.i, n.o) * sc); P.set(c, { y, h, oi: y, ii: y, ...n }); y += h + gap; } return P; });
+  const ord = c => order.indexOf(c);
+  let g = "";
+  ch.stages.concat([ch.end]).forEach((s, k) => { const x = cx(k) + nw / 2, anc = k === 0 ? "start" : k === cols - 1 ? "end" : "middle"; g += `<text x="${k === 0 ? cx(k) : k === cols - 1 ? cx(k) + nw : x}" y="14" text-anchor="${anc}" style="font-size:11px;font-weight:600">${esc(W < 700 ? s.split(" (")[0].split(" and ")[0] : s.split(" (")[0])}</text>`; });
+  const sorted = [...flows].sort((p, q) => p.s - q.s || ord(p.a) - ord(q.a) || ord(p.b) - ord(q.b));
+  // outgoing slots ordered by target, incoming slots by source
+  const outs = [...flows].sort((p, q) => p.s - q.s || ord(p.a) - ord(q.a) || ord(p.b) - ord(q.b)), ins = [...flows].sort((p, q) => p.s - q.s || ord(p.b) - ord(q.b) || ord(p.a) - ord(q.a));
+  for (const f of outs) { const P = pos[f.s].get(f.a); f.y0 = P.oi; P.oi += f.v * sc; }
+  for (const f of ins) { const P = pos[f.s + 1].get(f.b); f.y1 = P.ii; P.ii += f.v * sc; }
+  for (const f of sorted) {
+    const x0 = cx(f.s) + nw, x1 = cx(f.s + 1), xm = (x0 + x1) / 2, h = Math.max(0.5, f.v * sc), on = !hi || f.a === hi || f.b === hi;
+    g += `<path d="M${x0},${f.y0}C${xm},${f.y0} ${xm},${f.y1} ${x1},${f.y1}L${x1},${f.y1 + h}C${xm},${f.y1 + h} ${xm},${f.y0 + h} ${x0},${f.y0 + h}Z" fill="var(${teFlowCol(f.a)})" opacity="${on ? (hi ? 0.75 : 0.42) : 0.07}"><title>${esc(ch.stages[f.s])}: ${esc(teFlowName(f.a))} → ${esc(teFlowName(f.b))}, ${fmt(f.v)}% of final-goods trade</title></path>`;
+  }
+  pos.forEach((P, k) => { for (const [c, p] of P) {
+    const on = !hi || c === hi; g += `<rect x="${cx(k)}" y="${p.y}" width="${nw}" height="${p.h}" fill="var(${teFlowCol(c)})" opacity="${on ? 1 : 0.35}"><title>${esc(teFlowName(c))}: ${k < S0 ? `exports ${fmt(p.o)}%` : ""}${k > 0 && k < S0 ? ", " : ""}${k > 0 ? `imports ${fmt(p.i)}%` : ""} (of final-goods trade)</title></rect>`;
+    if (p.h >= 9 || c === hi) { const left = k === cols - 1; g += `<text x="${left ? cx(k) - 3 : cx(k) + nw + 3}" y="${p.y + p.h / 2 + 3.5}" text-anchor="${left ? "end" : "start"}" style="font-size:10.5px;${c === hi ? "font-weight:700" : ""}">${esc(c === "OSEA" ? "Other SEA" : c)}</text>`; } } });
+  box.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Sankey diagram of ${esc(ch.label)} supply-chain flows">${g}</svg>`;
+  $("te-flow-leg").innerHTML = fxLeg([["Southeast Asia", "--ga-1", "box"], ["China", "--ga-2", "box"], ["Taiwan", "--ga-4", "box"], ["Japan, Korea", "--ga-5", "box"], ["Hong Kong", "--ga-7", "box"], ["United States", "--ga-mark", "box"], ["EU-27", "--ga-6", "box"], ["India, Mexico", "--ga-3", "box"], ["Rest of world", "--grid", "box"]]) + ` <span class="meta">Band colour = exporter. Abbreviations are ISO codes; hover a band or node for names and values.</span>`;
+  // findings for the highlighted economy
+  const li = [];
+  if (hi) { const nm = esc(teFlowName(hi)), stTot = ch.stages.map((_, s) => flows.filter(f => f.s === s).reduce((a, f) => a + f.v, 0));
+    const ex = ch.stages.map((_, s) => flows.filter(f => f.s === s && f.a === hi).reduce((a, f) => a + f.v, 0)), im = ch.stages.map((_, s) => flows.filter(f => f.s === s && f.b === hi).reduce((a, f) => a + f.v, 0));
+    li.push(`<b>${nm}'s place in the chain (${$("te-flow-year").value}).</b> Share of each stage's trade in this diagram, exports / imports: ` + ch.stages.map((s, i) => `${esc(s.split(" (")[0].toLowerCase())} ${fmt(stTot[i] ? 100 * ex[i] / stTot[i] : 0)}% / ${fmt(stTot[i] ? 100 * im[i] / stTot[i] : 0)}%`).join("; ") + ".");
+    const k = ex.indexOf(Math.max(...ex));
+    if (ex[k] > 0) { const mk = flows.filter(f => f.s === k && f.a === hi).sort((p, q) => q.v - p.v).slice(0, 3), sup = k > 0 ? flows.filter(f => f.s === k - 1 && f.b === hi).sort((p, q) => q.v - p.v).slice(0, 3) : [];
+      const tot = (a, f) => a + f.v, mt = flows.filter(f => f.s === k && f.a === hi).reduce(tot, 0), st = k > 0 ? flows.filter(f => f.s === k - 1 && f.b === hi).reduce(tot, 0) : 0;
+      li.push(`<b>Its biggest role is in ${esc(ch.stages[k].split(" (")[0].toLowerCase())}.</b> Main buyers: ${mk.map(f => `${esc(teFlowName(f.b))} (${fmt(100 * f.v / mt)}%)`).join(", ")}.` + (sup.length ? ` Main suppliers of the stage before (${esc(ch.stages[k - 1].split(" (")[0].toLowerCase())}): ${sup.map(f => `${esc(teFlowName(f.a))} (${fmt(100 * f.v / st)}%)`).join(", ")}.` : "")); }
+  }
+  $("te-flow-find").innerHTML = li.map(x => `<li>${x}</li>`).join("");
+  // bilateral matrix for one stage
+  const s = +$("te-flow-stage").value, fs = flows.filter(f => f.s === s), tot = fs.reduce((a, f) => a + f.v, 0);
+  const ex2 = order.filter(c => fs.some(f => f.a === c)), im2 = order.filter(c => fs.some(f => f.b === c));
+  const bin = v => v < 0.1 ? 0 : v < 1 ? 1 : v < 3 ? 2 : v < 10 ? 3 : 4;
+  let h = `<tr><th>Exporter ↓ / importer →</th>${im2.map(c => `<th class="c" title="${esc(teFlowName(c))}">${c === "OSEA" ? "OSEA" : c}</th>`).join("")}</tr>`;
+  for (const a of ex2) { h += `<tr><td${a === hi ? ' style="font-weight:700"' : ""}>${esc(teFlowName(a))}</td>` + im2.map(b => { const f = fs.find(q => q.a === a && q.b === b); if (!f) return `<td class="c h0"></td>`; const p = 100 * f.v / tot;
+      return `<td class="c h${bin(p)}" title="${esc(`${teFlowName(a)} → ${teFlowName(b)}: ${fmt(p)}% of trade at this stage`)}"${a === hi || b === hi ? ' style="outline:2px solid var(--text-primary);outline-offset:-2px"' : ""}>${p >= 0.5 ? fmt(p) : ""}</td>`; }).join("") + `</tr>`; }
+  $("te-flow-mat").innerHTML = h;
+  $("te-flow-mleg").innerHTML = "Share of the stage's trade:" + [["under 0.1%", 0], ["0.1–1%", 1], ["1–3%", 2], ["3–10%", 3], ["10% or more", 4]].map(([l, i]) => `<span class="te-sw" style="background:var(--seq-${i})"></span>${l}`).join("") + ` <span class="meta">Numbers shown from 0.5%. Outlined: the highlighted economy.</span>`;
+}
 const TE_WAVES = [
   ["Semiconductors and electronic components", "late 1960s on", ["chips", "epart"]],
   ["Consumer electronics", "1970s on", ["tv"]],
@@ -5227,7 +5315,7 @@ function drawTeHistory(c) {
 }
 function drawTech() {
   if (!S.te || !teReady || $("view-tech").hidden) return;
-  if (teHasTrade()) { const c = $("te-country").value; drawTeFind(c); drawTeChain(c); drawTeStage(c); drawTeChain2(c); drawTeChips(c); drawTeShare(c); drawTeCycle(c); drawTeImpact(c); drawTeWatch(c); drawTeHistory(c); drawTeUpg(c); drawTeFdi(c); }
+  if (teHasTrade()) { const c = $("te-country").value; drawTeFind(c); drawTeChain(c); drawTeStage(c); drawTeChain2(c); drawTeChips(c); drawTeShare(c); drawTeCycle(c); drawTeImpact(c); drawTeWatch(c); drawTeHistory(c); drawTeUpg(c); drawTeFdi(c); drawTeFlow(); }
   drawTeSuper();
   const M = S.te.M || {};
   $("te-note").innerHTML = `Sources: UN Comtrade, HS 6-digit as reported, trade with the world (derived shares and ratios only; no trade values are published); World Bank Commodity Price Data (Pink Sheet), real 2010 US dollars and MUV index, CC BY 4.0. FDI by investing economy: IMF Direct Investment Positions. Foreign value added: ADB Multiregional Input-Output tables (ADB does not endorse this analysis). Stage tags are SEASC's, modelled on the UN Broad Economic Categories. Method and caveats: <a href="#methods/m-tech">Methods &amp; sources</a>. Downloads: <a href="data/tech_trade.csv" download>value-chain indicators (CSV)</a> · <a href="data/tech_cycles.csv" download>cycles (CSV)</a> · <a href="data/tech_meta.json" download>product basket and HS codes (JSON)</a>.${M.updated ? ` Updated ${esc(M.updated)}.` : ""}`;

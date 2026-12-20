@@ -25,6 +25,9 @@ TWN = 490
 NODE = {**{v: k for k, v in SEA.items()}, **{v: k for k, v in PART.items()}, **{c: "EU" for c in EU}, TWN: "TWN"}
 REPORTERS = list(SEA.values()) + list(PART.values()) + EU
 PARTNERS = REPORTERS + [TWN]
+# Comtrade uses more than one code for some economies (e.g. Italy 380/381); fold aliases
+ALIAS = {380: 381, 250: 251, 356: 699, 840: 842, 757: None}
+ASK = sorted(set(REPORTERS) | {k for k, v in ALIAS.items() if v})
 ORDER = list(SEA) + ["CHN", "TWN", "HKG", "JPN", "KOR", "IND", "USA", "MEX", "EU", "ROW"]
 
 # chain -> stages: (label, plus codes, minus codes)
@@ -92,11 +95,15 @@ def fetch(codes, year, flow):
     k = (tuple(codes), year, flow)
     if k not in cache:
         out = defaultdict(lambda: defaultdict(float))
-        rows = comtrade(reporterCode=",".join(map(str, REPORTERS)), partnerCode=",".join(map(str, PARTNERS + [0])),
+        rows = comtrade(reporterCode=",".join(map(str, ASK)), partnerCode=",".join(map(str, sorted(set(ASK) | {TWN, 0}))),
                         period=str(year), flowCode=flow, cmdCode=",".join(codes))
         for r in rows:
-            if r.get("flowCode") == flow:
-                out[(r["reporterCode"], r["partnerCode"])][str(r["cmdCode"])] += val(r)
+            if r.get("flowCode") != flow:
+                continue
+            rc, pc = ALIAS.get(r["reporterCode"], r["reporterCode"]), ALIAS.get(r["partnerCode"], r["partnerCode"])
+            if rc not in NODE or (pc not in NODE and pc != 0):
+                continue
+            out[(rc, pc)][str(r["cmdCode"])] += val(r)
         cache[k] = out
     return cache[k]
 
