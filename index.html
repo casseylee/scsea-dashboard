@@ -25,7 +25,7 @@
   body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
          background: var(--surface-0); color: var(--text-primary); }
   header { background: var(--surface-1); border-bottom: 1px solid var(--border); padding: 18px 24px 0; }
-  header h1 { margin: 0; font-size: 20px; }
+  header h1 { margin: 0; font-size: 30px; line-height: 1.2; }
   #hero { margin: -18px -24px 14px; height: 96px; overflow: hidden; line-height: 0; }
   #hero svg { display: block; width: 100%; height: 96px; }
   header p { margin: 2px 0 12px; color: var(--text-secondary); }
@@ -146,13 +146,13 @@
     #topnav { display: none; }
     #nav-burger { display: block; }
     #navbar .nb-in::before { content: "SEASC"; font-weight: 700; }
-    header h1 { font-size: 17px; }
+    header h1 { font-size: 22px; }
   }
 
   /* ---- Home page ---- */
   main [id] { scroll-margin-top: 60px; }
   .hm-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; margin: 4px 0 18px; }
-  .hm-title { font-size: 28px; line-height: 1.2; margin: 0 0 10px; }
+  .hm-title { font-size: 22px; line-height: 1.2; margin: 0 0 10px; }
   .hm-lead { color: var(--text-secondary); font-size: 15px; margin: 0 0 16px; max-width: 62ch; }
   .hm-econ { display: flex; flex-wrap: wrap; gap: 6px; }
   .hm-econ a { border: 1px solid var(--border); background: var(--surface-1); border-radius: 16px; padding: 5px 12px; color: var(--text-primary); text-decoration: none; font-size: 13px; }
@@ -183,7 +183,7 @@
   .hm-foot { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; margin-top: 24px; }
   .hm-new { margin: 6px 0 0; padding-left: 0; list-style: none; } .hm-new li { margin: 6px 0; font-size: 13px; }
   .hm-new .chip { font-weight: 600; } .hm-new time { color: var(--text-secondary); font-size: 12px; margin-right: 6px; font-variant-numeric: tabular-nums; }
-  @media (max-width: 860px) { .hm-hero, .hm-foot { grid-template-columns: 1fr; } .hm-title { font-size: 22px; } }
+  @media (max-width: 860px) { .hm-hero, .hm-foot { grid-template-columns: 1fr; } .hm-title { font-size: 18px; } }
 
   /* ---- Country page ---- */
   .cp-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
