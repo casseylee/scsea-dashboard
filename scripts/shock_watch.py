@@ -16,6 +16,13 @@ Inputs (all public, reuse allowed with attribution):
   World Bank/KNOMAD (Data360) remittance inflows (WB_KNOMAD_MRI) and Bilateral Remittance
                               Estimates (WB_KNOMAD_BRE, 2021), CC BY 4.0; earlier values kept on failure
   data/series.csv, imf_series.csv, turning_points.json   buffers already on the site
+  Russia-Ukraine war 2022 (WAR_CASE): IMF PCPS prices of energy, grains, vegetable oils, fertiliser and metals;
+                              IMF IMTS trade with Russia and Ukraine; World Bank WDI fuel and food shares of
+                              merchandise trade (via Data360, CC BY 4.0); data/fx.json (gross inflows);
+                              data/policy_measures.csv (2022 energy-shock measures); through Europe:
+                              IMF IMTS exports to the EU, data/net_partners.csv (EU final demand),
+                              data/ext_fdi.csv (EU FDI), data/ext_partners.csv (EU growth), BIS consolidated
+                              banking statistics (stats.bis.org, claims of European banks)
 The input-output scenario (data/shock_energy*.csv) comes from mrio_network.energy() in the ADB MRIO
 workflow. Standard library only.
 """
@@ -72,6 +79,30 @@ HIST_CASES = [
                  "shock came from within the region: capital flight, collapsing currencies and broken balance sheets, "
                  "rather than a fall in world demand.")},
 ]
+# Russia-Ukraine war: a past shock (realised data, like HIST_CASES) with its own channels (WAR): prices of
+# what Russia and Ukraine sell, gainers and losers by net fuel and food trade, direct trade with the two,
+# fuel subsidies (2022 measures coded on the Policy horizons tab), and Fed tightening and capital flows.
+WAR_CASE = {"id": "ukraine-2022", "crisis": "ukraine", "title": "Russia–Ukraine war 2022", "type": "Temporary shock",
+            "start": "2022-02-24", "first_month": "2022-03",
+            "baseline": ["2021-08", "2021-09", "2021-10", "2021-11", "2021-12", "2022-01"], "pre_year": 2021, "hit_year": 2022,
+            "summary": ("Russia's invasion of Ukraine on 24 February 2022 sent prices of oil, gas, coal, wheat, vegetable "
+                        "oils and fertiliser sharply higher, as sanctions and the blockade of Black Sea ports cut supply. "
+                        "Southeast Asia trades little with Russia or Ukraine directly, so the war reached the region "
+                        "mainly through prices: net importers of fuel and food lost income and saw inflation rise, while "
+                        "exporters of coal, gas and palm oil gained. Governments answered with fuel subsidies. The "
+                        "inflation the war fed abroad pushed the US Federal Reserve into its fastest tightening in four "
+                        "decades, which drew capital out of the region and weakened its currencies in 2022.")}
+WAR_PRICES = {"POILAPSP": "Crude oil", "PNGASEU": "Natural gas, Europe", "PNGASJP": "LNG, Asia", "PCOALAU": "Coal (Australia)",
+              "PWHEAMT": "Wheat", "PMAIZMT": "Maize", "PSUNO": "Sunflower oil", "PPOIL": "Palm oil",
+              "PUREA": "Urea (fertiliser)", "PPOTASH": "Potash (fertiliser)", "PNICK": "Nickel", "PALUM": "Aluminium"}
+WAR_INDEX = {"PNRG": "Energy index", "PFOOD": "Food index"}          # used for the first-round income effect
+WAR_PARTNERS = {"RUS": "Russia", "UKR": "Ukraine"}
+EU = "G998"                                                          # IMF IMTS code for the European Union
+BIS_EUR = ["AT", "BE", "CH", "DE", "ES", "FR", "GB", "IE", "IT", "NL", "SE"]   # European bank nationalities in BIS CBS
+BIS_ISO2 = {"BRN": "BN", "KHM": "KH", "IDN": "ID", "LAO": "LA", "MYS": "MY", "MMR": "MM", "PHL": "PH", "SGP": "SG",
+            "THA": "TH", "TLS": "TL", "VNM": "VN"}
+WAR_WDI = {"TX.VAL.FUEL.ZS.UN": "fx", "TM.VAL.FUEL.ZS.UN": "fm", "TX.VAL.FOOD.ZS.UN": "dx", "TM.VAL.FOOD.ZS.UN": "dm"}
+
 # Persistent shift: US-China trade conflict. Tariff rates are headline US rates by legal basis and date,
 # checked against official orders and law-firm summaries (see TARIFF_SOURCES); they exclude MFN duties,
 # Section 232 sectoral tariffs and product exemptions.
@@ -467,6 +498,175 @@ def build_history(case, H):
     return {**case, "kind": "history", "quarters": quarters, "q": q, "channels": ch, "world": world, "lv_banking": lv}
 
 
+def data360_wdi(ind, c):
+    """One WDI series for one economy from World Bank Data360 (the v2 API blocks some clients)."""
+    t = get(f"https://data360api.worldbank.org/data360/data?DATABASE_ID=WB_WDI&INDICATOR=WB_WDI_{ind.replace('.', '_')}&REF_AREA={c}",
+            accept="application/json")
+    if not t:
+        return None
+    return {int(r["TIME_PERIOD"]): num(r["OBS_VALUE"]) for r in json.loads(t).get("value", []) if num(r["OBS_VALUE"]) is not None}
+
+
+def build_war(case, H, weo_, ffs, old):
+    """Channels specific to the Russia-Ukraine war, by economy, on top of build_history()."""
+    f0, base, near = case["first_month"], case["baseline"], set(add_m(case["first_month"], k) for k in range(0, 18))
+    # world prices of what Russia and Ukraine sell (IMF PCPS, index 2016 = 100)
+    codes = list(WAR_PRICES) + list(WAR_INDEX)
+    ser = {}
+    for r in imf(f"IMF.RES,PCPS/G001.{'+'.join(codes)}.INDEX.M?startPeriod=2019-01"):
+        v = num(r["OBS_VALUE"])
+        if v is not None:
+            ser.setdefault(r["INDICATOR"], {})[month(r["TIME_PERIOD"])] = v
+    prices, yr = {}, {}
+    for k in codes:
+        s_ = ser.get(k, {})
+        b = [s_[p] for p in base if p in s_]
+        y21 = [v for p, v in s_.items() if p[:4] == "2021"]
+        y22 = [v for p, v in s_.items() if p[:4] == "2022"]
+        if not b or len(y21) < 12 or len(y22) < 12:
+            continue
+        yr[k] = 100 * (sum(y22) / len(y22)) / (sum(y21) / len(y21)) - 100
+        if k not in WAR_PRICES:
+            continue
+        bm = sum(b) / len(b)
+        aft = [(p, v) for p, v in sorted(s_.items()) if p in near]
+        pk = max(aft, key=lambda t: t[1])
+        prices[k] = dict(name=WAR_PRICES[k], base=r2(bm), peak=pk[0], chg_peak=r2(100 * (pk[1] / bm - 1), 1),
+                         chg_2022=r2(yr[k], 1),
+                         series=[[p, r2(v, 1)] for p, v in sorted(s_.items()) if add_m(f0, -24) <= p <= add_m(f0, 24)])
+    if not prices and old.get("prices"):
+        prices, yr = old["prices"], old.get("index_chg", {})
+    # trade with Russia and Ukraine, and with the world (IMF IMTS, annual, US$ million)
+    ann = {}
+    for r in imf(f"IMF.STA,IMTS/{'+'.join(SEA)}.XG_FOB_USD+MG_CIF_USD.{'+'.join(WAR_PARTNERS)}+{EU}+G001.A?startPeriod=2020&endPeriod=2023"):
+        v = num(r["OBS_VALUE"])
+        if v is not None:
+            ann[(r["COUNTRY"], r["INDICATOR"][:2], r["COUNTERPART_COUNTRY"], int(r["TIME_PERIOD"][:4]))] = v / 1e6
+    # fuel and food shares of merchandise trade (World Bank WDI via Data360), latest year 2019-2021
+    shares = {}
+    for c in SEA:
+        e = {}
+        for ind, key in WAR_WDI.items():
+            d = data360_wdi(ind, c) or {}
+            ys = [y for y in d if 2019 <= y <= 2021]
+            if ys:
+                e[key] = (max(ys), d[max(ys)])
+        shares[c] = e
+    # capital flows: gross portfolio and other inflows, 4-quarter sums, % of GDP (Exchange rates tab, data/fx.json)
+    bop = {}
+    try:
+        bop = json.load(open(D("fx.json")))["bop"]["quarterly"]
+    except (OSError, KeyError, ValueError):
+        pass
+    # policy measures coded for the 2022 energy shock (Policy horizons tab)
+    pol = {}
+    for r in csv.DictReader(open(D("policy_measures.csv"))):
+        if r["episode"] == "energy22":
+            e = pol.setdefault(r["country"], {})
+            e[r["horizon"]] = e.get(r["horizon"], 0) + 1
+    # Europe: GDP absorbed by EU final demand (ADB MRIO), EU share of inward FDI (IMF DIP), EU growth (WEO),
+    # and European banks' consolidated claims (BIS CBS, immediate counterparty, all sectors)
+    eu_dem, eu_fdi, eu_macro = {}, {}, {}
+    for r in csv.DictReader(open(D("net_partners.csv"))):
+        if r["partner"] == "EU" and int(r["year"]) <= 2021 and num(r["demand_gdp"]) is not None:
+            if r["country"] not in eu_dem or int(r["year"]) > eu_dem[r["country"]][0]:
+                eu_dem[r["country"]] = (int(r["year"]), num(r["demand_gdp"]))
+    for r in csv.DictReader(open(D("ext_fdi.csv"))):
+        if r["source"] == "EU" and int(r["year"]) <= 2021 and num(r["share"]) is not None:
+            if r["country"] not in eu_fdi or int(r["year"]) > eu_fdi[r["country"]][0]:
+                eu_fdi[r["country"]] = (int(r["year"]), num(r["share"]))
+    for r in csv.DictReader(open(D("ext_partners.csv"))):
+        if r["partner"] == "EU" and r["indicator"] in ("WEO.NGDP_RPCH", "WEO.TM_RPCH") and 2019 <= int(r["year"]) <= 2024:
+            eu_macro.setdefault(r["indicator"][4:], {})[r["year"]] = r2(num(r["value"]), 1)
+    bis = {}
+    t = get("https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBS_PUB/1.0/Q.S." + "+".join(["5A"] + BIS_EUR) +
+            ".4R.U.C.A.A.TO1.A." + "+".join(BIS_ISO2.values()) + "?startPeriod=2021-Q4&endPeriod=2023-Q4&format=csv", accept="text/csv")
+    for r in (csv.DictReader(io.StringIO(t)) if t and t.startswith("FREQ") else []):
+        v = num(r["OBS_VALUE"])
+        if v is not None:
+            k = (r["L_CP_COUNTRY"], r["TIME_PERIOD"])
+            e = bis.setdefault(k, {"all": None, "eur": 0.0})
+            if r["L_REP_CTY"] == "5A":
+                e["all"] = v
+            else:
+                e["eur"] += v
+    oe = old.get("econ", {})
+    econ = {}
+    a = lambda *k: ann.get(k)
+    for c in SEA:
+        e = {}
+        gdp21 = (weo_.get(c, {}).get("NGDPD") or {}).get("2021")
+        x21, m21 = a(c, "XG", "G001", 2021), a(c, "MG", "G001", 2021)
+        xr = sum(a(c, "XG", p, 2021) or 0 for p in WAR_PARTNERS) if any(a(c, "XG", p, 2021) for p in WAR_PARTNERS) else None
+        mr = sum(a(c, "MG", p, 2021) or 0 for p in WAR_PARTNERS) if any(a(c, "MG", p, 2021) for p in WAR_PARTNERS) else None
+        xr22 = sum(a(c, "XG", p, 2022) or 0 for p in WAR_PARTNERS) if any(a(c, "XG", p, 2022) for p in WAR_PARTNERS) else None
+        mr22 = sum(a(c, "MG", p, 2022) or 0 for p in WAR_PARTNERS) if any(a(c, "MG", p, 2022) for p in WAR_PARTNERS) else None
+        if xr is not None:
+            e.update(x_ru=r2(xr, 1), x_ru_sh=r2(100 * xr / x21, 2) if x21 else None,
+                     x_ru_top=max(WAR_PARTNERS, key=lambda p: a(c, "XG", p, 2021) or 0))
+            if xr22 is not None and xr > 1:
+                e["x_ru_chg"] = r2(100 * (xr22 / xr - 1), 1)
+        if mr is not None:
+            e.update(m_ru=r2(mr, 1), m_ru_sh=r2(100 * mr / m21, 2) if m21 else None)
+            if mr22 is not None and mr > 1:
+                e["m_ru_chg"] = r2(100 * (mr22 / mr - 1), 1)
+        sh = shares.get(c, {})
+        if gdp21 and x21 and m21 and "fx" in sh and "fm" in sh:
+            e["net_fuel"] = r2(100 * (sh["fx"][1] * x21 - sh["fm"][1] * m21) / 100 * 1e6 / gdp21)
+            e["fuel_year"] = min(sh["fx"][0], sh["fm"][0])
+        if gdp21 and x21 and m21 and "dx" in sh and "dm" in sh:
+            e["net_food"] = r2(100 * (sh["dx"][1] * x21 - sh["dm"][1] * m21) / 100 * 1e6 / gdp21)
+            e["food_year"] = min(sh["dx"][0], sh["dm"][0])
+        for k in ("net_fuel", "fuel_year", "net_food", "food_year"):       # keep earlier values if WDI failed
+            if k not in e and k in oe.get(c, {}):
+                e[k] = oe[c][k]
+        if e.get("net_fuel") is not None and "PNRG" in yr:
+            e["inc"] = r2(e["net_fuel"] * yr["PNRG"] / 100 + (e.get("net_food") or 0) * yr.get("PFOOD", 0) / 100)
+        w = weo_.get(c, {})
+        ca = w.get("BCA_NGDPD") or {}
+        if "2021" in ca and "2022" in ca:
+            e["ca_chg"] = r2(ca["2022"] - ca["2021"], 1)
+        if "2022" in (w.get("PCPIPCH") or {}):
+            e["infl22"] = r2(w["PCPIPCH"]["2022"], 1)
+        f = ffs.get(c)
+        if f:
+            e["ffs"] = {k: f[k] for k in ("year", "ex_all", "ex_oil", "gap_gso", "gap_die") if k in f}
+        q = bop.get(c) or {}
+        g = {x["q"]: x.get("po") for x in q.get("gross", []) if x.get("po") is not None}
+        if "2021Q4" in g:
+            after = [(k, v) for k, v in g.items() if "2022Q1" <= k <= "2023Q2"]
+            if after:
+                lo = min(after, key=lambda t: t[1])
+                e.update(po21=g["2021Q4"], po_low=lo[1], po_low_q=lo[0], po_chg=r2(lo[1] - g["2021Q4"], 1))
+        st = [x for x in q.get("episodes", []) if x.get("kind") == "stop" and x["to"] >= "2022Q1" and x["from"] <= "2023Q4"]
+        if q.get("episodes") is not None:
+            e["stop"] = [f"{x['from']}–{x['to']}" for x in st]
+        if c in pol:
+            e["pol"] = pol[c]
+        xe21, xe22, xe23 = a(c, "XG", EU, 2021), a(c, "XG", EU, 2022), a(c, "XG", EU, 2023)
+        if xe21:
+            e["x_eu_sh"] = r2(100 * xe21 / x21, 1) if x21 else None
+            e["x_eu_gdp"] = r2(100 * xe21 * 1e6 / gdp21, 1) if gdp21 else None
+            if xe21 >= 50:                                              # % changes on tiny flows are noise
+                e["x_eu_22"] = r2(100 * (xe22 / xe21 - 1), 1) if xe22 else None
+                e["x_eu_23"] = r2(100 * (xe23 / xe22 - 1), 1) if xe22 and xe23 else None
+        if c in eu_dem:
+            e["eu_dem"], e["eu_dem_year"] = r2(eu_dem[c][1]), eu_dem[c][0]
+        if c in eu_fdi:
+            e["eu_fdi"], e["eu_fdi_year"] = r2(eu_fdi[c][1], 1), eu_fdi[c][0]
+        b0, b1 = bis.get((BIS_ISO2[c], "2021-Q4")), bis.get((BIS_ISO2[c], "2023-Q4"))
+        if b0 and b0["all"] and b0["eur"] > 0:
+            e["bank_eu_sh"] = r2(100 * b0["eur"] / b0["all"], 1)
+            if b1 and b1["eur"] > 0:
+                e["bank_eu_chg"] = r2(100 * (b1["eur"] / b0["eur"] - 1), 1)
+        elif "bank_eu_sh" in oe.get(c, {}):
+            e["bank_eu_sh"], e["bank_eu_chg"] = oe[c]["bank_eu_sh"], oe[c].get("bank_eu_chg")
+        econ[c] = {k: v for k, v in e.items() if v is not None}
+    print("war: prices", sorted(prices), "econ with fuel position", sorted(c for c in econ if "net_fuel" in econ[c]))
+    return {"prices": prices, "index_chg": {k: r2(v, 1) for k, v in yr.items() if k in WAR_INDEX}, "partners": WAR_PARTNERS,
+            "eu_macro": eu_macro or old.get("eu_macro", {}), "bis_reporters": BIS_EUR, "econ": econ}
+
+
 def build_shift(case, weo_):
     """Trade, value-chain and FDI exposure to the US-China trade conflict, by economy and phase."""
     yrs = "2015"
@@ -587,6 +787,9 @@ def main():
                       "trade": tm or prev.get("trade", {}), "econ": econ, "remit": rem})
     cases.append(build_shift(SHIFT_CASE, w))
     H = history_inputs()
+    war = build_history(WAR_CASE, H)
+    war["war"] = build_war(WAR_CASE, H, w, ffs, old_case.get(WAR_CASE["id"], {}).get("war", {}))
+    cases.append(war)
     for case in HIST_CASES:
         cases.append(build_history(case, H))
     out = {"updated": date.today().isoformat(), "weo_release": rel, "gulf": GULF, "cpi_groups": CPI_GROUPS,
@@ -598,7 +801,8 @@ def main():
                "weo": "IMF World Economic Outlook database",
                "ffs": "IMF Fossil Fuel Subsidies (IMF.STA:FFS; Black, Liu, Parry and Vernon 2023)",
                "remit": "World Bank/KNOMAD remittance inflows and Bilateral Remittance Estimates (World Bank Data360, WB_KNOMAD; CC BY 4.0)",
-               "io": "ADB Multiregional Input-Output Tables (data/shock_energy.csv)"}}
+               "io": "ADB Multiregional Input-Output Tables (data/shock_energy.csv)",
+               "war": "IMF Primary Commodity Prices (PCPS) and IMTS (trade with Russia and Ukraine); World Bank WDI fuel and food trade shares (via Data360, CC BY 4.0); IMF BOP gross inflows (data/fx.json); SEASC coded policy measures (data/policy_measures.csv); EU channel: IMF IMTS (EU), ADB MRIO (EU final demand), IMF DIP (EU FDI), BIS consolidated banking statistics (European banks)"}}
     json.dump(out, open(D("shock_watch.json"), "w"), indent=0, separators=(",", ":"))
     print("wrote data/shock_watch.json")
 
