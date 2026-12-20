@@ -1,6 +1,7 @@
 # Exchange rates, pass-through, the Fed and the balance of payments (Exchange rates tab).
 # Runs on the 12th of each month (after the external drivers refresh on the 10th, which supplies ext_fin.csv), by hand,
 # or when the script changes. Pulls BIS, IMF, V-Dem (CC BY-SA 4.0) and World Bank data and writes data/fx.json, data/fx_monthly.csv and data/vdem_sea.csv.
+# Then scripts/risk_dynamics.py (IMF MFS interest rates, WDI deposit rates) writes data/risk_dynamics.json and data/rp_rates.csv.
 # Also reads data/policy_horizons.json (binding constraints and levers) for the diagnosis-action gap.
 name: Update exchange rates
 
@@ -12,6 +13,7 @@ on:
     branches: [main]
     paths:
       - scripts/fx.py
+      - scripts/risk_dynamics.py
       - data/policy_horizons.json
 
 permissions:
@@ -30,9 +32,13 @@ jobs:
         run: python scripts/fx.py || echo "fx.py failed; keeping previous fx.json"
         env:
           PYTHONUNBUFFERED: "1"
+      - name: Domestic risk premium dynamics (persistence, political turning points, lasting effects)
+        run: python scripts/risk_dynamics.py || echo "risk_dynamics.py failed; keeping previous risk_dynamics.json"
+        env:
+          PYTHONUNBUFFERED: "1"
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fx.json data/fx_monthly.csv data/vdem_sea.csv
+          git add data/fx.json data/fx_monthly.csv data/vdem_sea.csv data/risk_dynamics.json data/rp_rates.csv
           git diff --cached --quiet || (git commit -m "Update exchange rate data (BIS, IMF)" && git pull --rebase && git push)
