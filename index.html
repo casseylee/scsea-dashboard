@@ -1041,6 +1041,12 @@
       <div id="te-stage-chart"></div>
       <div class="legend" id="te-stage-legend"></div>
     </div>
+    <div class="panel" id="te-chips">
+      <h2 style="margin-top:0">What kind of chips?</h2>
+      <p class="meta">Share of world exports by type of integrated circuit, using the 6-digit HS codes for semiconductors in the OECD's taxonomy for semiconductor data (OECD 2024, Annex A, after the Semiconductor Industry Association's list). Processors and controllers are logic chips, the most design-intensive; memory is dominated by a few large producers; amplifiers stand for analog chips. These codes start in 2007. A high share in exports with a net trade ratio near zero often means testing and packaging of imported dies rather than wafer fabrication.</p>
+      <div id="te-chips-chart"></div>
+      <div class="legend" id="te-chips-legend"></div>
+    </div>
     <div class="panel" id="te-share">
       <h2 style="margin-top:0">Share of world exports over time</h2>
       <div class="controls"><label>Product group <select id="te-item"></select></label><label>Measure <select id="te-meas"><option value="xw">Share of world exports (%)</option><option value="xs">Share of the economy's exports (%)</option><option value="ms">Share of the economy's imports (%)</option><option value="rca">Revealed comparative advantage</option><option value="ntr">Net trade ratio</option></select></label></div>
@@ -1694,7 +1700,7 @@
 
     <h2 id="m-tech">Technology: value chains, cycles and super-cycles</h2>
     <p>The Technology page is produced by <code>scripts/tech.py</code>, run monthly by the "Update technology" workflow (<code>data/tech_trade.csv</code>, <code>tech_cycles.csv</code>, <code>tech_cycles.json</code>, <code>tech_meta.json</code>). It treats technology as a slow external driver: the frontier is mostly abroad, and it reaches Southeast Asia through trade in parts, machines and finished goods inside value chains (Kimura and Ando 2005; Athukorala 2011; Baldwin 2016).</p>
-    <p><b>Product basket and stages.</b> Exports and imports with the world, annual, HS 6-digit as reported by each economy to UN Comtrade (1989 on for most; Cambodia from 2000, Laos from 2010; Myanmar, Brunei and Timor-Leste have gaps). 24 product groups in five families (electronics and ICT, automation, energy transition, AI and data-centre hardware, raw materials), each tagged with one stage: raw material, parts and components, capital good or consumer good. The tags are SEASC's, following the end-use logic of the UN Broad Economic Categories (United Nations 2018); mixed-use goods follow BEC convention (computers and network equipment as capital goods, phones, TVs and cars as consumer goods) and hard disks are counted as computer parts. The full list of HS codes is in <code>tech_meta.json</code>. Where a code changed between HS versions, the old and new codes are both listed; a reporter uses one version a year, so they do not overlap.</p>
+    <p><b>Product basket and stages.</b> Exports and imports with the world, annual, HS 6-digit as reported by each economy to UN Comtrade (1989 on for most; Cambodia from 2000, Laos from 2010; Myanmar, Brunei and Timor-Leste have gaps). 33 product groups in five families (electronics and ICT, automation, energy transition, AI and data-centre hardware, raw materials), each tagged with one stage: raw material, parts and components, capital good or consumer good. The tags are SEASC's, following the end-use logic of the UN Broad Economic Categories (United Nations 2018); mixed-use goods follow BEC convention (computers and network equipment as capital goods, phones, TVs and cars as consumer goods) and hard disks are counted as computer parts. Semiconductors follow the 6-digit HS list of the Semiconductor Industry Association, as used in the OECD taxonomy for semiconductor data (OECD 2024, Annex A): discrete devices 854110, 854121, 854129, 854130, 854160 and 854190 (photosensitive devices, LEDs and solar cells excluded); integrated circuits 8542, split from 2007 into processors and controllers (854231), memories (854232), amplifiers (854233), other (854239) and parts (854290); and flash storage, smart cards and semiconductor media (852351, 852352, 852359). Parts of capacitors and resistors (853290, 853390) sit in the passive-parts group. Doped silicon wafers (381800) and polysilicon (280461) are added as inputs and chip-making machines (8486) as capital goods. The OECD's companion paper on mapping the semiconductor value chain (OECD 2025) uses a wider list of inputs, chemicals, gases and machines; it could not be retrieved for this version, so gases and process chemicals are not yet included. The full list of HS codes is in <code>tech_meta.json</code>. Where a code changed between HS versions, the old and new codes are both listed; a reporter uses one version a year, so they do not overlap.</p>
     <p><b>Measures.</b> Share of world exports (world = sum of all reporting economies, so Taiwan, which does not report, is missing); share of the economy's own total exports and imports; revealed comparative advantage (Balassa 1965); net trade ratio (X − M)/(X + M); and an export value index (2015 = 100). The tables average the latest three years. "Southeast Asia" is the sum of the economies reporting in a year, shown only when the six largest (Indonesia, Malaysia, the Philippines, Singapore, Thailand and Vietnam) all report, so a missing large reporter does not show up as a fall. Only derived shares, ratios and indices are published, never Comtrade trade values. Four series are added to the indicator catalogue and run through the structural-break tests: electronics and ICT share of exports, electronics parts share of exports, share of world electronics exports and the net trade ratio in electronics parts.</p>
     <ul>
       <li><b>Product-code breaks.</b> Lithium-ion batteries exist as a code from 2012 (HS 850760), electric and plug-in hybrid cars from 2017 (870360, 870370, 870380), chip-making machines from 2007 (8486), network switches and routers from 2007 (851762) and industrial robots from 1996 (847950). Mobile phones before 2007 use HS 852520, which also covers other transmission equipment with a receiver. Solar cells before 2022 (854140) also include LEDs and other light-sensitive devices, so the solar series overstates solar before 2022; from 2022 it uses the photovoltaic codes 854142 and 854143, and LEDs move into the "other semiconductors" group.</li>
@@ -1712,6 +1718,9 @@
       <li>Comin, Diego, and Bart Hobijn. 2010. “An Exploration of Technology Diffusion.” American Economic Review 100 (5): 2031–2059.</li>
       <li>Erten, Bilge, and José Antonio Ocampo. 2013. “Super Cycles of Commodity Prices since the Mid-Nineteenth Century.” World Development 44: 14–30.</li>
       <li>Kimura, Fukunari, and Mitsuyo Ando. 2005. “Two-Dimensional Fragmentation in East Asia: Conceptual Framework and Empirics.” International Review of Economics and Finance 14 (3): 317–348.</li>
+      <li>OECD. 2024. “Chips, Nodes and Wafers: A Taxonomy for Semiconductor Data Collection.” OECD Science, Technology and Industry Policy Papers. Paris: OECD Publishing.</li>
+      <li>OECD. 2025. “Mapping the Semiconductor Value Chain: Working towards Identifying Dependencies and Vulnerabilities.” OECD Science, Technology and Industry Policy Papers. Paris: OECD Publishing.</li>
+      <li>Semiconductor Industry Association. 2019. Semiconductors and the Future of the Harmonized System. Washington, DC: SIA.</li>
       <li>United Nations. 2018. Classification by Broad Economic Categories Rev.5. Statistical Papers Series M No. 53, Rev.5. New York: United Nations.</li>
     </ul></details>
 
@@ -4974,7 +4983,7 @@ function teSetup() {
   if (!S.te || (!teHasTrade() && !S.te.cyc.size)) { $("te-empty").hidden = false; document.querySelectorAll("#view-tech .panel").forEach(p => p.hidden = true); return; }
   if (!teHasTrade()) {
     $("te-empty").hidden = false; $("te-empty").textContent = "Value-chain results appear after the \"Update technology\" workflow has run with the Comtrade key; the metal super-cycles below are already available.";
-    ["te-find", "te-chain", "te-stage", "te-share", "te-cycle", "te-impact", "te-watch"].forEach(id => $(id).hidden = true);
+    ["te-find", "te-chain", "te-stage", "te-chips", "te-share", "te-cycle", "te-impact", "te-watch"].forEach(id => $(id).hidden = true);
   } else {
     const B = S.te.M.basket;
     $("te-country").innerHTML = S.cat.countries.filter(c => teSer(c.code, "ict").length).map(c => `<option value="${c.code}">${esc(c.name)}</option>`).join("");
@@ -4989,7 +4998,7 @@ function teSetup() {
 }
 function drawTech() {
   if (!S.te || !teReady || $("view-tech").hidden) return;
-  if (teHasTrade()) { const c = $("te-country").value; drawTeFind(c); drawTeChain(c); drawTeStage(c); drawTeShare(c); drawTeCycle(c); drawTeImpact(c); drawTeWatch(c); }
+  if (teHasTrade()) { const c = $("te-country").value; drawTeFind(c); drawTeChain(c); drawTeStage(c); drawTeChips(c); drawTeShare(c); drawTeCycle(c); drawTeImpact(c); drawTeWatch(c); }
   drawTeSuper();
   const M = S.te.M || {};
   $("te-note").innerHTML = `Sources: UN Comtrade, HS 6-digit as reported, trade with the world (derived shares and ratios only; no trade values are published); World Bank Commodity Price Data (Pink Sheet), real 2010 US dollars and MUV index, CC BY 4.0. Stage tags are SEASC's, modelled on the UN Broad Economic Categories. Method and caveats: <a href="#methods/m-tech">Methods &amp; sources</a>. Downloads: <a href="data/tech_trade.csv" download>value-chain indicators (CSV)</a> · <a href="data/tech_cycles.csv" download>cycles (CSV)</a> · <a href="data/tech_meta.json" download>product basket and HS codes (JSON)</a>.${M.updated ? ` Updated ${esc(M.updated)}.` : ""}`;
@@ -5021,14 +5030,14 @@ function teNtrBar(v) { if (v == null) return ""; const w = 70, x0 = w / 2, x1 = 
 function drawTeChain(c) {
   const B = S.te.M.basket, name = countryName(c);
   let t = `<tr><th>Product group</th><th>Stage</th><th class="num">Share of world exports, %</th><th class="num">Change in 10 years, points</th><th class="num">Comparative advantage</th><th>Net trade ratio</th></tr>`;
-  const row = (k, bold, stg) => { const s = teSer(c, k), y = teLast(s); if (!y) return "";
+  const row = (k, bold, stg, sub) => { const s = teSer(c, k), y = teLast(s); if (!y) return "";
     const xw = teAvg(s, "xw", y), xw0 = teAvg(s, "xw", y - 10), rca = teAvg(s, "rca", y), ntr = teAvg(s, "ntr", y), b = B[k] || {};
     const tip = `<b>${esc(teLab(k))}</b>, ${esc(name)}, average ${y - 2}–${y}` + (b.hs ? `<br>HS ${b.hs.join(", ")}${b.less && b.less.length ? ` less ${b.less.join(", ")}` : ""}${b.from > 1989 ? `<br>Product code exists from ${b.from}` : ""}` : "") + `<br>Share of ${esc(name)}'s exports: ${fmt(teAvg(s, "xs", y))}%; of imports: ${fmt(teAvg(s, "ms", y))}%`;
-    return `<tr class="hit" data-tip="${esc(tip)}"><td>${bold ? `<b>${esc(teLab(k))}</b>` : esc(teLab(k))}</td><td>${stg}</td><td class="num">${fmt(xw)}</td><td class="num">${xw0 == null || xw == null ? "–" : fxS(xw - xw0, 2)}</td><td class="num">${rca == null ? "–" : rca >= 1 ? `<b>${rca.toFixed(2)}</b>` : rca.toFixed(2)}</td><td style="white-space:nowrap">${ntr == null ? "–" : fxS(ntr, 2) + teNtrBar(ntr)}</td></tr>`; };
+    return `<tr class="hit" data-tip="${esc(tip)}"><td${sub ? ' style="padding-left:22px"' : ""}>${bold ? `<b>${esc(teLab(k))}</b>` : (sub ? "of which: " : "") + esc(teLab(k))}</td><td>${stg}</td><td class="num">${fmt(xw)}</td><td class="num">${xw0 == null || xw == null ? "–" : fxS(xw - xw0, 2)}</td><td class="num">${rca == null ? "–" : rca >= 1 ? `<b>${rca.toFixed(2)}</b>` : rca.toFixed(2)}</td><td style="white-space:nowrap">${ntr == null ? "–" : fxS(ntr, 2) + teNtrBar(ntr)}</td></tr>`; };
   for (const [f, lab] of TE_FAM) {
     t += `<tr><th colspan="6" style="text-align:left;padding-top:10px">${esc(lab)}</th></tr>`;
-    if (f === "ict") t += row("ict", true, "All") + row("ict_part", true, "Parts") + row("ict_final", true, "Finished");
-    for (const [k, b] of Object.entries(B).filter(([, b]) => b.family === f)) t += row(k, false, TE_STAGE[b.stage]);
+    if (f === "ict") t += row("ict", true, "All") + row("ict_part", true, "Parts") + row("ict_final", true, "Finished") + (S.te.M.groups.chips ? row("chips", true, "Parts") : "");
+    for (const [k, b] of Object.entries(B).filter(([, b]) => b.family === f)) t += row(k, false, TE_STAGE[b.stage], b.sub);
   }
   $("te-chain-tab").innerHTML = t;
 }
@@ -5039,6 +5048,14 @@ function drawTeStage(c) {
   fxTs($("te-stage-chart"), { series: ser.map(([k, , col]) => ({ pts: teSer(c, k).map(p => [p.y, p.ntr]), col, gap: 1.5 })), x0, x1, lo: -1, hi: 1, H: 260, zero: true, yLabel: "Net trade ratio: −1 only imports, +1 only exports",
     tip: t => { const y = Math.round(t), v = ser.map(([k, lab]) => { const p = teSer(c, k).find(q => q.y === y); return p && p.ntr != null ? `${esc(lab)}: ${fxS(p.ntr, 2)}` : ""; }).filter(Boolean); return v.length ? `<b>${esc(countryName(c))}, ${y}</b><br>${v.join("<br>")}` : ""; } });
   $("te-stage-legend").innerHTML = fxLeg(ser.map(([, lab, col]) => [lab, col, "line"]));
+}
+function drawTeChips(c) {
+  const ser = [["chip_logic", "--ga-1"], ["chip_mem", "--ga-2"], ["chip_amp", "--ga-3"], ["chip_oth", "--ga-4"]].filter(([k]) => S.te.M.basket[k]);
+  const all = ser.flatMap(([k]) => teSer(c, k).filter(p => p.xw != null));
+  if (!all.length) { $("te-chips-chart").innerHTML = `<p class="meta">No chip-type data for ${esc(countryName(c))}.</p>`; $("te-chips-legend").innerHTML = ""; return; }
+  fxTs($("te-chips-chart"), { series: ser.map(([k, col]) => ({ pts: teSer(c, k).map(p => [p.y, p.xw]), col, gap: 1.5, w: 2.2 })), x0: Math.min(...all.map(p => p.y)), x1: Math.max(...all.map(p => p.y)), lo: 0, hi: Math.max(...all.map(p => p.xw)) * 1.1 || 1, H: 240, yLabel: "% of world exports",
+    tip: t => { const y = Math.round(t), v = ser.map(([k]) => { const p = teSer(c, k).find(q => q.y === y); return p && p.xw != null ? `${esc(teLab(k))}: ${fmt(p.xw)}% of world exports (net trade ${fxS(p.ntr, 2)})` : ""; }).filter(Boolean); return v.length ? `<b>${esc(countryName(c))}, ${y}</b><br>${v.join("<br>")}` : ""; } });
+  $("te-chips-legend").innerHTML = fxLeg(ser.map(([k, col]) => [teLab(k), col, "line"]));
 }
 function drawTeShare(c) {
   const k = $("te-item").value, f = $("te-meas").value, [ml, unit] = TE_MEAS[f];

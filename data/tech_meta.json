@@ -73,21 +73,103 @@
     "8542"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
-  "semi": {
-   "label": "Diodes, transistors and other semiconductors",
+  "chip_logic": {
+   "label": "Processors and controllers (logic chips)",
    "family": "ict",
    "stage": "part",
    "hs": [
-    "8541"
+    "854231"
    ],
-   "less": [
-    "854140",
-    "854142",
-    "854143"
+   "less": [],
+   "from": 2007,
+   "sub": true
+  },
+  "chip_mem": {
+   "label": "Memory chips",
+   "family": "ict",
+   "stage": "part",
+   "hs": [
+    "854232"
    ],
-   "from": 1989
+   "less": [],
+   "from": 2007,
+   "sub": true
+  },
+  "chip_amp": {
+   "label": "Amplifiers (analog chips)",
+   "family": "ict",
+   "stage": "part",
+   "hs": [
+    "854233"
+   ],
+   "less": [],
+   "from": 2007,
+   "sub": true
+  },
+  "chip_oth": {
+   "label": "Other integrated circuits",
+   "family": "ict",
+   "stage": "part",
+   "hs": [
+    "854239"
+   ],
+   "less": [],
+   "from": 2007,
+   "sub": true
+  },
+  "chip_part": {
+   "label": "Parts of integrated circuits",
+   "family": "ict",
+   "stage": "part",
+   "hs": [
+    "854290"
+   ],
+   "less": [],
+   "from": 1989,
+   "sub": true
+  },
+  "semi": {
+   "label": "Diodes, transistors and other discrete semiconductors",
+   "family": "ict",
+   "stage": "part",
+   "hs": [
+    "854110",
+    "854121",
+    "854129",
+    "854130",
+    "854160",
+    "854190"
+   ],
+   "less": [],
+   "from": 1989,
+   "sub": false
+  },
+  "memcard": {
+   "label": "Flash storage, smart cards, semiconductor media",
+   "family": "ict",
+   "stage": "part",
+   "hs": [
+    "852351",
+    "852352",
+    "852359"
+   ],
+   "less": [],
+   "from": 2007,
+   "sub": false
+  },
+  "wafer": {
+   "label": "Silicon wafers (doped, for electronics)",
+   "family": "ict",
+   "stage": "part",
+   "hs": [
+    "381800"
+   ],
+   "less": [],
+   "from": 1989,
+   "sub": false
   },
   "epart": {
    "label": "Printed circuits, capacitors, resistors",
@@ -99,7 +181,8 @@
     "8534"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "cpart": {
    "label": "Computer parts",
@@ -109,7 +192,8 @@
     "847330"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "hdd": {
    "label": "Storage units (hard disks)",
@@ -120,7 +204,8 @@
     "847193"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "tpart": {
    "label": "Telecom and TV parts",
@@ -134,7 +219,8 @@
     "852990"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "comp": {
    "label": "Computers and servers",
@@ -147,7 +233,8 @@
     "847170",
     "847193"
    ],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "net": {
    "label": "Telephone and network equipment",
@@ -165,7 +252,8 @@
     "851779",
     "851790"
    ],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "phone": {
    "label": "Mobile phones",
@@ -178,7 +266,8 @@
     "852520"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "tv": {
    "label": "TVs and monitors",
@@ -188,7 +277,8 @@
     "8528"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "robot": {
    "label": "Industrial robots",
@@ -198,7 +288,8 @@
     "847950"
    ],
    "less": [],
-   "from": 1996
+   "from": 1996,
+   "sub": false
   },
   "mtool": {
    "label": "Machine tools",
@@ -215,7 +306,8 @@
     "8463"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "semieq": {
    "label": "Chip-making machines",
@@ -225,7 +317,8 @@
     "8486"
    ],
    "less": [],
-   "from": 2007
+   "from": 2007,
+   "sub": false
   },
   "solar": {
    "label": "Solar cells and modules",
@@ -237,7 +330,8 @@
     "854143"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "battery": {
    "label": "Lithium-ion batteries",
@@ -247,7 +341,8 @@
     "850760"
    ],
    "less": [],
-   "from": 2012
+   "from": 2012,
+   "sub": false
   },
   "ev": {
    "label": "Electric and plug-in hybrid cars",
@@ -259,7 +354,8 @@
     "870380"
    ],
    "less": [],
-   "from": 2017
+   "from": 2017,
+   "sub": false
   },
   "server": {
    "label": "Servers and processing units",
@@ -270,7 +366,8 @@
     "847191"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "switch": {
    "label": "Network switches and routers",
@@ -280,7 +377,8 @@
     "851762"
    ],
    "less": [],
-   "from": 2007
+   "from": 2007,
+   "sub": false
   },
   "nickel": {
    "label": "Nickel ore, matte and metal, ferronickel",
@@ -293,7 +391,8 @@
     "720260"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "tin": {
    "label": "Tin ore and metal",
@@ -304,7 +403,8 @@
     "8001"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "copper": {
    "label": "Copper ore and refined copper",
@@ -315,7 +415,8 @@
     "7403"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "bauxite": {
    "label": "Bauxite and alumina",
@@ -326,7 +427,8 @@
     "281820"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "rare": {
    "label": "Rare earths",
@@ -337,7 +439,8 @@
     "2846"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   },
   "silicon": {
    "label": "Silicon",
@@ -348,7 +451,8 @@
     "280469"
    ],
    "less": [],
-   "from": 1989
+   "from": 1989,
+   "sub": false
   }
  },
  "groups": {
@@ -357,6 +461,8 @@
    "items": [
     "ic",
     "semi",
+    "memcard",
+    "wafer",
     "epart",
     "cpart",
     "hdd",
@@ -372,10 +478,20 @@
    "items": [
     "ic",
     "semi",
+    "memcard",
+    "wafer",
     "epart",
     "cpart",
     "hdd",
     "tpart"
+   ]
+  },
+  "chips": {
+   "label": "Semiconductors (SIA/OECD list)",
+   "items": [
+    "ic",
+    "semi",
+    "memcard"
    ]
   },
   "ict_cap": {
