@@ -4,6 +4,12 @@
     {
       "date": "2026-12-20",
       "kind": "New",
+      "text": "Geoeconomics (Linkages): each economy's ties to China, the US, Japan, the EU and other powers across trade by end use, value added, FDI, agreements and UN votes; the 'connector' pattern; and whether perceived economic influence in ISEAS's State of Southeast Asia survey matches the data",
+      "link": "#geoeconomics"
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "New",
       "text": "Trade linkages: do trade agreements make trade more resilient? Tests on partner concentration, dependence on the largest supplier, and whether trade between partners with an agreement held up better in the 2009 and 2020 shocks",
       "link": "#trade/ag-panel"
     },
