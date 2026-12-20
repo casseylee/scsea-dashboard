@@ -255,7 +255,7 @@
     2000,
     2025
    ],
-   "sync_world": -0.06,
+   "sync_world": -0.05,
    "short_peaks": [
     2001,
     2004,
@@ -276,15 +276,15 @@
     2019,
     2022
    ],
-   "sync_gdp": -0.19,
-   "ict_share_latest": 0.8
+   "sync_gdp": -0.2,
+   "ict_share_latest": 0.7
   },
   "IDN": {
    "years": [
     1989,
     2025
    ],
-   "sync_world": 0.51,
+   "sync_world": 0.5,
    "short_peaks": [
     1992,
     1994,
@@ -308,7 +308,7 @@
     2019,
     2024
    ],
-   "sync_gdp": 0.09,
+   "sync_gdp": 0.08,
    "ict_share_latest": 2.2
   },
   "MYS": {
@@ -319,7 +319,7 @@
    "sync_world": 0.55,
    "short_peaks": [
     1991,
-    1995,
+    1994,
     2000,
     2006,
     2010,
@@ -339,15 +339,15 @@
     2021,
     2024
    ],
-   "sync_gdp": 0.08,
-   "ict_share_latest": 35.7
+   "sync_gdp": 0.07,
+   "ict_share_latest": 35.6
   },
   "PHL": {
    "years": [
     1996,
     2025
    ],
-   "sync_world": 0.16,
+   "sync_world": 0.17,
    "short_peaks": [
     1999,
     2002,
@@ -372,7 +372,7 @@
     1989,
     2025
    ],
-   "sync_world": 0.06,
+   "sync_world": 0.05,
    "short_peaks": [
     1990,
     1995,
@@ -395,7 +395,7 @@
     2023
    ],
    "sync_gdp": 0.12,
-   "ict_share_latest": 35.5
+   "ict_share_latest": 35.3
   },
   "THA": {
    "years": [
@@ -451,14 +451,14 @@
     2018
    ],
    "sync_gdp": 0.23,
-   "ict_share_latest": 26.6
+   "ict_share_latest": 26.4
   },
   "SEA": {
    "years": [
     2000,
     2023
    ],
-   "sync_world": 0.35,
+   "sync_world": 0.34,
    "short_peaks": [
     2004,
     2007,
@@ -476,7 +476,7 @@
     2016,
     2019
    ],
-   "ict_share_latest": 23.4
+   "ict_share_latest": 23.3
   }
  }
 }

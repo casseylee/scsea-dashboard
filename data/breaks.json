@@ -2239,21 +2239,21 @@
      2001,
      2017
     ],
-    "supF": 6.15,
+    "supF": 6.12,
     "significant": false
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 3.69,
-     "p": 0.0395
+     "F": 3.66,
+     "p": 0.0405
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
      "F": 1.76,
-     "p": 0.1929
+     "p": 0.1926
     },
     {
      "year": 2020,
@@ -2264,12 +2264,12 @@
    ],
    "za": {
     "stat": -5.11,
-    "p": 0.0458,
+    "p": 0.0455,
     "year": 1998
    },
    "cusum": {
     "stat": 0.71,
-    "p": 0.6987
+    "p": 0.6999
    }
   },
   {
@@ -2282,37 +2282,37 @@
     "breaks": [
      2006
     ],
-    "supF": 6.57,
+    "supF": 6.8,
     "significant": false
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 5.26,
-     "p": 0.0124
+     "F": 6.15,
+     "p": 0.0067
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 2.31,
-     "p": 0.12
+     "F": 2.1,
+     "p": 0.1436
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 1.63,
-     "p": 0.2167
+     "F": 1.42,
+     "p": 0.2597
     }
    ],
    "za": {
-    "stat": -5.11,
-    "p": 0.0455,
+    "stat": -5.07,
+    "p": 0.05,
     "year": 2004
    },
    "cusum": {
-    "stat": 0.73,
-    "p": 0.6595
+    "stat": 0.76,
+    "p": 0.606
    }
   },
   {
@@ -2325,37 +2325,37 @@
     "breaks": [
      2001
     ],
-    "supF": 44.01,
+    "supF": 44.59,
     "significant": true
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 9.99,
-     "p": 0.0006
+     "F": 9.98,
+     "p": 0.0007
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 0.11,
-     "p": 0.8946
+     "F": 0.1,
+     "p": 0.9073
     },
     {
      "year": 2020,
      "event": "COVID-19",
      "F": 0.08,
-     "p": 0.9208
+     "p": 0.92
     }
    ],
    "za": {
-    "stat": -9.72,
-    "p": 0.0009,
-    "year": 2010
+    "stat": -6.37,
+    "p": 0.0012,
+    "year": 1998
    },
    "cusum": {
     "stat": 0.84,
-    "p": 0.4731
+    "p": 0.4822
    }
   },
   {
@@ -6470,37 +6470,37 @@
      2009,
      2018
     ],
-    "supF": 31.09,
+    "supF": 30.82,
     "significant": true
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 9.72,
+     "F": 9.77,
      "p": 0.0005
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 4.1,
-     "p": 0.0257
+     "F": 4.05,
+     "p": 0.0267
     },
     {
      "year": 2020,
      "event": "COVID-19",
      "F": 0.04,
-     "p": 0.958
+     "p": 0.9587
     }
    ],
    "za": {
     "stat": -4.1,
-    "p": 0.4366,
+    "p": 0.44,
     "year": 2005
    },
    "cusum": {
-    "stat": 1.2,
-    "p": 0.1105
+    "stat": 1.21,
+    "p": 0.1084
    }
   },
   {
@@ -6514,37 +6514,37 @@
      2000,
      2007
     ],
-    "supF": 50.64,
+    "supF": 50.58,
     "significant": true
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 7.96,
-     "p": 0.0015
+     "F": 7.9,
+     "p": 0.0016
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 4.02,
-     "p": 0.0273
+     "F": 3.95,
+     "p": 0.029
     },
     {
      "year": 2020,
      "event": "COVID-19",
      "F": 0.05,
-     "p": 0.9542
+     "p": 0.9551
     }
    ],
    "za": {
     "stat": -3.89,
-    "p": 0.5805,
+    "p": 0.5806,
     "year": 2005
    },
    "cusum": {
     "stat": 1.23,
-    "p": 0.0954
+    "p": 0.0948
    }
   },
   {
@@ -6558,37 +6558,37 @@
      1998,
      2008
     ],
-    "supF": 21.79,
+    "supF": 21.5,
     "significant": true
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 8.32,
-     "p": 0.0012
+     "F": 8.04,
+     "p": 0.0014
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 11.83,
+     "F": 11.68,
      "p": 0.0001
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 0.07,
-     "p": 0.9354
+     "F": 0.06,
+     "p": 0.9375
     }
    ],
    "za": {
-    "stat": -3.56,
-    "p": 0.7825,
+    "stat": -3.52,
+    "p": 0.8016,
     "year": 2007
    },
    "cusum": {
-    "stat": 1.34,
-    "p": 0.0559
+    "stat": 1.33,
+    "p": 0.0571
    }
   },
   {
@@ -6603,37 +6603,37 @@
      2002,
      2010
     ],
-    "supF": 48.27,
+    "supF": 47.18,
     "significant": true
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 14.85,
+     "F": 14.88,
      "p": 0.0
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 4.11,
-     "p": 0.0256
+     "F": 3.98,
+     "p": 0.0283
     },
     {
      "year": 2020,
      "event": "COVID-19",
      "F": 0.14,
-     "p": 0.8689
+     "p": 0.8703
     }
    ],
    "za": {
-    "stat": -3.72,
-    "p": 0.6851,
+    "stat": -3.73,
+    "p": 0.682,
     "year": 1998
    },
    "cusum": {
     "stat": 1.4,
-    "p": 0.039
+    "p": 0.0387
    }
   },
   {
@@ -10269,31 +10269,31 @@
     "breaks": [
      2015
     ],
-    "supF": 14.4,
+    "supF": 25.5,
     "significant": true
    },
    "chow": [
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 1.02,
-     "p": 0.3783
+     "F": 0.59,
+     "p": 0.5614
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 0.23,
-     "p": 0.7992
+     "F": 0.62,
+     "p": 0.5488
     }
    ],
    "za": {
-    "stat": -6.75,
-    "p": 0.001,
+    "stat": -5.96,
+    "p": 0.0029,
     "year": 2014
    },
    "cusum": {
-    "stat": 0.94,
-    "p": 0.3452
+    "stat": 0.96,
+    "p": 0.3178
    }
   },
   {
@@ -10306,31 +10306,31 @@
     "breaks": [
      2015
     ],
-    "supF": 20.53,
+    "supF": 22.84,
     "significant": true
    },
    "chow": [
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 0.39,
-     "p": 0.6824
+     "F": 0.4,
+     "p": 0.6782
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 2.79,
-     "p": 0.0832
+     "F": 3.19,
+     "p": 0.0608
     }
    ],
    "za": {
-    "stat": -5.05,
-    "p": 0.0548,
+    "stat": -5.19,
+    "p": 0.0372,
     "year": 2014
    },
    "cusum": {
     "stat": 0.86,
-    "p": 0.4554
+    "p": 0.4511
    }
   },
   {
@@ -10343,31 +10343,31 @@
     "breaks": [
      2013
     ],
-    "supF": 10.53,
-    "significant": false
+    "supF": 12.28,
+    "significant": true
    },
    "chow": [
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 0.45,
-     "p": 0.6439
+     "F": 0.49,
+     "p": 0.6167
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 5.68,
-     "p": 0.0102
+     "F": 4.23,
+     "p": 0.028
     }
    ],
    "za": {
-    "stat": -5.13,
-    "p": 0.0434,
+    "stat": -3.68,
+    "p": 0.7124,
     "year": 2012
    },
    "cusum": {
-    "stat": 0.88,
-    "p": 0.4238
+    "stat": 0.87,
+    "p": 0.4318
    }
   },
   {
@@ -10380,31 +10380,31 @@
     "breaks": [
      2015
     ],
-    "supF": 18.77,
+    "supF": 21.01,
     "significant": true
    },
    "chow": [
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 0.4,
-     "p": 0.6742
+     "F": 0.41,
+     "p": 0.6707
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 2.55,
-     "p": 0.1007
+     "F": 2.96,
+     "p": 0.0729
     }
    ],
    "za": {
-    "stat": -4.83,
-    "p": 0.0996,
+    "stat": -4.96,
+    "p": 0.069,
     "year": 2014
    },
    "cusum": {
     "stat": 0.87,
-    "p": 0.4396
+    "p": 0.4345
    }
   },
   {
@@ -16414,7 +16414,7 @@
     "breaks": [
      2018
     ],
-    "supF": 11.85,
+    "supF": 11.86,
     "significant": true
    },
    "chow": [
@@ -16422,12 +16422,12 @@
      "year": 2020,
      "event": "COVID-19",
      "F": 1.68,
-     "p": 0.2248
+     "p": 0.225
     }
    ],
    "cusum": {
     "stat": 0.79,
-    "p": 0.5654
+    "p": 0.564
    }
   },
   {
@@ -16440,7 +16440,7 @@
     "breaks": [
      2018
     ],
-    "supF": 13.63,
+    "supF": 13.69,
     "significant": true
    },
    "chow": [
@@ -16448,12 +16448,12 @@
      "year": 2020,
      "event": "COVID-19",
      "F": 1.44,
-     "p": 0.272
+     "p": 0.2733
     }
    ],
    "cusum": {
     "stat": 0.73,
-    "p": 0.659
+    "p": 0.6538
    }
   },
   {
@@ -20298,7 +20298,7 @@
      2008,
      2020
     ],
-    "supF": 6.98,
+    "supF": 7.38,
     "significant": false
    },
    "chow": [
@@ -20306,29 +20306,29 @@
      "year": 1998,
      "event": "Asian Financial Crisis",
      "F": 0.03,
-     "p": 0.9753
+     "p": 0.973
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 4.2,
-     "p": 0.0238
+     "F": 4.12,
+     "p": 0.0252
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 6.98,
-     "p": 0.003
+     "F": 7.38,
+     "p": 0.0022
     }
    ],
    "za": {
-    "stat": -3.45,
-    "p": 0.8339,
+    "stat": -3.52,
+    "p": 0.8028,
     "year": 2020
    },
    "cusum": {
     "stat": 1.02,
-    "p": 0.25
+    "p": 0.2443
    }
   },
   {
@@ -20343,37 +20343,37 @@
      2008,
      2016
     ],
-    "supF": 16.45,
+    "supF": 16.48,
     "significant": true
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 2.7,
-     "p": 0.0817
+     "F": 2.68,
+     "p": 0.0833
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 3.74,
-     "p": 0.0343
+     "F": 3.75,
+     "p": 0.034
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 0.05,
-     "p": 0.9483
+     "F": 0.06,
+     "p": 0.9464
     }
    ],
    "za": {
-    "stat": -2.3,
-    "p": 0.9987,
+    "stat": -2.32,
+    "p": 0.9984,
     "year": 2006
    },
    "cusum": {
     "stat": 1.15,
-    "p": 0.1407
+    "p": 0.1408
    }
   },
   {
@@ -20387,37 +20387,37 @@
      1998,
      2009
     ],
-    "supF": 11.29,
-    "significant": false
+    "supF": 11.61,
+    "significant": true
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 0.25,
-     "p": 0.7822
+     "F": 0.35,
+     "p": 0.7063
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 3.84,
-     "p": 0.0318
+     "F": 4.49,
+     "p": 0.0188
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 0.77,
-     "p": 0.4725
+     "F": 0.84,
+     "p": 0.4417
     }
    ],
    "za": {
-    "stat": -4.94,
-    "p": 0.0732,
+    "stat": -4.86,
+    "p": 0.092,
     "year": 2001
    },
    "cusum": {
     "stat": 1.06,
-    "p": 0.209
+    "p": 0.2116
    }
   },
   {
@@ -20432,37 +20432,37 @@
      2009,
      2015
     ],
-    "supF": 14.68,
+    "supF": 14.67,
     "significant": true
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 1.35,
-     "p": 0.2731
+     "F": 1.31,
+     "p": 0.283
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
      "F": 1.15,
-     "p": 0.3275
+     "p": 0.3303
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 0.14,
-     "p": 0.8704
+     "F": 0.15,
+     "p": 0.8616
     }
    ],
    "za": {
-    "stat": -2.81,
-    "p": 0.9834,
-    "year": 2002
+    "stat": -2.84,
+    "p": 0.9811,
+    "year": 2003
    },
    "cusum": {
-    "stat": 1.02,
-    "p": 0.2524
+    "stat": 1.01,
+    "p": 0.2552
    }
   },
   {
@@ -24516,31 +24516,31 @@
      2001,
      2010
     ],
-    "supF": 4.31,
+    "supF": 4.36,
     "significant": false
    },
    "chow": [
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 5.32,
-     "p": 0.0116
+     "F": 5.36,
+     "p": 0.0112
     },
     {
      "year": 2020,
      "event": "COVID-19",
      "F": 0.82,
-     "p": 0.453
+     "p": 0.4515
     }
    ],
    "za": {
-    "stat": -7.7,
-    "p": 0.001,
+    "stat": -4.77,
+    "p": 0.1151,
     "year": 2009
    },
    "cusum": {
-    "stat": 0.91,
-    "p": 0.3858
+    "stat": 0.9,
+    "p": 0.3894
    }
   },
   {
@@ -24568,7 +24568,7 @@
      "year": 2020,
      "event": "COVID-19",
      "F": 1.32,
-     "p": 0.2852
+     "p": 0.2851
     }
    ],
    "za": {
@@ -24592,31 +24592,31 @@
      2001,
      2011
     ],
-    "supF": 7.74,
+    "supF": 7.94,
     "significant": false
    },
    "chow": [
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 6.33,
-     "p": 0.0057
+     "F": 6.42,
+     "p": 0.0054
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 1.43,
-     "p": 0.2576
+     "F": 1.44,
+     "p": 0.2562
     }
    ],
    "za": {
-    "stat": -4.92,
-    "p": 0.0765,
+    "stat": -4.99,
+    "p": 0.0648,
     "year": 2010
    },
    "cusum": {
     "stat": 0.99,
-    "p": 0.2855
+    "p": 0.2847
    }
   },
   {
@@ -24648,13 +24648,13 @@
     }
    ],
    "za": {
-    "stat": -5.4,
+    "stat": -5.41,
     "p": 0.0192,
     "year": 2009
    },
    "cusum": {
     "stat": 1.05,
-    "p": 0.2242
+    "p": 0.2243
    }
   },
   {
@@ -28553,37 +28553,37 @@
     "breaks": [
      2007
     ],
-    "supF": 11.55,
-    "significant": true
+    "supF": 11.2,
+    "significant": false
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 4.82,
-     "p": 0.0146
+     "F": 4.66,
+     "p": 0.0165
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 7.44,
-     "p": 0.0021
+     "F": 7.25,
+     "p": 0.0025
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 1.74,
-     "p": 0.191
+     "F": 1.77,
+     "p": 0.1857
     }
    ],
    "za": {
-    "stat": -4.05,
-    "p": 0.4718,
+    "stat": -4.06,
+    "p": 0.4644,
     "year": 2004
    },
    "cusum": {
     "stat": 0.94,
-    "p": 0.3357
+    "p": 0.339
    }
   },
   {
@@ -28598,37 +28598,37 @@
      2005,
      2011
     ],
-    "supF": 11.42,
+    "supF": 11.43,
     "significant": false
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 1.16,
-     "p": 0.3265
+     "F": 1.17,
+     "p": 0.3223
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
      "F": 0.29,
-     "p": 0.7522
+     "p": 0.753
     },
     {
      "year": 2020,
      "event": "COVID-19",
      "F": 0.18,
-     "p": 0.8376
+     "p": 0.8397
     }
    ],
    "za": {
-    "stat": -5.69,
-    "p": 0.0069,
+    "stat": -5.66,
+    "p": 0.0077,
     "year": 2004
    },
    "cusum": {
     "stat": 1.25,
-    "p": 0.0892
+    "p": 0.0896
    }
   },
   {
@@ -28641,37 +28641,37 @@
     "breaks": [
      2005
     ],
-    "supF": 63.58,
+    "supF": 32.2,
     "significant": true
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 5.45,
-     "p": 0.009
+     "F": 2.95,
+     "p": 0.0663
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 39.51,
+     "F": 16.98,
      "p": 0.0
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 2.41,
-     "p": 0.1054
+     "F": 2.67,
+     "p": 0.0844
     }
    ],
    "za": {
-    "stat": -7.19,
+    "stat": -6.68,
     "p": 0.001,
     "year": 2004
    },
    "cusum": {
-    "stat": 1.24,
-    "p": 0.0938
+    "stat": 1.17,
+    "p": 0.1321
    }
   },
   {
@@ -28686,37 +28686,37 @@
      2005,
      2011
     ],
-    "supF": 9.41,
+    "supF": 9.47,
     "significant": false
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 1.62,
-     "p": 0.2132
+     "F": 1.64,
+     "p": 0.2089
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
      "F": 0.16,
-     "p": 0.8561
+     "p": 0.8549
     },
     {
      "year": 2020,
      "event": "COVID-19",
      "F": 0.04,
-     "p": 0.962
+     "p": 0.963
     }
    ],
    "za": {
-    "stat": -7.94,
+    "stat": -7.89,
     "p": 0.001,
     "year": 2004
    },
    "cusum": {
     "stat": 1.15,
-    "p": 0.1415
+    "p": 0.1419
    }
   },
   {
@@ -33014,37 +33014,37 @@
      2006,
      2020
     ],
-    "supF": 6.56,
+    "supF": 6.3,
     "significant": false
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 0.11,
-     "p": 0.8954
+     "F": 0.1,
+     "p": 0.9049
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 0.01,
-     "p": 0.9874
+     "F": 0.02,
+     "p": 0.9812
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 6.56,
-     "p": 0.004
+     "F": 6.3,
+     "p": 0.0048
     }
    ],
    "za": {
-    "stat": -1.7,
+    "stat": -1.72,
     "p": 0.999,
     "year": 1997
    },
    "cusum": {
-    "stat": 0.72,
-    "p": 0.6804
+    "stat": 0.71,
+    "p": 0.6956
    }
   },
   {
@@ -33059,27 +33059,27 @@
      2011,
      2020
     ],
-    "supF": 7.9,
+    "supF": 7.92,
     "significant": false
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 5.16,
-     "p": 0.0112
+     "F": 5.18,
+     "p": 0.011
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 3.82,
+     "F": 3.81,
      "p": 0.0323
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 0.06,
-     "p": 0.9374
+     "F": 0.07,
+     "p": 0.9368
     }
    ],
    "za": {
@@ -33089,7 +33089,7 @@
    },
    "cusum": {
     "stat": 1.28,
-    "p": 0.0762
+    "p": 0.0758
    }
   },
   {
@@ -33104,37 +33104,37 @@
      2008,
      2020
     ],
-    "supF": 30.46,
+    "supF": 29.1,
     "significant": true
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 0.88,
-     "p": 0.4226
+     "F": 0.83,
+     "p": 0.444
     },
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 8.8,
-     "p": 0.0009
+     "F": 7.79,
+     "p": 0.0017
     },
     {
      "year": 2020,
      "event": "COVID-19",
-     "F": 21.98,
+     "F": 23.19,
      "p": 0.0
     }
    ],
    "za": {
-    "stat": -3.48,
-    "p": 0.8214,
-    "year": 2016
+    "stat": -3.4,
+    "p": 0.8561,
+    "year": 2019
    },
    "cusum": {
-    "stat": 1.28,
-    "p": 0.0769
+    "stat": 1.27,
+    "p": 0.0807
    }
   },
   {
@@ -33148,14 +33148,14 @@
      2001,
      2011
     ],
-    "supF": 102.69,
+    "supF": 104.14,
     "significant": true
    },
    "chow": [
     {
      "year": 1998,
      "event": "Asian Financial Crisis",
-     "F": 75.35,
+     "F": 76.57,
      "p": 0.0
     },
     {
@@ -33168,17 +33168,17 @@
      "year": 2020,
      "event": "COVID-19",
      "F": 0.17,
-     "p": 0.8459
+     "p": 0.844
     }
    ],
    "za": {
-    "stat": -4.6,
-    "p": 0.1722,
+    "stat": -4.62,
+    "p": 0.1638,
     "year": 1997
    },
    "cusum": {
     "stat": 1.45,
-    "p": 0.0306
+    "p": 0.0305
    }
   },
   {
@@ -39307,21 +39307,21 @@
      2010,
      2019
     ],
-    "supF": 27.8,
+    "supF": 26.8,
     "significant": true
    },
    "chow": [
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 11.92,
-     "p": 0.0004
+     "F": 11.47,
+     "p": 0.0005
     },
     {
      "year": 2020,
      "event": "COVID-19",
      "F": 0.24,
-     "p": 0.7886
+     "p": 0.7899
     }
    ],
    "za": {
@@ -39329,7 +39329,7 @@
    },
    "cusum": {
     "stat": 0.99,
-    "p": 0.2828
+    "p": 0.2858
    }
   },
   {
@@ -39343,21 +39343,21 @@
      2010,
      2016
     ],
-    "supF": 23.76,
+    "supF": 23.19,
     "significant": true
    },
    "chow": [
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 1.53,
-     "p": 0.2409
+     "F": 1.49,
+     "p": 0.2484
     },
     {
      "year": 2020,
      "event": "COVID-19",
      "F": 0.18,
-     "p": 0.84
+     "p": 0.8359
     }
    ],
    "za": {
@@ -39365,7 +39365,7 @@
    },
    "cusum": {
     "stat": 0.93,
-    "p": 0.3464
+    "p": 0.3465
    }
   },
   {
@@ -39379,7 +39379,7 @@
      2007,
      2015
     ],
-    "supF": 22.24,
+    "supF": 22.12,
     "significant": true
    },
    "chow": [
@@ -39393,17 +39393,17 @@
      "year": 2020,
      "event": "COVID-19",
      "F": 0.31,
-     "p": 0.7391
+     "p": 0.7381
     }
    ],
    "za": {
-    "stat": -4.92,
-    "p": 0.078,
+    "stat": -4.9,
+    "p": 0.0816,
     "year": 2003
    },
    "cusum": {
     "stat": 1.19,
-    "p": 0.1161
+    "p": 0.1164
    }
   },
   {
@@ -39417,21 +39417,21 @@
      2011,
      2019
     ],
-    "supF": 7.0,
+    "supF": 6.68,
     "significant": false
    },
    "chow": [
     {
      "year": 2009,
      "event": "Global Financial Crisis",
-     "F": 7.0,
-     "p": 0.005
+     "F": 6.68,
+     "p": 0.006
     },
     {
      "year": 2020,
      "event": "COVID-19",
      "F": 0.72,
-     "p": 0.4975
+     "p": 0.4967
     }
    ],
    "za": {
@@ -39439,7 +39439,7 @@
    },
    "cusum": {
     "stat": 1.0,
-    "p": 0.2676
+    "p": 0.2719
    }
   },
   {
