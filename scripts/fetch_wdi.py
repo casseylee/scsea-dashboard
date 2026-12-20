@@ -81,7 +81,7 @@ except FileNotFoundError:
 # Governance Indicators (fetch_wgi.py), the Corruption Perceptions Index (fetch_cpi.py)
 # and IMF WEO government debt (fetch_imf_debt.py)
 for extra in ("data/wpp_series.csv", "data/trade_series.csv", "data/climate_series.csv", "data/wgi_series.csv", "data/cpi_series.csv",
-              "data/imf_series.csv"):
+              "data/imf_series.csv", "data/tech_series.csv"):
     try:
         with open(extra) as f:
             ext = [r for r in csv.reader(f)][1:]

@@ -2,6 +2,12 @@
   "note": "What's new on the Home page, newest first. Add a line when a page or panel is added; data refreshes are added automatically from data/meta.json.",
   "updates": [
     {
+      "date": "2026-12-20",
+      "kind": "New",
+      "text": "Technology: where each economy sits in the value chains of electronics, automation, the energy transition and AI hardware (HS 6-digit trade by stage), the electronics cycle and super-cycles in technology metals",
+      "link": "#technology"
+    },
+    {
       "date": "2026-12-19",
       "kind": "New",
       "text": "Exchange rates & monetary policy: short and long swings, the equilibrium exchange rate and structural change, pass-through to inflation, following the Fed, and the balance of payments",
