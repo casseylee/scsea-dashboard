@@ -38,9 +38,9 @@
    30
   ],
   "SEA": [
-   1992,
-   2025,
-   29
+   2000,
+   2023,
+   24
   ],
   "SGP": [
    1989,
@@ -402,5 +402,5 @@
    ]
   }
  },
- "note": "Derived indicators only. xw = % of world exports of the item; xs, ms = % of the economy's total exports, imports; ntr = net trade ratio (X-M)/(X+M); rca = revealed comparative advantage (Balassa); xidx = export value index, 2015 = 100. SEA = sum of the economies reporting that year (shown when 6 or more report)."
+ "note": "Derived indicators only. xw = % of world exports of the item; xs, ms = % of the economy's total exports, imports; ntr = net trade ratio (X-M)/(X+M); rca = revealed comparative advantage (Balassa); xidx = export value index, 2015 = 100. SEA = sum of the economies reporting that year, shown only when Indonesia, Malaysia, the Philippines, Singapore, Thailand and Vietnam all report."
 }
