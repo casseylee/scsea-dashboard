@@ -589,6 +589,10 @@ def main():
     H = history_inputs()
     for case in HIST_CASES:
         cases.append(build_history(case, H))
+    import shock_taiwan                      # forward-looking scenarios (Taiwan), placed before the past shocks
+    tw = shock_taiwan.build(w, next((c for c in cases if c["id"] == "gfc-2008"), None),
+                            next((c for c in old.get("cases", []) if c["id"] == shock_taiwan.CASE["id"]), None))
+    cases.insert(next(i for i, c in enumerate(cases) if c["kind"] == "history"), tw)
     out = {"updated": date.today().isoformat(), "weo_release": rel, "gulf": GULF, "cpi_groups": CPI_GROUPS,
            "cases": cases,
            "sources": {
