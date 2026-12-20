@@ -1695,7 +1695,7 @@
     <h2 id="m-tech">Technology: value chains, cycles and super-cycles</h2>
     <p>The Technology page is produced by <code>scripts/tech.py</code>, run monthly by the "Update technology" workflow (<code>data/tech_trade.csv</code>, <code>tech_cycles.csv</code>, <code>tech_cycles.json</code>, <code>tech_meta.json</code>). It treats technology as a slow external driver: the frontier is mostly abroad, and it reaches Southeast Asia through trade in parts, machines and finished goods inside value chains (Kimura and Ando 2005; Athukorala 2011; Baldwin 2016).</p>
     <p><b>Product basket and stages.</b> Exports and imports with the world, annual, HS 6-digit as reported by each economy to UN Comtrade (1989 on for most; Cambodia from 2000, Laos from 2010; Myanmar, Brunei and Timor-Leste have gaps). 24 product groups in five families (electronics and ICT, automation, energy transition, AI and data-centre hardware, raw materials), each tagged with one stage: raw material, parts and components, capital good or consumer good. The tags are SEASC's, following the end-use logic of the UN Broad Economic Categories (United Nations 2018); mixed-use goods follow BEC convention (computers and network equipment as capital goods, phones, TVs and cars as consumer goods) and hard disks are counted as computer parts. The full list of HS codes is in <code>tech_meta.json</code>. Where a code changed between HS versions, the old and new codes are both listed; a reporter uses one version a year, so they do not overlap.</p>
-    <p><b>Measures.</b> Share of world exports (world = sum of all reporting economies, so Taiwan, which does not report, is missing); share of the economy's own total exports and imports; revealed comparative advantage (Balassa 1965); net trade ratio (X − M)/(X + M); and an export value index (2015 = 100). The tables average the latest three years. "Southeast Asia" is the sum of the economies reporting in a year, shown when at least six report. Only derived shares, ratios and indices are published, never Comtrade trade values. Four series are added to the indicator catalogue and run through the structural-break tests: electronics and ICT share of exports, electronics parts share of exports, share of world electronics exports and the net trade ratio in electronics parts.</p>
+    <p><b>Measures.</b> Share of world exports (world = sum of all reporting economies, so Taiwan, which does not report, is missing); share of the economy's own total exports and imports; revealed comparative advantage (Balassa 1965); net trade ratio (X − M)/(X + M); and an export value index (2015 = 100). The tables average the latest three years. "Southeast Asia" is the sum of the economies reporting in a year, shown only when the six largest (Indonesia, Malaysia, the Philippines, Singapore, Thailand and Vietnam) all report, so a missing large reporter does not show up as a fall. Only derived shares, ratios and indices are published, never Comtrade trade values. Four series are added to the indicator catalogue and run through the structural-break tests: electronics and ICT share of exports, electronics parts share of exports, share of world electronics exports and the net trade ratio in electronics parts.</p>
     <ul>
       <li><b>Product-code breaks.</b> Lithium-ion batteries exist as a code from 2012 (HS 850760), electric and plug-in hybrid cars from 2017 (870360, 870370, 870380), chip-making machines from 2007 (8486), network switches and routers from 2007 (851762) and industrial robots from 1996 (847950). Mobile phones before 2007 use HS 852520, which also covers other transmission equipment with a receiver. Solar cells before 2022 (854140) also include LEDs and other light-sensitive devices, so the solar series overstates solar before 2022; from 2022 it uses the photovoltaic codes 854142 and 854143, and LEDs move into the "other semiconductors" group.</li>
       <li><b>Entrepôt trade.</b> Singapore's and Malaysia's exports include re-exports, which raise both exports and imports and push net trade ratios toward zero; Hong Kong is not in the region but shows the same effect.</li>
@@ -4999,22 +4999,22 @@ function teRole(c) {
   const L = teLast(teSer(c, "ict_part")); if (!L) return null;
   const p = teAvg(teSer(c, "ict_part"), "ntr", L), f = teAvg(teSer(c, "ict_final"), "ntr", L);
   if (p == null || f == null) return null;
-  const kind = p > 0.1 ? "component maker: a net exporter of electronics parts" : p < -0.1 && f > 0.1 ? "assembler: it imports parts and exports finished electronics" : p < -0.1 && f < -0.1 ? "mainly a buyer: a net importer of both parts and finished electronics" : "mixed: parts and finished goods roughly balanced";
+  const kind = p > 0.1 ? "a component maker, a net exporter of electronics parts" : p < -0.1 && f > 0.1 ? "an assembler: it imports parts and exports finished electronics" : p < -0.1 && f < -0.1 ? "mainly a buyer, a net importer of both parts and finished electronics" : "in between, with trade in parts and finished goods roughly balanced";
   return { p, f, kind, L };
 }
 function drawTeFind(c) {
   const name = countryName(c), li = [], ict = teSer(c, "ict"), L = teLast(ict);
   if (L) { const xs = teAvg(ict, "xs", L), xs0 = teAvg(ict, "xs", L - 10), xw = teAvg(ict, "xw", L);
     li.push(`<b>Electronics weight.</b> Electronics and ICT goods were ${fmt(xs)}% of ${esc(name)}'s exports in ${L - 2}–${L}` + (xs0 != null ? ` (${fmt(xs0)}% ten years earlier)` : "") + `, ${fmt(xw)}% of world exports of these goods.`); }
-  const r = teRole(c); if (r) li.push(`<b>Position in the chain.</b> ${esc(name)} is a ${r.kind} (net trade ratio ${fxS(r.p, 2)} for parts, ${fxS(r.f, 2)} for finished goods).`);
+  const r = teRole(c); if (r) li.push(`<b>Position in the chain.</b> ${esc(name)} is ${r.kind} (net trade ratio ${fxS(r.p, 2)} for parts, ${fxS(r.f, 2)} for finished goods).`);
   const strong = Object.keys(S.te.M.basket).map(k => { const s = teSer(c, k), y = teLast(s); return [k, y ? teAvg(s, "rca", y) : null]; }).filter(x => x[1] != null && x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 4);
   if (strong.length) li.push(`<b>Comparative advantage.</b> Strongest in ${strong.map(([k, v]) => `${esc(teLab(k).toLowerCase())} (${v.toFixed(1)})`).join(", ")}.`);
   const J = S.te.J && S.te.J.ict && S.te.J.ict[c];
   if (J && J.sync_world != null) li.push(`<b>Electronics cycle.</b> Its electronics exports move with the world cycle with a correlation of ${J.sync_world.toFixed(2)}` + (J.sync_gdp != null ? `, and with its own GDP cycle at ${J.sync_gdp.toFixed(2)}` : "") + `.`);
-  const risers = TE_WATCH.map(([k, f]) => { const s = teSer(c, k).filter(p => p[f] != null); if (s.length < 5) return null; const a = teAvg(s, f, s[0].y + 2), b = teAvg(s, f, teLast(s)); return [k, f, a, b]; }).filter(x => x && x[3] > x[2] && x[3] > 0.5).sort((p, q) => (q[3] - q[2]) - (p[3] - p[2]));
+  const risers = TE_WATCH.filter(([k]) => k !== "nickel").map(([k, f]) => { const s = teSer(c, k).filter(p => p[f] != null); if (s.length < 5) return null; const a = teAvg(s, f, s[0].y + 2), b = teAvg(s, f, teLast(s)); return [k, f, a, b]; }).filter(x => x && x[3] > x[2] && x[3] > 0.5).sort((p, q) => (q[3] - q[2]) - (p[3] - p[2]));
   if (risers.length) li.push(`<b>New technologies.</b> The biggest rise on the watch list is ${esc(teLab(risers[0][0]).toLowerCase())}: ${fmt(risers[0][2])}% to ${fmt(risers[0][3])}% of ${risers[0][1] === "ms" ? "its imports" : "world exports"}.`);
-  for (const m of ["nickel", "tin", "copper"]) { const s = teSer(c, m), y = teLast(s), v = y ? teAvg(s, "rca", y) : null, sc = S.te.J && S.te.J.metals && S.te.J.metals[m];
-    if (v != null && v > 2 && sc) li.push(`<b>Raw materials.</b> ${esc(name)} has a strong comparative advantage in ${m} (${v.toFixed(1)}); the real ${m} price is ${sc.latest_super < 0 ? "below" : "above"} its super-cycle trend (${fxS(100 * sc.latest_super, 0)}%), after a super-cycle peak in ${sc.super_peaks[sc.super_peaks.length - 1]}.`); }
+  const raws = ["nickel", "tin", "copper"].map(m => { const s = teSer(c, m), y = teLast(s), v = y ? teAvg(s, "rca", y) : null, sc = S.te.J && S.te.J.metals && S.te.J.metals[m]; return v != null && v > 2 && sc ? `${m} (comparative advantage ${v.toFixed(1)}; real price ${Math.abs(100 * sc.latest_super).toFixed(0)}% ${sc.latest_super < 0 ? "below" : "above"} its super-cycle trend, last super-cycle peak ${sc.super_peaks[sc.super_peaks.length - 1]})` : null; }).filter(Boolean);
+  if (raws.length) li.push(`<b>Raw materials and super-cycles.</b> ${esc(name)} is a strong exporter of ${raws.join("; ")}.`);
   $("te-find-list").innerHTML = li.map(x => `<li>${x}</li>`).join("") || `<li>No technology trade data for ${esc(name)}.</li>`;
 }
 function teNtrBar(v) { if (v == null) return ""; const w = 70, x0 = w / 2, x1 = x0 + v * x0; return `<svg width="${w}" height="10" aria-hidden="true" style="vertical-align:-1px;margin-left:6px"><line x1="${x0}" x2="${x0}" y1="0" y2="10" stroke="var(--text-secondary)"/><rect x="${Math.min(x0, x1)}" y="2" width="${Math.abs(x1 - x0)}" height="6" fill="var(${v >= 0 ? "--ga-1" : "--ga-2"})"/></svg>`; }
@@ -5024,7 +5024,7 @@ function drawTeChain(c) {
   const row = (k, bold, stg) => { const s = teSer(c, k), y = teLast(s); if (!y) return "";
     const xw = teAvg(s, "xw", y), xw0 = teAvg(s, "xw", y - 10), rca = teAvg(s, "rca", y), ntr = teAvg(s, "ntr", y), b = B[k] || {};
     const tip = `<b>${esc(teLab(k))}</b>, ${esc(name)}, average ${y - 2}–${y}` + (b.hs ? `<br>HS ${b.hs.join(", ")}${b.less && b.less.length ? ` less ${b.less.join(", ")}` : ""}${b.from > 1989 ? `<br>Product code exists from ${b.from}` : ""}` : "") + `<br>Share of ${esc(name)}'s exports: ${fmt(teAvg(s, "xs", y))}%; of imports: ${fmt(teAvg(s, "ms", y))}%`;
-    return `<tr class="hit" data-tip="${esc(tip)}"><td>${bold ? `<b>${esc(teLab(k))}</b>` : esc(teLab(k))}</td><td>${stg}</td><td class="num">${fmt(xw)}</td><td class="num">${xw0 == null || xw == null ? "–" : fxS(xw - xw0, 2)}</td><td class="num">${rca == null ? "–" : rca >= 1 ? `<b>${rca.toFixed(2)}</b>` : rca.toFixed(2)}</td><td>${ntr == null ? "–" : fxS(ntr, 2) + teNtrBar(ntr)}</td></tr>`; };
+    return `<tr class="hit" data-tip="${esc(tip)}"><td>${bold ? `<b>${esc(teLab(k))}</b>` : esc(teLab(k))}</td><td>${stg}</td><td class="num">${fmt(xw)}</td><td class="num">${xw0 == null || xw == null ? "–" : fxS(xw - xw0, 2)}</td><td class="num">${rca == null ? "–" : rca >= 1 ? `<b>${rca.toFixed(2)}</b>` : rca.toFixed(2)}</td><td style="white-space:nowrap">${ntr == null ? "–" : fxS(ntr, 2) + teNtrBar(ntr)}</td></tr>`; };
   for (const [f, lab] of TE_FAM) {
     t += `<tr><th colspan="6" style="text-align:left;padding-top:10px">${esc(lab)}</th></tr>`;
     if (f === "ict") t += row("ict", true, "All") + row("ict_part", true, "Parts") + row("ict_final", true, "Finished");
@@ -5055,8 +5055,8 @@ function drawTeShare(c) {
 function drawTeCycle(c) {
   const w = S.te.cyc.get("ict_x|WLD") || [], e = S.te.cyc.get("ict_x|" + c) || [], J = (S.te.J && S.te.J.ict) || {};
   if (!w.length) { $("te-cycle-chart").innerHTML = "<p class='meta'>No cycle results yet.</p>"; return; }
-  const pct = v => 100 * v, ser = [{ pts: w.map(p => [p.y, pct(p.short)]), col: "--ga-mark", w: 1.5, dash: "5 4" }, { pts: w.map(p => [p.y, pct(p.long)]), col: "--ga-6", w: 2.4 },
-    { pts: e.map(p => [p.y, pct(p.short)]), col: "--ga-1", w: 2.2 }, { pts: e.map(p => [p.y, pct(p.long)]), col: "--ga-2", w: 2.2, dash: "3 3" }];
+  const pct = v => 100 * v, ser = [{ pts: w.map(p => [p.y, pct(p.short)]), col: "--ga-mark", w: 1.5, dash: "5 4", gap: 1.5 }, { pts: w.map(p => [p.y, pct(p.long)]), col: "--ga-6", w: 2.4, gap: 1.5 },
+    { pts: e.map(p => [p.y, pct(p.short)]), col: "--ga-1", w: 2.2, gap: 1.5 }, { pts: e.map(p => [p.y, pct(p.long)]), col: "--ga-2", w: 2.2, dash: "3 3", gap: 1.5 }];
   const vals = ser.flatMap(s => s.pts.map(p => p[1])), m = Math.max(5, ...vals.map(Math.abs)) * 1.1;
   const yrs = [...w, ...e].map(p => p.y), tr = (J.WLD && J.WLD.short_troughs) || [];
   fxTs($("te-cycle-chart"), { series: ser, x0: Math.min(...yrs), x1: Math.max(...yrs), lo: -m, hi: m, H: 280, zero: true, yLabel: "% deviation from trend", vlines: tr.map(t => ({ t })),
@@ -5071,7 +5071,7 @@ function drawTeCycle(c) {
 function drawTeSuper() {
   const k = $("te-metal").value, s = S.te.cyc.get(k + "|WLD") || [], J = S.te.J && S.te.J.metals && S.te.J.metals[k];
   if (!s.length) { $("te-super-chart").innerHTML = "<p class='meta'>No data.</p>"; return; }
-  const pct = v => 100 * v, ser = [{ pts: s.map(p => [p.y, pct(p.short)]), col: "--ga-6", w: 1.4 }, { pts: s.map(p => [p.y, pct(p.long)]), col: "--ga-2", w: 2.6 }];
+  const pct = v => 100 * v, ser = [{ pts: s.map(p => [p.y, pct(p.short)]), col: "--ga-6", w: 1.4, gap: 1.5 }, { pts: s.map(p => [p.y, pct(p.long)]), col: "--ga-2", w: 2.6, gap: 1.5 }];
   const m = Math.max(...ser.flatMap(q => q.pts.map(p => Math.abs(p[1])))) * 1.1, name = { nickel: "Nickel", tin: "Tin", copper: "Copper", aluminum: "Aluminium" }[k];
   fxTs($("te-super-chart"), { series: ser, x0: s[0].y, x1: s[s.length - 1].y, lo: -m, hi: m, H: 280, zero: true, yLabel: `${name}, real price: % deviation from trend`, bands: [[s[s.length - 1].y - 5, s[s.length - 1].y, "--band"]],
     tip: t => { const y = Math.round(t), p = s.find(q => q.y === y); return p ? `<b>${name}, ${y}</b><br>Super-cycle: ${fxS(pct(p.long), 0)}%<br>Short cycle: ${fxS(pct(p.short), 0)}%` : ""; } });
@@ -5094,9 +5094,10 @@ function drawTeImpact(c) {
 }
 function drawTeWatch(c) {
   const box = $("te-watch-grid"); box.innerHTML = "";
-  for (const [k, f] of TE_WATCH) {
+  const cells = TE_WATCH.map(([k, f]) => { const d = document.createElement("div"); d.innerHTML = `<h3>${esc(teLab(k))}</h3><p class="meta" style="margin:0 0 4px">${f === "ms" ? "% of the economy's imports" : "% of world exports"}</p><div></div>`; box.appendChild(d); return d; });
+  for (const [i, [k, f]] of TE_WATCH.entries()) {
     const own = teSer(c, k).map(p => [p.y, p[f]]).filter(p => p[1] != null), sea = teSer("SEA", k).map(p => [p.y, p[f]]).filter(p => p[1] != null);
-    const d = document.createElement("div"); d.innerHTML = `<h3>${esc(teLab(k))}</h3><p class="meta" style="margin:0 0 4px">${f === "ms" ? "% of the economy's imports" : "% of world exports"}</p><div></div>`; box.appendChild(d);
+    const d = cells[i];
     if (!own.length && !sea.length) { d.lastChild.innerHTML = "<p class='meta'>No data.</p>"; continue; }
     const yrs = [...own, ...sea].map(p => p[0]), hi = Math.max(...own.map(p => p[1]), ...sea.map(p => p[1]), 0.01) * 1.1;
     fxTs(d.lastChild, { series: [{ pts: sea, col: "--ga-mark", dash: "5 4", w: 1.4, gap: 1.5 }, { pts: own, col: "--ga-1", w: 2.2, gap: 1.5 }], x0: Math.min(...yrs), x1: Math.max(...yrs), lo: 0, hi, H: 170,

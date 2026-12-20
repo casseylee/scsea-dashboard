@@ -40,6 +40,7 @@ M49 = {"BRN": 96, "KHM": 116, "IDN": 360, "LAO": 418, "MYS": 458, "MMR": 104,
 ISO = {v: k for k, v in M49.items()}
 FIRST, LAST = 1989, date.today().year - 1
 YEARS = list(range(FIRST, LAST + 1))
+BIG6 = ["IDN", "MYS", "PHL", "SGP", "THA", "VNM"]
 NOT_COUNTRY = {0, 97, 492, 899, 838, 839, 568, 577, 636, 637, 527, 473, 290, 697}
 
 # item: (label, family, stage, codes added, codes subtracted, first usable year)
@@ -175,7 +176,7 @@ def build_trade(own, wld):
     for y in YEARS:
         for f in ("X", "M"):
             parts = [V[(c, y, f)] for c in M49 if (c, y, f) in V]
-            if len(parts) >= 6:
+            if all((c, y, f) in V for c in BIG6):   # the aggregate needs all six large economies
                 V[("SEA", y, f)] = {k: (sum(p[k] for p in parts if p.get(k) is not None) if any(p.get(k) is not None for p in parts) else None) for k in keys + ["TOTAL"]}
     rows, cover = [], defaultdict(list)
     base = {}
@@ -346,7 +347,7 @@ meta.update({
     "groups": {g: {"label": GROUP_LABEL[g], "items": m} for g, m in GROUPS.items()},
     "note": "Derived indicators only. xw = % of world exports of the item; xs, ms = % of the economy's total exports, imports; "
             "ntr = net trade ratio (X-M)/(X+M); rca = revealed comparative advantage (Balassa); xidx = export value index, 2015 = 100. "
-            "SEA = sum of the economies reporting that year (shown when 6 or more report).",
+            "SEA = sum of the economies reporting that year, shown only when Indonesia, Malaysia, the Philippines, Singapore, Thailand and Vietnam all report.",
 })
 json.dump(meta, open(D + "tech_meta.json", "w"), indent=1)
 print("done; Comtrade calls:", calls)
