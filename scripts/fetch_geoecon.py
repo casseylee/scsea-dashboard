@@ -133,11 +133,38 @@ def unga():
     links = sorted(set(re.findall(r'(?:https://digitallibrary\.un\.org)?/record/4060887/files/[^"\'?#\s<>]+\.csv', html)))
     url = ("https://digitallibrary.un.org" + links[-1]) if links and links[-1].startswith("/") else (links[-1] if links else REC + "/files/2025_7_23_ga_voting.csv")
     print("UNGA voting file:", url)
-    try:
-        resp = urllib.request.urlopen(urllib.request.Request(url, headers=ua), timeout=900)
-    except Exception as e:
-        print("UNGA download failed:", e); return
-    rd = csv.DictReader(io.TextIOWrapper(resp, encoding="utf-8", errors="ignore"))
+    import gzip, tempfile
+    tmp = None
+    for u in (url, url + "?ln=en", url + "?download=1"):
+        try:
+            resp = urllib.request.urlopen(urllib.request.Request(u, headers={**ua, "Accept": "text/csv,*/*"}), timeout=900)
+            print("  GET", u, resp.status, resp.headers.get("Content-Type"), resp.headers.get("Content-Length"), resp.headers.get("Content-Encoding"))
+            fd, tmp = tempfile.mkstemp(suffix=".csv")
+            with os.fdopen(fd, "wb") as fh:
+                while True:
+                    b = resp.read(1 << 20)
+                    if not b:
+                        break
+                    fh.write(b)
+            size = os.path.getsize(tmp)
+            head = open(tmp, "rb").read(300)
+            print("  bytes:", size, "head:", head[:200])
+            if head[:2] == b"\x1f\x8b":
+                with gzip.open(tmp, "rb") as g, open(tmp + ".u", "wb") as o:
+                    o.write(g.read())
+                tmp = tmp + ".u"; head = open(tmp, "rb").read(300)
+            if size > 1_000_000 and b"<html" not in head.lower():
+                break
+        except Exception as e:
+            print("  download failed:", u, e)
+        tmp = None
+    if not tmp:
+        print("UNGA: no usable file; skipping."); return
+    fh = open(tmp, encoding="utf-8-sig", errors="ignore", newline="")
+    first = fh.readline()
+    while first and not first.strip():
+        first = fh.readline()
+    rd = csv.DictReader(fh, fieldnames=next(csv.reader([first])))
     cols = {c.lower(): c for c in (rd.fieldnames or [])}
     print("columns:", rd.fieldnames)
     pick = lambda *names: next((cols[n] for n in names if n in cols), None)
