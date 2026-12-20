@@ -32,7 +32,7 @@ DEMAND_PARTNERS = ["TWN", "CHN", "HKG", "USA", "JPN", "KOR", "EU", "IND", "AUS"]
 
 # Migrant workers in Taiwan with valid permits, end of October 2026 (industrial + social welfare).
 # Taiwan Ministry of Labor, Workforce Development Agency, Table 12-3 "Foreign workers in Taiwan by
-# nationality" (statdb.mol.gov.tw). Check against the table when it is next updated.
+# nationality" (statdb.mol.gov.tw), checked 2026-12-20. Update when the table is next released.
 WORKERS_TW = {"as_of": "2026-10", "IDN": 318554, "PHL": 193313, "THA": 71978, "VNM": 247339,
               "source": "Taiwan Ministry of Labor, Workforce Development Agency, foreign workers in Taiwan by nationality (end of October 2026)"}
 
