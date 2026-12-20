@@ -88,7 +88,9 @@ CASE = {
     "benchmarks": {"MYS": {"source": "IISS (June 2026)", "crisis": [2.1, 4.1], "conflict": [24, 41],
                            "note": ("IISS adds gross losses of exports, tourism-industry value added (including domestic "
                                     "tourism) and FDI inflows, and its maximum war case assumes world trade halves. SEASC counts "
-                                    "lost value added only, so its figures are lower on like-for-like assumptions.")}},
+                                    "lost value added only. In a quarantine SEASC is a little higher, because it also counts "
+                                    "weaker partner demand, chips and freight; in a war it is lower, mainly because of the gross "
+                                    "counting and the smaller world-trade shock.")}},
     "philippines": [
         "The northernmost Philippine islands (Batanes) lie less than 200 km from Taiwan across the Bashi Channel, one of the "
         "routes Chinese and US naval forces would use to enter or leave the Western Pacific.",

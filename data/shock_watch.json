@@ -10947,7 +10947,7 @@ null
 24,
 41
 ],
-"note":"IISS adds gross losses of exports, tourism-industry value added (including domestic tourism) and FDI inflows, and its maximum war case assumes world trade halves. SEASC counts lost value added only, so its figures are lower on like-for-like assumptions."
+"note":"IISS adds gross losses of exports, tourism-industry value added (including domestic tourism) and FDI inflows, and its maximum war case assumes world trade halves. SEASC counts lost value added only. In a quarantine SEASC is a little higher, because it also counts weaker partner demand, chips and freight; in a war it is lower, mainly because of the gross counting and the smaller world-trade shock."
 }
 },
 "philippines":[
