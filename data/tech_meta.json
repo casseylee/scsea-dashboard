@@ -666,5 +666,5 @@
    ]
   }
  },
- "note": "Derived indicators only. xw = % of world exports of the item; xs, ms = % of the economy's total exports, imports; ntr = net trade ratio (X-M)/(X+M); rca = revealed comparative advantage (Balassa); xidx = export value index, 2015 = 100. SEA = sum of the economies reporting that year, shown only when Indonesia, Malaysia, the Philippines, Singapore, Thailand and Vietnam all report."
+ "note": "Derived indicators only. xw = % of world exports of the item; xs, ms = % of the economy's total exports, imports; ntr = net trade ratio (X-M)/(X+M); rca = revealed comparative advantage (Balassa); xidx = export value index, 2015 = 100; ruv = relative export unit value (own $/kg over world $/kg, export-weighted geometric mean over HS codes; 1 = world average). SEA = sum of the economies reporting that year, shown only when Indonesia, Malaysia, the Philippines, Singapore, Thailand and Vietnam all report."
 }
