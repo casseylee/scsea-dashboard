@@ -4,6 +4,12 @@
     {
       "date": "2026-12-20",
       "kind": "New",
+      "text": "Trade linkages: do trade agreements make trade more resilient? Tests on partner concentration, dependence on the largest supplier, and whether trade between partners with an agreement held up better in the 2009 and 2020 shocks",
+      "link": "#trade/ag-panel"
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "New",
       "text": "Trade linkages: tests of whether trade agreements change trade, a gravity event study of bilateral trade before and after each agreement, effects by type of agreement and on value-chain links, and on each economy's trade structure",
       "link": "#trade/ag-panel"
     },

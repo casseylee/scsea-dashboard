@@ -240,7 +240,7 @@ def main():
     gv["iy"] = gv.i + "_" + gv.year.astype(str); gv["jy"] = gv.j + "_" + gv.year.astype(str)
     gv = add_lags(gv, evmap)
     gvc = {}
-    for col, lab in [("fva_from_share", "Partner's share of the foreign value added in the economy's exports (backward link)"),
+    for col, lab in [("fva_from_share", "Partner's value added embodied in the economy's exports, % of gross exports (backward link)"),
                      ("vax_to_share", "Partner's share of the economy's value-added exports absorbed (forward link)")]:
         d = gv.dropna(subset=[col]).copy(); d["y"] = d[col]
         r = phase_in(d, "y", "pair + iy + jy", "pair"); r["label"] = lab
@@ -250,56 +250,118 @@ def main():
     # ---- 3. country-level structure on agreement coverage ----
     ts = pd.read_csv(os.path.join(D, "trade_series.csv"))
     gvcc = pd.read_csv(os.path.join(D, "gvc.csv"))
-    base = {}
-    for i in SEA:
-        b = bil[(bil.country == i) & bil.partner.isin(partners) & bil.export_share.notna()]
-        if b.empty:
-            continue
-        y0 = sorted(b.year.unique())[:3]
-        w = b[b.year.isin(y0)].groupby("partner").export_share.mean()
-        base[i] = w
-    cov = []
-    for i, w in base.items():
-        for t in range(1989, 2026):
-            row = dict(country=i, year=t)
-            for k, nm in [(0, "cov"), (4, "cov_l4"), (8, "cov_l8"), (-4, "cov_f4")]:
-                row[nm] = sum(w.get(j, 0) * treat(evmap[(i, j)], t - k)["fta"] for j in w.index) / 10  # per 10 percentage points of exports
-            cov.append(row)
-    cov = pd.DataFrame(cov)
+    def coverage(col):
+        base = {}
+        for i in SEA:
+            b = bil[(bil.country == i) & bil.partner.isin(partners) & bil[col].notna()]
+            if b.empty:
+                continue
+            y0 = sorted(b.year.unique())[:3]
+            base[i] = b[b.year.isin(y0)].groupby("partner")[col].mean()
+        rows_ = []
+        for i, w in base.items():
+            for t in range(1989, 2026):
+                row = dict(country=i, year=t)
+                for k, nm in [(0, "cov"), (4, "cov_l4"), (8, "cov_l8"), (-4, "cov_f4")]:
+                    row[nm] = sum(w.get(j, 0) * treat(evmap[(i, j)], t - k)["fta"] for j in w.index) / 10  # per 10 percentage points of trade
+                rows_.append(row)
+        return pd.DataFrame(rows_)
+    cov = coverage("export_share")
+    covm = coverage("import_share")
     outs = [("TRD.X.INT", "Intermediate goods, % of exports", ts), ("TRD.M.INT", "Intermediate goods, % of imports", ts),
             ("TRD.X.HT", "High-technology manufactures, % of exports", ts), ("TRD.X.MHT", "Medium- and high-tech manufactures, % of exports", ts),
             ("TRD.RCA.N", "Products with comparative advantage (RCA ≥ 1)", ts), ("TRD.HHI", "Export concentration (HHI, 0–10,000)", ts),
             ("gvc_part", "GVC participation, % of gross exports", gvcc), ("fva_share", "Backward GVC (foreign content), % of gross exports", gvcc),
             ("dvx_share", "Forward GVC, % of gross exports", gvcc)]
+    def country_test(oid, lab, d, cv, flow="X"):
+        d = d.merge(cv, on=["country", "year"]).dropna()
+        if d.country.nunique() < 5:
+            return None
+        fit = pf.feols("y ~ cov + cov_l4 + cov_l8 + cov_f4 | country + year", data=d, vcov={"CRV1": "country"})
+        tot_ = lincomb(fit, ["cov", "cov_l4", "cov_l8"])
+        lead = coefs(fit, ["cov_f4"]).get("cov_f4", {})
+        boot = wcr_boot(d, ["cov", "cov_l4", "cov_l8", "cov_f4"], [1, 1, 1, 0])
+        sd = float(d.y.std())
+        return dict(id=oid, label=lab, flow=flow, n=int(fit._N), economies=int(d.country.nunique()), years=[int(d.year.min()), int(d.year.max())],
+                    total=tot_, lead=lead, boot_p_total=boot, sd=round(sd, 3), mean=round(float(d.y.mean()), 3))
+
     struct = []
     for oid, lab, src in outs:
         if oid.startswith("TRD."):
             d = src[src.indicator == oid][["country", "year", "value"]].rename(columns={"value": "y"})
         else:
             d = src[["country", "year", oid]].rename(columns={oid: "y"})
-        d = d.merge(cov, on=["country", "year"]).dropna()
-        if d.country.nunique() < 5:
+        r = country_test(oid, lab, d, covm if oid == "TRD.M.INT" else cov, "M" if oid == "TRD.M.INT" else "X")
+        if r:
+            struct.append(r)
+
+    # ---- 4. resilience: partner concentration and supplier dependence ----
+    top = pd.read_csv(os.path.join(D, "trade_top_partners.csv"))
+    top = top[top.partner_code != 0]
+    res = []
+    for flow, cv, nm in [("X", cov, "export"), ("M", covm, "import")]:
+        t_ = top[top.flow == flow]
+        hhi = t_.groupby(["country", "year"]).share.apply(lambda s_: float((s_ ** 2).sum())).reset_index(name="y")
+        top1 = t_[t_["rank"] == 1][["country", "year", "share"]].rename(columns={"share": "y"})
+        top3 = t_[t_["rank"] <= 3].groupby(["country", "year"]).share.sum().reset_index(name="y")
+        for oid, lab, d in [(f"P.HHI.{flow}", f"Partner concentration of {nm}s (HHI over the top 10 partners, 0–10,000)", hhi),
+                            (f"P.TOP1.{flow}", f"Largest {'export market' if flow == 'X' else 'import supplier'}, % of {nm}s", top1),
+                            (f"P.TOP3.{flow}", f"Top 3 {'export markets' if flow == 'X' else 'import suppliers'}, % of {nm}s", top3)]:
+            r = country_test(oid, lab, d, cv, flow)
+            if r:
+                res.append(r)
+    single = {"CHN", "USA", "JPN", "KOR", "TWN", "HKG", "IND", "AUS", "DEU", "FRA", "GBR", "NLD"} | set(SEA)
+    npart = pd.read_csv(os.path.join(D, "net_partners.csv"))
+    npart = npart[npart.partner.isin(single) & (npart.partner != npart.country)]
+    sup = npart.groupby(["country", "year"]).va_origin.max().reset_index(name="y")
+    r = country_test("SUP", "Largest single foreign supplier: its value added, % of the economy's gross output (ADB MRIO)", sup, covm, "M")
+    if r:
+        res.append(r)
+    gp_ = pd.read_csv(os.path.join(D, "gvc_partners.csv"))
+    gp_ = gp_[gp_.partner.isin(single) & (gp_.partner != gp_.country)]
+    fmax = gp_.groupby(["country", "year"]).fva_from_share.max().reset_index(name="y")
+    r = country_test("FVA.TOP1", "Largest single foreign source of value added in exports, % of gross exports (ADB MRIO)", fmax, covm, "M")
+    if r:
+        res.append(r)
+
+    # ---- 5. do pairs with agreements hold up better in shocks? (annual flows) ----
+    srows = []
+    for r_ in bil.itertuples():
+        if not (2005 <= r_.year <= 2012 or 2016 <= r_.year <= 2022) or r_.partner not in partners or r_.country == r_.partner:
             continue
-        fit = pf.feols("y ~ cov + cov_l4 + cov_l8 + cov_f4 | country + year", data=d, vcov={"CRV1": "country"})
-        tot_ = lincomb(fit, ["cov", "cov_l4", "cov_l8"])
-        lead = coefs(fit, ["cov_f4"]).get("cov_f4", {})
-        boot = wcr_boot(d, ["cov", "cov_l4", "cov_l8", "cov_f4"], [1, 1, 1, 0])
-        sd = float(d.y.std())
-        struct.append(dict(id=oid, label=lab, n=int(fit._N), economies=int(d.country.nunique()), years=[int(d.year.min()), int(d.year.max())],
-                           total=tot_, lead=lead, boot_p_total=boot, sd=round(sd, 3)))
+        X, M = tot.get((r_.country, r_.year, "X")), tot.get((r_.country, r_.year, "M"))
+        if X and not pd.isna(r_.export_share):
+            srows.append(dict(exp=r_.country, imp=r_.partner, year=r_.year, v=r_.export_share / 100 * X / 1e6, i=r_.country, j=r_.partner))
+        if M and not pd.isna(r_.import_share) and r_.partner not in SEA:
+            srows.append(dict(exp=r_.partner, imp=r_.country, year=r_.year, v=r_.import_share / 100 * M / 1e6, i=r_.country, j=r_.partner))
+    sg = pd.DataFrame(srows)
+    sg["pair"] = sg.exp + "_" + sg.imp
+    sg["pair_ep"] = sg.pair + "_" + np.where(sg.year <= 2012, "a", "b")  # pair effects by episode window
+    sg["exp_year"] = sg.exp + "_" + sg.year.astype(str); sg["imp_year"] = sg.imp + "_" + sg.year.astype(str)
+    sg["fta"] = [treat(evmap[(i, j)], t)["fta"] for i, j, t in zip(sg.i, sg.j, sg.year)]
+    shocks = {}
+    for nm, yr, lab in [("gfc", 2009, "Global financial crisis (2009)"), ("covid", 2020, "COVID-19 (2020)")]:
+        sg[f"x_{nm}"] = sg.fta * (sg.year == yr)
+        sg[f"x_{nm}_r"] = sg.fta * (sg.year == yr + 1)
+    sfit = pf.fepois("v ~ fta + x_gfc + x_gfc_r + x_covid + x_covid_r | pair_ep + exp_year + imp_year", data=sg, vcov={"CRV1": "pair"})
+    sc = coefs(sfit, ["x_gfc", "x_gfc_r", "x_covid", "x_covid_r"])
+    for nm, yr, lab in [("gfc", 2009, "Global financial crisis"), ("covid", 2020, "COVID-19")]:
+        shocks[nm] = dict(label=lab, year=yr, shock=sc.get(f"x_{nm}"), rebound=sc.get(f"x_{nm}_r"))
+    shocks["nobs"] = int(sfit._N); shocks["pairs"] = int(sg.pair.nunique())
 
     out = dict(
         updated=pd.Timestamp.today().strftime("%Y-%m-%d"),
         gravity=dict(years=YEARS, nobs=int(es_fit._N), pairs=int(g.pair.nunique()), treated_pairs=treated_pairs, never_treated_pairs=never,
                      switching_pairs=switch, event=event, lead_test=lead_test, phase_in=vol, by_class=cls, depth=depth, extra_agreement=extra),
-        gvc=gvc, structure=struct,
+        gvc=gvc, structure=struct, resilience=dict(country=res, shocks=shocks),
         notes=dict(coverage_base="Base weights: each economy's average export shares in its first three reported years (mostly 1989-1994).",
                    flows="Directed flows = reported share x WDI merchandise total (current US$); SEA-to-SEA flows from the exporter's report, partner-to-SEA flows from the SEA importer's report."))
     json.dump(out, open(os.path.join(D, "agreements_effects.json"), "w"), indent=1)
     print(json.dumps(dict(event=event, lead_test=lead_test, total=vol["total"], lead=vol.get("fta_f4"), cls=cls, depth=depth, extra=extra,
                           gvc={k: (v["total"], v.get("fta_f4")) for k, v in gvc.items()}, sw=switch, never=never), indent=1))
-    for s in struct:
-        print(s["id"], s["total"], s["lead"], s["boot_p_total"])
+    for s_ in struct + res:
+        print(s_["id"], s_["flow"], s_["total"], s_["lead"], s_["boot_p_total"], s_["mean"])
+    print(json.dumps(shocks, indent=1))
 
 
 if __name__ == "__main__":
