@@ -194,7 +194,7 @@
     "p": 0.2416
    },
    "nobs": 3420,
-   "label": "Partner's share of the foreign value added in the economy's exports (backward link)",
+   "label": "Partner's value added embodied in the economy's exports, % of gross exports (backward link)",
    "years": [
     2000,
     2024
@@ -243,6 +243,7 @@
   {
    "id": "TRD.X.INT",
    "label": "Intermediate goods, % of exports",
+   "flow": "X",
    "n": 267,
    "economies": 11,
    "years": [
@@ -260,11 +261,13 @@
     "p": 0.4658
    },
    "boot_p_total": 0.804,
-   "sd": 20.898
+   "sd": 20.898,
+   "mean": 62.162
   },
   {
    "id": "TRD.M.INT",
    "label": "Intermediate goods, % of imports",
+   "flow": "M",
    "n": 268,
    "economies": 11,
    "years": [
@@ -272,21 +275,23 @@
     2025
    ],
    "total": {
-    "b": 3.5882,
-    "se": 1.5782,
-    "p": 0.023
+    "b": 0.7911,
+    "se": 2.7104,
+    "p": 0.7704
    },
    "lead": {
-    "b": 0.1789,
-    "se": 0.7151,
-    "p": 0.8075
+    "b": 0.7334,
+    "se": 1.0549,
+    "p": 0.5028
    },
-   "boot_p_total": 0.158,
-   "sd": 10.976
+   "boot_p_total": 0.778,
+   "sd": 10.976,
+   "mean": 68.524
   },
   {
    "id": "TRD.X.HT",
    "label": "High-technology manufactures, % of exports",
+   "flow": "X",
    "n": 295,
    "economies": 11,
    "years": [
@@ -304,11 +309,13 @@
     "p": 0.8606
    },
    "boot_p_total": 0.753,
-   "sd": 20.31
+   "sd": 20.31,
+   "mean": 21.396
   },
   {
    "id": "TRD.X.MHT",
    "label": "Medium- and high-tech manufactures, % of exports",
+   "flow": "X",
    "n": 295,
    "economies": 11,
    "years": [
@@ -326,11 +333,13 @@
     "p": 0.4277
    },
    "boot_p_total": 0.765,
-   "sd": 25.592
+   "sd": 25.592,
+   "mean": 33.442
   },
   {
    "id": "TRD.RCA.N",
    "label": "Products with comparative advantage (RCA \u2265 1)",
+   "flow": "X",
    "n": 295,
    "economies": 11,
    "years": [
@@ -348,11 +357,13 @@
     "p": 0.6268
    },
    "boot_p_total": 0.553,
-   "sd": 23.089
+   "sd": 23.089,
+   "mean": 46.556
   },
   {
    "id": "TRD.HHI",
    "label": "Export concentration (HHI, 0\u201310,000)",
+   "flow": "X",
    "n": 295,
    "economies": 11,
    "years": [
@@ -370,11 +381,13 @@
     "p": 0.6669
    },
    "boot_p_total": 0.489,
-   "sd": 1174.195
+   "sd": 1174.195,
+   "mean": 1179.808
   },
   {
    "id": "gvc_part",
    "label": "GVC participation, % of gross exports",
+   "flow": "X",
    "n": 180,
    "economies": 9,
    "years": [
@@ -392,11 +405,13 @@
     "p": 0.7859
    },
    "boot_p_total": 0.329,
-   "sd": 9.185
+   "sd": 9.185,
+   "mean": 53.115
   },
   {
    "id": "fva_share",
    "label": "Backward GVC (foreign content), % of gross exports",
+   "flow": "X",
    "n": 180,
    "economies": 9,
    "years": [
@@ -414,11 +429,13 @@
     "p": 0.8469
    },
    "boot_p_total": 0.193,
-   "sd": 13.049
+   "sd": 13.049,
+   "mean": 29.818
   },
   {
    "id": "dvx_share",
    "label": "Forward GVC, % of gross exports",
+   "flow": "X",
    "n": 180,
    "economies": 9,
    "years": [
@@ -436,9 +453,238 @@
     "p": 0.8584
    },
    "boot_p_total": 0.14,
-   "sd": 10.078
+   "sd": 10.078,
+   "mean": 23.296
   }
  ],
+ "resilience": {
+  "country": [
+   {
+    "id": "P.HHI.X",
+    "label": "Partner concentration of exports (HHI over the top 10 partners, 0\u201310,000)",
+    "flow": "X",
+    "n": 298,
+    "economies": 11,
+    "years": [
+     1989,
+     2025
+    ],
+    "total": {
+     "b": 88.8228,
+     "se": 139.5883,
+     "p": 0.5246
+    },
+    "lead": {
+     "b": -90.4661,
+     "se": 61.074,
+     "p": 0.1693
+    },
+    "boot_p_total": 0.705,
+    "sd": 779.509,
+    "mean": 1258.434
+   },
+   {
+    "id": "P.TOP1.X",
+    "label": "Largest export market, % of exports",
+    "flow": "X",
+    "n": 298,
+    "economies": 11,
+    "years": [
+     1989,
+     2025
+    ],
+    "total": {
+     "b": 1.0628,
+     "se": 1.7172,
+     "p": 0.536
+    },
+    "lead": {
+     "b": -0.86,
+     "se": 0.9863,
+     "p": 0.4037
+    },
+    "boot_p_total": 0.647,
+    "sd": 11.394,
+    "mean": 24.711
+   },
+   {
+    "id": "P.TOP3.X",
+    "label": "Top 3 export markets, % of exports",
+    "flow": "X",
+    "n": 298,
+    "economies": 11,
+    "years": [
+     1989,
+     2025
+    ],
+    "total": {
+     "b": 1.1835,
+     "se": 2.1053,
+     "p": 0.574
+    },
+    "lead": {
+     "b": -0.1637,
+     "se": 0.954,
+     "p": 0.8672
+    },
+    "boot_p_total": 0.783,
+    "sd": 14.569,
+    "mean": 50.253
+   },
+   {
+    "id": "P.HHI.M",
+    "label": "Partner concentration of imports (HHI over the top 10 partners, 0\u201310,000)",
+    "flow": "M",
+    "n": 299,
+    "economies": 11,
+    "years": [
+     1989,
+     2025
+    ],
+    "total": {
+     "b": 164.7389,
+     "se": 104.5923,
+     "p": 0.1152
+    },
+    "lead": {
+     "b": 58.3835,
+     "se": 62.1876,
+     "p": 0.3699
+    },
+    "boot_p_total": 0.185,
+    "sd": 724.429,
+    "mean": 1196.466
+   },
+   {
+    "id": "P.TOP1.M",
+    "label": "Largest import supplier, % of imports",
+    "flow": "M",
+    "n": 299,
+    "economies": 11,
+    "years": [
+     1989,
+     2025
+    ],
+    "total": {
+     "b": 2.3224,
+     "se": 1.6081,
+     "p": 0.1487
+    },
+    "lead": {
+     "b": 0.9205,
+     "se": 1.0328,
+     "p": 0.3937
+    },
+    "boot_p_total": 0.211,
+    "sd": 10.401,
+    "mean": 24.358
+   },
+   {
+    "id": "P.TOP3.M",
+    "label": "Top 3 import suppliers, % of imports",
+    "flow": "M",
+    "n": 299,
+    "economies": 11,
+    "years": [
+     1989,
+     2025
+    ],
+    "total": {
+     "b": 1.8903,
+     "se": 2.3977,
+     "p": 0.4305
+    },
+    "lead": {
+     "b": 1.3082,
+     "se": 1.1167,
+     "p": 0.2685
+    },
+    "boot_p_total": 0.521,
+    "sd": 12.603,
+    "mean": 48.981
+   },
+   {
+    "id": "SUP",
+    "label": "Largest single foreign supplier: its value added, % of the economy's gross output (ADB MRIO)",
+    "flow": "M",
+    "n": 180,
+    "economies": 9,
+    "years": [
+     2000,
+     2025
+    ],
+    "total": {
+     "b": 1.0087,
+     "se": 0.5695,
+     "p": 0.0765
+    },
+    "lead": {
+     "b": 1.6484,
+     "se": 0.5625,
+     "p": 0.019
+    },
+    "boot_p_total": 0.223,
+    "sd": 2.978,
+    "mean": 5.331
+   },
+   {
+    "id": "FVA.TOP1",
+    "label": "Largest single foreign source of value added in exports, % of gross exports (ADB MRIO)",
+    "flow": "M",
+    "n": 180,
+    "economies": 9,
+    "years": [
+     2000,
+     2025
+    ],
+    "total": {
+     "b": 1.7645,
+     "se": 0.9807,
+     "p": 0.072
+    },
+    "lead": {
+     "b": 2.3828,
+     "se": 0.6159,
+     "p": 0.0047
+    },
+    "boot_p_total": 0.164,
+    "sd": 4.108,
+    "mean": 6.263
+   }
+  ],
+  "shocks": {
+   "gfc": {
+    "label": "Global financial crisis",
+    "year": 2009,
+    "shock": {
+     "b": 0.0702,
+     "se": 0.0449,
+     "p": 0.1181
+    },
+    "rebound": {
+     "b": 0.1089,
+     "se": 0.0523,
+     "p": 0.0374
+    }
+   },
+   "covid": {
+    "label": "COVID-19",
+    "year": 2020,
+    "shock": {
+     "b": 0.0728,
+     "se": 0.0417,
+     "p": 0.0811
+    },
+    "rebound": {
+     "b": 0.0412,
+     "se": 0.0413,
+     "p": 0.3182
+    }
+   },
+   "nobs": 4893,
+   "pairs": 374
+  }
+ },
  "notes": {
   "coverage_base": "Base weights: each economy's average export shares in its first three reported years (mostly 1989-1994).",
   "flows": "Directed flows = reported share x WDI merchandise total (current US$); SEA-to-SEA flows from the exporter's report, partner-to-SEA flows from the SEA importer's report."
