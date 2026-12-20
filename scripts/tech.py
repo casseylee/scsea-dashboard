@@ -24,7 +24,7 @@ Writes:
   data/tech_series.csv   TEC.* indicators, merged into series.csv for the break tests
   data/tech_meta.json    basket, coverage and notes
 """
-import csv, json, os, re, sys, time, urllib.parse, urllib.request
+import csv, json, math, os, re, sys, time, urllib.parse, urllib.request
 from collections import defaultdict
 from datetime import date
 from io import BytesIO
@@ -166,6 +166,9 @@ def fetch_trade():
     cmd = ",".join(CODES + ["TOTAL"])
     own = defaultdict(dict)       # (iso, year, flow) -> {code: value}
     wld = defaultdict(lambda: defaultdict(float))   # year -> code -> world exports
+    # value and net weight (kg) for records that report both, for unit values
+    ownq = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))   # (iso, year) -> code -> [value, kg], exports
+    wldq = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))   # year -> code -> [value, kg]
     for i in range(0, len(YEARS), 5):
         ys = YEARS[i:i + 5]
         print("own trade", ys[0], "-", ys[-1])
@@ -174,6 +177,9 @@ def fetch_trade():
             if c and r.get("flowCode") in ("X", "M"):
                 d = own[(c, int(r["period"]), r["flowCode"])]
                 d[str(r["cmdCode"])] = d.get(str(r["cmdCode"]), 0) + val(r)
+                kg = r.get("netWgt") or 0
+                if r["flowCode"] == "X" and kg > 0 and val(r) > 0:
+                    q = ownq[(c, int(r["period"]))][str(r["cmdCode"])]; q[0] += val(r); q[1] += kg
     for i in range(0, len(YEARS), 3):
         ys = YEARS[i:i + 3]
         print("world exports", ys[0], "-", ys[-1])
@@ -181,10 +187,32 @@ def fetch_trade():
             if r.get("reporterCode") in NOT_COUNTRY:
                 continue
             wld[int(r["period"])][str(r["cmdCode"])] += val(r)
-    return own, wld
+            kg = r.get("netWgt") or 0
+            if kg > 0 and val(r) > 0:
+                q = wldq[int(r["period"])][str(r["cmdCode"])]; q[0] += val(r); q[1] += kg
+    return own, wld, ownq, wldq
 
 
-def build_trade(own, wld):
+def item_codes(k):
+    """HS codes whose unit values describe an item or group (the 'plus' codes; minus codes are ignored)."""
+    if k in BASKET:
+        return BASKET[k][3]
+    return sorted({c for m in GROUPS[k] for c in BASKET[m][3]})
+
+
+def ruv(oq, wq, k):
+    """Relative export unit value: export-weighted geometric mean over HS codes of (own $/kg) / (world $/kg)."""
+    num = den = 0.0
+    for c in item_codes(k):
+        o, w = oq.get(c), wq.get(c)
+        if not o or not w or o[1] <= 0 or w[1] <= 0 or o[0] <= 0 or w[0] <= 0:
+            continue
+        num += o[0] * math.log((o[0] / o[1]) / (w[0] / w[1])); den += o[0]
+    return round(math.exp(num / den), 3) if den > 0 else None
+
+
+def build_trade(own, wld, ownq=None, wldq=None):
+    ownq, wldq = ownq or {}, wldq or {}
     keys = list(BASKET) + list(GROUPS)
     def values(raw):
         out = {k: item_value(raw, k) for k in BASKET}
@@ -223,7 +251,8 @@ def build_trade(own, wld):
             ms = 100 * m / mt if mt else None
             ntr = (x - m) / (x + m) if x + m > 0 else None
             rca = (x / xt) / (wx / wt) if xt and wx and wt else None
-            rows.append([c, y, k, r(xw), r(xs), r(ms), r(ntr), r(rca, 2), x])
+            u = ruv(ownq.get((c, y), {}), wldq.get(y, {}), k) if c != "SEA" else None
+            rows.append([c, y, k, r(xw), r(xs), r(ms), r(ntr), r(rca, 2), x, "" if u is None else u])
     # export index 2015 = 100 (no dollar values published)
     b = {(row[0], row[2]): row[8] for row in rows if row[1] == 2015}
     for row in rows:
@@ -325,11 +354,11 @@ def write(path, header, rows):
 meta = {"updated": date.today().isoformat()}
 V, W = {}, {}
 if KEY:
-    own, wld = fetch_trade()
-    rows, V, W, cover = build_trade(own, wld)
+    own, wld, ownq, wldq = fetch_trade()
+    rows, V, W, cover = build_trade(own, wld, ownq, wldq)
     if not rows:
         sys.exit("No Comtrade technology data produced; leaving files untouched.")
-    write(D + "tech_trade.csv", ["country", "year", "item", "xw", "xs", "ms", "ntr", "rca", "xidx"], rows)
+    write(D + "tech_trade.csv", ["country", "year", "item", "xw", "xs", "ms", "ntr", "rca", "xidx", "ruv"], rows)
     ser = []
     pick = {("ict", "xs"): "TEC.ICT.X", ("ict_part", "xs"): "TEC.ICTPART.X", ("ict", "xw"): "TEC.ICT.WS", ("ict_part", "ntr"): "TEC.ICTPART.NTR"}
     for r in rows:
@@ -369,7 +398,7 @@ meta.update({
     "basket": {k: {"label": v[0], "family": v[1], "stage": v[2], "hs": v[3], "less": v[4], "from": v[5], "sub": k in SUB} for k, v in BASKET.items()},
     "groups": {g: {"label": GROUP_LABEL[g], "items": m} for g, m in GROUPS.items()},
     "note": "Derived indicators only. xw = % of world exports of the item; xs, ms = % of the economy's total exports, imports; "
-            "ntr = net trade ratio (X-M)/(X+M); rca = revealed comparative advantage (Balassa); xidx = export value index, 2015 = 100. "
+            "ntr = net trade ratio (X-M)/(X+M); rca = revealed comparative advantage (Balassa); xidx = export value index, 2015 = 100; ruv = relative export unit value (own $/kg over world $/kg, export-weighted geometric mean over HS codes; 1 = world average). "
             "SEA = sum of the economies reporting that year, shown only when Indonesia, Malaysia, the Philippines, Singapore, Thailand and Vietnam all report.",
 })
 json.dump(meta, open(D + "tech_meta.json", "w"), indent=1)
