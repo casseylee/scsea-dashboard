@@ -828,7 +828,7 @@
   </section>
 
   <section id="view-shock" hidden>
-    <p class="lead">Dated case studies of large external shocks, compared across Southeast Asia. Each case combines what the monthly data already show (prices, consumer inflation, trade) with <b>scenarios</b> built from the structure of each economy: energy trade, production networks, fuel subsidies, remittances and fiscal buffers. Annual national accounts for the shock year arrive a year or more later, so the scenario results are <b>exposure and first-round effects, not measured impacts</b>. The US–China trade conflict is followed as a persistent shift since 2018, and past shocks (the Russia–Ukraine war of 2022, COVID-19, the Global Financial Crisis and the Asian Financial Crisis) use realised data to compare how each shock reached each economy. Every entry is tagged by type.</p>
+    <p class="lead">Dated case studies of large external shocks, compared across Southeast Asia. Each case combines what the monthly data already show (prices, consumer inflation, trade) with <b>scenarios</b> built from the structure of each economy: energy trade, production networks, fuel subsidies, remittances and fiscal buffers. Annual national accounts for the shock year arrive a year or more later, so the scenario results are <b>exposure and first-round effects, not measured impacts</b>. The US–China trade conflict is followed as a persistent shift since 2018, past shocks (the Russia–Ukraine war of 2022, COVID-19, the Global Financial Crisis and the Asian Financial Crisis) use realised data to compare how each shock reached each economy, and <b>scenarios</b> (a crisis over Taiwan) size shocks that have not happened. Every entry is tagged by type.</p>
     <div id="sw-empty" class="banner" hidden>Shock watch data has not been loaded yet. It appears after the "Update shock watch" workflow runs.</div>
     <div class="controls"><label>Case <select id="sw-case"></select></label></div>
     <div class="panel">
@@ -997,6 +997,63 @@
         <li><b>Legal uncertainty.</b> Rates changed four times between April 2025 and July 2026 and remain under legal challenge; the excess-capacity tariffs are only proposed and could change after the January 2027 hearings or with trade agreements. The table will be updated as rules change.</li>
       </ul>
       <p class="meta" id="sws-note"></p>
+    </div>
+    <div class="panel sw-scen">
+      <h2>1. Scenario settings</h2>
+      <p class="meta"><b>These are scenarios, not events or forecasts.</b> Pick a scenario to load its default assumptions, then change any of them. Partner GDP losses and chip output cuts follow Bloomberg Economics (2024, updated February 2026); partners without a published figure take the world loss. The freight surcharge, risk-off multiple and Taiwan price rise are SEASC assumptions. They drive sections 2 to 4.</p>
+      <div class="controls">
+        <label>Scenario <select id="swt-scen"><option value="blockade">Blockade or quarantine (one year)</option><option value="conflict">Conflict: war over Taiwan (one year)</option></select></label>
+      </div>
+      <p class="meta" id="swt-scen-text"></p>
+      <h3 class="sub">Fall in GDP of partners, first year, % (taken as the fall in their final demand)</h3>
+      <div class="controls" id="swt-dem"></div>
+      <h3 class="sub">Chips, shipping and finance</h3>
+      <div class="controls">
+        <label>Electronics output that relies on Taiwan's chips, fall % <input type="number" id="swt-elec" min="0" max="100" step="5" style="min-width:110px"></label>
+        <label>Vehicles and other lagging-edge chip users, fall % <input type="number" id="swt-lag" min="0" max="100" step="5" style="min-width:110px"></label>
+        <label>Freight and insurance surcharge on imports from Northeast Asia, % of value <input type="number" id="swt-fr" min="0" max="50" step="1" style="min-width:110px"></label>
+        <label>Risk-off, multiple of each currency's fall in the GFC <input type="number" id="swt-risk" min="0" max="3" step="0.1" style="min-width:110px"></label>
+        <label>Rise in prices of Taiwan's electronics, % <input type="number" id="swt-pr" min="0" max="300" step="10" style="min-width:110px"></label>
+      </div>
+      <p class="meta"><button type="button" id="swt-reset">Reset to the scenario's defaults</button></p>
+    </div>
+    <div class="panel sw-scen">
+      <h2>2. Comparative impact across Southeast Asia</h2>
+      <p class="meta">Each column is shaded on its own scale. <b>Orange</b>: more exposed or a larger loss; <b>blue</b>: a stronger buffer. Exposure and buffers are data; scenario columns change with the settings above. The income columns are <b>first-round</b> losses, % of GDP, before multipliers, policy responses, rerouting or any gains from production moving out of Taiwan or China. Hover over a heading for its definition. Myanmar and Timor-Leste are not in the ADB input-output tables, so the demand and chip columns are blank for them.</p>
+      <div class="scroll-x"><table class="ep sw-hm" id="swt-heat"></table></div>
+      <p class="meta" id="swt-heat-note"></p>
+    </div>
+    <div class="panel sw-scen">
+      <h2>3. Chips and electronics: how much comes from Taiwan</h2>
+      <p class="meta">Taiwan's share of each economy's imports at each stage of the electronics supply chain, %, and of its exports going to Taiwan (UN Comtrade, Taiwan's trade mirrored from partners; the same chain as the supply-chain Sankey on the <a href="#technology">Technology</a> page). A blockade would cut the chips stage first: assembly and test lines in Penang, northern Vietnam and the Philippines hold weeks, not months, of stocks.</p>
+      <div class="controls"><label>Year <select id="swt-cy"></select></label><label>Direction <select id="swt-cd"><option value="imp">Imports from Taiwan, % of the stage's imports</option><option value="exp">Exports to Taiwan, % of the stage's exports</option></select></label></div>
+      <div class="scroll-x"><table class="ep sw-hm" id="swt-chain"></table></div>
+      <h3 class="sub" style="margin-top:14px">Cost push: which Taiwanese sectors matter most</h3>
+      <p class="meta">Rise in the average unit cost of each economy's industries, %, if the price of one Taiwanese sector's output rose 10%, directly and through every chain of suppliers (Leontief price model on the ADB table, the same as the shock simulator on the <a href="#" data-goto="network">Production networks</a> tab). The eight Taiwanese sectors with the largest average effect.</p>
+      <div class="scroll-x"><table class="ep sw-hm" id="swt-cp"></table></div>
+    </div>
+    <div class="panel sw-scen">
+      <h2>4. Demand: whose slump hurts most</h2>
+      <p class="meta">First-round loss of national income from the fall in final demand in each partner, % of GDP: value added that the economy sends to final buyers in the partner, through all supply chains (ADB tables), times the partner's GDP loss set in section 1. China includes Hong Kong. The same value added would also be hit by sanctions: in the war scenario, US-China trade stops and US allies tariff China heavily, so economies that sell into both face pressure to choose.</p>
+      <div class="scroll-x"><table class="ep sw-hm" id="swt-dem-t"></table></div>
+    </div>
+    <div class="panel sw-scen">
+      <h2>5. Proximity: workers in Taiwan and the Philippines</h2>
+      <p class="meta">Migrant workers in Taiwan with valid permits, by nationality (Taiwan Ministry of Labor), and as a share of the home economy's labour force (World Bank WDI). Their remittances would stop and many would need to be evacuated.</p>
+      <div class="scroll-x"><table class="ep sw-hm" id="swt-work"></table></div>
+      <ul class="sct-list" id="swt-phl"></ul>
+    </div>
+    <div class="panel sw-scen">
+      <h2>What these scenarios cannot show</h2>
+      <ul class="sct-list">
+        <li><b>They are not forecasts.</b> The size of each channel depends on assumptions that nobody can pin down in advance: how long a blockade lasts, whether chips can be flown out, how far the US and its allies sanction China, and whether Southeast Asian governments are asked to join. Change the settings to see how much each matters.</li>
+        <li><b>First round only.</b> The income columns add a demand loss, a chip-supply loss and a freight cost. There are no multipliers, no second-round effects between Southeast Asian economies, no policy responses and no rerouting. Partner GDP losses already include their own chip shortages, so the demand and chip channels overlap a little.</li>
+        <li><b>Possible gains.</b> Production may move out of Taiwan and China to Southeast Asia over the following years, as after the US-China tariffs (see the trade conflict entry). That is a slow structural shift and is not counted here.</li>
+        <li><b>Chips by stage</b> use the HS codes of the electronics chain on the Technology page; Taiwan's own trade is mirrored from partner reports and Comtrade data end in 2023. Indonesia does not report trade with Taiwan to the IMF, so its trade columns are blank.</li>
+        <li><b>Shipping.</b> Singapore's imports include goods re-exported, so its freight cost is overstated. Only a freight and insurance surcharge on imports from Northeast Asia is modelled. Physical disruption of the Taiwan Strait, the Bashi Channel and the South China Sea, and port congestion in Singapore, Kaohsiung or Hong Kong, could be much larger. Freight rates are not in open data the site can redistribute.</li>
+        <li><b>Finance.</b> The currency column scales each economy's fall in the Global Financial Crisis; it does not model capital flows, foreign holdings of local bonds or policy responses. Myanmar and Timor-Leste have no meaningful GFC currency measure.</li>
+      </ul>
+      <p class="meta" id="swt-note"></p>
     </div>
 </section>
 
@@ -1727,7 +1784,7 @@
     </details>
 
     <h2 id="m-shock">Shock watch: case studies of external shocks</h2>
-    <p>The Shock watch tab holds dated case studies of large external shocks: the current <b>Middle East conflict 2026</b> (US and Israeli strikes on Iran from 28 February 2026 and disruption of shipping through the Strait of Hormuz), the <b>US–China trade conflict</b> since 2018, and four past shocks compared on realised data, including the <b>Russia–Ukraine war 2022</b>. Each case is an entry in <code>scripts/shock_watch.py</code> (<code>CASES</code>), so later shocks (tariffs, a slowdown in China) can be added without changing the page. Data are rebuilt monthly by the "Update shock watch" workflow (<code>data/shock_watch.json</code>); the input-output components come from the ADB MRIO workflow (<code>data/shock_energy.csv</code>, <code>data/shock_energy_sectors.csv</code>). Results are <b>exposure and first-round scenario effects, not measured impacts</b>: annual national accounts for 2026 are not yet available.</p>
+    <p>The Shock watch tab holds dated case studies of large external shocks: the current <b>Middle East conflict 2026</b> (US and Israeli strikes on Iran from 28 February 2026 and disruption of shipping through the Strait of Hormuz), the <b>US–China trade conflict</b> since 2018, four past shocks compared on realised data (including the <b>Russia–Ukraine war 2022</b>), and forward-looking <b>Taiwan crisis scenarios</b> (a blockade or quarantine, and a war). Each case is an entry in <code>scripts/shock_watch.py</code> (<code>CASES</code>), so later shocks (tariffs, a slowdown in China) can be added without changing the page. Data are rebuilt monthly by the "Update shock watch" workflow (<code>data/shock_watch.json</code>); the input-output components come from the ADB MRIO workflow (<code>data/shock_energy.csv</code>, <code>data/shock_energy_sectors.csv</code>). Results are <b>exposure and first-round scenario effects, not measured impacts</b>: annual national accounts for 2026 are not yet available.</p>
     <ul>
       <li><b>Shock size.</b> IMF Primary Commodity Prices (crude oil average of Brent, WTI and Dubai; Japan LNG import price; Australian coal; energy and food indices). The baseline is the average of the three months before the shock (December 2025 to February 2026). The scenario uses the average change since the first full month of the shock by default, or the latest or peak month; users can type their own values. Mining and energy imports follow the IMF energy index, refined fuels follow crude oil.</li>
       <li><b>Cost push (Leontief price model).</b> For each economy, the domestic 35-sector block of the latest ADB Multiregional Input-Output table is used with imports and the refined-fuel price set from outside (Miller and Blair 2009, ch. 2). Two channels add up: a rise in the price of imported mining products (ADB sector c2: crude oil, natural gas, coal and ores, from all foreign regions including the rest of the world) passed through domestic supply chains with the refined-fuel price held fixed, and a rise in the price of refined fuel (c8, domestic and imported) reaching every user. Each is computed per 10% price rise and scaled by the scenario. Costs are passed on in full and input mixes do not change, so results are first-round upper bounds for cost push and ignore substitution, margins and wages.</li>
@@ -1737,9 +1794,10 @@
       <li><b>Gulf.</b> Saudi Arabia, the United Arab Emirates, Qatar, Kuwait, Oman, Bahrain, Iran and Iraq. Imports from the Gulf as a share of all imports (IMF IMTS, 2025) stand in for reliance on supply through Hormuz, since most of them are energy.</li>
       <li><b>Monthly signals.</b> Consumer prices: IMF CPI dataset, % change on a year earlier, headline and three COICOP groups (food; housing, water, electricity and gas; transport); Myanmar has no recent monthly data there. Trade with the Gulf: IMF International Trade in Goods by partner, monthly, % change on the same month a year earlier; some values are IMF estimates from partner data. These show what has happened but do not separate the shock from other influences.</li>
       <li><b>Buffers.</b> Reserves in months of imports (World Bank WDI), IMF WEO 2026 fiscal balance, debt and current account, and the severe-shock growth loss from the Economic potential tab. Heatmap shading is relative within each column, centred on a neutral value (0, or 3 months of reserves, a −3% fiscal balance, 60% debt, 0.6 pp growth loss).</li>
-      <li><b>Entry types.</b> Each entry carries a tag. <i>Temporary shock</i>: an external shock that hits and fades (Middle East conflict 2026, Russia–Ukraine war 2022, COVID-19). <i>Persistent shift</i>: a lasting change in external conditions that reshapes trade, investment and production over years (US–China trade conflict). <i>Crisis</i>: a breakdown at home, such as a currency, banking or debt crisis (Asian Financial Crisis). <i>Global shock</i>: a crisis elsewhere that reached the region as an external shock (Global Financial Crisis). The tags follow the framework's distinction between fast and slow external drivers and the shock × internal state node.</li>
+      <li><b>Entry types.</b> Each entry carries a tag. <i>Temporary shock</i>: an external shock that hits and fades (Middle East conflict 2026, Russia–Ukraine war 2022, COVID-19). <i>Persistent shift</i>: a lasting change in external conditions that reshapes trade, investment and production over years (US–China trade conflict). <i>Crisis</i>: a breakdown at home, such as a currency, banking or debt crisis (Asian Financial Crisis). <i>Global shock</i>: a crisis elsewhere that reached the region as an external shock (Global Financial Crisis). <i>Scenario</i>: a shock that has not happened, sized from each economy's structure and published model scenarios, not a forecast (Taiwan crisis scenarios). The tags follow the framework's distinction between fast and slow external drivers and the shock × internal state node.</li>
       <li><b>US–China trade conflict, 2018–present.</b> Tariff rates are headline additional US rates by legal basis and period: the reciprocal rates announced on 2 April 2025 (Executive Order 14257), the rates in force from 7 August 2025 until the Supreme Court found IEEPA does not authorise tariffs (<i>Learning Resources v. Trump</i>, 20 February 2026), the 10% Section 122 tariff (24 February to 23 July 2026) and the Section 301 forced-labour rates from 24 July 2026 (10% for Cambodia, Indonesia and Malaysia; 12.5% for the Philippines, Singapore, Thailand and Vietnam; Brunei, Laos, Myanmar and Timor-Leste not covered), plus the Section 301 excess-capacity tariffs proposed on 25 November 2026 (ceilings net of existing Section 301 tariffs: Vietnam up to 35%, Singapore up to 20%, Cambodia, Indonesia, Malaysia and Thailand up to 18%; not in force, shown separately in italics). They exclude MFN duties, Section 232 sectoral tariffs and exemptions, so they are not effective rates. Trade measures use IMF IMTS: exports to the US and imports from China (% of GDP with IMF WEO GDP, and shares of each economy's trade), and each economy's share of US-reported imports. Value-chain measures use the ADB MRIO tables: GDP absorbed by US final demand and Chinese value added in gross exports (all destinations, a proxy for content in exports to the US). FDI: share of inward direct investment positions held by mainland China and Hong Kong (IMF DIP). Phases compare 2017 with 2019 (first trade war), 2024 with the latest year (Trump 2.0) and 2017 with the latest year; monthly heatmaps show year-on-year changes from mid-2024. Rising shares of US imports together with rising imports from China and Chinese value added are read as China-linked diversion (Fajgelbaum et al. 2024; Freund et al. 2024), not proven transshipment.</li>
       <li><b>Past shocks.</b> COVID-19 (shock month February 2020; annual comparison 2019 against 2020), the Global Financial Crisis (September 2008; 2007 against 2009) and the Asian Financial Crisis (July 1997; 1996 against 1998) use realised data only (<code>HIST_CASES</code> in the same script). Trade, currency and inflation measures use the 18 months from the shock month against the six months before: the deepest quarterly year-on-year fall in merchandise exports and imports (IMF IMTS, US dollars), the largest fall in the currency's US-dollar value (IMF exchange rates, monthly averages; left blank for Myanmar, whose official rate was not market-determined before 2012, and Timor-Leste, which uses the US dollar) and the peak rise in consumer-price inflation (IMF CPI, using the IMF's spliced series where the standard one does not reach back). Annual measures: change in reserves (months of imports) and FDI inflows (% GDP) from WDI, change in remittances (World Bank/KNOMAD, from 2000; changes above 80% dropped as series breaks), demand-side contributions to growth in the worst year (Growth accounting tab), lowest GDP growth, and the output loss, recovery path and systemic banking crises from the Crises tab, which this section links to rather than repeats. Vulnerability flags count the Crises tab's indicators at their high or watch marks in the year before each shock. These are outcomes, not effects identified as caused by the shock.</li>
+      <li><b>Taiwan crisis scenarios.</b> Forward-looking scenarios, tagged <i>Scenario</i>, built by <code>scripts/shock_taiwan.py</code> (called from <code>shock_watch.py</code>). Two scenarios, each lasting a year: a blockade or quarantine of Taiwan, and a war over Taiwan that draws in the United States. Default partner GDP losses and chip output cuts follow Bloomberg Economics (Welch, Leonard, Cousin and Orlik, January 2024, updated February 2026): war, Taiwan −40%, China −11%, US −6.6%, Korea −23%, Japan −14.7%, EU −10.9%, India −8%, world −9.6%; blockade, Taiwan −12.5%, China −8.9%, US −3.2%, world −5.3%; advanced-electronics output −60% (blockade) and −85% (war), lagging-edge chip users −35% and −62%. Partners with no published figure take the world loss; Hong Kong follows China. Rhodium Group (2022) puts the economic activity at risk in a blockade above US$2 trillion. First-round income effects, % of GDP, are the sum of three channels: (1) <i>partner demand</i>: value added each economy sends to final buyers in each partner through all supply chains (ADB MRIO, <code>net_partners.csv</code>) × the partner's GDP loss, taken as the fall in its final demand; (2) <i>chip supply</i>: (value added of electrical and electronic equipment, ADB c14, × the electronics output fall + transport equipment, c15, × the lagging-edge fall) × Taiwan's share of the economy's chip imports (UN Comtrade, electronics chain stage "chips and discrete semiconductors", Taiwan mirrored from partner reports, as on the Technology page); (3) <i>shipping</i>: merchandise imports from China, Hong Kong, Japan, Korea and Taiwan (IMF IMTS, % of GDP) × an assumed freight and insurance surcharge (SEASC: 3% of value in a blockade, 8% in a war, against normal freight and insurance of about 5–7%). Two further columns are not added to income: producer costs if Taiwan's electrical and electronic prices rise (the ADB Leontief price model used by the shock simulator, source region TAP), and a currency fall equal to each currency's largest fall in the 18 months after September 2008 times a risk-off multiple (0.5 in a blockade, 1 in a war, matching the smaller and larger volatility shocks Bloomberg assumes). Exposure to sanctions and alignment pressure is shown as exports to the US and to China and Hong Kong (IMF IMTS) and the share of FDI positions held by Chinese and Hong Kong investors (IMF DIP). Proximity: migrant workers in Taiwan by nationality (Taiwan Ministry of Labor, end of October 2026) against each home labour force (World Bank WDI), and the Philippines' position on the Bashi Channel and its EDCA sites in northern Luzon. Everything is first round: no multipliers, no spillovers between Southeast Asian economies, no policy responses, no rerouting, and no gains from production relocating. Singapore's imports from Northeast Asia include goods re-exported, so its shipping cost is overstated.</li>
       <li><b>Russia–Ukraine war 2022.</b> Shock month March 2022 (invasion 24 February), baseline August 2021 to January 2022, annual comparison 2021 against 2022; the realised-data panels follow the past-shock method below (<code>WAR_CASE</code> in the same script). Extra channels: IMF PCPS prices of crude oil, European gas, Asian LNG, coal, wheat, maize, sunflower oil, palm oil, urea, potash, nickel and aluminium (peak in the 18 months against the baseline, and the 2022 average against 2021). <i>Commodity position</i>: net fuel exports (SITC 3) and net food exports (SITC 0, 1, 4 and 22), 2021, from World Bank WDI shares of merchandise trade (via World Bank Data360) × IMF IMTS trade totals ÷ IMF WEO GDP; the <i>first-round income effect</i> multiplies these by the 2022 rise in the IMF energy and food indices, a terms-of-trade effect at unchanged volumes (as in the Middle East case, but with trade rather than input-output data so that food and Myanmar and Timor-Leste are included). Direct trade: IMF IMTS exports to and imports from Russia and Ukraine. Fuel subsidies: IMF FFS for 2022 and the measures coded on the Policy horizons tab (episode <code>energy22</code>). Fed and capital flows: the currency fall, and the change in gross portfolio and other inflows (4-quarter sums, % of GDP, from end-2021 to their 2022 Q1–2023 Q2 low) and sudden-stop episodes (Forbes and Warnock 2012) from the Exchange rates tab. <i>Through Europe</i>: IMF IMTS exports to the EU (counterpart G998), GDP absorbed by EU final demand from the ADB MRIO tables, the EU share of inward FDI positions (IMF DIP), EU growth (IMF WEO) and claims of European-headquartered banks (Austria, Belgium, France, Germany, Ireland, Italy, the Netherlands, Spain, Sweden, Switzerland, the UK) against all BIS reporting banks (BIS consolidated banking statistics, immediate counterparty; confidential cells are missing, so the European share is a lower bound).</li>
       <li><b>Not covered:</b> realised GDP and employment effects, freight and insurance costs, physical fuel shortages, exchange-rate and monetary-policy responses, separate prices for oil, gas, coal and ores inside the ADB mining sector, and economies outside the ADB tables (Myanmar, Timor-Leste) for the input-output columns.</li>
     </ul>
@@ -4261,7 +4319,8 @@ function drawNetwork() {
 const SW_TYPES = { "Temporary shock": "an external shock that hits hard and then fades; it changes structure only if it meets internal weaknesses.",
   "Persistent shift": "a lasting change in external conditions (rules, partners, technology) that reshapes trade, investment and production over years.",
   "Crisis": "a breakdown at home (currency, banking or debt) with lasting losses, whatever set it off.",
-  "Global shock": "a crisis elsewhere that reached Southeast Asia as an external shock, mainly through trade and capital flows." };
+  "Global shock": "a crisis elsewhere that reached Southeast Asia as an external shock, mainly through trade and capital flows.",
+  "Scenario": "a shock that has not happened, sized from the structure of each economy and from published model scenarios; not a forecast." };
 const SW_ECON = ["BRN", "KHM", "IDN", "LAO", "MYS", "MMR", "PHL", "SGP", "THA", "TLS", "VNM"];
 const SW_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const swMon = p => `${SW_MON[+p.slice(5, 7) - 1]} ${p.slice(2, 4)}`;
@@ -4272,14 +4331,17 @@ function swIO(c) { const r = (S.swE || []).filter(q => q.c === c); return r.leng
 function swSetup() {
   if (!S.sw || !S.sw.cases || !S.sw.cases.length) { $("sw-empty").hidden = false; return; }
   const opt = c => `<option value="${esc(c.id)}">${esc(c.title)}${c.type ? " · " + esc(c.type) : ""}</option>`;
-  $("sw-case").innerHTML = `<optgroup label="Current">${S.sw.cases.filter(c => c.kind !== "history").map(opt).join("")}</optgroup><optgroup label="Past shocks">${S.sw.cases.filter(c => c.kind === "history").map(opt).join("")}</optgroup>`;
+  $("sw-case").innerHTML = `<optgroup label="Current">${S.sw.cases.filter(c => c.kind !== "history" && c.kind !== "scenario").map(opt).join("")}</optgroup><optgroup label="Scenarios">${S.sw.cases.filter(c => c.kind === "scenario").map(opt).join("")}</optgroup><optgroup label="Past shocks">${S.sw.cases.filter(c => c.kind === "history").map(opt).join("")}</optgroup>`;
   $("swh-q").onchange = drawShock; $("sws-m").onchange = drawShock;
   $("sw-cpi-g").innerHTML = Object.entries(S.sw.cpi_groups || { _T: "Headline" }).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("");
-  const reset = () => { swSetPrices(); drawShock(); };
+  const reset = () => { swSetPrices(); const cs = swCase(); if (cs && cs.kind === "scenario") swtSetup(cs); drawShock(); };
+  $("swt-scen").onchange = reset; $("swt-reset").onclick = reset;
+  ["swt-elec", "swt-lag", "swt-fr", "swt-risk", "swt-pr"].forEach(id => $(id).oninput = drawShock);
+  ["swt-cy", "swt-cd"].forEach(id => $(id).onchange = drawShock);
   $("sw-case").onchange = reset; $("sw-basis").onchange = reset;
   ["sw-s2", "sw-s8", "sw-pt", "sw-rem", "sw-xg"].forEach(id => $(id).oninput = drawShock);
   ["sw-sec-n", "sw-cpi-g", "sw-tr-f"].forEach(id => $(id).onchange = drawShock);
-  swSetPrices();
+  swSetPrices(); const c0 = swCase(); if (c0 && c0.kind === "scenario") swtSetup(c0);
 }
 function swSetPrices() {
   const cs = swCase(); if (!cs || (cs.kind && cs.kind !== "live")) return; const b = $("sw-basis").value, cm = cs.commodities || {};
@@ -4321,16 +4383,18 @@ function drawShock() {
   if ($("view-shock").hidden) return;
   const cs = swCase(); if (!cs) { $("sw-empty").hidden = false; return; }
   const P = swPar(), W = S.sw.weo_release ? ` (WEO ${S.sw.weo_release.slice(0, 7)})` : "";
-  const hist = cs.kind === "history", shift = cs.kind === "shift";
-  document.querySelectorAll("#view-shock .sw-live").forEach(el => el.hidden = hist || shift);
+  const hist = cs.kind === "history", shift = cs.kind === "shift", scen = cs.kind === "scenario";
+  document.querySelectorAll("#view-shock .sw-live").forEach(el => el.hidden = hist || shift || scen);
+  document.querySelectorAll("#view-shock .sw-scen").forEach(el => el.hidden = !scen);
   document.querySelectorAll("#view-shock .sw-hist").forEach(el => el.hidden = !hist);
   document.querySelectorAll("#view-shock .sw-shift").forEach(el => el.hidden = !shift);
   document.querySelectorAll("#view-shock .sw-war").forEach(el => el.hidden = !(hist && cs.war));
   $("sw-title").innerHTML = `Shock watch: ${esc(cs.title)}${cs.type ? ` <span class="chip" title="${esc(SW_TYPES[cs.type] || "")}">${esc(cs.type)}</span>` : ""}`;
-  $("sw-dates").textContent = hist ? `Shock began ${cs.start}. Comparisons use the 18 months from ${swMonLong(cs.first_month)} against the six months before, and annual data for ${cs.pre_year} against ${cs.hit_year}. Realised data, not scenarios.` : shift ? "" : `Shock began ${cs.start}. Baseline for price comparisons: ${cs.baseline.map(swMonLong).join(", ")}. Data updated ${S.sw.updated}.`;
+  $("sw-dates").textContent = hist ? `Shock began ${cs.start}. Comparisons use the 18 months from ${swMonLong(cs.first_month)} against the six months before, and annual data for ${cs.pre_year} against ${cs.hit_year}. Realised data, not scenarios.` : shift || scen ? "" : `Shock began ${cs.start}. Baseline for price comparisons: ${cs.baseline.map(swMonLong).join(", ")}. Data updated ${S.sw.updated}.`;
   $("sw-summary").textContent = cs.summary;
   if (shift) $("sw-dates").textContent = `First US tariffs on China: ${cs.start}. Phases compared: ${(cs.phases || []).map(p => `${p.label}, ${p.from} against ${p.to}`).join("; ")}. Realised data and tariff rules; data updated ${S.sw.updated}.`;
   $("sw-type").innerHTML = cs.type ? `<b>${esc(cs.type)}:</b> ${esc(SW_TYPES[cs.type] || "")}` : "";
+  if (scen) { if (!$("swt-dem").children.length) swtSetup(cs); drawShockScen(cs); return; }
   if (hist || shift) { $("sw-key").parentElement.querySelector("h3").hidden = true; $("sw-key").innerHTML = ""; hist ? drawShockHistory(cs) : drawShockShift(cs); if (hist && cs.war) drawShockWar(cs); return; }
   $("sw-key").parentElement.querySelector("h3").hidden = false;
   const econ = SW_ECON.filter(c => cs.econ && cs.econ[c]);
@@ -4435,6 +4499,101 @@ function drawShock() {
   const mt = S.gvcMeta;
   $("sw-note").innerHTML = `Sources: ${Object.values(S.sw.sources || {}).map(esc).join("; ")}. ${mt ? esc(mt.attribution) + " ADB does not endorse this analysis. " : ""}Methods: <a href="#" data-goto2="m-shock">Methods &amp; sources</a>. <a href="data/shock_watch.json" download>Case data (JSON)</a> · <a href="data/shock_energy.csv" download>Input-output scenario components (CSV)</a> · <a href="data/shock_energy_sectors.csv" download>By sector (CSV)</a>.`;
   const gl = $("sw-note").querySelector("[data-goto2]"); if (gl) gl.onclick = e => { e.preventDefault(); show("methods"); setTimeout(() => $("m-shock").scrollIntoView({ behavior: "smooth" }), 50); };
+}
+// forward-looking scenarios: Taiwan crisis (blockade or quarantine; conflict)
+const SWT_P = { TWN: "Taiwan", CHN: "China", HKG: "Hong Kong", USA: "United States", JPN: "Japan", KOR: "Korea", EU: "EU-27", IND: "India", AUS: "Australia" };
+const SWT_SRC = { BBG: "Bloomberg Economics", world: "world loss (no published figure)", "as China": "follows China" };
+function swtSetup(cs) {
+  const sc = cs.scenarios || {}, k = $("swt-scen").value, d = sc[k];
+  if (!d) return;
+  $("swt-dem").innerHTML = Object.keys(SWT_P).map(p => `<label title="${esc(SWT_SRC[(d.demand_src || {})[p]] || "")}">${esc(SWT_P[p])} <input type="number" id="swt-d-${p}" min="0" max="100" step="0.5" value="${d.demand[p] != null ? d.demand[p] : 0}" style="min-width:80px"></label>`).join("");
+  $("swt-elec").value = d.elec_cut; $("swt-lag").value = d.lag_cut; $("swt-fr").value = d.freight; $("swt-risk").value = d.risk; $("swt-pr").value = d.tw_price;
+  Object.keys(SWT_P).forEach(p => $("swt-d-" + p).oninput = drawShock);
+}
+function swtPar() {
+  const n = (id, d) => { const v = parseFloat(($(id) || {}).value); return isFinite(v) ? v : d; };
+  return { dem: Object.fromEntries(Object.keys(SWT_P).map(p => [p, n("swt-d-" + p, 0)])), elec: n("swt-elec", 0), lag: n("swt-lag", 0), fr: n("swt-fr", 0), risk: n("swt-risk", 0), pr: n("swt-pr", 0) };
+}
+function swtScen(e, P) {
+  const o = {};
+  if (e.demand) { o.demP = {}; for (const p of Object.keys(SWT_P)) if (e.demand[p] != null) o.demP[p] = -e.demand[p] * P.dem[p] / 100; o.dem = Object.values(o.demP).reduce((a, b) => a + b, 0); }
+  if (e.chip_tw != null && (e.va14 != null || e.va15 != null)) o.chip = -((e.va14 || 0) * P.elec + (e.va15 || 0) * P.lag) / 100 * e.chip_tw / 100;
+  if (e.m_nea != null) o.ship = -e.m_nea * P.fr / 100;
+  o.inc = o.dem == null && o.chip == null ? null : (o.dem || 0) + (o.chip || 0) + (o.ship || 0);
+  o.cp = e.cp_tw14 != null ? e.cp_tw14 * P.pr / 10 : null;
+  o.fx = e.gfc_fx != null ? e.gfc_fx * P.risk : null;
+  return o;
+}
+function drawShockScen(cs) {
+  const E = cs.econ || {}, econ = SW_ECON.filter(c => E[c] && Object.keys(E[c]).length), P = swtPar(), sc = (cs.scenarios || {})[$("swt-scen").value] || {};
+  $("swt-scen-text").textContent = sc.text || "";
+  $("sw-dates").textContent = `Scenario, not an event. Exposure from the latest data: ADB input-output table ${cs.io_year || ""}, UN Comtrade ${cs.chain_year || ""}, IMF trade ${(E.MYS || {}).trade_year || ""}. Data updated ${S.sw.updated}.`;
+  const R = Object.fromEntries(econ.map(c => [c, swtScen(E[c], P)]));
+  const COLS = [
+    ["Exposure: chips", "chip", "Chip imports from Taiwan, %", 1, 0, c => E[c].chip_tw, `Taiwan's share of the economy's imports of chips and discrete semiconductors (UN Comtrade ${cs.chain_year}, Taiwan mirrored).`],
+    ["Exposure: chips", "va14", "Electronics, % GDP", 1, 0, c => E[c].va14, `Value added of electrical and electronic equipment (ADB sector c14), % of GDP, ADB table ${cs.io_year}.`],
+    ["Exposure: chips", "vatw", "Taiwan value added in output, %", 1, 0, c => E[c].va_tw, "Share of the value of the economy's gross output that is Taiwanese value added, through all supply chains (ADB tables)."],
+    ["Exposure: trade", "mnea", "Imports from NE Asia, % GDP", 1, 0, c => E[c].m_nea, "Merchandise imports from China, Hong Kong, Japan, Korea and Taiwan, % of GDP (IMF IMTS, IMF WEO GDP): trade that would pay more for shipping and insurance."],
+    ["Exposure: trade", "xtw", "Exports to Taiwan, % GDP", 1, 0, c => E[c].x_tw, "Merchandise exports to Taiwan, % of GDP (IMF IMTS). Blank: not reported to the IMF."],
+    ["Exposure: China & US", "xus", "Exports to the US, % GDP", 1, 0, c => E[c].x_us, "Merchandise exports to the United States, % of GDP (IMF IMTS)."],
+    ["Exposure: China & US", "xcn", "Exports to China and HK, % GDP", 1, 0, c => E[c].x_cn, "Merchandise exports to China and Hong Kong, % of GDP (IMF IMTS)."],
+    ["Exposure: China & US", "fdicn", "FDI from China and HK, % of stock", 1, 0, c => E[c].fdi_cn, "Share of the inward FDI position held by investors in China and Hong Kong (IMF Direct Investment Positions; immediate investor)."],
+    ["Scenario: income", "dem", "Partner demand, % GDP", -1, 0, c => R[c].dem, "Value added sent to final buyers in each partner (ADB) × the partner's GDP loss set above. See section 4."],
+    ["Scenario: income", "chipL", "Chip supply, % GDP", -1, 0, c => R[c].chip, "(Electronics value added × electronics output fall + transport-equipment value added × lagging-edge fall) × Taiwan's share of chip imports."],
+    ["Scenario: income", "ship", "Freight and insurance, % GDP", -1, 0, c => R[c].ship, "Imports from Northeast Asia × the surcharge set above."],
+    ["Scenario: income", "inc", "First-round income effect, % GDP", -1, 0, c => R[c].inc, "Sum of the three income columns, first round only."],
+    ["Scenario: prices & finance", "cp", "Producer costs from Taiwan electronics, %", 1, 0, c => R[c].cp, "Output-weighted rise in unit costs if Taiwan's electrical and electronic equipment prices rise by the share set above (Leontief price model, ADB)."],
+    ["Scenario: prices & finance", "fx", "Currency fall, %", 1, 0, c => R[c].fx, "Largest fall in the currency's US-dollar value in the 18 months after September 2008 × the risk-off multiple set above."],
+    ["Buffers", "res", "Reserves, months of imports", -1, 3, c => E[c].reserves_m ? E[c].reserves_m[1] : null, "Total reserves in months of imports (World Bank WDI, latest year). Shaded against 3 months."],
+    ["Buffers", "debt", "Government debt 2026, % GDP", 1, 60, c => E[c].debt, "General government gross debt, IMF WEO projection for 2026. Shaded against 60%. Singapore's debt is matched by assets."],
+    ["Buffers", "sev", "Severe-shock growth loss, pp", 1, 0.6, c => E[c].severe_loss5, "Average yearly growth lost over five years after a severe external shock (Economic potential tab). Shaded against 0.6 pp."]
+  ];
+  const groups = []; for (const col of COLS) { const g = groups[groups.length - 1]; if (g && g[0] === col[0]) g[1]++; else groups.push([col[0], 1]); }
+  const scales = COLS.map(col => swScale(econ.map(col[5]), col[4]));
+  const dp = k => ["dem", "chipL", "ship", "inc", "cp", "vatw", "sev"].includes(k) ? 2 : 1, sg = k => ["dem", "chipL", "ship", "inc"].includes(k);
+  $("swt-heat").innerHTML = `<thead><tr><th></th>${groups.map(([g, n]) => `<th colspan="${n}" class="sw-grp">${esc(g)}</th>`).join("")}</tr><tr><th>Economy</th>${COLS.map(col => `<th class="num sw-col hit" data-tip="${esc(`<b>${col[2]}</b><br>${col[6]}`)}">${esc(col[2])}</th>`).join("")}</tr></thead><tbody>` +
+    econ.map(c => `<tr><td>${esc(countryName(c))}</td>${COLS.map((col, j) => { const v = col[5](c); return swCell(v, scales[j], col[3], swF(v, dp(col[1]), sg(col[1])), `<b>${esc(countryName(c))}</b><br>${col[2]}: ${swF(v, dp(col[1]), sg(col[1]))}<br><span class=sub>${col[6]}</span>`, col[4]); }).join("")}</tr>`).join("") + "</tbody>";
+  bindTips($("swt-heat"));
+  $("swt-heat-note").innerHTML = `${esc(sc.label || "")}: partner GDP falls ${Object.keys(SWT_P).map(p => `${SWT_P[p]} −${P.dem[p]}%`).join(", ")}; electronics output −${P.elec}%, lagging-edge users −${P.lag}%; freight surcharge ${P.fr}%; risk-off ${P.risk}× GFC; Taiwan electronics prices +${P.pr}%.`;
+  // 3. chain by stage
+  const ch = cs.chain || {}, yrs = Object.keys(ch.years || {}).sort();
+  if ($("swt-cy").options.length !== yrs.length) { $("swt-cy").innerHTML = yrs.map(y => `<option${y === String(cs.chain_year) ? " selected" : ""}>${y}</option>`).join(""); }
+  const cy = $("swt-cy").value || cs.chain_year, cd = $("swt-cd").value, M = ((ch.years || {})[cy] || {})[cd] || {}, st = ch.stages || [];
+  const ce = SW_ECON.filter(c => M[c]), cvals = ce.flatMap(c => Object.values(M[c])), csc = swScale(cvals);
+  $("swt-chain").innerHTML = !ce.length ? `<tbody><tr><td class="meta">No supply-chain data.</td></tr></tbody>` : `<thead><tr><th>Economy</th>${st.map(s => `<th class="num sw-col">${esc(s)}</th>`).join("")}</tr></thead><tbody>` +
+    ce.map(c => `<tr><td>${esc(countryName(c))}</td>${st.map((s, i) => { const v = M[c][i]; return swCell(v, csc, 1, swF(v, 0), `<b>${esc(countryName(c))}, ${cy}</b><br>${esc(s)}<br>${cd === "imp" ? "Imports from Taiwan" : "Exports to Taiwan"}: ${swF(v, 1)}% of the stage's ${cd === "imp" ? "imports" : "exports"}`); }).join("")}</tr>`).join("") + "</tbody>";
+  bindTips($("swt-chain"));
+  // cost push by Taiwanese sector
+  const cpE = econ.filter(c => E[c].cp_tw), secs = {};
+  for (const c of cpE) for (const [k, v] of Object.entries(E[c].cp_tw)) (secs[k] = secs[k] || {})[c] = v;
+  const top = Object.entries(secs).map(([k, m]) => ({ k, m, avg: mean(Object.values(m)) })).sort((a, b) => b.avg - a.avg).slice(0, 8), cps = swScale(top.flatMap(s => Object.values(s.m)));
+  $("swt-cp").innerHTML = !top.length ? `<tbody><tr><td class="meta">Input-output results not loaded.</td></tr></tbody>` : `<thead><tr><th>Taiwanese sector, +10% price</th>${cpE.map(c => `<th class="num">${esc(countryName(c))}</th>`).join("")}</tr></thead><tbody>` +
+    top.map(s => `<tr><td class="l">${esc(nwSec(s.k))}</td>${cpE.map(c => swCell(s.m[c], cps, 1, swF(s.m[c], 3), `<b>${esc(countryName(c))}</b><br>Taiwan ${esc(nwSec(s.k).toLowerCase())} +10%: unit costs +${swF(s.m[c], 3)}%`)).join("")}</tr>`).join("") + "</tbody>";
+  bindTips($("swt-cp"));
+  // 4. demand by partner
+  const dE = econ.filter(c => R[c].demP), pp = Object.keys(SWT_P), dv = dE.flatMap(c => pp.map(p => R[c].demP[p])), dsc = swScale(dv);
+  $("swt-dem-t").innerHTML = `<thead><tr><th>Economy</th>${pp.map(p => `<th class="num">${esc(SWT_P[p])} <span class="sub">−${P.dem[p]}%</span></th>`).join("")}<th class="num">Total</th></tr></thead><tbody>` +
+    dE.map(c => `<tr><td>${esc(countryName(c))}</td>${pp.map(p => { const v = R[c].demP[p], ex = (E[c].demand || {})[p]; return swCell(v, dsc, -1, swF(v, 2, true), `<b>${esc(countryName(c))}: ${esc(SWT_P[p])}</b><br>Value added sent to final buyers there: ${swF(ex, 2)}% of GDP<br>Loss at −${P.dem[p]}%: ${swF(v, 2, true)}% of GDP`); }).join("")}<td class="num"><b>${swF(R[c].dem, 2, true)}</b></td></tr>`).join("") + "</tbody>";
+  bindTips($("swt-dem-t"));
+  // 5. workers and the Philippines
+  const W = cs.workers || {}, wE = SW_ECON.filter(c => W[c]);
+  $("swt-work").innerHTML = `<thead><tr><th>Economy</th><th class="num">Workers in Taiwan</th><th class="num">% of home labour force</th></tr></thead><tbody>` +
+    wE.map(c => `<tr><td>${esc(countryName(c))}</td><td class="num">${W[c].toLocaleString()}</td><td class="num">${swF(E[c].workers_tw_lf, 2)}</td></tr>`).join("") + `</tbody>`;
+  $("swt-phl").innerHTML = (cs.philippines || []).map(t => `<li>${esc(t)}</li>`).join("");
+  // summary
+  const nm = c => esc(countryName(c)), li = [], by = (k, list = econ) => list.filter(c => R[c][k] != null && isFinite(R[c][k])).sort((a, b) => R[a][k] - R[b][k]);
+  const inc = by("inc");
+  if (inc.length) li.push(`<b>Largest first-round losses</b> under these settings: ${inc.slice(0, 4).map(c => `${nm(c)} (${swF(R[c].inc, 1, true)}% of GDP)`).join(", ")}; smallest in ${inc.slice(-2).map(c => `${nm(c)} (${swF(R[c].inc, 1, true)}%)`).join(" and ")}.`);
+  const chp = econ.filter(c => E[c].chip_tw != null).sort((a, b) => E[b].chip_tw - E[a].chip_tw);
+  if (chp.length) li.push(`<b>Chips:</b> Taiwan supplies ${chp.slice(0, 4).map(c => `${swF(E[c].chip_tw, 0)}% of ${nm(c)}'s`).join(", ")} chip imports. Where electronics is a large part of GDP (${econ.filter(c => (E[c].va14 || 0) > 4).map(nm).join(", ")}), assembly and test lines would stall within weeks.`);
+  const dm = by("dem"); if (dm.length) { const c = dm[0], d = R[c].demP, tp = Object.keys(d).sort((a, b) => d[a] - d[b])[0]; li.push(`<b>Demand:</b> the partner slump costs most in ${dm.slice(0, 3).map(c => `${nm(c)} (${swF(R[c].dem, 1, true)}%)`).join(", ")}; for ${nm(c)} the largest single loss is ${esc(SWT_P[tp])}.`); }
+  const sh = by("ship"); if (sh.length) li.push(`<b>Shipping:</b> imports from Northeast Asia are largest relative to GDP in ${sh.slice(0, 3).map(c => `${nm(c)} (${swF(E[c].m_nea, 0)}% of GDP)`).join(", ")}, so a freight and insurance surcharge weighs most there (Singapore's include goods for re-export, so its figure is overstated).`);
+  const fx = econ.filter(c => R[c].fx != null).sort((a, b) => R[b].fx - R[a].fx); if (fx.length) li.push(`<b>Finance:</b> scaled from the Global Financial Crisis, the largest currency falls would be in ${fx.slice(0, 3).map(c => `${nm(c)} (${swF(R[c].fx, 0)}%)`).join(", ")}; ${econ.filter(c => E[c].reserves_m && E[c].reserves_m[1] < 3).map(nm).join(", ") || "no economy"} hold${econ.filter(c => E[c].reserves_m && E[c].reserves_m[1] < 3).length === 1 ? "s" : ""} less than three months of imports in reserves.`);
+  if (wE.length) li.push(`<b>Proximity:</b> ${wE.sort((a, b) => W[b] - W[a]).map(c => `${W[c].toLocaleString()} from ${nm(c)}`).join(", ")} migrant workers are in Taiwan. The Philippines is also the nearest neighbour and hosts US-access sites facing Taiwan.`);
+  $("sw-key").parentElement.querySelector("h3").hidden = false;
+  $("sw-key").innerHTML = li.map(l => `<li>${l}</li>`).join("");
+  const mt = S.gvcMeta;
+  $("swt-note").innerHTML = `Assumptions: ${(cs.assumption_sources || []).map(esc).join(" ")} Data: ${(cs.sources || []).map(esc).join("; ")}. ${mt ? esc(mt.attribution) + " ADB does not endorse this analysis. " : ""}<a href="data/shock_watch.json" download>Case data (JSON)</a>.`;
 }
 // historical cases: realised transmission
 const SWH_PATH = { back: "back to trend", level: "level loss, growth recovered", slower: "slower growth since" };
