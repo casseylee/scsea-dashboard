@@ -1,0 +1,44 @@
+# Technology value chains (UN Comtrade, HS 6-digit) and industry cycles (Comtrade,
+# World Bank Pink Sheet). Needs the repository secret COMTRADE_API_KEY. Runs monthly
+# after the trade update, on demand, or when the script changes; re-runs the break tests.
+name: Update technology (Comtrade HS6, cycles)
+
+on:
+  schedule:
+    - cron: "0 9 4 * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/tech.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trade-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet numpy scipy pandas openpyxl statsmodels
+      - name: Build technology indicators and cycles
+        run: python scripts/tech.py
+        env:
+          COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+      - name: Re-run break tests
+        run: python scripts/breaks.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/series.csv data/breaks.json data/breaks.csv
+          git add data/tech_trade.csv data/tech_cycles.csv data/tech_cycles.json data/tech_series.csv data/tech_meta.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Update technology value chains and cycles" && git pull --rebase && git push)

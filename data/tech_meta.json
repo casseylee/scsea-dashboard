@@ -1,0 +1,335 @@
+{
+ "updated": "2026-12-20",
+ "source": "UN Comtrade (HS as reported, exports and imports with the world); World Bank Pink Sheet (real 2010 US$ prices, MUV index)",
+ "basket": {
+  "ic": {
+   "label": "Integrated circuits (chips)",
+   "family": "ict",
+   "stage": "part",
+   "hs": [
+    "8542"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "semi": {
+   "label": "Diodes, transistors and other semiconductors",
+   "family": "ict",
+   "stage": "part",
+   "hs": [
+    "8541"
+   ],
+   "less": [
+    "854140",
+    "854142",
+    "854143"
+   ],
+   "from": 1989
+  },
+  "epart": {
+   "label": "Printed circuits, capacitors, resistors",
+   "family": "ict",
+   "stage": "part",
+   "hs": [
+    "8532",
+    "8533",
+    "8534"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "cpart": {
+   "label": "Computer parts",
+   "family": "ict",
+   "stage": "part",
+   "hs": [
+    "847330"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "hdd": {
+   "label": "Storage units (hard disks)",
+   "family": "ict",
+   "stage": "part",
+   "hs": [
+    "847170",
+    "847193"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "tpart": {
+   "label": "Telecom and TV parts",
+   "family": "ict",
+   "stage": "part",
+   "hs": [
+    "851770",
+    "851790",
+    "852990"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "comp": {
+   "label": "Computers and servers",
+   "family": "ict",
+   "stage": "cap",
+   "hs": [
+    "8471"
+   ],
+   "less": [
+    "847170",
+    "847193"
+   ],
+   "from": 1989
+  },
+  "net": {
+   "label": "Telephone and network equipment",
+   "family": "ict",
+   "stage": "cap",
+   "hs": [
+    "8517"
+   ],
+   "less": [
+    "851712",
+    "851770",
+    "851790"
+   ],
+   "from": 1989
+  },
+  "phone": {
+   "label": "Mobile phones",
+   "family": "ict",
+   "stage": "cons",
+   "hs": [
+    "851712",
+    "852520"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "tv": {
+   "label": "TVs and monitors",
+   "family": "ict",
+   "stage": "cons",
+   "hs": [
+    "8528"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "robot": {
+   "label": "Industrial robots",
+   "family": "auto",
+   "stage": "cap",
+   "hs": [
+    "847950"
+   ],
+   "less": [],
+   "from": 1996
+  },
+  "mtool": {
+   "label": "Machine tools",
+   "family": "auto",
+   "stage": "cap",
+   "hs": [
+    "8456",
+    "8457",
+    "8458",
+    "8459",
+    "8460",
+    "8461",
+    "8462",
+    "8463"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "semieq": {
+   "label": "Chip-making machines",
+   "family": "auto",
+   "stage": "cap",
+   "hs": [
+    "8486"
+   ],
+   "less": [],
+   "from": 2007
+  },
+  "solar": {
+   "label": "Solar cells and modules",
+   "family": "energy",
+   "stage": "cap",
+   "hs": [
+    "854140",
+    "854142",
+    "854143"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "battery": {
+   "label": "Lithium-ion batteries",
+   "family": "energy",
+   "stage": "part",
+   "hs": [
+    "850760"
+   ],
+   "less": [],
+   "from": 2012
+  },
+  "ev": {
+   "label": "Electric and plug-in hybrid cars",
+   "family": "energy",
+   "stage": "cons",
+   "hs": [
+    "870360",
+    "870370",
+    "870380"
+   ],
+   "less": [],
+   "from": 2017
+  },
+  "server": {
+   "label": "Servers and processing units",
+   "family": "ai",
+   "stage": "cap",
+   "hs": [
+    "847150",
+    "847191"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "switch": {
+   "label": "Network switches and routers",
+   "family": "ai",
+   "stage": "cap",
+   "hs": [
+    "851762"
+   ],
+   "less": [],
+   "from": 2007
+  },
+  "nickel": {
+   "label": "Nickel ore, matte and metal, ferronickel",
+   "family": "raw",
+   "stage": "raw",
+   "hs": [
+    "2604",
+    "7501",
+    "7502",
+    "720260"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "tin": {
+   "label": "Tin ore and metal",
+   "family": "raw",
+   "stage": "raw",
+   "hs": [
+    "2609",
+    "8001"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "copper": {
+   "label": "Copper ore and refined copper",
+   "family": "raw",
+   "stage": "raw",
+   "hs": [
+    "2603",
+    "7403"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "bauxite": {
+   "label": "Bauxite and alumina",
+   "family": "raw",
+   "stage": "raw",
+   "hs": [
+    "2606",
+    "281820"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "rare": {
+   "label": "Rare earths",
+   "family": "raw",
+   "stage": "raw",
+   "hs": [
+    "280530",
+    "2846"
+   ],
+   "less": [],
+   "from": 1989
+  },
+  "silicon": {
+   "label": "Silicon",
+   "family": "raw",
+   "stage": "raw",
+   "hs": [
+    "280461",
+    "280469"
+   ],
+   "less": [],
+   "from": 1989
+  }
+ },
+ "groups": {
+  "ict": {
+   "label": "All electronics and ICT goods",
+   "items": [
+    "ic",
+    "semi",
+    "epart",
+    "cpart",
+    "hdd",
+    "tpart",
+    "comp",
+    "net",
+    "phone",
+    "tv"
+   ]
+  },
+  "ict_part": {
+   "label": "Electronics parts and components",
+   "items": [
+    "ic",
+    "semi",
+    "epart",
+    "cpart",
+    "hdd",
+    "tpart"
+   ]
+  },
+  "ict_cap": {
+   "label": "Electronics capital goods",
+   "items": [
+    "comp",
+    "net"
+   ]
+  },
+  "ict_cons": {
+   "label": "Electronics consumer goods",
+   "items": [
+    "phone",
+    "tv"
+   ]
+  },
+  "ict_final": {
+   "label": "Finished electronics (capital and consumer)",
+   "items": [
+    "comp",
+    "net",
+    "phone",
+    "tv"
+   ]
+  }
+ },
+ "note": "Derived indicators only. xw = % of world exports of the item; xs, ms = % of the economy's total exports, imports; ntr = net trade ratio (X-M)/(X+M); rca = revealed comparative advantage (Balassa); xidx = export value index, 2015 = 100. SEA = sum of the economies reporting that year (shown when 6 or more report)."
+}

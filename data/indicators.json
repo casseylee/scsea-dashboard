@@ -719,6 +719,38 @@
    "source": "UN Comtrade (derived)"
   },
   {
+   "id": "TEC.ICT.X",
+   "name": "Electronics and ICT goods exports",
+   "unit": "% of merchandise exports",
+   "module": "External",
+   "submodule": "Technology value chains",
+   "source": "UN Comtrade HS6 (derived)"
+  },
+  {
+   "id": "TEC.ICTPART.X",
+   "name": "Electronics parts and components exports",
+   "unit": "% of merchandise exports",
+   "module": "External",
+   "submodule": "Technology value chains",
+   "source": "UN Comtrade HS6 (derived)"
+  },
+  {
+   "id": "TEC.ICT.WS",
+   "name": "Share of world electronics and ICT exports",
+   "unit": "% of world exports",
+   "module": "External",
+   "submodule": "Technology value chains",
+   "source": "UN Comtrade HS6 (derived)"
+  },
+  {
+   "id": "TEC.ICTPART.NTR",
+   "name": "Net trade in electronics parts",
+   "unit": "net trade ratio × 100 (−100 to 100)",
+   "module": "External",
+   "submodule": "Technology value chains",
+   "source": "UN Comtrade HS6 (derived)"
+  },
+  {
    "id": "CLM.NDGAIN",
    "name": "ND-GAIN climate adaptation index",
    "unit": "score 0–100, higher = better prepared",
