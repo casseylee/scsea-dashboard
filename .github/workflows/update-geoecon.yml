@@ -1,0 +1,50 @@
+# Geoeconomics tab: UN Comtrade trade by end use with the major powers, UN General Assembly
+# vote agreement, then rebuild data/geoecon.json from these and the site's existing trade,
+# value-chain, FDI and agreement files. Runs monthly after the other updates, on demand,
+# or when one of the scripts changes.
+name: Update geoeconomics
+
+on:
+  schedule:
+    - cron: "0 7 7 * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/fetch_geoecon.py
+      - scripts/geoecon.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geoecon-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Trade by end use (UN Comtrade)
+        run: python scripts/fetch_geoecon.py comtrade
+        env:
+          COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+      - name: UN General Assembly vote agreement
+        run: python scripts/fetch_geoecon.py unga
+        continue-on-error: true
+        env:
+          PYTHONUNBUFFERED: "1"
+      - name: Build geoecon.json
+        run: python scripts/geoecon.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/geoecon.json
+          git add data/geoecon_trade.csv data/geoecon_unga.csv 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Update geoeconomics data" && git pull --rebase && git push)
