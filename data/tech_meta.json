@@ -1,5 +1,68 @@
 {
  "updated": "2026-12-20",
+ "calls": 21,
+ "coverage": {
+  "BRN": [
+   1992,
+   2025,
+   29
+  ],
+  "IDN": [
+   1989,
+   2025,
+   37
+  ],
+  "KHM": [
+   2000,
+   2025,
+   26
+  ],
+  "LAO": [
+   2010,
+   2023,
+   14
+  ],
+  "MMR": [
+   1992,
+   2025,
+   17
+  ],
+  "MYS": [
+   1989,
+   2025,
+   37
+  ],
+  "PHL": [
+   1996,
+   2025,
+   30
+  ],
+  "SEA": [
+   1992,
+   2025,
+   29
+  ],
+  "SGP": [
+   1989,
+   2025,
+   37
+  ],
+  "THA": [
+   1989,
+   2025,
+   37
+  ],
+  "TLS": [
+   2004,
+   2023,
+   10
+  ],
+  "VNM": [
+   2000,
+   2023,
+   24
+  ]
+ },
  "source": "UN Comtrade (HS as reported, exports and imports with the world); World Bank Pink Sheet (real 2010 US$ prices, MUV index)",
  "basket": {
   "ic": {

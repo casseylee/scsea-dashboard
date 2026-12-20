@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19",
+ "generated": "2026-12-20",
  "alpha": 0.05,
  "known_dates": {
   "1974": "First oil shock",
@@ -2182,6 +2182,181 @@
    "cusum": {
     "stat": 1.33,
     "p": 0.0567
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "TEC.ICT.WS",
+   "n": 29,
+   "first": 1992,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2001,
+     2010
+    ],
+    "supF": 5.55,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 1.97,
+     "p": 0.1601
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 5.65,
+     "p": 0.0094
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.18,
+     "p": 0.3234
+    }
+   ],
+   "za": {
+    "stat": -4.3,
+    "p": 0.3127,
+    "year": 2009
+   },
+   "cusum": {
+    "stat": 1.03,
+    "p": 0.242
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "TEC.ICT.X",
+   "n": 29,
+   "first": 1992,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2001,
+     2017
+    ],
+    "supF": 6.22,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 3.7,
+     "p": 0.039
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.77,
+     "p": 0.1909
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.69,
+     "p": 0.2048
+    }
+   ],
+   "za": {
+    "stat": -5.12,
+    "p": 0.045,
+    "year": 1998
+   },
+   "cusum": {
+    "stat": 0.71,
+    "p": 0.7009
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "TEC.ICTPART.NTR",
+   "n": 29,
+   "first": 1992,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2006,
+     2015
+    ],
+    "supF": 4.51,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 4.12,
+     "p": 0.0285
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.51,
+     "p": 0.2407
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.52,
+     "p": 0.2389
+    }
+   ],
+   "za": {
+    "stat": -4.65,
+    "p": 0.1541,
+    "year": 2004
+   },
+   "cusum": {
+    "stat": 0.72,
+    "p": 0.6721
+   }
+  },
+  {
+   "country": "BRN",
+   "indicator": "TEC.ICTPART.X",
+   "n": 29,
+   "first": 1992,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2001
+    ],
+    "supF": 47.31,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 10.68,
+     "p": 0.0004
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.11,
+     "p": 0.8973
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.07,
+     "p": 0.9358
+    }
+   ],
+   "za": {
+    "stat": -6.58,
+    "p": 0.001,
+    "year": 1998
+   },
+   "cusum": {
+    "stat": 0.85,
+    "p": 0.4592
    }
   },
   {
@@ -6286,6 +6461,185 @@
   },
   {
    "country": "IDN",
+   "indicator": "TEC.ICT.WS",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2000,
+     2009,
+     2018
+    ],
+    "supF": 31.0,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 10.74,
+     "p": 0.0003
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.34,
+     "p": 0.0212
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.05,
+     "p": 0.9494
+    }
+   ],
+   "za": {
+    "stat": -4.08,
+    "p": 0.4506,
+    "year": 2005
+   },
+   "cusum": {
+    "stat": 1.22,
+    "p": 0.102
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "TEC.ICT.X",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2000,
+     2007
+    ],
+    "supF": 53.13,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 8.47,
+     "p": 0.0011
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.17,
+     "p": 0.0244
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.05,
+     "p": 0.9486
+    }
+   ],
+   "za": {
+    "stat": -3.93,
+    "p": 0.5531,
+    "year": 2005
+   },
+   "cusum": {
+    "stat": 1.24,
+    "p": 0.0911
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "TEC.ICTPART.NTR",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     1998,
+     2008,
+     2018
+    ],
+    "supF": 20.55,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 7.51,
+     "p": 0.002
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 11.56,
+     "p": 0.0002
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.06,
+     "p": 0.9422
+    }
+   ],
+   "za": {
+    "stat": -3.48,
+    "p": 0.8215,
+    "year": 2007
+   },
+   "cusum": {
+    "stat": 1.33,
+    "p": 0.0586
+   }
+  },
+  {
+   "country": "IDN",
+   "indicator": "TEC.ICTPART.X",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     1995,
+     2002,
+     2010
+    ],
+    "supF": 52.57,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 17.69,
+     "p": 0.0
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.4,
+     "p": 0.0203
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.16,
+     "p": 0.8487
+    }
+   ],
+   "za": {
+    "stat": -3.86,
+    "p": 0.5956,
+    "year": 1998
+   },
+   "cusum": {
+    "stat": 1.42,
+    "p": 0.0357
+   }
+  },
+  {
+   "country": "IDN",
    "indicator": "TRD.HHI",
    "n": 37,
    "first": 1989,
@@ -9905,6 +10259,152 @@
    "cusum": {
     "stat": 1.71,
     "p": 0.0058
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "TEC.ICT.WS",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 3.61,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.99,
+     "p": 0.386
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.39,
+     "p": 0.6827
+    }
+   ],
+   "za": {
+    "stat": -7.16,
+    "p": 0.001,
+    "year": 2021
+   },
+   "cusum": {
+    "stat": 0.62,
+    "p": 0.8371
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "TEC.ICT.X",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2015
+    ],
+    "supF": 5.21,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.34,
+     "p": 0.7142
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.96,
+     "p": 0.4001
+    }
+   ],
+   "za": {
+    "stat": -5.89,
+    "p": 0.0037,
+    "year": 2021
+   },
+   "cusum": {
+    "stat": 0.63,
+    "p": 0.825
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "TEC.ICTPART.NTR",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2013
+    ],
+    "supF": 10.09,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.47,
+     "p": 0.6304
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 4.63,
+     "p": 0.021
+    }
+   ],
+   "za": {
+    "stat": -5.15,
+    "p": 0.0418,
+    "year": 2012
+   },
+   "cusum": {
+    "stat": 0.86,
+    "p": 0.4511
+   }
+  },
+  {
+   "country": "KHM",
+   "indicator": "TEC.ICTPART.X",
+   "n": 26,
+   "first": 2000,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2015
+    ],
+    "supF": 5.7,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.31,
+     "p": 0.7388
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.5,
+     "p": 0.2457
+    }
+   ],
+   "za": {
+    "stat": -5.92,
+    "p": 0.0033,
+    "year": 2021
+   },
+   "cusum": {
+    "stat": 0.66,
+    "p": 0.7807
    }
   },
   {
@@ -15858,6 +16358,106 @@
   },
   {
    "country": "MMR",
+   "indicator": "TEC.ICT.WS",
+   "n": 17,
+   "first": 1992,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 3.99,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.41,
+     "p": 0.6727
+    }
+   ],
+   "cusum": {
+    "stat": 0.52,
+    "p": 0.9469
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "TEC.ICT.X",
+   "n": 17,
+   "first": 1992,
+   "last": 2025,
+   "bp": {
+    "breaks": [],
+    "supF": 3.57,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.1,
+     "p": 0.9015
+    }
+   ],
+   "cusum": {
+    "stat": 0.61,
+    "p": 0.8466
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "TEC.ICTPART.NTR",
+   "n": 17,
+   "first": 1992,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2018
+    ],
+    "supF": 12.62,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.99,
+     "p": 0.1768
+    }
+   ],
+   "cusum": {
+    "stat": 0.82,
+    "p": 0.5132
+   }
+  },
+  {
+   "country": "MMR",
+   "indicator": "TEC.ICTPART.X",
+   "n": 17,
+   "first": 1992,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2018
+    ],
+    "supF": 14.48,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.53,
+     "p": 0.2526
+    }
+   ],
+   "cusum": {
+    "stat": 0.74,
+    "p": 0.6454
+   }
+  },
+  {
+   "country": "MMR",
    "indicator": "TRD.HHI",
    "n": 17,
    "first": 1992,
@@ -19685,6 +20285,184 @@
    "cusum": {
     "stat": 1.53,
     "p": 0.0187
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "TEC.ICT.WS",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     1999,
+     2018
+    ],
+    "supF": 6.97,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 0.05,
+     "p": 0.9472
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.59,
+     "p": 0.0389
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 6.97,
+     "p": 0.003
+    }
+   ],
+   "za": {
+    "stat": -3.6,
+    "p": 0.7601,
+    "year": 2020
+   },
+   "cusum": {
+    "stat": 1.02,
+    "p": 0.2503
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "TEC.ICT.X",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     1999,
+     2008,
+     2017
+    ],
+    "supF": 12.89,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 3.17,
+     "p": 0.0551
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.89,
+     "p": 0.0303
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.05,
+     "p": 0.9503
+    }
+   ],
+   "za": {
+    "stat": -2.27,
+    "p": 0.999,
+    "year": 2006
+   },
+   "cusum": {
+    "stat": 1.14,
+    "p": 0.1485
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "TEC.ICTPART.NTR",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     1998,
+     2009
+    ],
+    "supF": 9.1,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 0.34,
+     "p": 0.7176
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.66,
+     "p": 0.0367
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.81,
+     "p": 0.4536
+    }
+   ],
+   "za": {
+    "stat": -4.82,
+    "p": 0.1007,
+    "year": 2001
+   },
+   "cusum": {
+    "stat": 1.0,
+    "p": 0.2721
+   }
+  },
+  {
+   "country": "MYS",
+   "indicator": "TEC.ICTPART.X",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     1999,
+     2009,
+     2015
+    ],
+    "supF": 15.71,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 1.71,
+     "p": 0.1959
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.14,
+     "p": 0.3319
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.12,
+     "p": 0.889
+    }
+   ],
+   "za": {
+    "stat": -2.88,
+    "p": 0.9777,
+    "year": 2002
+   },
+   "cusum": {
+    "stat": 1.0,
+    "p": 0.2712
    }
   },
   {
@@ -23729,6 +24507,158 @@
   },
   {
    "country": "PHL",
+   "indicator": "TEC.ICT.WS",
+   "n": 30,
+   "first": 1996,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2001,
+     2010
+    ],
+    "supF": 4.28,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.99,
+     "p": 0.0146
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.77,
+     "p": 0.4752
+    }
+   ],
+   "za": {
+    "stat": -4.89,
+    "p": 0.0841,
+    "year": 2009
+   },
+   "cusum": {
+    "stat": 0.86,
+    "p": 0.4489
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "TEC.ICT.X",
+   "n": 30,
+   "first": 1996,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2001,
+     2010
+    ],
+    "supF": 9.46,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 10.78,
+     "p": 0.0004
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.19,
+     "p": 0.3207
+    }
+   ],
+   "za": {
+    "stat": -6.04,
+    "p": 0.0023,
+    "year": 2009
+   },
+   "cusum": {
+    "stat": 0.99,
+    "p": 0.2805
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "TEC.ICTPART.NTR",
+   "n": 30,
+   "first": 1996,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2001,
+     2011
+    ],
+    "supF": 10.88,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 5.28,
+     "p": 0.0119
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.38,
+     "p": 0.2697
+    }
+   ],
+   "za": {
+    "stat": -5.29,
+    "p": 0.0263,
+    "year": 2010
+   },
+   "cusum": {
+    "stat": 0.98,
+    "p": 0.2946
+   }
+  },
+  {
+   "country": "PHL",
+   "indicator": "TEC.ICTPART.X",
+   "n": 30,
+   "first": 1996,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2002,
+     2010
+    ],
+    "supF": 4.89,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 9.69,
+     "p": 0.0007
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.92,
+     "p": 0.4103
+    }
+   ],
+   "za": {
+    "stat": -5.31,
+    "p": 0.0246,
+    "year": 2009
+   },
+   "cusum": {
+    "stat": 1.03,
+    "p": 0.2374
+   }
+  },
+  {
+   "country": "PHL",
    "indicator": "TRD.HHI",
    "n": 28,
    "first": 1991,
@@ -27611,6 +28541,182 @@
    "cusum": {
     "stat": 7.95,
     "p": 0.0
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "TEC.ICT.WS",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2007
+    ],
+    "supF": 10.66,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 4.49,
+     "p": 0.0189
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 6.77,
+     "p": 0.0034
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.81,
+     "p": 0.1791
+    }
+   ],
+   "za": {
+    "stat": -3.98,
+    "p": 0.5153,
+    "year": 2004
+   },
+   "cusum": {
+    "stat": 0.94,
+    "p": 0.3452
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "TEC.ICT.X",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     1999,
+     2005,
+     2011
+    ],
+    "supF": 11.13,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 1.23,
+     "p": 0.3061
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.29,
+     "p": 0.7486
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.18,
+     "p": 0.8376
+    }
+   ],
+   "za": {
+    "stat": -5.59,
+    "p": 0.0095,
+    "year": 2004
+   },
+   "cusum": {
+    "stat": 1.24,
+    "p": 0.0914
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "TEC.ICTPART.NTR",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2005
+    ],
+    "supF": 35.49,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 2.95,
+     "p": 0.066
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 18.32,
+     "p": 0.0
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 2.34,
+     "p": 0.1123
+    }
+   ],
+   "za": {
+    "stat": -6.61,
+    "p": 0.001,
+    "year": 2004
+   },
+   "cusum": {
+    "stat": 1.19,
+    "p": 0.1199
+   }
+  },
+  {
+   "country": "SGP",
+   "indicator": "TEC.ICTPART.X",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     1999,
+     2005,
+     2011
+    ],
+    "supF": 9.36,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 1.78,
+     "p": 0.184
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.17,
+     "p": 0.8435
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.03,
+     "p": 0.9665
+    }
+   ],
+   "za": {
+    "stat": -7.75,
+    "p": 0.001,
+    "year": 2004
+   },
+   "cusum": {
+    "stat": 1.14,
+    "p": 0.1481
    }
   },
   {
@@ -31895,6 +33001,184 @@
    "cusum": {
     "stat": 1.68,
     "p": 0.007
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "TEC.ICT.WS",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2006,
+     2020
+    ],
+    "supF": 6.76,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 0.06,
+     "p": 0.9394
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 0.02,
+     "p": 0.9764
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 6.76,
+     "p": 0.0035
+    }
+   ],
+   "za": {
+    "stat": -1.74,
+    "p": 0.999,
+    "year": 1997
+   },
+   "cusum": {
+    "stat": 0.71,
+    "p": 0.6871
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "TEC.ICT.X",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     1998,
+     2011,
+     2020
+    ],
+    "supF": 7.89,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 4.77,
+     "p": 0.0151
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 3.46,
+     "p": 0.0431
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.06,
+     "p": 0.9392
+    }
+   ],
+   "za": {
+    "stat": -2.24,
+    "p": 0.999,
+    "year": 2020
+   },
+   "cusum": {
+    "stat": 1.29,
+    "p": 0.0732
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "TEC.ICTPART.NTR",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     1998,
+     2007,
+     2020
+    ],
+    "supF": 29.1,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 0.93,
+     "p": 0.4028
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 6.18,
+     "p": 0.0052
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 25.08,
+     "p": 0.0
+    }
+   ],
+   "za": {
+    "stat": -3.72,
+    "p": 0.686,
+    "year": 2018
+   },
+   "cusum": {
+    "stat": 1.3,
+    "p": 0.0679
+   }
+  },
+  {
+   "country": "THA",
+   "indicator": "TEC.ICTPART.X",
+   "n": 37,
+   "first": 1989,
+   "last": 2025,
+   "bp": {
+    "breaks": [
+     2001,
+     2011
+    ],
+    "supF": 129.8,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 1998,
+     "event": "Asian Financial Crisis",
+     "F": 93.98,
+     "p": 0.0
+    },
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 4.38,
+     "p": 0.0206
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.21,
+     "p": 0.8086
+    }
+   ],
+   "za": {
+    "stat": -4.84,
+    "p": 0.0973,
+    "year": 1997
+   },
+   "cusum": {
+    "stat": 1.46,
+    "p": 0.0276
    }
   },
   {
@@ -38010,6 +39294,154 @@
    "cusum": {
     "stat": 1.92,
     "p": 0.0013
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "TEC.ICT.WS",
+   "n": 24,
+   "first": 2000,
+   "last": 2023,
+   "bp": {
+    "breaks": [
+     2010,
+     2019
+    ],
+    "supF": 23.76,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 10.59,
+     "p": 0.0007
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.25,
+     "p": 0.7804
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.98,
+    "p": 0.2936
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "TEC.ICT.X",
+   "n": 24,
+   "first": 2000,
+   "last": 2023,
+   "bp": {
+    "breaks": [
+     2010,
+     2016
+    ],
+    "supF": 22.99,
+    "significant": true
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.49,
+     "p": 0.2501
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.18,
+     "p": 0.8326
+    }
+   ],
+   "za": {
+    "error": "ZA: auxiliary exog matrix is not full rank.\n  cols (exc intercept) = 6  rank = 5"
+   },
+   "cusum": {
+    "stat": 0.93,
+    "p": 0.3477
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "TEC.ICTPART.NTR",
+   "n": 24,
+   "first": 2000,
+   "last": 2023,
+   "bp": {
+    "breaks": [
+     2007,
+     2017
+    ],
+    "supF": 9.02,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 6.26,
+     "p": 0.0078
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 0.26,
+     "p": 0.7774
+    }
+   ],
+   "za": {
+    "stat": -4.22,
+    "p": 0.3604,
+    "year": 2003
+   },
+   "cusum": {
+    "stat": 1.15,
+    "p": 0.1428
+   }
+  },
+  {
+   "country": "VNM",
+   "indicator": "TEC.ICTPART.X",
+   "n": 24,
+   "first": 2000,
+   "last": 2023,
+   "bp": {
+    "breaks": [
+     2011,
+     2019
+    ],
+    "supF": 4.95,
+    "significant": false
+   },
+   "chow": [
+    {
+     "year": 2009,
+     "event": "Global Financial Crisis",
+     "F": 1.66,
+     "p": 0.2146
+    },
+    {
+     "year": 2020,
+     "event": "COVID-19",
+     "F": 1.12,
+     "p": 0.3454
+    }
+   ],
+   "za": {
+    "stat": -2.35,
+    "p": 0.9976,
+    "year": 2007
+   },
+   "cusum": {
+    "stat": 0.88,
+    "p": 0.428
    }
   },
   {
