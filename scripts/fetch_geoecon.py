@@ -155,11 +155,16 @@ def unga():
                 tmp = tmp + ".u"; head = open(tmp, "rb").read(300)
             if size > 1_000_000 and b"<html" not in head.lower():
                 break
+            if b"<html" in head.lower():
+                page = open(tmp, encoding="utf-8", errors="ignore").read()
+                hrefs = sorted(set(h for h in re.findall(r'href="([^"]+)"', page) if ".csv" in h.lower()))
+                print("  landing page; csv links:", hrefs[:5], "title:", re.findall(r"<title>(.*?)</title>", page, re.S)[:1])
         except Exception as e:
             print("  download failed:", u, e)
         tmp = None
     if not tmp:
-        print("UNGA: no usable file; skipping."); return
+        print("UN Digital Library file not available to scripts; trying the Voeten dataset on Harvard Dataverse.")
+        return unga_dataverse()
     fh = open(tmp, encoding="utf-8-sig", errors="ignore", newline="")
     first = fh.readline()
     while first and not first.strip():
@@ -206,6 +211,67 @@ def unga():
     with open(os.path.join(OUT, "geoecon_unga.csv"), "w", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n"); w.writerow(["country", "year", "partner", "agree", "n"]); w.writerows(rows)
     print(f"geoecon_unga.csv: {len(rows)} rows")
+
+
+COW = {"BRN": 835, "KHM": 811, "IDN": 850, "LAO": 812, "MYS": 820, "MMR": 775, "PHL": 840, "SGP": 830, "THA": 800, "TLS": 860, "VNM": 816}
+COW_P = {"USA": 2, "CHN": 710, "JPN": 740, "KOR": 732, "IND": 750, "AUS": 900, "GBR": 200, "RUS": 365}
+COW_EU = [305, 211, 355, 344, 352, 316, 390, 366, 375, 220, 255, 260, 350, 310, 205, 325, 367, 368, 212, 338, 210, 290, 235, 360, 317, 349, 230, 380]
+
+
+def unga_dataverse():
+    """Bailey, Strezhnev and Voeten, United Nations General Assembly Voting Data (Harvard Dataverse,
+    doi:10.7910/DVN/LEJUQZ): dyadic agreement scores. Used only if the dataset carries a CC0 waiver."""
+    api = "https://dataverse.harvard.edu/api"
+    ua = {"User-Agent": "seasc-dashboard-bot"}
+    try:
+        meta = json.load(urllib.request.urlopen(urllib.request.Request(api + "/datasets/:persistentId/?persistentId=doi:10.7910/DVN/LEJUQZ", headers=ua), timeout=120))
+    except Exception as e:
+        print("Dataverse not reached:", e); return
+    v = meta["data"]["latestVersion"]
+    lic = (v.get("license") or {}).get("name") or v.get("termsOfUse") or ""
+    print("Dataverse version", v.get("versionNumber"), v.get("releaseTime"), "licence:", lic)
+    if "CC0" not in lic:
+        print("Licence is not CC0; not using it."); return
+    files = [(f["dataFile"]["id"], f["dataFile"].get("filename", "")) for f in v.get("files", [])]
+    ag = [f for f in files if re.search(r"agreement", f[1], re.I)]
+    print("files:", [f[1] for f in files][:20])
+    if not ag:
+        print("No agreement-scores file found."); return
+    fid, fname = sorted(ag, key=lambda f: f[1])[-1]
+    print("using", fname)
+    resp = urllib.request.urlopen(urllib.request.Request(f"{api}/access/datafile/{fid}?format=original", headers=ua), timeout=900)
+    raw = resp.read()
+    if raw[:2] == b"\x1f\x8b":
+        import gzip; raw = gzip.decompress(raw)
+    txt = raw.decode("utf-8", "ignore")
+    dl = "\t" if txt.split("\n", 1)[0].count("\t") > txt.split("\n", 1)[0].count(",") else ","
+    rd = csv.DictReader(io.StringIO(txt), delimiter=dl)
+    cols = {c.lower().strip('"'): c for c in rd.fieldnames}
+    print("columns:", rd.fieldnames)
+    c1, c2, cy, ca = cols.get("ccode1"), cols.get("ccode2"), cols.get("year"), cols.get("agree")
+    if not all([c1, c2, cy, ca]):
+        print("Unexpected columns; skipping."); return
+    sea = {v: k for k, v in COW.items()}; pw = {v: k for k, v in COW_P.items()}
+    out = {}; eu = defaultdict(list)
+    for r in rd:
+        try:
+            a, b, y, g = int(float(r[c1])), int(float(r[c2])), int(float(r[cy])), float(r[ca])
+        except (ValueError, TypeError):
+            continue
+        for x, z in ((a, b), (b, a)):
+            if x in sea:
+                if z in pw:
+                    out[(sea[x], y, pw[z])] = g
+                elif z in COW_EU:
+                    eu[(sea[x], y)].append(g)
+    for (c, y), gs in eu.items():
+        out[(c, y, "EU")] = sum(gs) / len(gs)
+    rows = [[c, y, p, round(g, 4), ""] for (c, y, p), g in sorted(out.items())]
+    if not rows:
+        print("Dataverse: no rows."); return
+    with open(os.path.join(OUT, "geoecon_unga.csv"), "w", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n"); w.writerow(["country", "year", "partner", "agree", "n"]); w.writerows(rows)
+    print(f"geoecon_unga.csv (Dataverse {fname}): {len(rows)} rows")
 
 
 if __name__ == "__main__":
