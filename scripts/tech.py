@@ -48,8 +48,16 @@ NOT_COUNTRY = {0, 97, 492, 899, 838, 839, 568, 577, 636, 637, 527, 473, 290, 697
 # codes are listed (a reporter uses one version a year, so they never overlap).
 BASKET = {
     # electronics and ICT
+    # Semiconductors follow the SIA (2019) HS list used by the OECD (2024, "Chips, nodes and wafers", Annex A)
     "ic":      ("Integrated circuits (chips)", "ict", "part", ["8542"], [], FIRST),
-    "semi":    ("Diodes, transistors and other semiconductors", "ict", "part", ["8541"], ["854140", "854142", "854143"], FIRST),
+    "chip_logic": ("Processors and controllers (logic chips)", "ict", "part", ["854231"], [], 2007),
+    "chip_mem":   ("Memory chips", "ict", "part", ["854232"], [], 2007),
+    "chip_amp":   ("Amplifiers (analog chips)", "ict", "part", ["854233"], [], 2007),
+    "chip_oth":   ("Other integrated circuits", "ict", "part", ["854239"], [], 2007),
+    "chip_part":  ("Parts of integrated circuits", "ict", "part", ["854290"], [], FIRST),
+    "semi":    ("Diodes, transistors and other discrete semiconductors", "ict", "part", ["854110", "854121", "854129", "854130", "854160", "854190"], [], FIRST),
+    "memcard": ("Flash storage, smart cards, semiconductor media", "ict", "part", ["852351", "852352", "852359"], [], 2007),
+    "wafer":   ("Silicon wafers (doped, for electronics)", "ict", "part", ["381800"], [], FIRST),
     "epart":   ("Printed circuits, capacitors, resistors", "ict", "part", ["8532", "8533", "8534"], [], FIRST),
     "cpart":   ("Computer parts", "ict", "part", ["847330"], [], FIRST),
     "hdd":     ("Storage units (hard disks)", "ict", "part", ["847170", "847193"], [], FIRST),
@@ -78,14 +86,18 @@ BASKET = {
     "silicon": ("Silicon", "raw", "raw", ["280461", "280469"], [], FIRST),
 }
 # Aggregates shown on the page (sums of items)
+# Sub-items already counted inside another item (the chip types sit inside "ic")
+SUB = {"chip_logic", "chip_mem", "chip_amp", "chip_oth", "chip_part"}
+TOP = {k: v for k, v in BASKET.items() if k not in SUB}
 GROUPS = {
-    "ict":       [k for k, v in BASKET.items() if v[1] == "ict"],
-    "ict_part":  [k for k, v in BASKET.items() if v[1] == "ict" and v[2] == "part"],
-    "ict_cap":   [k for k, v in BASKET.items() if v[1] == "ict" and v[2] == "cap"],
-    "ict_cons":  [k for k, v in BASKET.items() if v[1] == "ict" and v[2] == "cons"],
-    "ict_final": [k for k, v in BASKET.items() if v[1] == "ict" and v[2] in ("cap", "cons")],
+    "ict":       [k for k, v in TOP.items() if v[1] == "ict"],
+    "ict_part":  [k for k, v in TOP.items() if v[1] == "ict" and v[2] == "part"],
+    "chips":     ["ic", "semi", "memcard"],
+    "ict_cap":   [k for k, v in TOP.items() if v[1] == "ict" and v[2] == "cap"],
+    "ict_cons":  [k for k, v in TOP.items() if v[1] == "ict" and v[2] == "cons"],
+    "ict_final": [k for k, v in TOP.items() if v[1] == "ict" and v[2] in ("cap", "cons")],
 }
-GROUP_LABEL = {"ict": "All electronics and ICT goods", "ict_part": "Electronics parts and components",
+GROUP_LABEL = {"chips": "Semiconductors (SIA/OECD list)", "ict": "All electronics and ICT goods", "ict_part": "Electronics parts and components",
                "ict_cap": "Electronics capital goods", "ict_cons": "Electronics consumer goods",
                "ict_final": "Finished electronics (capital and consumer)"}
 CODES = sorted({c for v in BASKET.values() for c in v[3] + v[4]})
@@ -343,7 +355,7 @@ json.dump({"updated": date.today().isoformat(), **csum}, open(D + "tech_cycles.j
 
 meta.update({
     "source": "UN Comtrade (HS as reported, exports and imports with the world); World Bank Pink Sheet (real 2010 US$ prices, MUV index)",
-    "basket": {k: {"label": v[0], "family": v[1], "stage": v[2], "hs": v[3], "less": v[4], "from": v[5]} for k, v in BASKET.items()},
+    "basket": {k: {"label": v[0], "family": v[1], "stage": v[2], "hs": v[3], "less": v[4], "from": v[5], "sub": k in SUB} for k, v in BASKET.items()},
     "groups": {g: {"label": GROUP_LABEL[g], "items": m} for g, m in GROUPS.items()},
     "note": "Derived indicators only. xw = % of world exports of the item; xs, ms = % of the economy's total exports, imports; "
             "ntr = net trade ratio (X-M)/(X+M); rca = revealed comparative advantage (Balassa); xidx = export value index, 2015 = 100. "
