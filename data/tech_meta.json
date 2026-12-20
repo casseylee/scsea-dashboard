@@ -160,17 +160,6 @@
    "from": 2007,
    "sub": false
   },
-  "wafer": {
-   "label": "Silicon wafers (doped, for electronics)",
-   "family": "ict",
-   "stage": "part",
-   "hs": [
-    "381800"
-   ],
-   "less": [],
-   "from": 1989,
-   "sub": false
-  },
   "epart": {
    "label": "Printed circuits, capacitors, resistors",
    "family": "ict",
@@ -279,6 +268,167 @@
    "less": [],
    "from": 1989,
    "sub": false
+  },
+  "sc_raw": {
+   "label": "Chip raw materials",
+   "family": "chip",
+   "stage": "raw",
+   "hs": [
+    "252800",
+    "280421",
+    "280429",
+    "280461",
+    "280480",
+    "281000",
+    "281212",
+    "282560",
+    "283325",
+    "284011",
+    "284019",
+    "284920",
+    "285000",
+    "811292",
+    "811299"
+   ],
+   "less": [],
+   "from": 1989,
+   "sub": false
+  },
+  "sc_gas": {
+   "label": "Argon and other noble gases",
+   "family": "chip",
+   "stage": "raw",
+   "hs": [
+    "280421",
+    "280429"
+   ],
+   "less": [],
+   "from": 1989,
+   "sub": true
+  },
+  "sc_gage": {
+   "label": "Gallium, germanium and related metals",
+   "family": "chip",
+   "stage": "raw",
+   "hs": [
+    "811292",
+    "811299",
+    "282560"
+   ],
+   "less": [],
+   "from": 1989,
+   "sub": true
+  },
+  "sc_fabin": {
+   "label": "Wafer-fabrication inputs (photographic plates and goods)",
+   "family": "chip",
+   "stage": "part",
+   "hs": [
+    "370130",
+    "370199",
+    "370790"
+   ],
+   "less": [],
+   "from": 1989,
+   "sub": false
+  },
+  "wafer": {
+   "label": "Silicon wafers",
+   "family": "chip",
+   "stage": "part",
+   "hs": [
+    "381800"
+   ],
+   "less": [],
+   "from": 1989,
+   "sub": false
+  },
+  "sc_optic": {
+   "label": "Foundry optics (lenses, filters, polarising sheets)",
+   "family": "chip",
+   "stage": "part",
+   "hs": [
+    "900120",
+    "900190",
+    "900219",
+    "900220",
+    "900290"
+   ],
+   "less": [],
+   "from": 1989,
+   "sub": false
+  },
+  "sc_inspect": {
+   "label": "Electron microscopes and chip inspection instruments",
+   "family": "chip",
+   "stage": "cap",
+   "hs": [
+    "901210",
+    "901290",
+    "903141"
+   ],
+   "less": [],
+   "from": 1989,
+   "sub": false
+  },
+  "sc_equip": {
+   "label": "Chip manufacturing equipment",
+   "family": "chip",
+   "stage": "cap",
+   "hs": [
+    "841459",
+    "841950",
+    "842129",
+    "842139",
+    "842199",
+    "848610",
+    "848620",
+    "848630",
+    "848640",
+    "848690",
+    "900699",
+    "903082",
+    "903084",
+    "903300"
+   ],
+   "less": [],
+   "from": 2007,
+   "sub": false
+  },
+  "sc_front": {
+   "label": "Wafer and chip fabrication machines",
+   "family": "chip",
+   "stage": "cap",
+   "hs": [
+    "848610",
+    "848620"
+   ],
+   "less": [],
+   "from": 2007,
+   "sub": true
+  },
+  "sc_back": {
+   "label": "Mask, assembly and handling machines; parts",
+   "family": "chip",
+   "stage": "cap",
+   "hs": [
+    "848640",
+    "848690"
+   ],
+   "less": [],
+   "from": 2007,
+   "sub": true
+  },
+  "sc_test": {
+   "label": "Wafer and chip test instruments",
+   "family": "chip",
+   "stage": "cap",
+   "hs": [
+    "903082"
+   ],
+   "less": [],
+   "from": 1989,
+   "sub": true
   },
   "robot": {
    "label": "Industrial robots",
@@ -462,7 +612,6 @@
     "ic",
     "semi",
     "memcard",
-    "wafer",
     "epart",
     "cpart",
     "hdd",
@@ -479,7 +628,6 @@
     "ic",
     "semi",
     "memcard",
-    "wafer",
     "epart",
     "cpart",
     "hdd",
