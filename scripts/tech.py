@@ -57,7 +57,6 @@ BASKET = {
     "chip_part":  ("Parts of integrated circuits", "ict", "part", ["854290"], [], FIRST),
     "semi":    ("Diodes, transistors and other discrete semiconductors", "ict", "part", ["854110", "854121", "854129", "854130", "854160", "854190"], [], FIRST),
     "memcard": ("Flash storage, smart cards, semiconductor media", "ict", "part", ["852351", "852352", "852359"], [], 2007),
-    "wafer":   ("Silicon wafers (doped, for electronics)", "ict", "part", ["381800"], [], FIRST),
     "epart":   ("Printed circuits, capacitors, resistors", "ict", "part", ["8532", "8533", "8534"], [], FIRST),
     "cpart":   ("Computer parts", "ict", "part", ["847330"], [], FIRST),
     "hdd":     ("Storage units (hard disks)", "ict", "part", ["847170", "847193"], [], FIRST),
@@ -66,6 +65,18 @@ BASKET = {
     "net":     ("Telephone and network equipment", "ict", "cap", ["8517"], ["851712", "851713", "851714", "851770", "851771", "851779", "851790"], FIRST),
     "phone":   ("Mobile phones", "ict", "cons", ["851712", "851713", "851714", "852520"], [], FIRST),
     "tv":      ("TVs and monitors", "ict", "cons", ["8528"], [], FIRST),
+    # semiconductor supply chain, segments and HS lists of OECD (2025), "Mapping the semiconductor value chain", Annex D
+    "sc_raw":    ("Chip raw materials", "chip", "raw", ["252800", "280421", "280429", "280461", "280480", "281000", "281212", "282560", "283325", "284011", "284019", "284920", "285000", "811292", "811299"], [], FIRST),
+    "sc_gas":    ("Argon and other noble gases", "chip", "raw", ["280421", "280429"], [], FIRST),
+    "sc_gage":   ("Gallium, germanium and related metals", "chip", "raw", ["811292", "811299", "282560"], [], FIRST),
+    "sc_fabin":  ("Wafer-fabrication inputs (photographic plates and goods)", "chip", "part", ["370130", "370199", "370790"], [], FIRST),
+    "wafer":     ("Silicon wafers", "chip", "part", ["381800"], [], FIRST),
+    "sc_optic":  ("Foundry optics (lenses, filters, polarising sheets)", "chip", "part", ["900120", "900190", "900219", "900220", "900290"], [], FIRST),
+    "sc_inspect": ("Electron microscopes and chip inspection instruments", "chip", "cap", ["901210", "901290", "903141"], [], FIRST),
+    "sc_equip":  ("Chip manufacturing equipment", "chip", "cap", ["841459", "841950", "842129", "842139", "842199", "848610", "848620", "848630", "848640", "848690", "900699", "903082", "903084", "903300"], [], 2007),
+    "sc_front":  ("Wafer and chip fabrication machines", "chip", "cap", ["848610", "848620"], [], 2007),
+    "sc_back":   ("Mask, assembly and handling machines; parts", "chip", "cap", ["848640", "848690"], [], 2007),
+    "sc_test":   ("Wafer and chip test instruments", "chip", "cap", ["903082"], [], FIRST),
     # automation
     "robot":   ("Industrial robots", "auto", "cap", ["847950"], [], 1996),
     "mtool":   ("Machine tools", "auto", "cap", ["8456", "8457", "8458", "8459", "8460", "8461", "8462", "8463"], [], FIRST),
@@ -87,7 +98,7 @@ BASKET = {
 }
 # Aggregates shown on the page (sums of items)
 # Sub-items already counted inside another item (the chip types sit inside "ic")
-SUB = {"chip_logic", "chip_mem", "chip_amp", "chip_oth", "chip_part"}
+SUB = {"chip_logic", "chip_mem", "chip_amp", "chip_oth", "chip_part", "sc_gas", "sc_gage", "sc_front", "sc_back", "sc_test"}
 TOP = {k: v for k, v in BASKET.items() if k not in SUB}
 GROUPS = {
     "ict":       [k for k, v in TOP.items() if v[1] == "ict"],
