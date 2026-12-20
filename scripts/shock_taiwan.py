@@ -58,7 +58,8 @@ CASE = {
             "demand": {"TWN": 12.5, "CHN": 8.9, "HKG": 8.9, "USA": 3.2, "JPN": 5.3, "KOR": 5.3, "EU": 5.3, "IND": 5.3, "AUS": 5.3},
             "demand_src": {"TWN": "BBG", "CHN": "BBG", "USA": "BBG", "HKG": "as China", "JPN": "world", "KOR": "world",
                            "EU": "world", "IND": "world", "AUS": "world"},
-            "elec_cut": 60, "lag_cut": 35, "freight": 3, "risk": 0.5, "tw_price": 50},
+            "elec_cut": 60, "lag_cut": 35, "freight": 3, "risk": 0.5, "tw_price": 50,
+            "cut_tw": 50, "cut_cn": 0, "tour": 10},
         "conflict": {
             "label": "Conflict: war over Taiwan (one year)",
             "text": ("A war in which China invades Taiwan and the United States is drawn in, lasting a year. "
@@ -69,15 +70,25 @@ CASE = {
             "demand": {"TWN": 40, "CHN": 11, "HKG": 11, "USA": 6.6, "JPN": 14.7, "KOR": 23, "EU": 10.9, "IND": 8, "AUS": 9.6},
             "demand_src": {"TWN": "BBG", "CHN": "BBG", "USA": "BBG", "HKG": "as China", "JPN": "BBG", "KOR": "BBG",
                            "EU": "BBG", "IND": "BBG", "AUS": "world"},
-            "elec_cut": 85, "lag_cut": 62, "freight": 8, "risk": 1.0, "tw_price": 100}},
+            "elec_cut": 85, "lag_cut": 62, "freight": 8, "risk": 1.0, "tw_price": 100,
+            "cut_tw": 100, "cut_cn": 60, "tour": 60}},
     "assumption_sources": [
         BBG + ": first-year GDP losses (war: Taiwan −40%, China −11%, US −6.6%, Korea −23%, Japan −14.7%, EU −10.9%, "
               "India −8%, world −9.6%; blockade: Taiwan −12.5%, China −8.9%, US −3.2%, world −5.3%) and chip output cuts.",
         "Rhodium Group, 'Eyes on the Prize: The Global Economic Costs of a Taiwan Blockade' (2022): more than US$2 trillion "
         "of economic activity at risk in a blockade.",
+        "IISS (Foo, Nouwens and Shagina), 'The Impact of a Taiwan Strait Crisis or Conflict on the Malaysian Economy: "
+        "Possible Scenarios', June 2026, for Malaysia only: in a year-long quarantine, air and sea links with Taiwan run at "
+        "50% and tourists from Taiwan stop; in a war, exports to Taiwan stop, trade between China and its regional neighbours "
+        "falls 40-80% and tourism from East Asia stops. SEASC uses these as defaults for the trade cut-off and tourism "
+        "settings for all economies.",
         "SEASC assumptions: partners without a published figure take the world loss (Hong Kong follows China); freight and "
         "insurance surcharge on imports from Northeast Asia (normal freight and insurance are about 5-7% of import value); "
         "risk-off as a multiple of each currency's fall in the Global Financial Crisis; rise in Taiwan's electronics prices."],
+    "benchmarks": {"MYS": {"source": "IISS (June 2026)", "crisis": [2.1, 4.1], "conflict": [24, 41],
+                           "note": ("IISS adds gross losses of exports, tourism-industry value added (including domestic "
+                                    "tourism) and FDI inflows, and its maximum war case assumes world trade halves. SEASC counts "
+                                    "lost value added only, so its figures are lower on like-for-like assumptions.")}},
     "philippines": [
         "The northernmost Philippine islands (Batanes) lie less than 200 km from Taiwan across the Bashi Channel, one of the "
         "routes Chinese and US naval forces would use to enter or leave the Western Pacific.",
@@ -150,6 +161,23 @@ def build(weo_, gfc=None, old=None):
         chain["years"][y] = {"imp": m, "exp": x}
     cy = max(chain["years"])
     lab = wb_labour() or old.get("labour", {})
+    gv = latest([r for r in csv.DictReader(open(D("gvc.csv"))) if num(r["exports"])], lambda r: r["country"])
+    tour = {}
+    for r in sw.imf(f"IMF.STA,BOP/{'+'.join(SEA)}.CD_T.SD.USD.A?startPeriod=2019"):   # travel credits, US$
+        v = num(r["OBS_VALUE"])
+        y = int(r["TIME_PERIOD"][:4])
+        if v and (r["COUNTRY"] not in tour or y > tour[r["COUNTRY"]][0]):
+            tour[r["COUNTRY"]] = (y, v)
+    for c in SEA:                                   # fall back to WDI tourism receipts (to 2019, before COVID)
+        if c in tour:
+            continue
+        t = sw.get(f"https://data360api.worldbank.org/data360/data?DATABASE_ID=WB_WDI&INDICATOR=WB_WDI_ST_INT_RCPT_CD"
+                   f"&REF_AREA={c}&timePeriodFrom=2015&timePeriodTo=2019", tries=2, accept="application/json")
+        vals = sorted((int(r["TIME_PERIOD"]), num(r["OBS_VALUE"])) for r in (json.loads(t).get("value", []) if t else []) if num(r["OBS_VALUE"]))
+        if vals:
+            tour[c] = vals[-1]
+    if not tour:
+        tour = {c: tuple(e["tour_raw"]) for c, e in (old.get("econ") or {}).items() if e.get("tour_raw")}
     buf = sw.buffers()
     econ = {}
     for c in SEA:
@@ -196,6 +224,13 @@ def build(weo_, gfc=None, old=None):
             e["workers_tw"] = WORKERS_TW[c]
             if c in lab:
                 e["workers_tw_lf"] = r2(100 * WORKERS_TW[c] / lab[c][1], 2)
+        if c in gv:
+            e["dva_x"] = r2(num(gv[c]["dva"]) / num(gv[c]["exports"]), 3)
+        if c in tour:
+            g = ((weo_.get(c, {}).get("NGDPD") or {}).get(str(tour[c][0])))
+            e["tour_raw"] = list(tour[c])
+            if g:
+                e["tour"], e["tour_year"] = r2(100 * tour[c][1] / g), tour[c][0]
         b = buf.get(c, {})
         if b.get("reserves_m"):
             e["reserves_m"] = b["reserves_m"]
@@ -214,7 +249,9 @@ def build(weo_, gfc=None, old=None):
                         "UN Comtrade via data/tech_flows.json (electronics chain; Taiwan mirrored)",
                         "IMF International Trade in Goods by partner (IMF.STA:IMTS)", "IMF World Economic Outlook",
                         "IMF Direct Investment Positions (data/ext_fdi.csv)", WORKERS_TW["source"],
-                        "World Bank WDI labour force (SL.TLF.TOTL.IN)", BBG]}
+                        "World Bank WDI labour force (SL.TLF.TOTL.IN)", "IMF Balance of Payments, travel credits (IMF.STA:BOP)",
+                        "ADB MRIO domestic value added in exports (data/gvc.csv)", BBG,
+                        "IISS, 'The Impact of a Taiwan Strait Crisis or Conflict on the Malaysian Economy', June 2026"]}
 
 
 def main():

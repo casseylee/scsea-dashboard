@@ -10890,7 +10890,10 @@ null
 "lag_cut":35,
 "freight":3,
 "risk":0.5,
-"tw_price":50
+"tw_price":50,
+"cut_tw":50,
+"cut_cn":0,
+"tour":10
 },
 "conflict":{
 "label":"Conflict: war over Taiwan (one year)",
@@ -10921,14 +10924,32 @@ null
 "lag_cut":62,
 "freight":8,
 "risk":1.0,
-"tw_price":100
+"tw_price":100,
+"cut_tw":100,
+"cut_cn":60,
+"tour":60
 }
 },
 "assumption_sources":[
 "Bloomberg Economics (Welch, Leonard, Cousin and Orlik), 'The $10 trillion fight', January 2024, updated February 2026: first-year GDP losses (war: Taiwan \u221240%, China \u221211%, US \u22126.6%, Korea \u221223%, Japan \u221214.7%, EU \u221210.9%, India \u22128%, world \u22129.6%; blockade: Taiwan \u221212.5%, China \u22128.9%, US \u22123.2%, world \u22125.3%) and chip output cuts.",
 "Rhodium Group, 'Eyes on the Prize: The Global Economic Costs of a Taiwan Blockade' (2022): more than US$2 trillion of economic activity at risk in a blockade.",
+"IISS (Foo, Nouwens and Shagina), 'The Impact of a Taiwan Strait Crisis or Conflict on the Malaysian Economy: Possible Scenarios', June 2026, for Malaysia only: in a year-long quarantine, air and sea links with Taiwan run at 50% and tourists from Taiwan stop; in a war, exports to Taiwan stop, trade between China and its regional neighbours falls 40-80% and tourism from East Asia stops. SEASC uses these as defaults for the trade cut-off and tourism settings for all economies.",
 "SEASC assumptions: partners without a published figure take the world loss (Hong Kong follows China); freight and insurance surcharge on imports from Northeast Asia (normal freight and insurance are about 5-7% of import value); risk-off as a multiple of each currency's fall in the Global Financial Crisis; rise in Taiwan's electronics prices."
 ],
+"benchmarks":{
+"MYS":{
+"source":"IISS (June 2026)",
+"crisis":[
+2.1,
+4.1
+],
+"conflict":[
+24,
+41
+],
+"note":"IISS adds gross losses of exports, tourism-industry value added (including domestic tourism) and FDI inflows, and its maximum war case assumes world trade halves. SEASC counts lost value added only, so its figures are lower on like-for-like assumptions."
+}
+},
 "philippines":[
 "The northernmost Philippine islands (Batanes) lie less than 200 km from Taiwan across the Bashi Channel, one of the routes Chinese and US naval forces would use to enter or leave the Western Pacific.",
 "Four of the nine sites under the 2014 US-Philippines Enhanced Defense Cooperation Agreement were added in April 2023, three of them in northern Luzon (two in Cagayan, one in Isabela) facing Taiwan, so a US-China war would raise the risk of the Philippines being drawn in."
@@ -10999,6 +11020,13 @@ null
 "fdi_us":0.1,
 "fdi_tw":null,
 "gfc_fx":9.9,
+"dva_x":0.667,
+"tour_raw":[
+2025,
+161416631.752673
+],
+"tour":1.08,
+"tour_year":2025,
 "reserves_m":[
 2025,
 7.9
@@ -11075,6 +11103,13 @@ null
 "fdi_us":1.7,
 "fdi_tw":5.4,
 "gfc_fx":3.2,
+"dva_x":0.627,
+"tour_raw":[
+2025,
+3884299918.053442
+],
+"tour":7.67,
+"tour_year":2025,
 "reserves_m":[
 2025,
 7.9
@@ -11150,6 +11185,13 @@ null
 "gfc_fx":22.4,
 "workers_tw":318554,
 "workers_tw_lf":0.22,
+"dva_x":0.851,
+"tour_raw":[
+2025,
+18274652931.14529
+],
+"tour":1.26,
+"tour_year":2025,
 "reserves_m":[
 2025,
 5.5
@@ -11224,6 +11266,13 @@ null
 "fdi_us":0.3,
 "fdi_tw":null,
 "gfc_fx":-0.8,
+"dva_x":0.763,
+"tour_raw":[
+2025,
+1485434555.981257
+],
+"tour":8.79,
+"tour_year":2025,
 "reserves_m":[
 2025,
 3.4
@@ -11300,6 +11349,13 @@ null
 "fdi_us":9.5,
 "fdi_tw":1.1,
 "gfc_fx":12.0,
+"dva_x":0.672,
+"tour_raw":[
+2025,
+25902597457.48933
+],
+"tour":5.48,
+"tour_year":2025,
 "reserves_m":[
 2025,
 4.3
@@ -11320,6 +11376,12 @@ null
 "fdi_cn":34.6,
 "fdi_us":-0.1,
 "fdi_tw":2.3,
+"tour_raw":[
+2019,
+2483258721.36286
+],
+"tour":3.3,
+"tour_year":2019,
 "reserves_m":[
 2019,
 3.3
@@ -11398,6 +11460,13 @@ null
 "gfc_fx":12.0,
 "workers_tw":193313,
 "workers_tw_lf":0.37,
+"dva_x":0.772,
+"tour_raw":[
+2025,
+8719174265.29
+],
+"tour":1.79,
+"tour_year":2025,
 "reserves_m":[
 2025,
 7.3
@@ -11474,6 +11543,13 @@ null
 "fdi_us":23.1,
 "fdi_tw":1.9,
 "gfc_fx":10.2,
+"dva_x":0.492,
+"tour_raw":[
+2025,
+27461929710.50518
+],
+"tour":4.55,
+"tour_year":2025,
 "reserves_m":[
 2025,
 4.4
@@ -11552,6 +11628,13 @@ null
 "gfc_fx":8.9,
 "workers_tw":71978,
 "workers_tw_lf":0.18,
+"dva_x":0.634,
+"tour_raw":[
+2025,
+44795668008.00381
+],
+"tour":7.76,
+"tour_year":2025,
 "reserves_m":[
 2025,
 8.2
@@ -11572,6 +11655,12 @@ null
 "fdi_cn":2.1,
 "fdi_us":0.0,
 "fdi_tw":null,
+"tour_raw":[
+2025,
+109633307.9592046
+],
+"tour":5.31,
+"tour_year":2025,
 "reserves_m":[
 2025,
 5.8
@@ -11649,6 +11738,13 @@ null
 "gfc_fx":11.1,
 "workers_tw":247339,
 "workers_tw_lf":0.43,
+"dva_x":0.518,
+"tour_raw":[
+2019,
+11830000000.0
+],
+"tour":3.57,
+"tour_year":2019,
 "reserves_m":[
 2025,
 2.1
@@ -11969,7 +12065,10 @@ null
 "IMF Direct Investment Positions (data/ext_fdi.csv)",
 "Taiwan Ministry of Labor, Workforce Development Agency, foreign workers in Taiwan by nationality (end of October 2026)",
 "World Bank WDI labour force (SL.TLF.TOTL.IN)",
-"Bloomberg Economics (Welch, Leonard, Cousin and Orlik), 'The $10 trillion fight', January 2024, updated February 2026"
+"IMF Balance of Payments, travel credits (IMF.STA:BOP)",
+"ADB MRIO domestic value added in exports (data/gvc.csv)",
+"Bloomberg Economics (Welch, Leonard, Cousin and Orlik), 'The $10 trillion fight', January 2024, updated February 2026",
+"IISS, 'The Impact of a Taiwan Strait Crisis or Conflict on the Malaysian Economy', June 2026"
 ]
 },
 {
