@@ -705,6 +705,31 @@
       <p class="meta" id="di-policy"></p>
       <p><a class="dl" href="data/driver_importance.json" download>Download results (JSON)</a></p>
     </div>
+    <div class="panel" id="sc-panel" hidden>
+      <h2 id="sc-title">Scenarios by driver speed</h2>
+      <div class="banner">Scenarios, not forecasts. They ask what would change if one group of drivers moved faster or slower than its recent trend, with everything else on the baseline path.</div>
+      <p class="meta">Each group's drivers move, on top of the baseline potential-growth projection above, by one typical move at their own speed: what economies in the region have typically managed over 2 years for fast drivers, 5 years for medium-speed ones and 10 years for slow ones, phased in over that period. <b>Faster</b> moves them in the direction development and policy usually aim for (fewer farm jobs, more women in work, better governance, more tertiary education and technology exports, lower public debt, more investment and reserves, lower inflation); <b>slower</b> moves them the other way. Potential is traced through the growth-accounting channels (moving workers out of farming, participation, schooling, capital, productivity); resilience through the odds of a deep downturn, the scarring such downturns leave, and the loss if a severe shock hits. Nine economies since 1991; the productivity effect of medium-speed drivers is an assumption, not an estimate. <a href="#" data-goto="methods" data-anchor="m-scen">Method</a>.</p>
+      <ul class="sct-list" id="sc-sum"></ul>
+      <h3 style="margin-top:14px">GDP per person, by group of drivers moving faster or slower</h3>
+      <div class="controls"><label>Driver group <select id="sc-group"><option value="slow">Slow drivers</option><option value="medium">Medium-speed drivers</option><option value="fast">Fast drivers</option><option value="all">All groups together</option></select></label></div>
+      <p class="meta" id="sc-group-note"></p>
+      <div id="sc-lines"></div>
+      <div class="legend" id="sc-lines-legend"></div>
+      <h3 style="margin-top:14px">Region: effect on GDP per person, compared with the baseline</h3>
+      <p class="meta">Average over the nine economies, % difference from the baseline level of GDP per person. Lighter bar: after 5 years; darker bar: after 10 years. Right of zero: the group moves faster; left: slower.</p>
+      <div id="sc-bars"></div>
+      <div class="legend" id="sc-bars-legend"></div>
+      <h3 style="margin-top:14px">All economies, selected group</h3>
+      <p class="meta">Growth: average growth of potential GDP per person, % a year. Odds of a deep downturn: chance that growth falls at least 5 points below its previous 5-year average at some point in the 10 years (range: the same model fitted with each economy left out in turn). Expected lasting loss: those odds times the GDP per person still missing 10 years after a deep downturn. Severe-shock loss: growth lost a year, over 10 years, if a one-in-twenty external shock hit at the end of the window.</p>
+      <div class="scroll-x"><table class="ep" id="sc-table"></table></div>
+      <ul class="sct-list" id="sc-res"></ul>
+      <details style="margin-top:8px"><summary class="sub" style="cursor:pointer;font-weight:600;font-size:13px">Where the difference comes from, selected economy</summary>
+        <p class="meta">Change in potential growth per person against the baseline, percentage points a year, by channel, when the selected group moves faster.</p>
+        <div class="scroll-x"><table class="ep" id="sc-parts"></table></div>
+        <p class="meta" id="sc-moves"></p>
+      </details>
+      <p><a class="dl" href="data/scenarios.json" download>Download scenario results (JSON)</a></p>
+    </div>
   </section>
 
   <section id="view-diag" hidden>
@@ -1805,7 +1830,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, quarterly and monthly fast indicators for the quarterly break tests (IMF, BIS) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-home">Home page dashboard</h2>
     <p>The Home page summarises growth, potential and resilience for the 11 economies, how fast different features of an economy change, and current developments. It shows results only; the tests behind them are on the theme pages. Every number on it is recomputed from the site's data at each refresh, and a table under <i>About the numbers on this page</i> lists each precise claim with its data file, calculation and method note.</p>
@@ -2102,6 +2127,18 @@
       <li><b>Turning-point signals.</b> For the growth turning points on the Speed and turning points panel, each lever's within-economy z-score in the three years before a downturn (or upturn) is compared with all other years; the p-value comes from 2,000 permutations of those years within each economy.</li>
       <li><b>Placing levers by horizon.</b> Evidence at each horizon is counted: a local-projection effect with |t| ≥ 1.65 (years 1–2 near, 3–7 medium, 8–10 long); out-of-sample R² of at least 5% for growth or resilience, across or within economies (horizons 1–2, 3–7, 10); and, for the near term only, a difference before downturns with p &lt; 0.1. Differences before upturns are shown but not counted, because they mostly reflect the starting position (low income, little credit, few graduates: room to catch up). A lever is placed at the horizon with most evidence, but never at a horizon faster than its own speed tier (fast = near, medium = medium, slow = long): a slow lever that only shows up as an early signal is listed as a warning signal at its own speed. The horizons map to the Policy horizons groups: near term to short-term relief and macro stabilisation; medium term to price adjustment, fiscal repair and reform; long term to building for the long term and reform. The counts of coded measures per lever use the SEASC and IMF tracker codes in <code>data/policy_measures.csv</code> (bank restructuring, deposit guarantees and state equity for credit; structural reform for governance and openness; public investment for the investment rate; education for tertiary enrolment; digital for technology exports; capital-flow measures for reserves and the current account; price adjustment and fiscal repair codes for public debt).</li>
       <li><b>Caveats.</b> Nine economies and about 35 years, many tests, and drivers that move together (income, farm jobs and urbanisation especially), so a single driver's score partly stands in for its neighbours. Window-start drivers reduce reverse causation but do not remove it. Some signs are hard to read: reserves in months of imports rise when imports collapse, and a rising medium/high-tech export share goes with slower later growth within economies, which may reflect electronics cycles. A global panel would give firmer estimates; this is noted as a possible extension.</li>
+    </ul>
+
+    <h2 id="m-scen">Scenarios by driver speed</h2>
+    <p>The "Scenarios by driver speed" panel at the end of the Economic potential tab is produced by <code>scripts/scenarios.py</code> (output <code>data/scenarios.json</code>), which runs after the driver-importance script in the monthly indicator update. Its 10-year window is the potential-growth window, so it rolls forward with the data. It asks how potential and resilience would differ if each group of drivers (slow, medium-speed, fast, as measured on the Speed and turning points panel) moved faster or slower than its recent trend. These are scenarios, not forecasts: nine economies (Myanmar and Timor-Leste have no potential projection), associations from annual data since 1991, and one stated assumption.</p>
+    <ul>
+      <li><b>Baseline.</b> The baseline potential-growth projection (see <a href="#m-potential">Economic potential</a>), with every driver on its recent path. Working-age shares follow the UN medium-variant projection in every scenario, because they cannot be moved much within 10 years; income is not set but follows from projected growth.</li>
+      <li><b>Size and timing of a move.</b> Each driver in the group moves by one typical move at its group's speed: the median absolute change, pooled over economies since 1991, over 2 years for fast drivers, 5 for medium-speed and 10 for slow ones (farm share of jobs as a proportional change, in logs, because a fixed number of points would be impossible where farm jobs are already few). The move is phased in linearly over that period and then held. Faster moves each driver in the direction development and policy usually aim for (set by hand, DIRECTION in the script); slower moves it the other way by the same amount, except that the farm share of jobs stops falling rather than rising again. "All groups" moves every driver.</li>
+      <li><b>Channels to potential growth.</b> Farm share: the reallocation gain of the potential projection, with the same productivity ratio between farm and non-farm work. Female participation: overall participation moves by half as much; labour share times the change in log participation. Tertiary enrolment: graduates enter the workforce 4 years after enrolling; each year's cohort is 1/40 of the workforce and carries 4 extra years of schooling, valued at the Penn World Table return for schooling beyond 8 years (6.8% a year). Investment rate: the capital accumulation of the potential projection, with its capital–output ratio and depreciation. Governance, manufacturing share and medium- and high-tech exports: productivity growth ±0.5 points a year at full phase-in, the same size as the reform and downside scenarios. This is an assumption: out of sample the medium-speed drivers predict little of later growth in this data (see <a href="#m-drivers">Which drivers matter, and when</a>). Catch-up: extra income lowers later growth by the income coefficient of the slow-driver regression of 10-year growth across economies (about 0.03 points a year per 1% of income). Urbanisation and trade openness move but have no channel here.</li>
+      <li><b>Odds of a deep downturn.</b> Outcome: the worst-year shortfall in the next 5 years (previous 5-year average growth per person minus the lowest year), as in the driver-importance tests. It is regressed, within economies, on the fast drivers' gaps from their own previous 10-year averages (investment rate, inflation, reserves, current account, FDI), so that a quick build-up counts, not a level that has been there for years. Odds that the shortfall reaches 5 points come from a normal distribution of the residuals around the economy's own average shortfall. Two non-overlapping 5-year windows give the odds over the decade. The range refits the model with each economy left out. Out-of-sample R² is low (about 5%), so the odds mostly reflect each economy's own history.</li>
+      <li><b>Expected lasting loss.</b> Decade odds times the GDP per person still missing 10 years after a deep downturn, from the hysteresis estimate (about 27%). An expected value: most paths have no deep downturn, a few lose far more.</li>
+      <li><b>Severe-shock loss.</b> The stress calculation of the potential panel (growth lost a year over 10 years after a one-in-twenty external shock, given public and external debt, a shrinking working-age share and credit growth), redone at the start, middle and end of the window with public debt moved by the scenario and the working-age state taken from the UN projection.</li>
+      <li><b>Caveats.</b> Drivers move together in practice, but each group is moved alone here; effects are added, not interacted. The direction called "faster" is a convention: faster farm exit raises measured potential through reallocation, but the panel does not judge whether that is desirable. Typical moves include crisis years, so the fast-driver moves are not small. Assumptions can be changed at the top of the script.</li>
     </ul>
 
     <h2 id="m-diag">Growth diagnostics</h2>
@@ -2527,6 +2564,7 @@ async function load() {
   [S.findings, S.updates] = await Promise.all(["data/findings.json", "data/updates.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)));
   S.tp = await fetch("data/turning_points.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.di = await fetch("data/driver_importance.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  S.sc = await fetch("data/scenarios.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.gs = await fetch("data/ga_speed.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.fx = await fetch("data/fx.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.rpd = await fetch("data/risk_dynamics.json").then(r => r.ok ? r.json() : null).catch(() => null);
@@ -2622,7 +2660,7 @@ function setup() {
     `<span><i style="background:none;border:0;border-top:2px solid var(--ga-mark);border-radius:0;height:0;vertical-align:3px"></i>GDP growth</span>`;
   $("tr-country").innerHTML = opts; $("tr-country").value = "IDN";
   drawHero();
-  $("ep-country").innerHTML = opts; $("ep-country").value = "IDN"; $("ep-country").onchange = drawPotential; $("di-out").onchange = drawDrivers; $("di-view").onchange = drawDrivers; $("bt-h").onchange = () => drawBacktest($("ep-country").value);
+  $("ep-country").innerHTML = opts; $("ep-country").value = "IDN"; $("ep-country").onchange = drawPotential; $("di-out").onchange = drawDrivers; $("di-view").onchange = drawDrivers; $("sc-group").onchange = drawScenarios; $("bt-h").onchange = () => drawBacktest($("ep-country").value);
   document.querySelectorAll("[data-goto]").forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.goto, a.dataset.anchor); const t = a.dataset.anchor && document.getElementById(a.dataset.anchor); if (t) setTimeout(() => t.scrollIntoView({ behavior: "smooth" }), 50); });
   $("tr-country").onchange = () => { S.blPair = null; drawTrade(); }; $("tr-flow").onchange = drawTrade; $("ag-scope").onchange = drawTrade;
   $("bl-period").innerHTML = blPeriods().map(([a, b]) => `<option value="${a}-${b}">${a}–${b}</option>`).join("");
@@ -2630,6 +2668,7 @@ function setup() {
   $("tr-comp-legend").innerHTML = TR_GROUPS.map(g => `<span><i style="background:var(${g[2]})"></i>${g[1]}</span>`).join("") + `<span><i style="background:var(--band)"></i>shock years</span><span>◆ event</span>`;
   let trW = 0;
   let diW = 0; new ResizeObserver(() => { const w = $("di-panel").clientWidth; if (w && w !== diW) { diW = w; drawDrivers(); } }).observe($("di-panel"));
+  let scW = 0; new ResizeObserver(() => { const w = $("sc-panel").clientWidth; if (w && w !== scW) { scW = w; drawScenarios(); } }).observe($("sc-panel"));
   new ResizeObserver(() => { const w = $("tr-comp").parentElement.clientWidth; if (w !== trW) { trW = w; drawTrade(); } }).observe($("tr-comp").parentElement);
   $("dl-dm").onclick = () => download("seasc-demand-contributions.csv", S.dmCsv);
   $("dl-ga").onclick = () => download("seasc-growth-accounting.csv", S.gaCsv);
@@ -3397,6 +3436,104 @@ function drawDrivers() {
   bindTips(P);
 }
 
+// ---- Scenarios by driver speed (data/scenarios.json, scripts/scenarios.py) ----
+const SC_GN = { slow: "slow drivers", medium: "medium-speed drivers", fast: "fast drivers", all: "all groups together" };
+const SC_PN = { reallocation: "Moving workers out of farming", participation: "Participation", "human capital": "Schooling (tertiary)", capital: "Capital (investment)", productivity: "Productivity", "catch-up": "Slower catch-up" };
+const scSg = (v, d = 1) => (v > 0.0005 ? "+" : v < -0.0005 ? "−" : "") + Math.abs(v).toFixed(d);
+function drawScenarios() {
+  const P = $("sc-panel"), D = S.sc;
+  if (!D || !D.economies || $("view-potential").hidden) { if (!D || !D.economies) P.hidden = true; return; }
+  P.hidden = false;
+  const [W0, END] = D.window, y0 = D.origin, grp = $("sc-group").value, f = grp + "_faster", sl = grp + "_slower";
+  $("sc-title").textContent = `Scenarios by driver speed, ${W0}–${END}`;
+  const code = $("ep-country").value, name = countryName(code), E = D.economies[code];
+  const col = grp === "all" ? "var(--ga-4)" : DI_TC[grp];
+  const drv = Object.entries(D.drivers).filter(([, d]) => grp === "all" || d.tier === grp);
+  $("sc-group-note").innerHTML = `Moved in this scenario: ${drv.map(([, d]) => `${esc(diLc(d.label))} (${d.dir > 0 ? "+" : "−"}${d.size}${d.channel ? "" : ", no channel here"})`).join(", ")}. Sizes are one typical move: percentage points, or for the farm share a proportional change in logs.`;
+  // 1. lines: GDP per person index
+  const el = $("sc-lines");
+  if (!E) { el.innerHTML = `<p class="meta">No scenarios for ${esc(name)}: it has no potential-growth projection.</p>`; $("sc-lines-legend").innerHTML = ""; }
+  else {
+    const ys = [y0].concat(E.scen.baseline.level.map((_, i) => W0 + i));
+    const ser = [["baseline", "Baseline", "var(--text-primary)", ""], [f, "Faster", col, ""], [sl, "Slower", col, "6 4"]].map(([k, lab, c, da]) => [k, lab, c, da, [100].concat(E.scen[k].level)]);
+    const all = ser.flatMap(z => z[4]), lo = Math.floor(Math.min(...all) / 5) * 5, hi = Math.ceil(Math.max(...all) / 5) * 5;
+    const W = Math.max(320, el.parentElement.clientWidth - 32), h = 260, m = { t: 24, r: 120, b: 26, l: 40 };
+    const x = yr => m.l + (yr - y0) / (END - y0) * (W - m.l - m.r), y = v => m.t + (hi - v) / (hi - lo) * (h - m.t - m.b);
+    const step = hi - lo > 40 ? 10 : 5;
+    let g = "";
+    for (let v = lo; v <= hi + 1e-9; v += step) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(v) + 3}" text-anchor="end">${v}</text>`;
+    for (let yr = y0; yr <= END; yr += 5) g += `<text x="${x(yr)}" y="${h - m.b + 16}" text-anchor="middle">${yr}</text>`;
+    g += `<text x="4" y="10">${y0} = 100</text>`;
+    const bF = ser[1][4], bS = ser[2][4];
+    g += `<path d="M${ys.map((yr, i) => x(yr).toFixed(1) + "," + y(bF[i]).toFixed(1)).join("L")}L${ys.map((yr, i) => x(yr).toFixed(1) + "," + y(bS[i]).toFixed(1)).reverse().join("L")}Z" fill="${col}" opacity="0.12"/>`;
+    const ends = [];
+    for (const [k, lab, c, da, v] of ser) {
+      g += `<path d="M${ys.map((yr, i) => x(yr).toFixed(1) + "," + y(v[i]).toFixed(1)).join("L")}" fill="none" stroke="${c}" stroke-width="2"${da ? ` stroke-dasharray="${da}"` : ""}/>`;
+      ends.push([y(v[v.length - 1]), `${lab} ${v[v.length - 1].toFixed(0)}`]);
+    }
+    ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) ends[i][0] = Math.max(ends[i][0], ends[i - 1][0] + 13);
+    for (const [yy, lab] of ends) g += `<text x="${W - m.r + 6}" y="${yy + 3}" style="fill:var(--text-primary)">${esc(lab)}</text>`;
+    const cw = (W - m.l - m.r) / (END - y0);
+    ys.forEach((yr, i) => {
+      if (!i) return;
+      const gi = i - 1, gr = k => E.scen[k].g[gi];
+      const tip = `<b>${esc(name)}, ${yr}</b><br>GDP per person (${y0} = 100)` + ser.map(([k, lab, , , v]) => `<br>${lab}: ${v[i].toFixed(1)} <span class="sub">(growth ${gr(k).toFixed(1)}%)</span>`).join("");
+      g += `<rect class="hit col" data-tip="${esc(tip)}" x="${x(yr) - cw / 2}" y="${m.t}" width="${cw}" height="${h - m.t - m.b}" fill="transparent"/>`;
+    });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="GDP per person under faster and slower movement of ${esc(SC_GN[grp])}, ${esc(name)}">${g}</svg>`;
+    $("sc-lines-legend").innerHTML = `<span><i style="background:var(--text-primary)"></i>Baseline (potential-growth projection)</span><span><i style="background:${col}"></i>${esc(SC_GN[grp][0].toUpperCase() + SC_GN[grp].slice(1))} move faster</span><span><i style="background:none;border-top:2px dashed ${col};height:0;border-radius:0"></i>Move slower</span>`;
+  }
+  // 2. regional bars
+  const SM = D.summary, groups = ["slow", "medium", "fast", "all"], bel = $("sc-bars");
+  const vals = groups.flatMap(gq => ["faster", "slower"].flatMap(d => [SM[gq + "_" + d].level5, SM[gq + "_" + d].level10]));
+  const ext = Math.ceil(Math.max(...vals.map(Math.abs)) / 5) * 5;
+  { const W = Math.max(320, bel.parentElement.clientWidth - 32), rowH = 40, m = { t: 8, r: 20, b: 24, l: 150 }, h = m.t + m.b + rowH * groups.length;
+    const x = v => m.l + (v + ext) / (2 * ext) * (W - m.l - m.r);
+    let g = "";
+    for (let v = -ext; v <= ext + 1e-9; v += ext / 2) g += `<line x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${h - m.b}" stroke="var(${v === 0 ? "--text-secondary" : "--grid"})"/><text x="${x(v)}" y="${h - m.b + 14}" text-anchor="middle">${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}%</text>`;
+    groups.forEach((gq, i) => {
+      const c = gq === "all" ? "var(--ga-4)" : DI_TC[gq], yb = m.t + i * rowH;
+      g += `<text x="${m.l - 8}" y="${yb + rowH / 2 + 4}" text-anchor="end" style="fill:var(--text-primary)${gq === grp ? ";font-weight:700" : ""}">${esc(SC_GN[gq][0].toUpperCase() + SC_GN[gq].slice(1))}</text>`;
+      ["faster", "slower"].forEach(d => {
+        const r = SM[gq + "_" + d];
+        [["level5", 0.45, `after 5 years (${y0 + 5})`], ["level10", 1, `after 10 years (${END})`]].forEach(([k, op, lab], j) => {
+          const v = r[k], x0 = x(Math.min(0, v)), w = Math.max(1, Math.abs(x(v) - x(0))), yy = yb + 6 + j * 14;
+          g += `<rect x="${x0}" y="${yy}" width="${w}" height="12" rx="3" fill="${c}" opacity="${op}"/><rect class="hit" x="${x0 - 3}" y="${yy - 1}" width="${w + 6}" height="14" fill="transparent" data-tip="${esc(`<b>${SC_GN[gq][0].toUpperCase() + SC_GN[gq].slice(1)} move ${d}</b>, ${lab}<br>GDP per person ${scSg(v)}% against the baseline (average of nine economies)<br><span class=sub>Growth ${scSg(r.g5, 2)} pp a year in ${W0}–${String(W0 + 4).slice(2)}, ${scSg(r.g_late, 2)} pp in ${W0 + 5}–${String(END).slice(2)}</span>`)}"/>`;
+        });
+      });
+    });
+    bel.innerHTML = `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="Regional effect of each driver group on GDP per person">${g}</svg>`;
+    $("sc-bars-legend").innerHTML = `<span><i style="background:var(--text-secondary);opacity:.45"></i>After 5 years (${y0 + 5})</span><span><i style="background:var(--text-secondary)"></i>After 10 years (${END})</span><span>Colour: driver group</span>`; }
+  // 3. table
+  const econ = S.cat.countries.filter(c => D.economies[c.code]);
+  const pct = v => Math.round(v * 100) + "%";
+  $("sc-table").innerHTML = `<thead><tr><th></th><th class="num">Growth ${W0}–${String(W0 + 4).slice(2)}<br>baseline</th><th class="num">faster</th><th class="num">slower</th><th class="num">Growth ${W0 + 5}–${String(END).slice(2)}<br>baseline</th><th class="num">faster</th><th class="num">slower</th><th class="num">GDP per person ${END}<br>faster vs slower</th><th class="num">Odds of a deep<br>downturn, baseline</th><th class="num">faster</th><th class="num">slower</th><th class="num">Expected lasting<br>loss, baseline</th><th class="num">Severe-shock loss,<br>baseline ${y0} → ${END}</th></tr></thead><tbody>` +
+    econ.map(c => { const s = D.economies[c.code].scen, b = s.baseline;
+      return `<tr class="${c.code === code ? "sel" : ""}"><td>${esc(c.name)}</td><td class="num">${b.g5.toFixed(1)}</td><td class="num">${s[f].g5.toFixed(1)}</td><td class="num">${s[sl].g5.toFixed(1)}</td><td class="num">${b.g_late.toFixed(1)}</td><td class="num">${s[f].g_late.toFixed(1)}</td><td class="num">${s[sl].g_late.toFixed(1)}</td>` +
+        `<td class="num">${scSg(100 * (s[f].level.at(-1) / s[sl].level.at(-1) - 1), 0)}%</td><td class="num" title="Range ${pct(b.odds10[1])}–${pct(b.odds10[2])}">${pct(b.odds10[0])} <span class="sub">(${pct(b.odds10[1])}–${pct(b.odds10[2])})</span></td><td class="num">${pct(s[f].odds10[0])}</td><td class="num">${pct(s[sl].odds10[0])}</td><td class="num">${b.scar[0].toFixed(0)}%</td><td class="num">${b.shock[String(y0)][1].toFixed(1)} → ${b.shock[String(END)][1].toFixed(1)}</td></tr>`; }).join("") + `</tbody>`;
+  // 4. channel table and moves for the selected economy
+  if (E) {
+    const pf = E.scen[f].parts, ks = Object.keys(pf).filter(k => pf[k].some(v => Math.abs(v) >= 0.005));
+    $("sc-parts").innerHTML = `<tr><th class="l">Channel</th><th>${W0}–${String(W0 + 4).slice(2)}</th><th>${W0 + 5}–${String(END).slice(2)}</th></tr>` + (ks.length ? ks.map(k => `<tr><td class="l">${esc(SC_PN[k] || k)}</td><td>${scSg(pf[k][0], 2)}</td><td>${scSg(pf[k][1], 2)}</td></tr>`).join("") : `<tr><td class="l" colspan="3">No channel to potential growth for this group (it acts on resilience).</td></tr>`);
+    const mv = E.scen[f].drivers || {};
+    $("sc-moves").innerHTML = Object.keys(mv).length ? `${esc(name)}, drivers in the faster scenario (start → ${y0 + 5} → ${END}): ` + Object.entries(mv).map(([k, v]) => `${esc(diLc(D.drivers[k].label))} ${E.start[k] == null ? "–" : (+E.start[k]).toFixed(1)} → ${v[0] ?? "–"} → ${v[1] ?? "–"}`).join("; ") + "." : "";
+  }
+  // summary
+  const L = [], gs = ["slow", "medium", "fast"], spread = (gq, k) => SM[gq + "_faster"][k] - SM[gq + "_slower"][k];
+  const by10 = [...gs].sort((a, b) => spread(b, "level10") - spread(a, "level10")), by5 = [...gs].sort((a, b) => spread(b, "level5") - spread(a, "level5"));
+  L.push(`<b>Where economies end up.</b> By ${END}, faster against slower movement of the ${SC_GN[by10[0]]} makes the biggest difference to GDP per person (${spread(by10[0], "level10").toFixed(0)}% on average), then the ${SC_GN[by10[1]]} (${spread(by10[1], "level10").toFixed(0)}%) and the ${SC_GN[by10[2]]} (${spread(by10[2], "level10").toFixed(0)}%). All groups together: ${spread("all", "level10").toFixed(0)}%.`);
+  const acc = gs.filter(gq => spread(gq, "g_late") > spread(gq, "g5") + 0.05), fade = gs.filter(gq => spread(gq, "g_late") < spread(gq, "g5") - 0.05);
+  L.push(`<b>Speed decides timing.</b> In the first five years the ${SC_GN[by5[0]]} matter most (${spread(by5[0], "level5").toFixed(0)}% by ${y0 + 5}).` + (acc.length ? ` The effect of the ${acc.map(q => SC_GN[q]).join(" and ")} grows in the second five years, as the slower moves build up.` : "") + (fade.length ? ` The growth effect of the ${fade.map(q => SC_GN[q]).join(" and ")} fades, because capital deepening slows and the catch-up gap closes.` : "") + ` More tertiary education adds almost nothing by ${END}: new graduates are a small share of the workforce for decades.`);
+  const ff = SM.fast_faster, mf = SM.medium_faster;
+  L.push(`<b>Resilience moves less than potential.</b> Faster movement of the fast drivers changes the regional odds of a deep downturn over the decade by ${scSg(100 * ff.odds10, 1)} points: more reserves lower the odds, but a quick rise in investment looks like a boom and raises them. Lower public debt in the medium-speed group cuts the growth lost to a severe shock by ${Math.abs(mf.shock).toFixed(2)} points a year.`);
+  const age = econ.filter(c => { const b = D.economies[c.code].scen.baseline.shock; return b[String(END)][1] > b[String(y0)][1] + 0.1; }).map(c => c.name);
+  if (age.length) L.push(`<b>The slow base weakens anyway.</b> In ${age.join(", ")}, a severe shock would cost more in ${END} than today in every scenario, mainly because working-age shares start shrinking (UN projections), the condition that made past shocks leave lasting damage.`);
+  $("sc-sum").innerHTML = L.map(t => `<li>${t}</li>`).join("");
+  if (E) { const b = E.scen.baseline;
+    $("sc-res").innerHTML = `<li><b>${esc(name)}.</b> Baseline odds of a deep downturn by ${END}: ${pct(b.odds10[0])} (range ${pct(b.odds10[1])}–${pct(b.odds10[2])}), mostly reflecting how often it has had one since 1991. With the GDP per person lost for good after such downturns (about ${Math.round(D.gap10)}%), the expected lasting loss is ${b.scar[0].toFixed(0)}% of GDP per person. Faster movement of the ${SC_GN[grp]}: odds ${pct(E.scen[f].odds10[0])}, severe-shock loss ${E.scen[f].shock[String(END)][1].toFixed(1)} points a year in ${END}; slower: ${pct(E.scen[sl].odds10[0])} and ${E.scen[sl].shock[String(END)][1].toFixed(1)}.</li>`; }
+  bindTips(P);
+}
+
 function drawPotential() {
   if ($("view-potential").hidden) return;
   const code = $("ep-country").value, name = countryName(code), P = S.pot.filter(r => r.c === code);
@@ -3475,6 +3612,7 @@ function drawPotential() {
   drawBacktest(code);
   const SC = drawScorecard(code), RS = drawResilience(code), IE = drawInternalExternal(code);
   drawEpSummary(code, em, SC, RS, IE);
+  drawScenarios();
 }
 
 const SC_MEASURES = [
