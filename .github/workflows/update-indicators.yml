@@ -65,6 +65,8 @@ jobs:
         run: python scripts/turning_points.py || echo "turning_points.py failed; keeping previous turning_points.json"
       - name: Which drivers matter at which horizon (importance by speed, persistence, levers)
         run: python scripts/driver_importance.py || echo "driver_importance.py failed; keeping previous driver_importance.json"
+      - name: Growth accounting by driver speed
+        run: python scripts/ga_speed.py || echo "ga_speed.py failed; keeping previous ga_speed.json"
       - name: Crisis look back and vulnerability check
         run: python scripts/crisis.py || echo "crisis.py failed; keeping previous crisis.json"
       - name: Natural disasters as shocks (local projections)
@@ -73,5 +75,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/series.csv data/meta.json data/wgi_series.csv data/wgi_meta.json data/cpi_series.csv data/cpi_meta.json data/imf_series.csv data/imf_meta.json data/breaks.json data/breaks.csv data/demand_contrib.csv data/potential.csv data/potential_meta.json data/potential_backtest.csv data/turning_points.json data/driver_importance.json data/tp_external.csv data/crisis.json data/crisis_bis.csv data/diagnostics.json data/disasters.json
+          git add data/series.csv data/meta.json data/wgi_series.csv data/wgi_meta.json data/cpi_series.csv data/cpi_meta.json data/imf_series.csv data/imf_meta.json data/breaks.json data/breaks.csv data/demand_contrib.csv data/potential.csv data/potential_meta.json data/potential_backtest.csv data/turning_points.json data/driver_importance.json data/ga_speed.json data/ga_speed.csv data/tp_external.csv data/crisis.json data/crisis_bis.csv data/diagnostics.json data/disasters.json
           git diff --cached --quiet || (git commit -m "Update indicators and break tests" && git pull --rebase && git push)
