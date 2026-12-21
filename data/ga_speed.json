@@ -1,0 +1,1403 @@
+{
+ "generated": "2026-12-21",
+ "note": "A decomposition, not a causal estimate: it shows where growth came from. Speed tags come from the drivers behind each term.",
+ "hp_lambda": 100,
+ "periods": [
+  [
+   1991,
+   2000
+  ],
+  [
+   2001,
+   2010
+  ],
+  [
+   2011,
+   2019
+  ],
+  [
+   2020,
+   2023
+  ]
+ ],
+ "terms": [
+  {
+   "id": "labour",
+   "label": "Labour (workers and hours)",
+   "tier": "slow",
+   "why": "Demography and participation: largely set a decade or more ahead.",
+   "drivers": [
+    {
+     "id": "wa",
+     "label": "Working-age share",
+     "tier": "slow",
+     "pace": 17.8
+    },
+    {
+     "id": "flfp",
+     "label": "Female labour participation",
+     "tier": "slow",
+     "pace": 29.9
+    },
+    {
+     "id": "urb",
+     "label": "Urbanisation",
+     "tier": "slow",
+     "pace": 61.2
+    }
+   ],
+   "persistence": {
+    "vr5": 1.412,
+    "ar1": 0.223,
+    "economies": 10,
+    "obs": 593
+   }
+  },
+  {
+   "id": "human_capital",
+   "label": "Human capital (schooling)",
+   "tier": "slow",
+   "why": "Years of schooling in the workforce: changes as new cohorts enter.",
+   "drivers": [
+    {
+     "id": "tert",
+     "label": "Tertiary enrolment",
+     "tier": "medium",
+     "pace": 11.0
+    }
+   ],
+   "persistence": {
+    "vr5": 3.876,
+    "ar1": 0.861,
+    "economies": 10,
+    "obs": 593
+   }
+  },
+  {
+   "id": "realloc",
+   "label": "TFP: moving workers out of farming",
+   "tier": "slow",
+   "why": "Structural transformation: the farm share of jobs.",
+   "drivers": [
+    {
+     "id": "agr",
+     "label": "Farm share of jobs",
+     "tier": "slow",
+     "pace": 35.8
+    }
+   ],
+   "persistence": {
+    "vr5": 0.939,
+    "ar1": -0.096,
+    "economies": 10,
+    "obs": 311
+   }
+  },
+  {
+   "id": "capital",
+   "label": "Capital deepening",
+   "tier": "medium",
+   "why": "Investment and credit: where policy has most traction within a political cycle, and where booms build.",
+   "drivers": [
+    {
+     "id": "credit",
+     "label": "Private credit / GDP",
+     "tier": "medium",
+     "pace": 15.6
+    },
+    {
+     "id": "inv",
+     "label": "Investment rate",
+     "tier": "fast",
+     "pace": 4.5
+    },
+    {
+     "id": "fdi",
+     "label": "FDI inflows",
+     "tier": "fast",
+     "pace": 7.6
+    }
+   ],
+   "persistence": {
+    "vr5": 4.111,
+    "ar1": 0.907,
+    "economies": 10,
+    "obs": 593
+   }
+  },
+  {
+   "id": "within",
+   "label": "TFP within sectors (trend)",
+   "tier": "medium",
+   "why": "Technology, governance, openness and upgrading inside sectors.",
+   "drivers": [
+    {
+     "id": "gov",
+     "label": "Governance (WGI)",
+     "tier": "medium",
+     "pace": 16.9
+    },
+    {
+     "id": "open",
+     "label": "Trade openness",
+     "tier": "medium",
+     "pace": 18.1
+    },
+    {
+     "id": "mht",
+     "label": "Medium/high-tech exports",
+     "tier": "medium",
+     "pace": 18.5
+    },
+    {
+     "id": "manf",
+     "label": "Manufacturing share",
+     "tier": "medium",
+     "pace": 20.8
+    }
+   ],
+   "persistence": {
+    "vr5": 2.382,
+    "ar1": 0.443,
+    "economies": 10,
+    "obs": 311
+   }
+  },
+  {
+   "id": "cycle",
+   "label": "TFP: cyclical part",
+   "tier": "fast",
+   "why": "Capacity left idle in downturns or stretched in booms, moved by world and financial shocks.",
+   "drivers": [
+    {
+     "id": "real",
+     "label": "World demand and commodity shock",
+     "tier": "fast",
+     "pace": 2.5
+    },
+    {
+     "id": "fin",
+     "label": "US rate and dollar shock",
+     "tier": "fast",
+     "pace": 4.1
+    },
+    {
+     "id": "infl",
+     "label": "Inflation",
+     "tier": "fast",
+     "pace": 3.4
+    }
+   ],
+   "persistence": {
+    "vr5": 0.547,
+    "ar1": 0.017,
+    "economies": 10,
+    "obs": 583
+   }
+  }
+ ],
+ "persistence_tfp": {
+  "vr5": 1.234,
+  "ar1": 0.197,
+  "economies": 10,
+  "obs": 593
+ },
+ "persistence_gdp": {
+  "vr5": 1.732,
+  "ar1": 0.312,
+  "economies": 10,
+  "obs": 593
+ },
+ "cycle_check": {
+  "corr_output_gap": 0.891,
+  "obs": 583
+ },
+ "economies": {
+  "BRN": {
+   "periods": {
+    "1991": {
+     "gdp_growth": 2.214,
+     "labour": 2.129,
+     "human_capital": 0.454,
+     "realloc": 0.049,
+     "capital": 1.675,
+     "within": -2.224,
+     "cycle": 0.131,
+     "tfp": -2.044,
+     "n": 10,
+     "first": 1991,
+     "last": 2000,
+     "slow": 2.632,
+     "medium": -0.549,
+     "fast": 0.131
+    },
+    "2001": {
+     "gdp_growth": 1.354,
+     "labour": 1.488,
+     "human_capital": 0.21,
+     "realloc": 0.016,
+     "capital": 0.625,
+     "within": -1.163,
+     "cycle": 0.179,
+     "tfp": -0.968,
+     "n": 10,
+     "first": 2001,
+     "last": 2010,
+     "slow": 1.714,
+     "medium": -0.538,
+     "fast": 0.179
+    },
+    "2011": {
+     "gdp_growth": 0.24,
+     "labour": 1.549,
+     "human_capital": 0.305,
+     "realloc": -0.04,
+     "capital": 1.589,
+     "within": -2.976,
+     "cycle": -0.186,
+     "tfp": -3.202,
+     "n": 9,
+     "first": 2011,
+     "last": 2019,
+     "slow": 1.814,
+     "medium": -1.387,
+     "fast": -0.186
+    },
+    "2020": {
+     "gdp_growth": -0.18,
+     "labour": -0.648,
+     "human_capital": 0.28,
+     "realloc": 0.009,
+     "capital": 0.702,
+     "within": -1.648,
+     "cycle": 1.124,
+     "tfp": -0.515,
+     "n": 4,
+     "first": 2020,
+     "last": 2023,
+     "slow": -0.359,
+     "medium": -0.946,
+     "fast": 1.124
+    }
+   },
+   "labour_share": "assumed 0.65",
+   "labour": "persons employed",
+   "alpha_assumed": true
+  },
+  "IDN": {
+   "periods": {
+    "1991": {
+     "gdp_growth": 4.133,
+     "labour": 1.1,
+     "human_capital": 0.723,
+     "realloc": 0.294,
+     "capital": 3.699,
+     "within": -1.317,
+     "cycle": -0.365,
+     "tfp": -1.388,
+     "n": 10,
+     "first": 1991,
+     "last": 2000,
+     "slow": 2.117,
+     "medium": 2.382,
+     "fast": -0.365
+    },
+    "2001": {
+     "gdp_growth": 5.1,
+     "labour": 0.845,
+     "human_capital": 0.51,
+     "realloc": 0.739,
+     "capital": 2.479,
+     "within": -0.049,
+     "cycle": 0.577,
+     "tfp": 1.267,
+     "n": 10,
+     "first": 2001,
+     "last": 2010,
+     "slow": 2.094,
+     "medium": 2.43,
+     "fast": 0.577
+    },
+    "2011": {
+     "gdp_growth": 5.188,
+     "labour": 1.143,
+     "human_capital": -0.31,
+     "realloc": 1.022,
+     "capital": 3.012,
+     "within": 0.424,
+     "cycle": -0.104,
+     "tfp": 1.342,
+     "n": 9,
+     "first": 2011,
+     "last": 2019,
+     "slow": 1.855,
+     "medium": 3.436,
+     "fast": -0.104
+    },
+    "2020": {
+     "gdp_growth": 2.911,
+     "labour": 0.69,
+     "human_capital": 0.31,
+     "realloc": -0.058,
+     "capital": 2.339,
+     "within": -0.505,
+     "cycle": 0.135,
+     "tfp": -0.428,
+     "n": 4,
+     "first": 2020,
+     "last": 2023,
+     "slow": 0.942,
+     "medium": 1.834,
+     "fast": 0.135
+    }
+   },
+   "labour_share": "PWT labsh",
+   "labour": "persons employed",
+   "alpha_assumed": false
+  },
+  "KHM": {
+   "periods": {
+    "1991": {
+     "gdp_growth": 6.962,
+     "labour": 3.21,
+     "human_capital": 0.469,
+     "realloc": 0.16,
+     "capital": 1.964,
+     "within": 1.324,
+     "cycle": -0.166,
+     "tfp": 1.318,
+     "n": 10,
+     "first": 1991,
+     "last": 2000,
+     "slow": 3.839,
+     "medium": 3.288,
+     "fast": -0.166
+    },
+    "2001": {
+     "gdp_growth": 8.096,
+     "labour": 2.705,
+     "human_capital": 0.738,
+     "realloc": 2.815,
+     "capital": 3.945,
+     "within": -1.356,
+     "cycle": -0.751,
+     "tfp": 0.708,
+     "n": 10,
+     "first": 2001,
+     "last": 2010,
+     "slow": 6.258,
+     "medium": 2.589,
+     "fast": -0.751
+    },
+    "2011": {
+     "gdp_growth": 7.561,
+     "labour": 0.904,
+     "human_capital": 0.715,
+     "realloc": 1.54,
+     "capital": 3.935,
+     "within": 0.097,
+     "cycle": 0.37,
+     "tfp": 2.007,
+     "n": 9,
+     "first": 2011,
+     "last": 2019,
+     "slow": 3.159,
+     "medium": 4.032,
+     "fast": 0.37
+    },
+    "2020": {
+     "gdp_growth": 2.319,
+     "labour": 1.039,
+     "human_capital": 1.254,
+     "realloc": 0.969,
+     "capital": 3.048,
+     "within": -3.851,
+     "cycle": -0.139,
+     "tfp": -3.021,
+     "n": 4,
+     "first": 2020,
+     "last": 2023,
+     "slow": 3.262,
+     "medium": -0.803,
+     "fast": -0.139
+    }
+   },
+   "labour_share": "assumed 0.65",
+   "labour": "hours worked",
+   "alpha_assumed": true
+  },
+  "LAO": {
+   "periods": {
+    "1991": {
+     "gdp_growth": 5.991,
+     "labour": 0.843,
+     "human_capital": 0.459,
+     "realloc": 1.749,
+     "capital": 4.54,
+     "within": -1.912,
+     "cycle": 0.311,
+     "tfp": 0.148,
+     "n": 10,
+     "first": 1991,
+     "last": 2000,
+     "slow": 3.051,
+     "medium": 2.628,
+     "fast": 0.311
+    },
+    "2001": {
+     "gdp_growth": 6.999,
+     "labour": 0.978,
+     "human_capital": 0.287,
+     "realloc": 3.106,
+     "capital": 6.256,
+     "within": -3.457,
+     "cycle": -0.171,
+     "tfp": -0.522,
+     "n": 10,
+     "first": 2001,
+     "last": 2010,
+     "slow": 4.371,
+     "medium": 2.799,
+     "fast": -0.171
+    },
+    "2011": {
+     "gdp_growth": 6.915,
+     "labour": 0.834,
+     "human_capital": 0.311,
+     "realloc": 3.141,
+     "capital": 6.403,
+     "within": -3.412,
+     "cycle": -0.362,
+     "tfp": -0.633,
+     "n": 9,
+     "first": 2011,
+     "last": 2019,
+     "slow": 4.286,
+     "medium": 2.991,
+     "fast": -0.362
+    },
+    "2020": {
+     "gdp_growth": 3.773,
+     "labour": 1.623,
+     "human_capital": 0.344,
+     "realloc": -0.014,
+     "capital": 4.611,
+     "within": -3.491,
+     "cycle": 0.701,
+     "tfp": -2.804,
+     "n": 4,
+     "first": 2020,
+     "last": 2023,
+     "slow": 1.953,
+     "medium": 1.12,
+     "fast": 0.701
+    }
+   },
+   "labour_share": "PWT labsh",
+   "labour": "persons employed",
+   "alpha_assumed": false
+  },
+  "MMR": {
+   "periods": {
+    "1991": {
+     "gdp_growth": 6.821,
+     "labour": 1.425,
+     "human_capital": 0.587,
+     "realloc": null,
+     "capital": 2.532,
+     "within": null,
+     "cycle": -0.077,
+     "tfp": 2.277,
+     "n": 10,
+     "first": 1991,
+     "last": 2000,
+     "slow": null,
+     "medium": null,
+     "fast": -0.077
+    },
+    "2001": {
+     "gdp_growth": 11.359,
+     "labour": 0.517,
+     "human_capital": 0.842,
+     "realloc": 0.299,
+     "capital": 5.821,
+     "within": 3.237,
+     "cycle": 0.643,
+     "tfp": 4.179,
+     "n": 10,
+     "first": 2001,
+     "last": 2010,
+     "slow": 1.658,
+     "medium": 9.058,
+     "fast": 0.643
+    },
+    "2011": {
+     "gdp_growth": 5.909,
+     "labour": 0.559,
+     "human_capital": 0.48,
+     "realloc": 0.263,
+     "capital": 5.572,
+     "within": -0.693,
+     "cycle": -0.272,
+     "tfp": -0.702,
+     "n": 9,
+     "first": 2011,
+     "last": 2019,
+     "slow": 1.302,
+     "medium": 4.879,
+     "fast": -0.272
+    },
+    "2020": {
+     "gdp_growth": 1.29,
+     "labour": -1.172,
+     "human_capital": 0.824,
+     "realloc": 1.092,
+     "capital": 2.11,
+     "within": -1.174,
+     "cycle": -0.39,
+     "tfp": -0.472,
+     "n": 4,
+     "first": 2020,
+     "last": 2023,
+     "slow": 0.744,
+     "medium": 0.936,
+     "fast": -0.39
+    }
+   },
+   "labour_share": "assumed 0.65",
+   "labour": "persons employed",
+   "alpha_assumed": true
+  },
+  "MYS": {
+   "periods": {
+    "1991": {
+     "gdp_growth": 6.865,
+     "labour": 0.895,
+     "human_capital": 0.486,
+     "realloc": 0.126,
+     "capital": 6.217,
+     "within": -0.571,
+     "cycle": -0.288,
+     "tfp": -0.733,
+     "n": 10,
+     "first": 1991,
+     "last": 2000,
+     "slow": 1.507,
+     "medium": 5.646,
+     "fast": -0.288
+    },
+    "2001": {
+     "gdp_growth": 4.505,
+     "labour": 0.788,
+     "human_capital": 0.345,
+     "realloc": 0.072,
+     "capital": 2.878,
+     "within": 0.299,
+     "cycle": 0.122,
+     "tfp": 0.493,
+     "n": 10,
+     "first": 2001,
+     "last": 2010,
+     "slow": 1.205,
+     "medium": 3.177,
+     "fast": 0.122
+    },
+    "2011": {
+     "gdp_growth": 4.992,
+     "labour": 1.229,
+     "human_capital": 0.279,
+     "realloc": 0.066,
+     "capital": 3.534,
+     "within": -0.162,
+     "cycle": 0.046,
+     "tfp": -0.05,
+     "n": 9,
+     "first": 2011,
+     "last": 2019,
+     "slow": 1.574,
+     "medium": 3.372,
+     "fast": 0.046
+    },
+    "2020": {
+     "gdp_growth": 2.386,
+     "labour": 0.312,
+     "human_capital": 0.401,
+     "realloc": 0.011,
+     "capital": 1.704,
+     "within": -0.48,
+     "cycle": 0.437,
+     "tfp": -0.032,
+     "n": 4,
+     "first": 2020,
+     "last": 2023,
+     "slow": 0.724,
+     "medium": 1.224,
+     "fast": 0.437
+    }
+   },
+   "labour_share": "PWT labsh",
+   "labour": "persons employed",
+   "alpha_assumed": false
+  },
+  "PHL": {
+   "periods": {
+    "1991": {
+     "gdp_growth": 2.876,
+     "labour": 1.151,
+     "human_capital": 0.42,
+     "realloc": 0.883,
+     "capital": 2.207,
+     "within": -1.227,
+     "cycle": -0.558,
+     "tfp": -0.902,
+     "n": 10,
+     "first": 1991,
+     "last": 2000,
+     "slow": 2.454,
+     "medium": 0.98,
+     "fast": -0.558
+    },
+    "2001": {
+     "gdp_growth": 4.707,
+     "labour": 0.991,
+     "human_capital": 0.236,
+     "realloc": 0.379,
+     "capital": 2.426,
+     "within": 0.657,
+     "cycle": 0.018,
+     "tfp": 1.054,
+     "n": 10,
+     "first": 2001,
+     "last": 2010,
+     "slow": 1.606,
+     "medium": 3.083,
+     "fast": 0.018
+    },
+    "2011": {
+     "gdp_growth": 6.11,
+     "labour": 0.797,
+     "human_capital": 0.232,
+     "realloc": 0.81,
+     "capital": 3.812,
+     "within": 0.529,
+     "cycle": -0.069,
+     "tfp": 1.27,
+     "n": 9,
+     "first": 2011,
+     "last": 2019,
+     "slow": 1.839,
+     "medium": 4.341,
+     "fast": -0.069
+    },
+    "2020": {
+     "gdp_growth": 2.065,
+     "labour": 1.322,
+     "human_capital": 0.977,
+     "realloc": 0.099,
+     "capital": 2.542,
+     "within": -2.719,
+     "cycle": -0.156,
+     "tfp": -2.776,
+     "n": 4,
+     "first": 2020,
+     "last": 2023,
+     "slow": 2.398,
+     "medium": -0.177,
+     "fast": -0.156
+    }
+   },
+   "labour_share": "PWT labsh",
+   "labour": "persons employed",
+   "alpha_assumed": false
+  },
+  "SGP": {
+   "periods": {
+    "1991": {
+     "gdp_growth": 6.84,
+     "labour": 1.677,
+     "human_capital": 1.262,
+     "realloc": 0.003,
+     "capital": 4.495,
+     "within": -0.152,
+     "cycle": -0.446,
+     "tfp": -0.595,
+     "n": 10,
+     "first": 1991,
+     "last": 2000,
+     "slow": 2.942,
+     "medium": 4.343,
+     "fast": -0.446
+    },
+    "2001": {
+     "gdp_growth": 5.66,
+     "labour": 1.546,
+     "human_capital": 0.506,
+     "realloc": 0.003,
+     "capital": 2.618,
+     "within": 0.575,
+     "cycle": 0.413,
+     "tfp": 0.991,
+     "n": 10,
+     "first": 2001,
+     "last": 2010,
+     "slow": 2.055,
+     "medium": 3.193,
+     "fast": 0.413
+    },
+    "2011": {
+     "gdp_growth": 3.844,
+     "labour": 0.628,
+     "human_capital": 0.239,
+     "realloc": 0.002,
+     "capital": 2.786,
+     "within": 0.43,
+     "cycle": -0.241,
+     "tfp": 0.191,
+     "n": 9,
+     "first": 2011,
+     "last": 2019,
+     "slow": 0.869,
+     "medium": 3.216,
+     "fast": -0.241
+    },
+    "2020": {
+     "gdp_growth": 2.534,
+     "labour": 0.358,
+     "human_capital": 0.617,
+     "realloc": 0.006,
+     "capital": 1.719,
+     "within": -0.242,
+     "cycle": 0.077,
+     "tfp": -0.159,
+     "n": 4,
+     "first": 2020,
+     "last": 2023,
+     "slow": 0.981,
+     "medium": 1.477,
+     "fast": 0.077
+    }
+   },
+   "labour_share": "PWT labsh",
+   "labour": "hours worked",
+   "alpha_assumed": false
+  },
+  "THA": {
+   "periods": {
+    "1991": {
+     "gdp_growth": 4.436,
+     "labour": 0.47,
+     "human_capital": 0.412,
+     "realloc": 2.097,
+     "capital": 4.236,
+     "within": -2.094,
+     "cycle": -0.685,
+     "tfp": -0.682,
+     "n": 10,
+     "first": 1991,
+     "last": 2000,
+     "slow": 2.979,
+     "medium": 2.142,
+     "fast": -0.685
+    },
+    "2001": {
+     "gdp_growth": 4.49,
+     "labour": 0.892,
+     "human_capital": 0.609,
+     "realloc": 0.814,
+     "capital": 1.565,
+     "within": 0.208,
+     "cycle": 0.402,
+     "tfp": 1.424,
+     "n": 10,
+     "first": 2001,
+     "last": 2010,
+     "slow": 2.315,
+     "medium": 1.773,
+     "fast": 0.402
+    },
+    "2011": {
+     "gdp_growth": 3.138,
+     "labour": -0.064,
+     "human_capital": 0.397,
+     "realloc": 0.79,
+     "capital": 1.688,
+     "within": 0.357,
+     "cycle": -0.03,
+     "tfp": 1.117,
+     "n": 9,
+     "first": 2011,
+     "last": 2019,
+     "slow": 1.123,
+     "medium": 2.045,
+     "fast": -0.03
+    },
+    "2020": {
+     "gdp_growth": -0.097,
+     "labour": 0.653,
+     "human_capital": 0.398,
+     "realloc": 0.324,
+     "capital": 1.288,
+     "within": -2.219,
+     "cycle": -0.541,
+     "tfp": -2.436,
+     "n": 4,
+     "first": 2020,
+     "last": 2023,
+     "slow": 1.375,
+     "medium": -0.931,
+     "fast": -0.541
+    }
+   },
+   "labour_share": "PWT labsh",
+   "labour": "persons employed",
+   "alpha_assumed": false
+  },
+  "VNM": {
+   "periods": {
+    "1991": {
+     "gdp_growth": 7.303,
+     "labour": 1.42,
+     "human_capital": 0.98,
+     "realloc": 2.068,
+     "capital": 4.076,
+     "within": -0.919,
+     "cycle": -0.322,
+     "tfp": 0.827,
+     "n": 10,
+     "first": 1991,
+     "last": 2000,
+     "slow": 4.468,
+     "medium": 3.157,
+     "fast": -0.322
+    },
+    "2001": {
+     "gdp_growth": 8.963,
+     "labour": 1.191,
+     "human_capital": 1.333,
+     "realloc": 2.204,
+     "capital": 3.882,
+     "within": -0.305,
+     "cycle": 0.66,
+     "tfp": 2.559,
+     "n": 10,
+     "first": 2001,
+     "last": 2010,
+     "slow": 4.728,
+     "medium": 3.577,
+     "fast": 0.66
+    },
+    "2011": {
+     "gdp_growth": 6.383,
+     "labour": 0.258,
+     "human_capital": 0.52,
+     "realloc": 1.802,
+     "capital": 3.306,
+     "within": 0.692,
+     "cycle": -0.195,
+     "tfp": 2.299,
+     "n": 9,
+     "first": 2011,
+     "last": 2019,
+     "slow": 2.58,
+     "medium": 3.998,
+     "fast": -0.195
+    },
+    "2020": {
+     "gdp_growth": 4.52,
+     "labour": 0.828,
+     "human_capital": 0.869,
+     "realloc": 1.387,
+     "capital": 2.79,
+     "within": -0.315,
+     "cycle": -1.039,
+     "tfp": 0.033,
+     "n": 4,
+     "first": 2020,
+     "last": 2023,
+     "slow": 3.084,
+     "medium": 2.475,
+     "fast": -1.039
+    }
+   },
+   "labour_share": "assumed 0.65",
+   "labour": "hours worked",
+   "alpha_assumed": true
+  }
+ },
+ "region": {
+  "1991": {
+   "gdp_growth": 5.291,
+   "slow": 2.888,
+   "medium": 2.669,
+   "fast": -0.265,
+   "labour": 1.433,
+   "human_capital": 0.629,
+   "realloc": 0.825,
+   "capital": 3.679,
+   "within": -1.01,
+   "cycle": -0.265,
+   "economies": 9
+  },
+  "2001": {
+   "gdp_growth": 6.123,
+   "slow": 2.8,
+   "medium": 3.114,
+   "fast": 0.209,
+   "labour": 1.194,
+   "human_capital": 0.562,
+   "realloc": 1.045,
+   "capital": 3.25,
+   "within": -0.135,
+   "cycle": 0.209,
+   "economies": 10
+  },
+  "2011": {
+   "gdp_growth": 5.028,
+   "slow": 2.04,
+   "medium": 3.092,
+   "fast": -0.104,
+   "labour": 0.784,
+   "human_capital": 0.317,
+   "realloc": 0.94,
+   "capital": 3.564,
+   "within": -0.471,
+   "cycle": -0.104,
+   "economies": 10
+  },
+  "2020": {
+   "gdp_growth": 2.152,
+   "slow": 1.51,
+   "medium": 0.621,
+   "fast": 0.021,
+   "labour": 0.5,
+   "human_capital": 0.627,
+   "realloc": 0.382,
+   "capital": 2.285,
+   "within": -1.664,
+   "cycle": 0.021,
+   "economies": 10
+  }
+ },
+ "durability": {
+  "obs": 44,
+  "economies": 10,
+  "outcomes": {
+   "worst": {
+    "label": "Worst year's growth in the next decade (%)",
+    "capital_given_growth": {
+     "coef": -1.15,
+     "t": -3.038,
+     "loo": [
+      -1.38,
+      -0.879
+     ],
+     "same_sign_all_loo": true
+    },
+    "growth": {
+     "coef": 0.727,
+     "t": 3.432
+    },
+    "by_term": {
+     "capital": [
+      -0.541,
+      -1.949
+     ],
+     "labour_human_capital": [
+      -0.831,
+      -0.817
+     ],
+     "tfp": [
+      0.948,
+      3.88
+     ]
+    }
+   },
+   "sd": {
+    "label": "Volatility of growth in the next decade (SD, pp)",
+    "capital_given_growth": {
+     "coef": 0.462,
+     "t": 4.103,
+     "loo": [
+      0.401,
+      0.536
+     ],
+     "same_sign_all_loo": true
+    },
+    "growth": {
+     "coef": -0.272,
+     "t": -3.186
+    },
+    "by_term": {
+     "capital": [
+      0.207,
+      1.457
+     ],
+     "labour_human_capital": [
+      -0.041,
+      -0.094
+     ],
+     "tfp": [
+      -0.305,
+      -2.561
+     ]
+    }
+   },
+   "dg": {
+    "label": "Change in average growth, next decade vs this one (pp)",
+    "capital_given_growth": {
+     "coef": -0.104,
+     "t": -0.561,
+     "loo": [
+      -0.184,
+      -0.013
+     ],
+     "same_sign_all_loo": true
+    },
+    "growth": {
+     "coef": -0.664,
+     "t": -5.654
+    },
+    "by_term": {
+     "capital": [
+      -0.799,
+      -4.013
+     ],
+     "labour_human_capital": [
+      -1.08,
+      -7.318
+     ],
+     "tfp": [
+      -0.605,
+      -7.056
+     ]
+    }
+   }
+  }
+ },
+ "importance": {
+  "horizons": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   10
+  ],
+  "potential": {
+   "tier": {
+    "slow": [
+     0.0,
+     0.012,
+     0.09,
+     0.244,
+     0.404,
+     0.423
+    ],
+    "medium": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.053,
+     0.0
+    ],
+    "fast": [
+     0.0,
+     0.0,
+     0.03,
+     0.148,
+     0.188,
+     0.192
+    ]
+   },
+   "driver": {
+    "wa": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "urb": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "agr": [
+     0.035,
+     0.057,
+     0.088,
+     0.125,
+     0.146,
+     0.102
+    ],
+    "inc": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.006,
+     0.003
+    ],
+    "gov": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "manf": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "open": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mht": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "credit": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "inv": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "infl": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rsv": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ca": [
+     0.012,
+     0.053,
+     0.085,
+     0.088,
+     0.099,
+     0.146
+    ],
+    "fdi": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "real": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fin": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "resilience": {
+   "tier": {
+    "slow": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "medium": [
+     0.0,
+     0.0,
+     0.027,
+     0.024,
+     0.007,
+     0.0
+    ],
+    "fast": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "driver": {
+    "wa": [
+     0.0,
+     0.024,
+     0.025,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "urb": [
+     0.0,
+     0.051,
+     0.078,
+     0.059,
+     0.062,
+     0.05
+    ],
+    "agr": [
+     0.0,
+     0.049,
+     0.081,
+     0.085,
+     0.088,
+     0.07
+    ],
+    "inc": [
+     0.0,
+     0.042,
+     0.048,
+     0.015,
+     0.0,
+     0.0
+    ],
+    "gov": [
+     0.0,
+     0.051,
+     0.078,
+     0.048,
+     0.046,
+     0.032
+    ],
+    "manf": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "open": [
+     0.0,
+     0.012,
+     0.015,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mht": [
+     0.0,
+     0.006,
+     0.018,
+     0.051,
+     0.079,
+     0.085
+    ],
+    "credit": [
+     0.0,
+     0.029,
+     0.054,
+     0.09,
+     0.127,
+     0.133
+    ],
+    "inv": [
+     0.02,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "infl": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rsv": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.034
+    ],
+    "ca": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fdi": [
+     0.0,
+     0.029,
+     0.027,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "real": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fin": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.039
+    ]
+   }
+  }
+ }
+}
