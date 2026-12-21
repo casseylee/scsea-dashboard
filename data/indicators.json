@@ -79,6 +79,15 @@
    "source": "WDI"
   },
   {
+   "id": "NV.IND.MANF.KD",
+   "name": "Manufacturing, value added (constant prices)",
+   "unit": "billion constant 2015 US$",
+   "scale": 1e-9,
+   "module": "Internal",
+   "submodule": "Industry structure (6.2)",
+   "source": "WDI"
+  },
+  {
    "id": "NV.SRV.TOTL.ZS",
    "name": "Services, value added",
    "unit": "% of GDP",

@@ -151,39 +151,213 @@
 
   /* ---- Home page ---- */
   main [id] { scroll-margin-top: 60px; }
-  .hm-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; margin: 4px 0 18px; }
-  .hm-title { font-size: 22px; line-height: 1.2; margin: 0 0 10px; }
-  .hm-lead { color: var(--text-secondary); font-size: 15px; margin: 0 0 16px; max-width: 62ch; }
-  .hm-econ { display: flex; flex-wrap: wrap; gap: 6px; }
-  .hm-econ a { border: 1px solid var(--border); background: var(--surface-1); border-radius: 16px; padding: 5px 12px; color: var(--text-primary); text-decoration: none; font-size: 13px; }
-  .hm-econ a:hover, .hm-econ a:focus-visible { border-color: var(--series-1); }
-  .hm-heat { margin: 0; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-  .hm-heat svg { display: block; width: 100%; }
-  .te-heat td.c { text-align: center; font-variant-numeric: tabular-nums; font-size: 12px; padding: 4px 3px; min-width: 42px; border: 1px solid var(--surface-1); }
-  .te-heat th.c { text-align: center; font-size: 12px; padding: 4px 3px; }
-  .te-heat .h0 { background: var(--seq-0); } .te-heat .h1 { background: var(--seq-1); } .te-heat .h2 { background: var(--seq-2); } .te-heat .h3 { background: var(--seq-3); color: var(--ink-s3); } .te-heat .h4 { background: var(--seq-4); color: var(--ink-s4); }
-  .te-sw { display: inline-block; width: 14px; height: 10px; vertical-align: -1px; margin: 0 4px 0 10px; border-radius: 2px; }
-  .hm-heat .hm-row { cursor: pointer; } .hm-heat .hm-row:hover text { fill: var(--text-primary); font-weight: 600; }
-  .hm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 8px; }
-  .hm-kpis a { display: block; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; color: var(--text-primary); text-decoration: none; }
-  .hm-kpis a:hover, .hm-kpis a:focus-visible { border-color: var(--series-1); }
-  .hm-kpis b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
-  .hm-kpis span { font-size: 12px; color: var(--text-secondary); }
-  .hm-h { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .hm-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
-  .hm-cards article { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
-  .hm-cards .k { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
-  .hm-cards h3 { margin: 0; font-size: 15px; line-height: 1.35; }
-  .hm-cards p { margin: 0; color: var(--text-secondary); font-size: 13px; line-height: 1.5; }
-  .hm-cards a { margin-top: auto; padding-top: 4px; font-weight: 600; font-size: 13px; }
-  .hm-q { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-  .hm-q a { display: block; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px; color: var(--text-primary); text-decoration: none; }
-  .hm-q a:hover, .hm-q a:focus-visible { border-color: var(--series-1); }
-  .hm-q b { display: block; font-size: 14px; margin-bottom: 4px; } .hm-q span { display: block; font-size: 13px; color: var(--text-secondary); } .hm-q i { display: block; font-style: normal; margin-top: 8px; font-size: 12px; color: var(--series-1); }
-  .hm-foot { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; margin-top: 24px; }
-  .hm-new { margin: 6px 0 0; padding-left: 0; list-style: none; } .hm-new li { margin: 6px 0; font-size: 13px; }
-  .hm-new .chip { font-weight: 600; } .hm-new time { color: var(--text-secondary); font-size: 12px; margin-right: 6px; font-variant-numeric: tabular-nums; }
-  @media (max-width: 860px) { .hm-hero, .hm-foot { grid-template-columns: 1fr; } .hm-title { font-size: 18px; } }
+  /* ---- Home page dashboard ---- */
+#view-home .hm-hero2{display:block;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
+#view-home .hm-hero2 .hm-h1{margin:0;font-size:28px;line-height:1.2}
+#view-home .hm-hero2 p{margin:6px 0 0;max-width:78ch;color:var(--text-primary)}
+#view-home .asof{color:var(--text-secondary);font-size:12px;white-space:nowrap}
+#view-home .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+#view-home .kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:block;color:inherit}
+#view-home .kpi:hover{border-color:var(--series-1);text-decoration:none}
+#view-home .kpi .k{font-size:12px;color:var(--text-secondary)}
+#view-home .kpi b{display:block;white-space:nowrap;font-size:clamp(19px,1.9vw,26px);line-height:1.25;font-variant-numeric:tabular-nums;margin:2px 0}
+#view-home .kpi .s{font-size:12.5px;color:var(--text-secondary)}
+#view-home .panel{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+#view-home .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+#view-home .panel h2{margin:0;font-size:16px}
+#view-home .panel .lede{margin:2px 0 0;color:var(--text-secondary);font-size:12.5px;max-width:90ch}
+#view-home .seg{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;font-size:12px}
+#view-home .seg button{font:inherit;border:0;background:none;color:var(--text-secondary);padding:5px 10px;cursor:pointer;border-right:1px solid var(--border)}
+#view-home .seg button:last-child{border-right:0}
+#view-home .seg button.on{background:var(--accent-soft);color:var(--text-primary);font-weight:600}
+#view-home .tw{overflow-x:auto}
+#view-home table.g{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+#view-home table.g th{font-size:11.5px;color:var(--text-secondary);font-weight:600;text-align:center;padding:4px 4px 6px;vertical-align:bottom;line-height:1.25}
+#view-home table.g th.grp{font-size:12px;color:var(--text-primary);border-bottom:2px solid var(--text-primary);padding-bottom:3px}
+#view-home table.g td{padding:5px 4px;border-bottom:1px solid var(--border);text-align:center;font-size:13px;white-space:nowrap}
+#view-home table.g tr:hover td{background:var(--band)}
+#view-home table.g td.e,#view-home table.g th.e{text-align:left;position:sticky;left:0;background:var(--surface-1);z-index:1;padding-left:2px}
+#view-home table.g tr:hover td.e{background:var(--surface-0)}
+#view-home td.e a{color:var(--text-primary);font-weight:600}
+#view-home .num b{font-size:14px}
+#view-home .sub{color:var(--text-secondary);font-size:11.5px}
+#view-home .pc{display:inline-block;min-width:46px;border-radius:5px;padding:3px 6px;font-size:12.5px;font-weight:600;color:inherit}
+#view-home a.pc:hover{text-decoration:none;outline:2px solid var(--text-primary);outline-offset:-1px}
+#view-home .st-g{background:var(--st-g-bg);color:var(--st-g-ink)}
+#view-home .st-a{background:var(--st-a-bg);color:var(--st-a-ink)}
+#view-home .st-r{background:var(--st-r-bg);color:var(--st-r-ink)}
+#view-home .na{color:var(--text-secondary);font-weight:400}
+#view-home .rb{display:flex;align-items:center;gap:6px;justify-content:flex-start}
+#view-home .rb .tr{width:70px;height:8px;border-radius:4px;background:var(--grid);overflow:hidden}
+#view-home .rb .tr i{display:block;height:100%;background:var(--ga-1);border-radius:4px}
+#view-home .legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--text-secondary);margin-top:8px}
+#view-home .legend .pc{min-width:0;font-size:11px;padding:1px 6px}
+#view-home .legend i.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+#view-home .legend i.ln{display:inline-block;width:16px;height:0;border-top:2px solid var(--ga-1);margin-right:4px;vertical-align:3px}
+#view-home .legend i.ln.d{border-top-style:dashed}
+#view-home .row2{display:grid;grid-template-columns:7fr 5fr;gap:16px}
+#view-home .row2 .panel{margin-bottom:0}
+#view-home #hm-sp svg text.lab{fill:var(--text-primary);font-size:11px}
+#view-home #hm-sp svg text.grp{fill:var(--text-primary);font-size:11.5px;font-weight:600}
+#view-home .take{margin:6px 0 4px;padding:0;list-style:none;font-size:13px}
+#view-home .take li{margin:3px 0}
+#view-home .alert{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+#view-home .alert .k{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--text-secondary)}
+#view-home .alert h3{margin:2px 0 4px;font-size:14px}
+#view-home .alert p{margin:0;font-size:13px}
+#view-home .alert .fig{display:flex;gap:12px;align-items:center;margin:6px 0}
+#view-home .alert .fig b{font-size:22px;font-variant-numeric:tabular-nums}
+#view-home .alert a.more{font-size:12.5px;display:inline-block;margin-top:4px}
+#view-home .ups{list-style:none;margin:0;padding:0;font-size:12.5px}
+#view-home .ups li{padding:5px 0;border-top:1px solid var(--border)}
+#view-home .ups time{color:var(--text-secondary);margin-right:6px}
+#view-home .chip{display:inline-block;background:var(--accent-soft);border-radius:10px;padding:0 7px;font-size:11px;margin-right:4px}
+#view-home .explore{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+#view-home .th{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+#view-home .th h3{margin:0 0 2px;font-size:14px}
+#view-home .th p{margin:0 0 6px;font-size:12.5px;color:var(--text-secondary)}
+#view-home .th ul{margin:0;padding:0;list-style:none;font-size:13px}
+#view-home .th li{padding:2px 0}
+#view-home .econs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#view-home .econs a{border:1px solid var(--border);border-radius:14px;padding:3px 10px;font-size:12.5px;background:var(--surface-1);color:var(--text-primary)}
+#view-home .econs a:hover{border-color:var(--series-1);text-decoration:none}
+#view-home h2.sec{font-size:16px;margin:22px 0 6px}
+#view-home .ev{display:inline-block;font-size:10.5px;font-weight:600;line-height:1.5;padding:0 6px;border-radius:9px;border:1px solid currentColor;vertical-align:1px;white-space:nowrap;letter-spacing:.01em}
+#view-home .ev-o{color:var(--text-secondary)}
+#view-home .ev-f{color:var(--text-secondary);border-style:dashed}
+#view-home .ev-e{color:var(--series-1)}
+#view-home .ev-s{color:var(--ga-2)}
+#view-home .ev-p{color:var(--warn-ink);background:var(--warn-bg);border-color:transparent}
+#view-home .routes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:-4px 0 16px;font-size:13px}
+#view-home .routes a{border:1px solid var(--border);background:var(--surface-1);border-radius:8px;padding:7px 12px;color:var(--text-primary)}
+#view-home .routes a b{color:var(--series-1);font-weight:600}
+#view-home .routes a:hover{border-color:var(--series-1);text-decoration:none}
+#view-home .finds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+#view-home .fd{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column}
+#view-home .fd .k{font-size:11.5px;color:var(--text-secondary)}
+#view-home .fd h3{margin:3px 0 4px;font-size:14.5px;line-height:1.3}
+#view-home .fd p{margin:0 0 6px;font-size:13px;flex:1}
+#view-home .fd a{font-size:12.5px}
+#view-home .evkey{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--text-secondary)}
+@media (max-width:980px){#view-home .finds{grid-template-columns:1fr}
+#view-home .kpis{grid-template-columns:repeat(2,1fr)}
+#view-home .row2{grid-template-columns:1fr}
+#view-home .row2 .panel{margin-bottom:16px}
+#view-home .explore{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){#view-home .hm-hero2 .hm-h1{font-size:23px}
+#view-home .kpi b{font-size:21px}
+#view-home .explore{grid-template-columns:1fr}}
+#view-home .hm2{display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:20px;align-items:start}
+#view-home .hm2>*{grid-column:1/-1;min-width:0;max-width:100%;width:100%}
+#view-home .hm2>.hm-hero2{grid-column:1;grid-row:1}
+#view-home .hm2{grid-template-rows:auto auto 1fr}
+#view-home .hm2>.kpis{grid-column:1;grid-row:2;margin-bottom:12px}
+#view-home .hm2>.routes{grid-column:1;grid-row:3;margin:0 0 16px;align-self:start}
+#view-home .hm2>#hm-x{grid-column:2;grid-row:1/span 3;align-self:stretch;display:flex;flex-direction:column}
+#view-home .rs{display:inline-block;font-size:10.5px;line-height:1.5;padding:0 6px;border-radius:9px;background:var(--band);color:var(--text-secondary);white-space:nowrap}
+#view-home .rs-ok{background:var(--st-g-bg);color:var(--st-g-ink)}
+#view-home .rs-wait{background:var(--warn-bg);color:var(--warn-ink)}
+#view-home .status{margin-top:6px;font-size:12px;color:var(--text-secondary)}
+#view-home .purpose{display:none}
+#view-home #hm-x{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:16px}
+#view-home #hm-x h2{margin:0 0 6px;font-size:12px;color:var(--text-secondary);font-weight:600}
+#view-home #hm-x .xn{font-size:24px;font-weight:700;line-height:1.15;margin:8px 0 0}
+#view-home #hm-x .xsub{font-size:12px;color:var(--text-secondary)}
+#view-home a.cta{display:block;text-align:center;background:var(--series-1);color:#fff;border-radius:8px;padding:10px 12px;font-weight:600;margin-top:auto}
+#view-home a.cta:hover{text-decoration:none;filter:brightness(1.08)}
+#view-home #hm-x select{width:100%;font-size:14px;padding:7px 8px;min-height:40px}
+#view-home .xm{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:12px 0 10px}
+#view-home #hm-x-spark{margin:8px 0 0}
+#view-home .xm div{font-size:11.5px;color:var(--text-secondary)}
+#view-home .xm b{display:block;font-size:19px;color:var(--text-primary);font-variant-numeric:tabular-nums;line-height:1.25}
+#view-home .xs{font-size:12.5px;margin:0 0 6px}
+#view-home .tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin:6px 0 10px;overflow-x:auto}
+#view-home .tabs button{font:inherit;font-size:13px;border:0;background:none;color:var(--text-secondary);padding:8px 12px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;min-height:40px}
+#view-home .tabs button.on{color:var(--text-primary);font-weight:600;border-bottom-color:var(--series-1)}
+#view-home .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--text-secondary)}
+#view-home button.btn{font:inherit;font-size:12px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:6px;padding:5px 10px;cursor:pointer}
+#view-home a:focus-visible,#view-home select:focus-visible,#view-home summary:focus-visible{outline:2px solid var(--series-1);outline-offset:2px}
+#view-home details.how{margin-top:10px;font-size:12.5px}
+#view-home details.how summary{cursor:pointer;color:var(--series-1)}
+#view-home details.how ul{margin:6px 0 0;padding-left:18px}
+#view-home details.how li{margin:3px 0}
+#view-home table.g td.mv{font-size:12px}
+#view-home .fd .stat{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin:2px 0}
+#view-home .fd .scope{font-size:11.5px;color:var(--text-secondary);margin-bottom:6px}
+#view-home .fd .why{font-size:12.5px;background:var(--band);border-radius:6px;padding:6px 8px;margin:6px 0}
+#view-home .fd .note{font-size:11.5px;color:var(--text-secondary);margin:0 0 6px}
+#view-home .fd .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+#view-home details#hm-sp>summary{list-style:none;cursor:pointer}
+#view-home details#hm-sp>summary::-webkit-details-marker{display:none}
+#view-home details#hm-sp>summary h2::after{content:" ▾";color:var(--text-secondary);font-weight:400}
+#view-home details#hm-sp:not([open])>summary h2::after{content:" ▸"}
+#view-home .spdef{font-size:12.5px;margin:6px 0;padding:8px 10px;background:var(--band);border-radius:6px}
+#view-home table.sp{width:100%;border-collapse:collapse;font-size:12.5px}
+#view-home table.sp th,#view-home table.sp td{padding:4px 6px;border-bottom:1px solid var(--border);text-align:left}
+#view-home table.sp td.n{text-align:right;font-variant-numeric:tabular-nums}
+#view-home .wn h3.blk{font-size:13px;margin:12px 0 6px;color:var(--text-primary)}
+#view-home .wn h3.blk:first-child{margin-top:0}
+#view-home .alert .meta2{font-size:11.5px;color:var(--text-secondary);margin-top:4px}
+#view-home details.about{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-top:16px;font-size:13px}
+#view-home details.about summary{cursor:pointer;font-weight:600}
+#view-home details.about dl{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin:10px 0 2px}
+#view-home details.about dt{font-weight:600}
+#view-home details.about dd{margin:0;color:var(--text-primary)}
+#view-home #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--text-primary);color:var(--surface-1);padding:6px 12px;border-radius:6px;font-size:12.5px;display:none;z-index:30}
+@media (max-width:980px){#view-home .hm2{display:flex;flex-direction:column}
+#view-home .hm2>.hm-hero2{order:1}
+#view-home .hm2>.kpis{order:2}
+#view-home .hm2>#hm-x{order:3}
+#view-home .hm2>#hm-findings-h{order:4}
+#view-home .hm2>#hm-findings{order:5}
+#view-home .hm2>#hm-compare{order:6}
+#view-home .hm2>.row2{order:7}
+#view-home .hm2>.routes{order:8;margin-top:12px}
+#view-home .hm2>#hm-explore-h{order:9}
+#view-home .hm2>.econs{order:10}
+#view-home .hm2>.explore{order:11}
+#view-home .hm2>details.about{order:12}
+#view-home .hm2>.hm-cite{order:13}
+#view-home .purpose{display:block}
+#view-home #hm-verdict{display:none}
+#view-home .routes .evkey{margin-left:0!important}
+#view-home details.about dl{grid-template-columns:1fr}}
+@media (max-width:560px){#view-home table.g td{font-size:14.5px}
+#view-home table.g td .sub{font-size:11px}
+#view-home table.g th{font-size:12.5px;color:var(--text-primary)}
+#view-home table.g .ev{font-size:11.5px}
+#view-home table.g th .hl{display:block;font-size:11.5px;color:var(--text-secondary);font-weight:400}
+#view-home .msp{display:block!important;margin-top:2px}
+#view-home .fd>p,#view-home .fd .note,#view-home .fd .scope{display:none}
+#view-home .sub2,#view-home .rb .tr{display:none}
+#view-home table.g td,#view-home table.g th{padding-left:3px;padding-right:3px}
+#view-home .kpi:nth-child(n+3) .s{display:none}
+#view-home .kpi:nth-child(n+3) b{font-size:17px}
+#view-home .col-m{display:none}
+#view-home .hm-hero2 .status{font-size:11.5px}}
+#view-home .msp{display:none}
+#view-home .hl{display:none}
+#view-home a.src{font-size:11.5px;color:var(--text-secondary);text-decoration:underline dotted}
+#view-home table.tr{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+#view-home table.tr th,#view-home table.tr td{text-align:left;vertical-align:top;padding:5px 6px;border-bottom:1px solid var(--border)}
+#view-home table.tr code{overflow-wrap:anywhere;font-size:11.5px;background:var(--band);padding:0 3px;border-radius:3px}
+@media (max-width:560px){#view-home table.tr thead{display:none}
+#view-home table.tr tr{display:block;padding:6px 0;border-bottom:1px solid var(--border)}
+#view-home table.tr td{display:block;border:0;padding:2px 0}}
+#view-home a{text-decoration:none}#view-home a:hover{text-decoration:underline}#view-home a.kpi:hover,#view-home a.cta:hover,#view-home .routes a:hover,#view-home .econs a:hover,#view-home a.pc:hover{text-decoration:none}
+#view-home select{min-width:0;font-size:12.5px;padding:4px 6px}
+#view-home #hm-x select{width:100%;font-size:14px;padding:7px 8px;min-height:40px}
+#view-home label.inl{display:inline-flex;flex-direction:row;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)}
+#view-home svg text{fill:var(--text-secondary);font-size:10.5px}
+#view-home button:focus-visible,#view-home a:focus-visible,#view-home select:focus-visible,#view-home summary:focus-visible{outline:2px solid var(--series-1);outline-offset:2px}
+#view-home table.g th,#view-home table.g td{background:transparent}
+#view-home table.g td.e,#view-home table.g th.e{background:var(--surface-1)}
+#view-home .legend i.ln{border-radius:0;height:0;width:16px;border-top:2px solid var(--ga-1);vertical-align:3px}#view-home .legend i.ln.d{border-top-style:dashed}
+#view-home .hm-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:-4px 0 16px}
+#view-home .hm-more article{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+@media (max-width:560px){#view-home .panel{padding:12px 10px}#view-home table.g th{font-size:12px}}
+#view-home .hm-more h3{margin:3px 0 4px;font-size:14px}#view-home .hm-more p{margin:0 0 6px;font-size:13px;color:var(--text-secondary)}
+
 
   /* ---- Country page ---- */
   .cp-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
@@ -254,31 +428,102 @@
 
 
   <section id="view-home" hidden>
-    <div class="hm-hero">
-      <div>
-        <h2 class="hm-title">How Southeast Asia's economies are changing, and what could push them off course</h2>
-        <p class="hm-lead">Decades of data on the 11 economies of Southeast Asia: how their structure has shifted, where growth comes from, what holds it back, and how exposed each is to the next shock. Start with an economy, a finding or a question.</p>
-        <div class="hm-econ" id="hm-econ" aria-label="Economies"></div>
-      </div>
-      <figure class="hm-heat">
-        <div id="hm-heat"></div>
-        <figcaption class="meta">Structural breaks by economy and year: darker means a larger share of the indicators that could be tested that year broke (shares, not counts, because many series only start in the 1990s), shown only for years with at least 15 testable series; dashed lines mark major shocks. Click a row to open that economy's break tests. <a href="#breaks">All breaks</a></figcaption>
-      </figure>
+<div class="hm2">
+  <div class="hm-hero2">
+    <h2 class="hm-h1">Southeast Asia at a glance</h2>
+    <p class="purpose">How Southeast Asia's 11 economies are changing, and what could push them off course.</p>
+    <p id="hm-verdict"></p>
+    <div class="status"><span class="rs">⟳ Auto-updated</span> Summary and headline figures are recomputed from the data at each refresh (last <span id="hm-asof"></span>) and are not editorially reviewed.</div>
+  </div>
+
+  <section id="hm-x" aria-labelledby="hm-x-h">
+    <h2 id="hm-x-h">Country explorer</h2>
+    <select id="hm-x-sel" aria-label="Choose an economy"></select>
+    <div class="xn" id="hm-x-n"></div><div class="xsub" id="hm-x-sub"></div>
+    <div id="hm-x-spark"></div>
+    <div class="xm" id="hm-x-m"></div>
+    <p class="xs" id="hm-x-s"></p>
+    <a id="hm-x-go" class="cta" href="#">Explore country profile →</a>
+  </section>
+
+  <div class="kpis" id="hm-kpis"></div>
+
+  <div class="routes"><span class="sub">Start here:</span>
+    <a href="#country"><b>For policymakers</b> · country diagnostics →</a>
+    <a href="#data"><b>For researchers</b> · data, methods, versions →</a>
+    <a href="#home" data-goto-find="1"><b>Explore key findings</b> →</a>
+    <span class="evkey" style="margin-left:auto">Evidence: <span class="ev ev-o">Observed</span><span class="ev ev-f">IMF forecast</span><span class="ev ev-e">Estimated</span><span class="ev ev-s">Scenario</span> · Review: <span class="rs rs-ok">✓ Approved</span><span class="rs rs-wait">◔ Awaiting review</span><span class="rs">⟳ Auto-updated</span></span>
+  </div>
+
+  <section class="panel" id="hm-compare">
+    <div class="ph">
+      <div><h2>Regional comparison</h2>
+      <p class="lede">Each economy opens its country page. Scores rank the 11 economies against each other (100 = best placed in the region); they are not absolute benchmarks or causal effects.</p></div>
+      <div class="seg" id="hm-sort" role="group" aria-label="Sort rows"><button data-k="n" class="on">A–Z</button><button data-k="w26">Growth 2026</button><button data-k="b5">Potential</button><button data-k="full">Resilience</button></div>
     </div>
-    <div class="hm-kpis" id="hm-kpis"></div>
-    <div class="hm-h"><h2>Key findings</h2><span class="meta" id="hm-find-asof"></span></div>
-    <div class="hm-cards" id="hm-find"></div>
-    <h2>Start with a question</h2>
-    <div class="hm-q">
-      <a href="#indicators/NV.AGR.TOTL.ZS"><b>How has the economy's structure changed?</b><span>From farms to factories to services: output, jobs and productivity over six decades.</span><i>Indicators · Structural breaks · Country profiles</i></a>
-      <a href="#growth-accounting"><b>Where will growth come from?</b><span>Sources of past growth, scenarios for the next decade, and the constraint most likely in the way.</span><i>Growth accounting · Economic potential · Growth diagnostics</i></a>
-      <a href="#trade"><b>How connected is it to the world?</b><span>Trade partners and products, value chains, foreign investment and global financial conditions.</span><i>Trade linkages · Production networks · External drivers</i></a>
-      <a href="#crises"><b>How would it cope with a shock?</b><span>What past crises cost, the buffers in place now, and live case studies.</span><i>Crises · Shock watch · Resilience</i></a>
-    </div>
-    <div class="hm-foot">
-      <div class="panel"><h2>What's new</h2><ul class="hm-new" id="hm-new"></ul></div>
-      <div class="panel"><h2>Use the data</h2><p class="meta" style="font-size:13px">Every chart's data downloads as CSV, and every page has its own link to share. Please cite as: SEASC: Southeast Asia Structural Change Observatory, ISEAS – Yusof Ishak Institute, seasc.org.</p><p><a href="#data">Data &amp; download</a> · <a href="#methods">Methods &amp; sources</a></p></div>
-    </div>
+    <div class="tabs" role="tablist" id="hm-tabs"><button role="tab" data-t="ov" class="on">Overview</button><button role="tab" data-t="dr">Growth drivers</button><button role="tab" data-t="rs">Resilience</button><button role="tab" data-t="adv">Advanced comparison</button></div>
+    <div class="tools" id="hm-tools"></div>
+    <div class="tw" style="margin-top:6px"><table class="g" id="hm-grid"></table></div>
+    <div class="legend" id="hm-legend"></div>
+    <details class="how"><summary>How the scores work</summary><ul>
+      <li><b>Indicator values</b> come from the sources named in each tooltip, with the observation year. Switch “Show” to <i>Indicator values</i> to see them instead of scores.</li>
+      <li><b>Direction</b>: each indicator is turned so that higher means better placed (for example, lower government debt or lower export concentration scores higher). The direction is stated in the tooltip.</li>
+      <li><b>Growth-driver scores</b>: for each indicator, economies are ranked from worst (0) to best (100); a pillar score is the equal-weighted average of its indicators' ranks.</li>
+      <li><b>Resilience scores</b>: each measure is rescaled 0–100 between the lowest and highest value in the region (2021–25 averages, and 2003–07 for the core measures), then averaged with equal weights. The overall resilience score uses all 11 measures and needs at least 5; the change since 2003–07 uses the 6 core measures and needs 4.</li>
+      <li><b>Missing data</b>: a pillar needs at least half of its indicators; otherwise it shows “–”. Missing indicators are left out, not filled in.</li>
+      <li><b>Uncertainty</b>: small gaps between economies (a few points) are not meaningful; ranks among 11 economies move with small data revisions. ▲●▼ mark the top, middle and bottom third.</li>
+      <li><b>What scores do not show</b>: they describe where an economy stands, not what causes growth. Tests of what matters are on the theme pages.</li></ul></details>
+  </section>
+
+  <div class="ph" id="hm-findings-h" style="margin:4px 0 8px"><div><h2 style="margin:0;font-size:16px">Key findings</h2><p class="lede" style="margin:2px 0 0;color:var(--text-secondary);font-size:12.5px">What SEASC's analysis has found so far. Each links to its chart, data and method.</p></div><button class="btn" id="hm-allf" aria-expanded="false">All findings</button></div>
+  <div class="finds" id="hm-findings"></div>
+  <div class="hm-more" id="hm-morefind" hidden></div>
+
+  <div class="row2">
+    <section class="panel"><details id="hm-sp" open>
+      <summary><div class="ph" style="margin:0"><div><h2>How fast things change <span class="ev ev-e">Estimated</span></h2>
+        <p class="lede">Some features of an economy shift within a year or two; others take decades.</p></div></div></summary>
+      <p class="spdef"><b>Reading the chart.</b> The “regional spread” is the typical gap between Southeast Asian economies on an indicator (one cross-country standard deviation). The position of each dot is how many years of typical year-to-year change it would take to move across that gap. Further right is slower; the scale is logarithmic. <b>Pace</b> is that number of years. <b>Persistence</b> asks whether changes keep going the same way (as with ageing) or reverse (as with inflation). The fast, medium and slow tiers combine both.</p>
+      <div class="tools"><label class="inl">Speeds in <select id="hm-sp-econ"><option value="">the region (median economy)</option></select></label>
+        <span class="seg" id="hm-sp-view"><button data-v="c" class="on">Chart</button><button data-v="t">Table</button></span>
+        <button class="btn" id="hm-sp-copy">Download table (CSV)</button></div>
+      <ul class="take" id="hm-sp-take"></ul>
+      <div id="hm-sp-chart"></div>
+      <div class="legend"><span><i class="dot" style="background:var(--ga-2)"></i>Fast</span><span><i class="dot" style="background:var(--ga-6)"></i>Medium</span><span><i class="dot" style="background:var(--ga-1)"></i>Slow</span></div>
+      <p class="sub" style="margin:6px 0 0">Annual data, mostly 1960–2025, about 10 economies per indicator (Timor-Leste is not in every series); levels that grow in proportion (income, prices) are measured in logs. Speeds are exploratory: a single large episode can shift them, and economies at different stages move at different speeds (switch the economy above). <a href="#breaks/sp-panel">Full method and robustness checks →</a></p>
+    </details></section>
+    <section class="panel wn">
+      <div class="ph"><div><h2>What's new</h2></div></div>
+      <h3 class="blk">Current economic developments</h3>
+      <div id="hm-alerts"></div>
+      <h3 class="blk">Latest SEASC research</h3>
+      <ul class="ups" id="hm-ups"></ul>
+    </section>
+  </div>
+
+  <h2 class="sec" id="hm-explore-h">Explore</h2>
+  <div class="econs" id="hm-econs"></div>
+  <div class="explore">
+    <div class="th"><h3>Long-run change</h3><p>How economies have transformed since 1960</p><ul><li><a href="#indicators">Indicators</a></li><li><a href="#growth-accounting">Growth accounting</a></li><li><a href="#breaks">Structural breaks</a></li><li><a href="#technology">Technology</a></li></ul></div>
+    <div class="th"><h3>Prospects &amp; policy</h3><p>Where growth can come from next</p><ul><li><a href="#potential">Economic potential</a></li><li><a href="#diagnostics">Growth diagnostics</a></li><li><a href="#policy-horizons">Policy horizons</a></li></ul></div>
+    <div class="th"><h3>Linkages</h3><p>Trade, value chains and the major powers</p><ul><li><a href="#trade">Trade linkages</a></li><li><a href="#networks">Production networks</a></li><li><a href="#external">External drivers</a></li><li><a href="#geoeconomics">Geoeconomics</a></li></ul></div>
+    <div class="th"><h3>Shocks &amp; resilience</h3><p>What shocks cost and who is exposed</p><ul><li><a href="#crises">Crises</a></li><li><a href="#shock-watch">Shock watch</a></li><li><a href="#disasters">Natural disasters</a></li><li><a href="#exchange-rates">Exchange rates</a></li></ul></div>
+  </div>
+
+  <details class="about" id="hm-about"><summary>About the numbers on this page</summary><h3 style="font-size:13.5px;margin:12px 0 2px">Where each number comes from</h3><p class="sub" style="margin:0">Every precise claim on this page, with the data file in the site repository, the calculation and the method note.</p><table class="tr" id="hm-trace"></table><h3 style="font-size:13.5px;margin:14px 0 2px">Definitions and caveats</h3><dl>
+    <dt>Potential growth <span class="ev ev-s">Scenario</span></dt><dd>A scenario because it shows what growth would be if today's trends continue, not what is expected to happen; it leaves out demand, shocks and policy changes. Baseline supply-side scenario for <span class="win"></span>: capital, working-age population (UN medium variant), human capital and productivity at 2011–19 trends, plus a fading gain from workers leaving farming. Not a forecast. Reform and downside scenarios and the severe-shock line are in the tooltip; past errors (5-year error about 1.6 points against 1.8 for a naive rule) are on the Economic potential page. Myanmar and Timor-Leste are not projected. The headline figure is the median of the 9 economies.</dd>
+    <dt>Resilience <span class="ev ev-e">Estimated</span></dt><dd>A 0–100 score is a position within the region, not an absolute level: 100 is the best value seen among the 11 economies on each measure, 0 the worst. 11 measures in four groups, equal weights. The change since 2003–07 uses the 6 core measures, rescaled on the pooled values of both periods, so the two dates are on one scale and the change is comparable; it still says nothing about economies outside the region. Changes of 3 points or less are treated as little change. Singapore's government debt is shown but not scored.</dd>
+    <dt>Regional aggregates</dt><dd>Regional growth is the average of all 11 economies weighted by 2025 GDP in current US dollars, from the IMF World Economic Outlook (<span class="weo2"></span> vintage); 2025 is an IMF estimate, 2026 a forecast. The potential figure is a median; the resilience count is a count of economies.</dd>
+    <dt>Turning points <span class="ev ev-e">Estimated</span></dt><dd>A shift of at least 2 points in 7-year average GDP growth; 23 slowdowns and 18 speed-ups since 1960. Associations, not causal estimates; tests drop each crisis and each economy in turn.</dd>
+    <dt>Growth drivers <span class="ev ev-e">Estimated</span></dt><dd>Composite scores of where an economy stands on indicators linked to growth in the literature. They are not estimated effects: the site's own tests of what moves growth are on the theme pages, and growth accounting is a decomposition, not a causal estimate.</dd>
+    <dt>Speed of change <span class="ev ev-e">Estimated</span></dt><dd>For each indicator and economy, pace = years for the median annual change to cover one cross-country standard deviation of the level across the region. Persistence compares 5-year with 1-year changes. The regional figure is the median over economies.</dd>
+    <dt>Shock monitor <span class="ev ev-o">Observed</span></dt><dd>Prices are observed (IMF commodity prices, monthly) against the average of December 2025 to February 2026; effects on each economy on the Shock watch page are modelled from trade and input–output data and are labelled there.</dd>
+    <dt>Review and versions</dt><dd>Two labels go with every figure: the type of evidence and its review status. Numbers that update automatically are not treated as reviewed findings until an editor checks the wording. Data version <span id="hm-ver"></span>. Method changes and corrections are listed under What's new.</dd>
+  </dl></details>
+
+  <div class="hm-cite">Sources: World Bank WDI; IMF World Economic Outlook (<span id="hm-weo"></span>) and commodity prices; Penn World Table; UN World Population Prospects; ADB multiregional input–output tables; SEASC calculations. Full methods on <a href="#methods/m-home">Methods &amp; sources</a>.<br>
+  Every chart's data downloads as CSV from its page, and every page has its own link. <b>Cite as:</b> SEASC: Southeast Asia Structural Change Observatory, ISEAS – Yusof Ishak Institute, seasc.org, data version <span id="hm-ver2"></span>.</div>
+</div>
   </section>
 
   <section id="view-overview" hidden>
@@ -1501,7 +1746,19 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, quarterly and monthly fast indicators for the quarterly break tests (IMF, BIS) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
+
+    <h2 id="m-home">Home page dashboard</h2>
+    <p>The Home page summarises growth, potential and resilience for the 11 economies, how fast different features of an economy change, and current developments. It shows results only; the tests behind them are on the theme pages. Every number on it is recomputed from the site's data at each refresh, and a table under <i>About the numbers on this page</i> lists each precise claim with its data file, calculation and method note.</p>
+    <ul>
+      <li><b>Two labels on every figure.</b> The <i>evidence type</i>: Observed (published data or a direct calculation from it), IMF forecast, Estimated (econometric results, decompositions and composite scores) or Scenario (conditional projections, not forecasts). And the <i>review status</i>: Approved, Awaiting review, or Auto-updated. The summary sentence and headline figures are generated by fixed rules and marked Auto-updated; they are not treated as reviewed findings. Key findings carry their own status, set in <code>data/findings.json</code>.</li>
+      <li><b>Headline figures.</b> Regional growth is the average of the economies' IMF World Economic Outlook growth for the current year (forecast) and the previous year (estimate), weighted by the previous year's GDP in current US dollars; the WEO vintage is named on the page. Potential growth is the median across the 9 projected economies of the baseline scenario averaged over the next five years (see <a href="#m-potential">Economic potential</a>); “below 2011–19” means more than 0.5 points under actual average growth in 2011–19. The resilience count compares the core resilience index in 2003–07 with the latest five years, and counts a change of more than 3 points as improved or weakened. The oil figure is the IMF crude oil price index in the latest month against its average in the three months before the Middle East conflict began (see <a href="#m-shock">Shock watch</a>); it is an observed price, while effects on each economy shown on Shock watch are modelled.</li>
+      <li><b>Regional comparison.</b> Eight groups summarise the existing growth-drivers scorecard and resilience index. Growth drivers: <i>room to catch up</i> (reallocation gain from farm jobs, manufacturing gap below peak, income gap to Singapore), <i>investment and workforce</i> (investment rate, working-age population growth ahead), <i>productivity and technology</i> (TFP growth, medium- and high-tech exports, products with comparative advantage, R&amp;D, patents), <i>institutions</i> (WGI governance, CPI). Each indicator is ranked across the economies from worst (0) to best (100), with lower-is-better indicators reversed, and a group's score is the equal-weighted average of its ranks. Resilience: <i>trade diversity</i> (export concentration, largest export market, commodity dependence), <i>growth stability</i> (volatility, recovery time, domestic-demand share of growth), <i>financial buffers</i> (reserves, non-performing loans, government debt), <i>production network</i> (network concentration, largest foreign supplier); each group averages the 0–100 resilience-index scores of its measures. A group needs at least half of its indicators. ▲●▼ mark the top, middle and bottom third. Scores are positions within the region, not absolute benchmarks, and describe where an economy stands rather than what causes growth. The <i>Indicator values</i> switch shows the raw values, and the Advanced comparison downloads everything as CSV.</li>
+      <li><b>Resilience score and change.</b> The 0–100 score is the full resilience index (11 measures, at least 5 needed) over the latest five years. The change since 2003–07 uses the 6 core measures rescaled on the pooled values of both periods, so the two dates are on one scale. See <a href="#m-potential">Economic potential</a>.</li>
+      <li><b>How fast things change.</b> The speed estimates from <a href="#m-turning">Speed and turning points</a>: for each indicator and economy, the number of years the median annual change would take to cover one cross-country standard deviation (the “regional spread”), with tiers that also use persistence. Indicators are grouped by theme for display. The chart switches to a table and downloads as CSV.</li>
+      <li><b>Country explorer.</b> The selected economy's figures from the same calculations, with its strongest and weakest of the eight groups.</li>
+      <li><b>What's new.</b> Current economic developments (live shocks from Shock watch, and IMF inflation forecasts where inflation rises by 2 points or more) are kept apart from new SEASC research, which comes from <code>data/updates.json</code>.</li>
+    </ul>
 
     <h2 id="m-framework">Analytical framework</h2>
     <p>SEASC is the public dashboard of the MASC-SEA programme (Monitoring and Assessing Structural Change in Southeast Asia) at the ISEAS – Yusof Ishak Institute. This section sets out the framework from the programme's research proposal that decides which variables the site tracks and how its analysis reads them. The full reference list is at the end of the section.</p>
@@ -2464,49 +2721,257 @@ function searchSetup() {
   document.addEventListener("keydown", e => { if (e.key === "/" && box.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); open(); } });
 }
 
-// ---- Home page ----
-function drawHome() {
-  const cs = S.cat.countries;
-  $("hm-econ").innerHTML = cs.map(c => `<a href="#country/${c.code}">${esc(c.name)}</a>`).join("");
-  // headline figures, each opening the matching page
-  let nb = 0, nc = 0, y0 = 9999;
-  for (const b of (S.breaks && S.breaks.results) || []) { if (!b.bp || !b.bp.significant) continue;
-    for (const y of b.bp.breaks) { const st = S.review.get(`${b.country}|${b.indicator}|${y}`) || ""; if (st === "rejected") continue; nb++; if (st === "confirmed") nc++; } }
-  let y1 = 0; for (const r of S.rows) { if (r.y < y0) y0 = r.y; if (r.y > y1 && r.y <= new Date().getFullYear()) y1 = r.y; }
-  const upd = S.meta && S.meta.updated ? new Date(S.meta.updated + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
-  const k = [["#country", cs.length, "economies covered"], ["#indicators", `${y0}–${y1}`, "years of data"], ["#data", S.cat.indicators.length, "indicators"],
-    ["#breaks", nb.toLocaleString("en"), nc ? `structural breaks flagged, ${nc} confirmed` : "structural breaks flagged"], ["#timeline", S.events.length, "annotated events"], ["#data", upd, "last data refresh"]];
-  $("hm-kpis").innerHTML = k.filter(x => x[1] !== "").map(([h, v, l]) => `<a href="${h}"><b>${esc(String(v))}</b><span>${esc(l)}</span></a>`).join("");
-  const fs = ((S.findings && S.findings.findings) || []).filter(f => f.approved === true);
-  $("hm-find").innerHTML = fs.map(f => `<article><span class="k">${esc(f.kicker || "")}</span><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p>${/^#[\w\-./]*$/.test(f.link || "") ? `<a href="${f.link}">${esc(f.cta || "See the evidence")} →</a>` : ""}</article>`).join("") || `<p class="meta">Key findings will appear here once approved.</p>`;
-  const asof = fs.map(f => f.asof).filter(Boolean).sort().pop();
-  $("hm-find-asof").textContent = asof ? `Figures as of ${new Date(asof + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}` : "";
-  const ups = ((S.updates && S.updates.updates) || []).slice();
-  if (S.meta && S.meta.updated && !S.meta.sample) ups.push({ date: S.meta.updated, kind: "Data", text: "World Bank indicators and break tests refreshed", link: "#data" });
-  ups.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-  $("hm-new").innerHTML = ups.slice(0, 6).map(u => `<li><time>${esc(u.date || "")}</time><span class="chip">${esc(u.kind || "")}</span> ${/^#[\w\-./]*$/.test(u.link || "") ? `<a href="${u.link}">${esc(u.text)}</a>` : esc(u.text)}</li>`).join("");
-  drawHomeHeat();
+// ---- Home page: regional dashboard (growth, potential, resilience, speed of change, current developments) ----
+const HM_PP = [["room", "Room to catch up", ["realloc", "manuf", "catch"]], ["accum", "Investment & workforce", ["inv", "demo"]], ["tech", "Productivity & technology", ["tfp", "tech", "rca", "rd", "pat"]], ["inst", "Institutions", ["gov", "cpi"]]];
+const HM_RP = [["conc", "Trade diversity", ["hhi", "part", "comm"]], ["stab", "Growth stability", ["vol", "rec", "dom"]], ["buf", "Financial buffers", ["resv", "npl", "debt"]], ["netw", "Production network", ["net", "sup"]]];
+const HM_GROUPS = ["Demography", "Structure & jobs", "Climate & energy", "Governance", "Technology", "Trade & investment", "Macro & finance", "World economy"];
+const hmGroup = s => s.startsWith("World") ? "World economy" : /Demographic/.test(s) ? "Demography" : /Political/.test(s) ? "Governance" : /Industry|Firm/.test(s) ? "Structure & jobs" :
+  /innovation|Technology/.test(s) ? "Technology" : /Trade|Investment/.test(s) ? "Trade & investment" : /Climate|Environment/.test(s) ? "Climate & energy" : "Macro & finance";
+// everything the Home page shows, computed from the loaded data
+function hmData() {
+  const econ = S.cat.countries, R = resCompute(), w0 = epW0(), yF = String(w0), yA = String(w0 - 1);
+  const wc = ((S.sw && S.sw.cases) || []).find(k => k.econ && Object.values(k.econ).some(e => e && e.weo)), wv = c => (wc && wc.econ[c] && wc.econ[c].weo) || {};
+  const rank = k => { const m = SC_MEASURES.find(x => x[0] === k), dir = m[4], vals = {}; for (const c of econ) { const r = m[3](c.code); if (r) vals[c.code] = r; }
+    const s = Object.keys(vals).sort((a, b) => dir * (vals[a].v - vals[b].v)), n = s.length; return { vals, m, r: Object.fromEntries(s.map((c, i) => [c, n > 1 ? 100 * i / (n - 1) : 50])) }; };
+  const SR = Object.fromEntries(SC_MEASURES.map(m => [m[0], rank(m[0])]));
+  const RM = Object.fromEntries(RES_M.map(m => [m[0], m]));
+  const E = econ.map(c => {
+    const k = c.code, w = wv(k), pill = {};
+    for (const [p, , ms] of HM_PP) { const v = ms.filter(x => SR[x].r[k] != null).map(x => SR[x].r[k]);
+      pill[p] = { s: v.length * 2 >= ms.length ? Math.round(mean(v)) : null, n: v.length, of: ms.length, items: ms.map(x => { const q = SR[x].vals[k], m = SR[x].m; return [m[1], q ? q.v : null, m[2], q ? q.y : null, m[4], x]; }) }; }
+    for (const [p, , ms] of HM_RP) { const v = ms.map(x => R.score[x].now[k]).filter(x => x != null);
+      pill[p] = { s: v.length * 2 >= ms.length ? Math.round(mean(v)) : null, n: v.length, of: ms.length, items: ms.map(x => { const q = R.now[x][k]; return [RM[x][1], q == null || isNaN(q) ? null : q, RM[x][2], null, RM[x][3], x]; }) }; }
+    const rd = (o, y) => o && o[y] != null ? Math.round(o[y] * 10) / 10 : null, rnd = v => v == null ? null : Math.round(v);
+    const em = (S.potMeta && S.potMeta.economies && S.potMeta.economies[k]) || {}, pp = lastOf(k, "NY.GDP.PCAP.PP.KD");
+    return { c: k, n: c.name, g: serOf(k, "NY.GDP.MKTP.KD.ZG").filter(p => p.y >= 1995).map(p => [p.y, p.v]),
+      weo: { a: rd(w.NGDP_RPCH, yA), f: rd(w.NGDP_RPCH, yF), f2: rd(w.NGDP_RPCH, String(w0 + 1)) }, infl: { a: rd(w.PCPIPCH, yA), f: rd(w.PCPIPCH, yF) }, gdpusd: w.NGDPD ? w.NGDPD[yA] : null,
+      pot: { b5: epAvg(k, "baseline", w0, w0 + 4), r5: epAvg(k, "reform", w0, w0 + 4), d5: epAvg(k, "downside", w0, w0 + 4), shock5: typeof epShockAvg === "function" ? epShockAvg(k, w0, w0 + 4) : null },
+      past: em.gdp_growth_2011_19 ?? null, res: { full: rnd(R.idx(k, "now", false)), coreNow: rnd(R.idx(k, "now", true)), coreThen: rnd(R.idx(k, "then", true)) }, ppp: pp ? [pp.v, pp.y] : null, pill };
+  });
+  const speed = ((S.tp && S.tp.speed) || []).map(s => ({ id: s.id, name: s.name, g: hmGroup(s.sub || ""), pace: s.pace, tier: s.tier, by: Object.fromEntries(Object.entries(s.by || {}).map(([c, v]) => [c, v[0]])) }));
+  const oc = ((S.sw && S.sw.cases) || []).find(k => k.commodities && k.commodities.POILAPSP && k.econ && Object.values(k.econ).some(e => e && e.m_gulf_gdp != null));
+  return { E, speed, oc, last: R.last, w0, yF, yA, wl: `${w0}–${String(w0 + 4).slice(2)}`, weoRel: S.sw && S.sw.weo_release };
 }
-function drawHomeHeat() {
-  const el = $("hm-heat"); if (!S.breaks || !el.clientWidth) return;
-  const cnt = new Map(), tst = brkTestable(), [y0, y1] = brkRange(tst);
-  for (const b of S.breaks.results) { if (!b.bp || !b.bp.significant) continue;
-    for (const y of b.bp.breaks) { if ((S.review.get(`${b.country}|${b.indicator}|${y}`) || "") === "rejected") continue;
-      const key = b.country + "|" + y; cnt.set(key, (cnt.get(key) || 0) + 1); } }
-  const cs = S.cat.countries, W = el.clientWidth, lw = 78, rh = 16, H = cs.length * rh + 18, n = y1 - y0 + 1, cw = (W - lw) / n;
-  let g = "";
-  cs.forEach((c, i) => {
-    g += `<g class="hm-row" data-c="${c.code}" role="link" tabindex="0" aria-label="${esc(c.name)}: open break tests"><rect x="0" y="${i * rh}" width="${W}" height="${rh}" fill="transparent"/><text x="0" y="${i * rh + 12}" font-size="11">${esc(c.name)}</text>`;
-    for (let y = y0; y <= y1; y++) { const v = cnt.get(c.code + "|" + y) || 0, nt = tst.get(c.code + "|" + y) || 0, b = brkShade(v, nt);
-      g += `<rect x="${(lw + (y - y0) * cw + 0.5).toFixed(1)}" y="${i * rh + 1.5}" width="${Math.max(1, cw - 1).toFixed(1)}" height="${rh - 3}" rx="1" fill="${nt >= BRK_MIN ? `var(--seq-${b})` : "transparent"}"${nt >= BRK_MIN ? "" : ` stroke="var(--border)"`}><title>${esc(c.name)} ${y}: ${brkTip(v, nt)}</title></rect>`; }
-    g += `</g>`; });
-  for (const [a] of SHOCKS) { const x = lw + (a - y0 + 0.5) * cw; g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${cs.length * rh}" stroke="var(--text-secondary)" stroke-dasharray="2 3" pointer-events="none"/>`; }
-  for (let y = Math.ceil(y0 / 10) * 10; y <= y1; y += 10) { const x = lw + (y - y0 + 0.5) * cw; g += `<text x="${Math.min(x, W - 1).toFixed(1)}" y="${H - 3}" text-anchor="${x > W - 16 ? "end" : "middle"}" font-size="10">${y}</text>`; }
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-label="Structural breaks by economy and year">${g}</svg>`;
-  const open = code => { $("br-country").value = code; drawBreaks(); show("breaks", "br-results"); setTimeout(() => $("br-results").scrollIntoView(), 80); };
-  el.querySelectorAll(".hm-row").forEach(r => { r.onclick = () => open(r.dataset.c); r.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(r.dataset.c); } }; });
-}
-addEventListener("resize", () => { if (S.view === "home") { clearTimeout(drawHomeHeat.t); drawHomeHeat.t = setTimeout(drawHomeHeat, 150); } });
+const HM = (() => {
+  const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const f1 = v => v == null || isNaN(v) ? "–" : (v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+  const fmtDate = s => new Date(s + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const EVL = { o: "Observed", f: "IMF forecast", e: "Estimated", s: "Scenario" }, ev = t => `<span class="ev ev-${t}">${EVL[t]}</span>`;
+  const RS = { approved: '<span class="rs rs-ok">✓ Approved</span>', awaiting: '<span class="rs rs-wait">◔ Awaiting review</span>', auto: '<span class="rs">⟳ Auto-updated</span>' };
+  const SYM = { g: "▲", a: "●", r: "▼" };
+  const PSHORT = { room: "Room to<br>catch up", accum: "Investment<br>&amp; workforce", tech: "Productivity<br>&amp; technology", inst: "Institu-<br>tions", conc: "Trade<br>diversity", stab: "Growth<br>stability", buf: "Financial<br>buffers", netw: "Production<br>network" };
+  const PLINK = { room: "#potential/ep-score", accum: "#potential/ep-score", tech: "#potential/ep-score", inst: "#potential/ep-score", conc: "#potential/ep-res", stab: "#potential/ep-res", buf: "#potential/ep-res", netw: "#networks" };
+  const KEY = { "SP.URB.TOTL.IN.ZS": "Urbanisation", "SL.AGR.EMPL.ZS": "Farm jobs", "SP.POP.65UP.TO.ZS": "Ageing (65+)", "NV.IND.MANF.ZS": "Manufacturing", "WGI.GE": "Govt effectiveness", "CPI.SCORE": "Corruption (CPI)",
+    "IMF.GGXWDG_NGDP": "Public debt", "FP.CPI.TOTL.ZG": "Inflation", "NY.GDP.MKTP.KD.ZG": "GDP growth", "W.FEDPOL": "US policy rate", "TRD.X.MHT": "Med/high-tech exports", "BX.KLT.DINV.WD.GD.ZS": "FDI inflows", "CLM.NDGAIN": "Climate adaptation", "EG.FEC.RNEW.ZS": "Renewables", "SCT.PAT.PM": "Patents" };
+  const TC = { fast: "var(--ga-2)", medium: "var(--ga-6)", slow: "var(--ga-1)" };
+  const csvCell = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+  const med = a => { a = a.filter(x => x != null).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; };
+  const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  const fv = v => v == null ? "–" : Math.abs(v) >= 100 ? Math.round(v).toLocaleString("en") : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2).replace(/0$/, "");
+  let D = null, tab = "ov", sortK = "n", mode = "score", spView = "c", bound = false, terc = {}, mterc = {};
+  const byC = c => D.E.find(e => e.c === c);
+
+  function spark(e, w = 110, h = 28) {
+    const x0 = 2000, x1 = D.w0 + 1, lo = -6, hi = 12, x = y => 2 + (y - x0) / (x1 - x0) * (w - 4), y = v => 2 + (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo) * (h - 4);
+    const pts = e.g.filter(p => p[0] >= x0); if (!pts.length) return "";
+    const d = pts.map((p, i) => (i && p[0] - pts[i - 1][0] > 1 ? "M" : i ? "L" : "M") + x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1)).join("");
+    const lp = pts[pts.length - 1], pr = [lp].concat([[D.w0, e.weo.f], [D.w0 + 1, e.weo.f2]].filter(q => q[1] != null && q[0] > lp[0]));
+    const pd = pr.length > 1 ? pr.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1)).join("") : "";
+    const t = `<b>${esc(e.n)}</b>, real GDP growth<br>${pts.filter(p => [2000, 2005, 2010, 2015, 2020].includes(p[0]) || p === lp).map(p => `${p[0]}: ${f1(p[1])}%`).join(" · ")}<br>IMF forecast ${D.yF}: ${f1(e.weo.f)}%, ${D.w0 + 1}: ${f1(e.weo.f2)}%<br><span class=sub>Axis clipped at −6% and +12%</span>`;
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" data-tip="${esc(t)}" tabindex="0" role="img" aria-label="${esc(e.n)} growth since 2000" style="display:block;margin:auto;max-width:100%"><rect width="${w}" height="${h}" fill="transparent"/><line x1="2" x2="${w - 2}" y1="${y(0)}" y2="${y(0)}" stroke="var(--border)"/><path d="${d}" fill="none" stroke="var(--ga-1)" stroke-width="1.6" stroke-linejoin="round"/>${pd ? `<path d="${pd}" fill="none" stroke="var(--ga-1)" stroke-width="1.6" stroke-dasharray="3 2"/>` : ""}</svg>`;
+  }
+  function pcell(e, p, lab) {
+    const P = e.pill[p];
+    if (P.s == null) return `<td><span class="pc na" tabindex="0" data-tip="${esc(`<b>${esc(e.n)}</b>: ${esc(lab)}<br>Not enough data (${P.n} of ${P.of} indicators)`)}">–</span></td>`;
+    const t = terc[p](P.s), items = P.items.map(([l, v, u, y, dir]) => `${esc(l)}: <b>${fv(v)}</b> <span class=sub>${esc(u)}${y ? ", " + y : ""}; ${dir < 0 ? "lower" : "higher"} is better</span>`).join("<br>");
+    return `<td><a class="pc st-${t}" href="${PLINK[p]}" data-tip="${esc(`<b>${esc(e.n)}: ${esc(lab)}</b>, score ${P.s} of 100<br>${items}<br><span class=sub>${HM_RP.some(r => r[0] === p) ? `Rescaled within the region, ${D.last - 4}–${D.last}` : "Rank within the region"}; ${P.n} of ${P.of} indicators; equal weights</span>`)}">${SYM[t]} ${P.s}</a></td>`;
+  }
+  function mcell(e, p, j) {
+    const [l, v, u, y, dir, k] = e.pill[p].items[j];
+    if (v == null) return `<td class="mv"><span class="sub">–</span></td>`;
+    return `<td class="mv"><span class="pc st-${mterc[k][e.c]}" tabindex="0" data-tip="${esc(`<b>${esc(e.n)}</b>: ${esc(l)}<br><b>${fv(v)}</b> ${esc(u)}${y ? " (" + y + ")" : ""}<br><span class=sub>${dir < 0 ? "Lower" : "Higher"} is better; ▲●▼ = third in the region</span>`)}">${fv(v)}</span></td>`;
+  }
+  const potCell = e => { const p = e.pot, t = p.b5 == null ? "Not projected (data gaps)" : `<b>${esc(e.n)}</b>, potential growth ${D.wl}<br>Baseline ${f1(p.b5)}% a year<br>Reform scenario ${f1(p.r5)}%, downside ${f1(p.d5)}%${p.shock5 != null ? `<br>With a severe external shock ${f1(p.shock5)}%` : ""}<br>Actual growth 2011–19: ${f1(e.past)}%<br><span class=sub>Scenario under stated assumptions, not a forecast</span>`;
+    return `<td class="num" tabindex="0" data-tip="${esc(t)}">${p.b5 == null ? `<span class="sub">not projected</span>` : `<b>${f1(p.b5)}%</b>${e.past != null ? `<br><span class="sub sub2">${p.b5 < e.past - 0.5 ? "▼ below" : p.b5 > e.past + 0.5 ? "▲ above" : "≈ same as"} 2011–19 (${f1(e.past)})</span>` : ""}`}</td>`; };
+  const resCell = e => { const r = e.res, dr = r.coreThen != null && r.coreNow != null ? r.coreNow - r.coreThen : null;
+    const t = `<b>${esc(e.n)}</b>, resilience<br>Score (11 measures, ${D.last - 4}–${D.last}): ${r.full ?? "–"} of 100<br>Core index (6 measures): ${r.coreThen ?? "–"} in 2003–07, ${r.coreNow ?? "–"} now<br><span class=sub>Rescaled within the region; equal weights</span>`;
+    return `<td tabindex="0" data-tip="${esc(t)}"><div class="rb"><b style="width:22px;text-align:right">${r.full ?? "–"}</b><span class="tr"><i style="width:${r.full ?? 0}%"></i></span></div><span class="sub sub2">${dr == null ? "no 2003–07 data" : dr > 3 ? `▲ improved (+${dr})` : dr < -3 ? `▼ weaker (−${-dr})` : "≈ little change"}</span></td>`; };
+
+  function drawTools() {
+    const tg = tab === "dr" || tab === "rs";
+    $("hm-tools").innerHTML = (tg ? `<span>Show</span><span class="seg" id="hm-mode"><button data-m="score" class="${mode === "score" ? "on" : ""}">Scores</button><button data-m="raw" class="${mode === "raw" ? "on" : ""}">Indicator values</button></span>` : "") +
+      (tab === "adv" ? `<span>All columns, with the indicator values behind each score in the download.</span><button class="btn" id="hm-csv">Download CSV</button>` : "") +
+      (tab === "ov" ? `<span>Growth, potential and resilience. Use the other tabs for what lies behind them.</span>` : "");
+    const m = $("hm-mode"); if (m) m.onclick = ev2 => { const b = ev2.target.closest("button"); if (b) { mode = b.dataset.m; drawTools(); drawGrid(); } };
+    const c = $("hm-csv"); if (c) c.onclick = () => download(`seasc_regional_comparison_${(S.meta && S.meta.updated) || ""}.csv`, csv());
+  }
+  function drawGrid() {
+    const E = D.E, PL = Object.fromEntries(HM_PP.concat(HM_RP).map(([p, l]) => [p, l]));
+    const key = { n: e => e.n, w26: e => -(e.weo.f ?? -99), b5: e => -(e.pot.b5 ?? -99), full: e => -(e.res.full ?? -99) }[sortK];
+    const rows = E.slice().sort((a, b) => key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0), lg = e => e.g[e.g.length - 1] || [null, null];
+    const ecell = (e, sp) => `<td class="e"><a href="#country/${e.c}">${esc(e.n)}</a>${sp ? `<span class="msp">${spark(e, 72, 18)}</span>` : ""}</td>`;
+    const g26 = e => `<td class="num"><b>${f1(e.weo.f)}%</b></td>`;
+    const terL = `<span><span class="pc st-g">▲</span> top third in the region</span><span><span class="pc st-a">●</span> middle third</span><span><span class="pc st-r">▼</span> bottom third</span><span>– not enough data</span>`;
+    const ya = Math.max(...E.map(e => lg(e)[0] || 0));
+    let h, legend;
+    if (tab === "ov") {
+      h = `<thead><tr><th class="e">Economy<span class="hl">growth since 2000</span></th><th class="col-m">Growth ${ya}<br>${ev("o")}</th><th>Growth ${D.yF}<br>${ev("f")}<span class="hl">expected this year</span></th><th class="col-m">2000–${String(D.w0 + 1).slice(2)}</th><th>Potential ${D.wl}<br>${ev("s")}<span class="hl">if trends continue</span></th><th>Resilience 0–100<br>${ev("e")}<span class="hl">rank in region</span></th></tr></thead><tbody>` +
+        rows.map(e => `<tr>${ecell(e, true)}<td class="num col-m" tabindex="0" data-tip="${esc(`<b>${esc(e.n)}</b>: real GDP growth ${lg(e)[0]}, ${f1(lg(e)[1])}% (World Bank)`)}">${f1(lg(e)[1])}%</td>${g26(e)}<td class="col-m">${spark(e)}</td>${potCell(e)}${resCell(e)}</tr>`).join("") + "</tbody>";
+      legend = `<span class="col-m"><i class="ln"></i>GDP growth, actual</span><span class="col-m"><i class="ln d"></i>IMF forecast</span><span>Resilience: change since 2003–07 on the core measures</span>`;
+    } else if (tab === "dr" || tab === "rs") {
+      const G = tab === "dr" ? HM_PP : HM_RP;
+      if (mode === "score") h = `<thead><tr><th class="e">Economy</th>${G.map(([p]) => `<th>${PSHORT[p]}</th>`).join("")}${tab === "rs" ? "<th>Resilience<br>score</th>" : ""}</tr></thead><tbody>` +
+        rows.map(e => `<tr>${ecell(e)}${G.map(([p]) => pcell(e, p, PL[p])).join("")}${tab === "rs" ? `<td><b>${e.res.full ?? "–"}</b></td>` : ""}</tr>`).join("") + "</tbody>";
+      else h = `<thead><tr><th class="e" rowspan="2">Economy</th>${G.map(([p, l]) => `<th colspan="${E[0].pill[p].items.length}" class="grp">${esc(l)}</th>`).join("")}</tr><tr>${G.map(([p]) => E[0].pill[p].items.map(it => `<th title="${esc(it[2])}">${esc(it[0].replace(/ \(.*\)/, ""))}<br><span class="sub">${it[4] < 0 ? "lower is better" : "higher is better"}</span></th>`).join("")).join("")}</tr></thead><tbody>` +
+        rows.map(e => `<tr>${ecell(e)}${G.map(([p]) => e.pill[p].items.map((_, j) => mcell(e, p, j)).join("")).join("")}</tr>`).join("") + "</tbody>";
+      legend = terL + `<span>${tab === "dr" ? "Growth drivers describe where an economy stands; they are not estimated causes of growth." : `Measures averaged over ${D.last - 4}–${D.last} unless stated.`}</span>`;
+    } else {
+      h = `<thead><tr><th class="e"></th><th colspan="4" class="grp">Growth</th><th class="grp">Resilience</th><th colspan="4" class="grp">Growth drivers</th><th colspan="4" class="grp">Resilience groups</th></tr><tr><th class="e">Economy</th><th>${ya}<br>${ev("o")}</th><th>${D.yF}<br>${ev("f")}</th><th>2000–${String(D.w0 + 1).slice(2)}</th><th>Potential<br>${ev("s")}</th><th>Score<br>${ev("e")}</th>${HM_PP.concat(HM_RP).map(([p]) => `<th>${PSHORT[p]}</th>`).join("")}</tr></thead><tbody>` +
+        rows.map(e => `<tr>${ecell(e)}<td class="num">${f1(lg(e)[1])}%</td>${g26(e)}<td>${spark(e)}</td>${potCell(e)}${resCell(e)}${HM_PP.concat(HM_RP).map(([p]) => pcell(e, p, PL[p])).join("")}</tr>`).join("") + "</tbody>";
+      legend = terL;
+    }
+    $("hm-grid").innerHTML = h; $("hm-legend").innerHTML = legend;
+  }
+  function csv() {
+    const E = D.E, G = HM_PP.concat(HM_RP), items = G.flatMap(([p]) => E[0].pill[p].items.map(it => [p, it]));
+    const H = ["economy", "iso3", "growth_latest", "imf_growth_" + D.yF, `potential_${D.w0}_${D.w0 + 4}_baseline`, "growth_2011_19_actual", "resilience_score", "resilience_core_2003_07", "resilience_core_now"].concat(G.map(([p]) => "score_" + p), items.map(([, it]) => `${it[5]}: ${it[0]} (${it[2]})`));
+    const Rw = E.map(e => [e.n, e.c, (e.g[e.g.length - 1] || [])[1], e.weo.f, e.pot.b5 == null ? null : +e.pot.b5.toFixed(2), e.past, e.res.full, e.res.coreThen, e.res.coreNow].concat(G.map(([p]) => e.pill[p].s), items.map(([p, it]) => { const v = e.pill[p].items.find(q => q[5] === it[5])[1]; return v == null ? null : +(+v).toFixed(3); })));
+    return [H].concat(Rw).map(r => r.map(csvCell).join(",")).join("\n") + `\n# SEASC regional comparison, data version ${(S.meta && S.meta.updated) || ""}. Scores are relative to the 11 economies; see seasc.org/#methods/m-home\n`;
+  }
+  function drawX() {
+    const e = byC($("hm-x-sel").value) || D.E[0], lg = e.g[e.g.length - 1] || [null, null];
+    const pills = HM_PP.concat(HM_RP).map(([p, l]) => [l, e.pill[p].s]).filter(q => q[1] != null).sort((a, b) => b[1] - a[1]);
+    $("hm-x-n").textContent = e.n; $("hm-x-sub").textContent = e.ppp ? `GDP per person $${Math.round(e.ppp[0]).toLocaleString("en")} (PPP, ${e.ppp[1]}) · growth since 2000 below` : "";
+    $("hm-x-spark").innerHTML = spark(e, 290, 40);
+    $("hm-x-m").innerHTML = [[`Growth ${D.yF} ` + ev("f"), f1(e.weo.f) + "%"], [`Growth ${lg[0]} ` + ev("o"), f1(lg[1]) + "%"], [`Potential ${D.wl} ` + ev("s"), e.pot.b5 == null ? "–" : f1(e.pot.b5) + "%"], ["Resilience " + ev("e"), (e.res.full ?? "–") + " / 100"]].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join("");
+    $("hm-x-s").innerHTML = pills.length ? `Strongest: <b>${esc(pills[0][0].toLowerCase())}</b> (${pills[0][1]}). Weakest: <b>${esc(pills[pills.length - 1][0].toLowerCase())}</b> (${pills[pills.length - 1][1]}).` : "";
+    $("hm-x-go").href = "#country/" + e.c; $("hm-x-go").textContent = `Explore ${e.n}\u2019s country profile \u2192`;
+  }
+  const spPts = () => { const ec = $("hm-sp-econ").value; return D.speed.map(s => ({ ...s, v: ec ? s.by[ec] : s.pace })).filter(s => s.v != null); };
+  const yrs = v => v >= 100 ? "100+" : v >= 10 ? Math.round(v) : v.toFixed(1);
+  function drawSpeed() {
+    const ec = $("hm-sp-econ").value, el = $("hm-sp-chart"), pts = spPts();
+    if (!el.clientWidth && spView === "c") return;
+    if (spView === "t") el.innerHTML = `<div class="tw" style="max-height:420px;overflow-y:auto"><table class="sp"><thead><tr><th>Indicator</th><th>Group</th><th style="text-align:right">Years</th><th>Tier</th></tr></thead><tbody>${pts.slice().sort((a, b) => a.v - b.v).map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.g)}</td><td class="n">${yrs(p.v)}</td><td>${p.tier}</td></tr>`).join("")}</tbody></table></div>`;
+    else {
+      const Wd = Math.max(300, el.clientWidth), lw = Wd < 480 ? 118 : 128, rh = 54, top = 8, H = top + HM_GROUPS.length * rh + 22, x = v => lw + (Math.log10(Math.max(1, Math.min(100, v))) / 2) * (Wd - lw - 12);
+      let g = "";
+      for (const t of [1, 2, 5, 10, 20, 50, 100]) g += `<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${H - 18}" stroke="var(--grid)"/><text x="${x(t)}" y="${H - 5}" text-anchor="middle">${t === 100 ? "100+ yrs" : t}</text>`;
+      if (Wd >= 520) g += `<text x="${x(1.2)}" y="${top + 9}" style="font-size:10px">← changes within a few years</text><text x="${x(90)}" y="${top + 9}" text-anchor="end" style="font-size:10px">takes decades →</text>`;
+      HM_GROUPS.forEach((gr, i) => {
+        const cy = top + i * rh + rh / 2 + 6;
+        g += `<text class="grp" x="0" y="${cy + 4}"${Wd < 480 ? ' style="font-size:10.5px"' : ""}>${gr}</text><line x1="${lw}" x2="${Wd - 12}" y1="${cy}" y2="${cy}" stroke="var(--border)"/>`;
+        const P = pts.filter(p => p.g === gr).sort((a, b) => a.v - b.v); const last = { up: -1e9, dn: -1e9 }; let flip = 0;
+        for (const p of P) {
+          const cx = x(p.v);
+          g += `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="${KEY[p.id] ? 5 : 3.5}" fill="${TC[p.tier] || "var(--ga-6)"}" stroke="var(--surface-1)" stroke-width="1.5" tabindex="0" data-tip="${esc(`<b>${esc(p.name)}</b><br>${p.v >= 100 ? "100+ years (barely moving)" : p.v.toFixed(1) + " years"} to move one regional spread${ec ? ` in ${esc(countryName(ec))}` : " (median economy)"}<br>Tier: ${p.tier}`)}"/>`;
+          if (KEY[p.id]) { const lab = KEY[p.id], wlab = lab.length * 5.6, side = flip++ % 2 ? "dn" : "up", s2 = cx - wlab / 2 < last[side] + 4 ? (side === "up" ? "dn" : "up") : side;
+            if (cx - wlab / 2 >= last[s2] + 4) { g += `<text class="lab" x="${Math.max(lw + wlab / 2, Math.min(Wd - 12 - wlab / 2, cx)).toFixed(1)}" y="${s2 === "up" ? cy - 8 : cy + 16}" text-anchor="middle">${lab}</text>`; last[s2] = cx + wlab / 2; } }
+        }
+      });
+      el.innerHTML = `<svg viewBox="0 0 ${Wd} ${H}" width="${Wd}" height="${H}" role="img" aria-label="Speed of change by indicator; switch to Table for the values">${g}</svg>`;
+    }
+    const by = id => (pts.find(p => p.id === id) || {}).v, mg = gr => med(pts.filter(p => p.g === gr).map(p => p.v));
+    const lo = Math.min(by("SL.AGR.EMPL.ZS") ?? 999, by("SP.POP.65UP.TO.ZS") ?? 999), hi = Math.max(by("SP.URB.TOTL.IN.ZS") ?? 0, by("SL.AGR.EMPL.ZS") ?? 0), fa = Math.max(by("FP.CPI.TOTL.ZG") ?? 0, by("NY.GDP.MKTP.KD.ZG") ?? 0);
+    $("hm-sp-take").innerHTML = [lo < 999 && hi ? `<li><b>Slow:</b> urbanisation, farm jobs and ageing take ${yrs(lo)}–${yrs(hi)} years to cross the regional spread. They set the long-run path.</li>` : "",
+      mg("Governance") ? `<li><b>In between:</b> governance and manufacturing take about ${yrs(mg("Governance"))} years. They can be steered, but slowly.</li>` : "",
+      fa ? `<li><b>Fast:</b> inflation and growth itself move within ${yrs(fa)} years, as do the world shocks that hit them.</li>` : ""].join("");
+  }
+  function drawFindings() {
+    const all = ((S.findings && S.findings.findings) || []).filter(f => f.approved === true), feat = all.filter(f => f.featured), rest = all.filter(f => !f.featured);
+    $("hm-findings").innerHTML = feat.map((f, i) => `<article class="fd"><span class="k">${esc(f.kicker || "")} ${f.evidence ? ev(f.evidence) : ""}</span><h3>${esc(f.title)}</h3>${f.scope ? `<div class="scope">${esc(f.scope)}</div>` : ""}
+      ${f.stat ? `<div class="stat">${esc(f.stat)}</div><div class="sub" style="margin-bottom:6px">${esc(f.stat_label || "")}</div>` : ""}<p>${esc(f.text)}</p>${f.caveat ? `<p class="note">${esc(f.caveat)}</p>` : ""}
+      ${f.why ? `<div class="why"><b>Why it matters.</b> ${esc(f.why)}</div>` : ""}
+      <div class="foot">${/^#[\w\-./]*$/.test(f.link || "") ? `<a href="${f.link}">${esc(f.cta || "See the evidence")} →</a>` : ""}${f.trace ? `<a class="src" href="#home" data-tr="hm-tf${i}">Data and calculation</a>` : ""}${RS[f.review] || ""}</div></article>`).join("") || `<p class="meta">Key findings will appear here once approved.</p>`;
+    $("hm-morefind").innerHTML = rest.map(f => `<article><span class="sub">${esc(f.kicker || "")}${f.asof ? " · as of " + fmtDate(f.asof) : ""}</span><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p>${/^#[\w\-./]*$/.test(f.link || "") ? `<a href="${f.link}">${esc(f.cta || "See the evidence")} →</a>` : ""}</article>`).join("");
+    $("hm-allf").hidden = !rest.length;
+    return feat;
+  }
+  function drawNews() {
+    const oc = D.oc, alerts = [];
+    if (oc) {
+      const oil = oc.commodities.POILAPSP, os = (oil.series || []).slice(-18), lo = Math.min(...os.map(p => p[1])), hi = Math.max(...os.map(p => p[1])), w = 150, h = 40, x = i => 2 + i / (os.length - 1) * (w - 4), y = v => 3 + (hi - v) / ((hi - lo) || 1) * (h - 6), bi = os.findIndex(p => p[0] === oc.first_month);
+      const sp = `<svg width="${w}" height="${h}" tabindex="0" role="img" aria-label="Oil price index, monthly" data-tip="${esc(`${esc(oil.name || "Crude oil")} (IMF)<br>${os.filter((p, i) => i % 3 === 0 || i === os.length - 1).map(p => `${p[0]}: ${p[1].toFixed(0)}`).join("<br>")}`)}"><rect width="${w}" height="${h}" fill="transparent"/>${bi > 0 ? `<line x1="${x(bi)}" x2="${x(bi)}" y1="0" y2="${h}" stroke="var(--text-secondary)" stroke-dasharray="2 2"/>` : ""}<path d="${os.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(p[1]).toFixed(1)).join("")}" fill="none" stroke="var(--ga-2)" stroke-width="2"/></svg>`;
+      const mg = Object.entries(oc.econ).filter(([, v]) => v && v.m_gulf_gdp != null).sort((a, b) => b[1].m_gulf_gdp - a[1].m_gulf_gdp).slice(0, 3), ph = oc.econ.PHL && oc.econ.PHL.remit;
+      const base = (oc.baseline || []).length ? `${new Date(oc.baseline[0] + "-01").toLocaleDateString("en-GB", { month: "short", year: "numeric" })}–${new Date(oc.baseline[oc.baseline.length - 1] + "-01").toLocaleDateString("en-GB", { month: "short", year: "numeric" })}` : "the three months before";
+      alerts.push(`<div class="alert"><span class="k">Energy prices</span> ${ev("o")}<h3>Oil is ${oil.chg_latest.toFixed(0)}% above its level before the ${esc(oc.title.replace(/ \d{4}$/, ""))}</h3>
+        <div class="fig">${sp}<div><b>+${oil.chg_latest.toFixed(0)}%</b><br><span class="sub">peak +${oil.chg_peak.toFixed(0)}% (${esc(oil.peak)})</span></div></div>
+        <p>Most exposed through imports from the Gulf: ${list(mg.map(([c, v]) => `${esc(countryName(c))} (${v.m_gulf_gdp.toFixed(1)}% of GDP)`))}.${ph && ph.gdp ? ` In the Philippines remittances are ${ph.gdp.toFixed(0)}% of GDP${ph.gulf_share ? `, about ${Math.round(ph.gulf_share)}% of them from the Gulf` : ""}.` : ""}</p>
+        <div class="meta2">Began ${fmtDate(oc.start)} · baseline: average of ${base} · data to ${esc(oil.latest)} · effects on each economy are modelled on Shock watch</div>
+        <a class="more" href="#shock-watch">What it means for each economy →</a></div>`);
+    }
+    const up = D.E.filter(e => e.infl.f != null && e.infl.a != null && e.infl.f - e.infl.a >= 2).sort((a, b) => (b.infl.f - b.infl.a) - (a.infl.f - a.infl.a));
+    if (up.length) alerts.push(`<div class="alert"><span class="k">Inflation</span> ${ev("f")}<h3>Inflation is forecast to pick up in ${up.length} economies in ${D.yF}</h3>
+      <p>${up.slice(0, 4).map(e => `${esc(e.n)} ${f1(e.infl.a)}% → ${f1(e.infl.f)}%`).join(" · ")}.</p><div class="meta2">IMF World Economic Outlook, ${esc($("hm-weo").textContent)}; ${D.yA} actual or estimate, ${D.yF} forecast</div>
+      <a class="more" href="#exchange-rates">How far currency and oil moves reach prices →</a></div>`);
+    $("hm-alerts").innerHTML = alerts.join("") || `<p class="meta">No live developments flagged.</p>`;
+    const ups = ((S.updates && S.updates.updates) || []).slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    $("hm-ups").innerHTML = ups.slice(0, 4).map(u => `<li><time>${fmtDate(u.date)}</time><span class="chip">${esc(u.kind || "")}</span>${/^#[\w\-./]*$/.test(u.link || "") ? `<a href="${u.link}">` : "<span>"}${esc(u.text.length > 120 ? u.text.slice(0, u.text.lastIndexOf(" ", 115)) + "…" : u.text)}${/^#[\w\-./]*$/.test(u.link || "") ? "</a>" : "</span>"}</li>`).join("");
+  }
+  function bind() {
+    bound = true;
+    const tip = $("tip"); let pinned = null;
+    const showTip = (t, x, y) => { tip.innerHTML = t.dataset.tip; tip.style.display = "block"; const r = tip.getBoundingClientRect(); tip.style.left = Math.max(6, Math.min(x + 14, innerWidth - r.width - 8)) + "px"; tip.style.top = (y + 14 + r.height > innerHeight ? y - r.height - 10 : y + 14) + "px"; };
+    const home = $("view-home");
+    home.addEventListener("mousemove", e => { if (pinned) return; const t = e.target.closest("[data-tip]"); if (!t) { tip.style.display = "none"; return; } showTip(t, e.clientX, e.clientY); });
+    home.addEventListener("mouseleave", () => { if (!pinned) tip.style.display = "none"; });
+    home.addEventListener("focusin", e => { const t = e.target.closest("[data-tip]"); if (t) { const r = t.getBoundingClientRect(); showTip(t, r.left, r.bottom); } else tip.style.display = "none"; });
+    home.addEventListener("click", e => {
+      const a = e.target.closest("a[data-tr]"); if (a) { e.preventDefault(); $("hm-about").open = true; const r = $(a.dataset.tr); if (r) { r.scrollIntoView({ behavior: "smooth", block: "center" }); r.style.background = "var(--accent-soft)"; setTimeout(() => r.style.background = "", 1800); } return; }
+      if (e.target.closest("a[data-goto-find]")) { e.preventDefault(); $("hm-findings-h").scrollIntoView({ behavior: "smooth" }); return; }
+      const t = e.target.closest("[data-tip]");
+      if (t && !t.closest("a") && matchMedia("(hover: none)").matches) { pinned = t; const r = t.getBoundingClientRect(); showTip(t, r.left, r.bottom); } else if (!t) { pinned = null; tip.style.display = "none"; } });
+    $("hm-tabs").onclick = ev2 => { const b = ev2.target.closest("button"); if (!b) return; tab = b.dataset.t; $("hm-tabs").querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); }); drawTools(); drawGrid(); };
+    $("hm-sort").onclick = ev2 => { const b = ev2.target.closest("button"); if (!b) return; sortK = b.dataset.k; $("hm-sort").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); drawGrid(); };
+    $("hm-x-sel").addEventListener("change", () => { S.econ = $("hm-x-sel").value; drawX(); });
+    $("hm-sp-econ").onchange = drawSpeed;
+    $("hm-sp-view").onclick = ev2 => { const b = ev2.target.closest("button"); if (!b) return; spView = b.dataset.v; $("hm-sp-view").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); drawSpeed(); };
+    $("hm-sp-copy").onclick = () => { const ec = $("hm-sp-econ").value; download(`seasc_speed_of_change_${ec || "region"}.csv`, ["indicator,id,group,years_to_cross_regional_spread,tier"].concat(spPts().map(p => [p.name, p.id, p.g, +p.v.toFixed(2), p.tier].map(csvCell).join(","))).join("\n") + `\n# ${ec ? countryName(ec) : "median economy"}; SEASC data version ${(S.meta && S.meta.updated) || ""}\n`); };
+    $("hm-sp").addEventListener("toggle", drawSpeed);
+    $("hm-allf").onclick = () => { const m = $("hm-morefind"), open = m.hidden; m.hidden = !open; $("hm-allf").setAttribute("aria-expanded", open); $("hm-allf").textContent = open ? "Fewer findings" : "All findings"; };
+    if (matchMedia("(max-width:980px)").matches) $("hm-sp").open = false;
+    addEventListener("resize", () => { if (S.view === "home") { clearTimeout(drawSpeed.t); drawSpeed.t = setTimeout(drawSpeed, 150); } });
+  }
+  function draw() {
+    D = hmData(); const E = D.E, POT = E.filter(e => e.pot.b5 != null);
+    terc = {}; for (const [p] of HM_PP.concat(HM_RP)) { const v = E.map(e => e.pill[p].s).filter(x => x != null).sort((a, b) => b - a); terc[p] = s => { const i = v.indexOf(s), n = v.length; return i < n / 3 ? "g" : i < 2 * n / 3 ? "a" : "r"; }; }
+    mterc = {}; for (const [p] of HM_PP.concat(HM_RP)) E[0].pill[p].items.forEach((it, j) => { const k = it[5], dir = it[4], vals = E.map(e => [e.c, e.pill[p].items[j][1]]).filter(q => q[1] != null).sort((a, b) => dir * (b[1] - a[1])); mterc[k] = Object.fromEntries(vals.map(([c], i) => [c, i < vals.length / 3 ? "g" : i < 2 * vals.length / 3 ? "a" : "r"])); });
+    const upd = (S.meta && S.meta.updated) || "", weoTxt = D.weoRel ? new Date(D.weoRel + "T00:00:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : "latest";
+    $("hm-asof").textContent = upd ? fmtDate(upd) : "–"; $("hm-ver").textContent = $("hm-ver2").textContent = upd; $("hm-weo").textContent = weoTxt;
+    document.querySelectorAll("#view-home .win").forEach(x => x.textContent = D.wl); document.querySelectorAll("#view-home .weo2").forEach(x => x.textContent = weoTxt);
+    // headline
+    const wE = E.filter(e => e.gdpusd && e.weo.f != null), tot = wE.reduce((s, e) => s + e.gdpusd, 0), wavg = k => wE.reduce((s, e) => s + e.gdpusd * (e.weo[k] ?? 0), 0) / tot;
+    const below = POT.filter(e => e.past != null && e.pot.b5 < e.past - 0.5), withC = E.filter(e => e.res.coreThen != null && e.res.coreNow != null);
+    const resUp = withC.filter(e => e.res.coreNow - e.res.coreThen > 3), resDn = withC.filter(e => e.res.coreNow - e.res.coreThen < -3);
+    const potMed = med(POT.map(e => e.pot.b5)), pastMed = med(POT.map(e => e.past)), oil = D.oc && D.oc.commodities.POILAPSP;
+    $("hm-verdict").innerHTML = `The region is growing at about ${wavg("f").toFixed(1)}% this year, but the room to keep doing so is shrinking: potential growth over ${D.wl} is below its 2011–19 pace in ${below.length} of the ${POT.length} economies projected. Buffers against shocks have improved since the mid-2000s in ${esc(list(resUp.map(e => e.n)))}, and weakened in ${esc(list(resDn.map(e => e.n)))}.`;
+    const K = [["#shock-watch", `Regional GDP growth, ${D.yF}`, "f", wavg("f").toFixed(1) + "%", `GDP-weighted average of ${wE.length} economies; ${wavg("a").toFixed(1)}% in ${D.yA}`],
+      ["#potential", `Potential growth ${D.wl}`, "s", potMed == null ? "–" : potMed.toFixed(1) + "%", `median of ${POT.length} economies, baseline; ${f1(pastMed)}% actual 2011–19`],
+      ["#potential/ep-res", "Resilience since 2003–07", "e", `${resUp.length} up · ${resDn.length} down`, `of ${withC.length} economies; equal-weighted core index`]];
+    if (oil) K.push(["#shock-watch", `Oil price since the ${D.oc.title.replace(/ \d{4}$/, "")}`, "o", "+" + oil.chg_latest.toFixed(0) + "%", `${new Date(oil.latest + "-01").toLocaleDateString("en-GB", { month: "short", year: "numeric" })} vs pre-conflict average; peak +${oil.chg_peak.toFixed(0)}%`]);
+    $("hm-kpis").innerHTML = K.map(([h, k, t, v, s], i) => `<div class="kpi"><span class="k">${esc(k)} ${ev(t)}</span><b><a href="${h}" style="color:inherit">${esc(v)}</a></b><span class="s">${esc(s)}</span><br><a class="src" href="#home" data-tr="hm-t${i}">How this is calculated</a></div>`).join("");
+    // explorer
+    const xs = $("hm-x-sel"), keep = xs.value || S.econ || "IDN";
+    xs.innerHTML = E.map(e => `<option value="${e.c}">${esc(e.n)}</option>`).join(""); xs.value = E.some(e => e.c === keep) ? keep : E[0].c;
+    if (!$("hm-sp-econ").options.length || $("hm-sp-econ").options.length === 1) $("hm-sp-econ").innerHTML = `<option value="">the region (median economy)</option>` + E.map(e => `<option value="${e.c}">${esc(e.n)}</option>`).join("");
+    if (!bound) bind();
+    drawTools(); drawGrid(); drawX();
+    const feat = drawFindings();
+    drawSpeed(); drawNews();
+    $("hm-econs").innerHTML = `<span class="sub" style="align-self:center;margin-right:4px">Country pages:</span>` + E.map(e => `<a href="#country/${e.c}">${esc(e.n)}</a>`).join("");
+    // where each number comes from
+    const TR = [
+      ["hm-t0", `Regional GDP growth ${wavg("f").toFixed(1)}% in ${D.yF}`, "data/shock_watch.json (IMF WEO: NGDP_RPCH, NGDPD)", `Average of ${D.yF} real GDP growth for the ${wE.length} economies with forecasts, weighted by ${D.yA} GDP in current US$. WEO ${weoTxt} vintage.`, "#methods/m-home"],
+      ["hm-t1", `Potential growth ${f1(potMed)}% (median); below 2011–19 in ${below.length} of ${POT.length}`, "data/potential.csv, data/potential_meta.json", `Mean of the baseline scenario over ${D.wl} for each economy; median of the ${POT.length} projected. “Below” = more than 0.5 points under actual average growth in 2011–19.`, "#methods/m-potential"],
+      ["hm-t2", `Resilience improved in ${resUp.length}, weakened in ${resDn.length} of ${withC.length}`, "data/series.csv, imf_series.csv, trade_top_partners.csv, net.csv (inputs); resCompute() in index.html", "Core index (6 measures), 2003–07 against the latest five years, rescaled on pooled values of both periods; improved or weakened = a change of more than 3 points.", "#methods/m-potential"]];
+    if (oil) TR.push(["hm-t3", `Oil +${oil.chg_latest.toFixed(0)}% since the ${D.oc.title.replace(/ \d{4}$/, "")}`, "data/shock_watch.json ← data/ext_fin.csv (IMF PCPS POILAPSP)", `Price index in ${oil.latest} against the average of the months before the conflict. Observed price; no model.`, "#methods/m-shock"]);
+    feat.forEach((f, i) => { if (f.trace) TR.push([`hm-tf${i}`, f.trace.claim || f.title, f.trace.data || "", f.trace.calc || "", f.trace.method || "#methods"]); });
+    TR.push(["hm-ts", "Speed of change, years per indicator", "data/turning_points.json (speed, speed_country)", "Pace = years for the median annual change to cover one cross-country standard deviation; tiers also use persistence.", "#methods/m-turning"]);
+    $("hm-trace").innerHTML = `<thead><tr><th>Claim</th><th>Data</th><th>Calculation</th><th>Method</th></tr></thead><tbody>${TR.map(([id, c, d, k, m]) => `<tr id="${id}"><td>${esc(c)}</td><td><code>${esc(d)}</code></td><td>${esc(k)}</td><td>${/^#[\w\-./]*$/.test(m) ? `<a href="${m}">Method note →</a>` : ""}</td></tr>`).join("")}</tbody>`;
+  }
+  return { draw };
+})();
+function drawHome() { HM.draw(); }
 
 function show(view, anchor, fromHash, noHash) {
   const changed = S.view !== view;
@@ -2997,7 +3462,8 @@ function bufferText(now, code) {
   if (d != null) p.push(`government debt is ${d.toFixed(0)}% of GDP${code === "SGP" ? " (backed by larger government assets)" : ""}`);
   return p.join(", ");
 }
-function drawResilience(code) {
+// resilience scores, shared by the Economic potential tab and the Home page
+function resCompute() {
   const econ = S.cat.countries, last = Math.max(...S.rows.map(r => r.y)) - 1;
   const now = {}, then = {};
   for (const [k, , , , fn] of RES_M) { now[k] = {}; then[k] = {}; for (const c of econ) { now[k][c.code] = fn(c.code, last - 4, last); then[k][c.code] = fn(c.code, 2003, 2007); } }
@@ -3009,6 +3475,10 @@ function drawResilience(code) {
     score[k] = { now: Object.fromEntries(econ.map(c => [c.code, sc(keep(now[k], c.code))])), then: Object.fromEntries(econ.map(c => [c.code, core ? sc(keep(then[k], c.code)) : null])) };
   }
   const idx = (c, which, coreOnly) => { const v = RES_M.filter(m => !coreOnly || m[5]).map(([k]) => score[k][which][c]).filter(v => v != null); return v.length >= (coreOnly ? CORE_MIN : RES_MIN) ? mean(v) : null; };
+  return { econ, last, now, then, score, idx };
+}
+function drawResilience(code) {
+  const { econ, last, now, then, score, idx } = resCompute();
   const rows = econ.map(c => ({ c: c.code, n: c.name, full: idx(c.code, "now", false), coreNow: idx(c.code, "now", true), coreThen: idx(c.code, "then", true) })).filter(r => r.coreNow != null || r.full != null).sort((a, b) => (b.coreNow ?? -1) - (a.coreNow ?? -1));
   const el = $("ep-res"), W = Math.max(320, el.parentElement.clientWidth - 32), rh = 30, lw = 120, h = rows.length * rh + 24, x = v => lw + (W - lw - 60) * v / 100;
   let g = `<text x="${lw}" y="12">0</text><text x="${x(100)}" y="12" text-anchor="end">100 = most resilient</text>`;
