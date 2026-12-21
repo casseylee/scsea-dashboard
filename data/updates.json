@@ -2,6 +2,18 @@
   "note": "What's new on the Home page, newest first. Add a line when a page or panel is added; data refreshes are added automatically from data/meta.json.",
   "updates": [
     {
+      "date": "2026-12-21",
+      "kind": "New",
+      "text": "Home page redesigned as a regional dashboard: growth, potential and resilience for every economy, a scorecard with indicator values, how fast things change, current developments, and evidence and review labels with the source of every number",
+      "link": "#home"
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "Data",
+      "text": "Indicators: manufacturing value added at constant prices (World Bank), to show real output beside the share of GDP",
+      "link": "#indicators/NV.IND.MANF.KD"
+    },
+    {
       "date": "2026-12-20",
       "kind": "New",
       "text": "Geoeconomics (Linkages): each economy's ties to China, the US, Japan, the EU and other powers across trade by end use, value added, FDI, agreements and UN votes; the 'connector' pattern; and whether perceived economic influence in ISEAS's State of Southeast Asia survey matches the data",

@@ -53,7 +53,7 @@ for ind in cat["indicators"]:
     for obs in obs_list:
         if obs["value"] is None:
             continue
-        rows.append([obs["countryiso3code"], ind["id"], int(obs["date"]), round(float(obs["value"]), 4)])
+        rows.append([obs["countryiso3code"], ind["id"], int(obs["date"]), round(float(obs["value"]) * ind.get("scale", 1), 4)])  # optional "scale", e.g. 1e-9 for billions
         n += 1
     print(f"{ind['id']}: {n} observations")
 

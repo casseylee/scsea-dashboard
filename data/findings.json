@@ -1,29 +1,101 @@
 {
-  "note": "Key findings shown on the Home page. Drafted by Claude from the site's data on 2026-12-19 for the SEASC team to approve; only entries with approved true are shown. Numbers are as of the date given and are not updated automatically.",
-  "findings": [
-    {"approved": true, "asof": "2026-12-19", "kicker": "Structural change",
-     "title": "Manufacturing peaked around 2000 in Indonesia, Malaysia and the Philippines",
-     "text": "Its share of GDP fell from 32% to 19% in Indonesia (2002–2025), 31% to 22% in Malaysia (1999–2025) and 25% to 15% in the Philippines (2001–2025), well before these economies reached high income. It is still near its peak in Cambodia, Myanmar and Vietnam.",
-     "link": "#indicators/NV.IND.MANF.ZS", "cta": "See manufacturing across the region"},
-    {"approved": true, "asof": "2026-12-19", "kicker": "Jobs",
-     "title": "Vietnam moved half its workforce off the farm in one generation",
-     "text": "Agriculture's share of employment fell from 74% in 1991 to 25% in 2025 in Vietnam, and from 75% to 33% in Cambodia. In Laos it is still 69%.",
-     "link": "#indicators/SL.AGR.EMPL.ZS", "cta": "See farm jobs by economy"},
-    {"approved": true, "asof": "2026-12-19", "kicker": "Sources of growth",
-     "title": "Growth has rested more on investment than on productivity",
-     "text": "In 2010–2019, building up physical capital accounted for about half or more of GDP growth in every economy with data, from 47% in Thailand to over 90% in Myanmar. Productivity added most in Vietnam, 2.4 points a year.",
-     "link": "#growth-accounting/ga-compare-panel", "cta": "Compare sources of growth"},
-    {"approved": true, "asof": "2026-12-19", "kicker": "Turning points",
-     "title": "Sharp slowdowns tend to begin in good times",
-     "text": "Of 23 sharp growth slowdowns since 1960, most started when public debt was low and productivity and the workforce were growing strongly. A credit boom is the warning sign: it goes with weaker growth in the years that follow.",
-     "link": "#breaks/sp-panel", "cta": "See the turning-point evidence"},
-    {"approved": true, "asof": "2026-12-19", "kicker": "Economic potential",
-     "title": "Potential growth slows everywhere by 2035, and ageing is part of it",
-     "text": "In the baseline scenario, potential growth in 2035 is 0.7 to 2.2 percentage points lower than in 2024 in all nine economies projected. Labour adds less in every one; in Thailand and Singapore it already subtracts.",
-     "link": "#potential/ep-scen-panel", "cta": "Explore the scenarios"},
-    {"approved": true, "asof": "2026-12-19", "kicker": "Shock watch · November 2026",
-     "title": "Oil is 46% above its pre-war level",
-     "text": "World crude prices in November 2026 were 46% above their December 2025 to February 2026 average, after peaking 70% higher in October. The case study shows who is most exposed through energy costs, subsidies and Gulf trade.",
-     "link": "#shock-watch", "cta": "Open the case study"}
-  ]
+ "note": "Key findings on the Home page. Drafted by Claude from the site's data for the SEASC team to approve; only entries with approved true are shown. featured true puts a finding in the top three cards, which also show evidence (o observed, e estimated, s scenario, f forecast), review status (approved, awaiting) and a trace of the data and calculation. Numbers are as of the date given and are not updated automatically.",
+ "findings": [
+  {
+   "approved": true,
+   "asof": "2026-12-21",
+   "kicker": "Structural change",
+   "title": "Manufacturing's share of GDP peaked around 2000 in Indonesia, Malaysia and the Philippines",
+   "text": "The share also fell from 31% to 22% in Malaysia and 25% to 15% in the Philippines, well before high income. It is still near its peak in Cambodia, Myanmar and Vietnam.",
+   "link": "#indicators/NV.IND.MANF.ZS",
+   "cta": "Chart and data",
+   "featured": true,
+   "evidence": "o",
+   "review": "awaiting",
+   "scope": "Indonesia, Malaysia, Philippines · 1999–2025 · share of GDP",
+   "stat": "32% → 19%",
+   "stat_label": "Indonesia, manufacturing share of GDP, 2002–2025",
+   "caveat": "This is a fall in the share of GDP, not in output: real manufacturing output was 2.5 to 3.3 times larger in 2025 than in the peak-share year in all three.",
+   "why": "Factories have been the main route to higher productivity in East Asia. An early peak means services have to supply more of the productivity growth.",
+   "trace": {
+    "claim": "Manufacturing share 32% → 19% (Indonesia), 31% → 22% (Malaysia), 25% → 15% (Philippines); real output 2.5–3.3 times larger",
+    "data": "data/series.csv (WDI NV.IND.MANF.ZS and NV.IND.MANF.KD)",
+    "calc": "Peak share and its year from the full series; latest year 2025. Real output ratio = constant-price manufacturing value added in 2025 ÷ value in the peak-share year.",
+    "method": "#methods/m-indicators"
+   }
+  },
+  {
+   "approved": true,
+   "asof": "2026-12-21",
+   "kicker": "Sources of growth",
+   "title": "Growth has rested more on investment than on productivity",
+   "text": "Capital accounted for about half or more of growth in every economy with data (Brunei, with near-zero growth, left out), from 47% in Thailand to over 90% in Myanmar. Productivity added most in Vietnam, 2.4 points a year.",
+   "link": "#growth-accounting/ga-compare-panel",
+   "cta": "Method and comparison",
+   "featured": true,
+   "evidence": "e",
+   "review": "awaiting",
+   "scope": "9 economies with meaningful shares · 2010–2019 · growth accounting",
+   "stat": "47% to 90%+",
+   "stat_label": "share of GDP growth from building up capital",
+   "caveat": "A decomposition, not a causal estimate; productivity is the residual and depends on the assumed labour share.",
+   "why": "Growth built on investment runs into falling returns. Keeping it up needs productivity gains.",
+   "trace": {
+    "claim": "Capital 47% to 90%+ of growth, 2010–19",
+    "data": "data/growth_accounting.csv",
+    "calc": "Sum of the capital contribution ÷ sum of GDP growth, 2010–19, per economy (Thailand 47%, Myanmar 93%). Brunei left out: growth near zero, so shares are not meaningful.",
+    "method": "#methods/m-ga"
+   }
+  },
+  {
+   "approved": true,
+   "asof": "2026-12-21",
+   "kicker": "Turning points",
+   "title": "Sharp slowdowns tend to begin in good times",
+   "text": "Of 23 sharp growth slowdowns since 1960, most started when public debt was low and productivity and the workforce were growing strongly. A credit boom is the warning sign: it goes with weaker growth in the years that follow.",
+   "link": "#breaks/sp-panel",
+   "cta": "Tests and robustness",
+   "featured": true,
+   "evidence": "e",
+   "review": "awaiting",
+   "scope": "11 economies · 1960–2025 · 23 slowdowns",
+   "stat": "23",
+   "stat_label": "sharp growth slowdowns since 1960",
+   "caveat": "Associations across about ten economies, not causal estimates; partly a return to normal after fast growth.",
+   "why": "Warning signs are easiest to ignore when growth is strong. Credit growth is worth watching, not just headline growth.",
+   "trace": {
+    "claim": "23 sharp slowdowns since 1960",
+    "data": "data/turning_points.json (turning)",
+    "calc": "A shift of 2 points or more in 7-year average GDP growth; Timor-Leste excluded.",
+    "method": "#methods/m-turning"
+   }
+  },
+  {
+   "approved": true,
+   "asof": "2026-12-19",
+   "kicker": "Jobs",
+   "title": "Vietnam moved half its workforce off the farm in one generation",
+   "text": "Agriculture's share of employment fell from 74% in 1991 to 25% in 2025 in Vietnam, and from 75% to 33% in Cambodia. In Laos it is still 69%.",
+   "link": "#indicators/SL.AGR.EMPL.ZS",
+   "cta": "See farm jobs by economy"
+  },
+  {
+   "approved": true,
+   "asof": "2026-12-19",
+   "kicker": "Economic potential",
+   "title": "Potential growth slows everywhere by 2035, and ageing is part of it",
+   "text": "In the baseline scenario, potential growth in 2035 is 0.7 to 2.2 percentage points lower than in 2024 in all nine economies projected. Labour adds less in every one; in Thailand and Singapore it already subtracts.",
+   "link": "#potential/ep-scen-panel",
+   "cta": "Explore the scenarios"
+  },
+  {
+   "approved": true,
+   "asof": "2026-12-19",
+   "kicker": "Shock watch · November 2026",
+   "title": "Oil is 46% above its pre-war level",
+   "text": "World crude prices in November 2026 were 46% above their December 2025 to February 2026 average, after peaking 70% higher in October. The case study shows who is most exposed through energy costs, subsidies and Gulf trade.",
+   "link": "#shock-watch",
+   "cta": "Open the case study"
+  }
+ ]
 }
