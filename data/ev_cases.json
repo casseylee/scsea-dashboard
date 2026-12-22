@@ -1,0 +1,319 @@
+{
+ "note": "Thailand and Vietnam compared, for the EVs & batteries page. Individual figures and facts coded by hand by Claude from the linked sources, which cite the Federation of Thai Industries, Vietnam's statistics office, company filings and the press; not yet reviewed by the SEASC team. 2024 Thai output by type is worked back from the 2025 figures and the published growth rates. {key} in a text stands for a link to that source.",
+ "asof": "2026-12-22",
+ "review": "awaiting",
+ "sources": {
+  "bna": {
+   "t": "Bao Nghe An, 2025",
+   "u": "https://baonghean.vn/en/ty-le-noi-dia-hoa-o-to-viet-nam-thuc-te-va-tham-vong-10308174.html"
+  },
+  "mr25": {
+   "t": "M Report, citing the Federation of Thai Industries",
+   "u": "https://mreport.co.th/en/news/statistic-and-ranking/556-thailand-automotive-production-dec-2025"
+  },
+  "mr26": {
+   "t": "M Report, November 2026, citing the Federation of Thai Industries",
+   "u": "https://mreport.co.th/en/news/statistic-and-ranking/550-thailand-automotive-production-october-2026"
+  },
+  "mx25": {
+   "t": "Motor Expo, January 2026, citing the Federation of Thai Industries",
+   "u": "https://www.motorexpo.co.th/en/news/5344"
+  },
+  "el25": {
+   "t": "electrive, January 2026",
+   "u": "https://www.electrive.com/2026/01/29/thailand-ev-sales-jump-80-in-2025-lifting-auto-market/"
+  },
+  "ja26": {
+   "t": "Just Auto, November 2026",
+   "u": "https://www.just-auto.com/news/thai-vehicle-sales-rise-9-in-october/"
+  },
+  "jetro": {
+   "t": "JETRO, 2025",
+   "u": "https://www.jetro.go.jp/biz/areareports/2025/37bbad8f45948671.html"
+  },
+  "xin": {
+   "t": "Xinhua, November 2026",
+   "u": "https://english.news.cn/20261124/a277e4ad21c94434b52f5dd61b8a0c8b/c.html"
+  },
+  "pbs": {
+   "t": "Thai PBS World, November 2026",
+   "u": "https://www.thaipbsworld.com/economy/572106"
+  },
+  "rhg": {
+   "t": "Rhodium Group, July 2026",
+   "u": "https://rhg.com/research/how-chinese-cars-took-over-thailand/"
+  },
+  "nesdc": {
+   "t": "The Nation, May 2026, citing NESDC",
+   "u": "https://www.nationthailand.com/business/economy/40066648"
+  },
+  "boi": {
+   "t": "Thailand Board of Investment",
+   "u": "https://www.boi.go.th/upload/content/Brochure_EV.pdf"
+  },
+  "boi25": {
+   "t": "Thailand Board of Investment, November 2025",
+   "u": "https://osos.boi.go.th/article_attach/PR168_2568EN.pdf"
+  },
+  "amro": {
+   "t": "AMRO, December 2025",
+   "u": "https://amro-asia.org/wp-content/uploads/2025/12/Selected-Issue_Thailands-Automotive-Sector-at-a-Crossroads_Managing-the-Transition-to-EVs.pdf"
+  },
+  "vx24": {
+   "t": "VnExpress, January 2025",
+   "u": "https://e.vnexpress.net/news/business/data-speaks/auto-sales-rise-by-22-in-2024-4839351.html"
+  },
+  "bs25": {
+   "t": "Best Selling Cars Blog, January 2026",
+   "u": "https://bestsellingcarsblog.com/2026/01/vietnam-full-year-2025-vinfast-at-29-share-monopolises-top-4-with-vf-3-at-1/"
+  },
+  "vn25": {
+   "t": "Viet Nam News, January 2026",
+   "u": "https://vietnamnews.vn/economy/1763754/vinfast-sets-record-with-175-099-evs-delivered-in-2025.html"
+  },
+  "vp26": {
+   "t": "VietnamPlus, December 2026",
+   "u": "https://en.vietnamplus.vn/vietnams-auto-sales-head-for-700000-as-evs-reshape-market-post357341.vnp"
+  },
+  "vp24": {
+   "t": "VietnamPlus, citing the statistics office",
+   "u": "https://en.vietnamplus.vn/vietnams-car-production-grows-27-in-2024-post307984.vnp"
+  },
+  "nt25": {
+   "t": "VietNamNet, citing the statistics office",
+   "u": "https://vietnamnet.vn/en/vietnam-s-auto-production-hits-historic-high-ahead-of-tet-shopping-season-2479324.html"
+  },
+  "nt26": {
+   "t": "VietNamNet, December 2026",
+   "u": "https://vietnamnet.vn/en/vietnam-s-car-production-remains-high-as-imports-shift-toward-cheaper-models-2581757.html"
+  },
+  "petrol": {
+   "t": "VietnamPlus, July 2022",
+   "u": "https://en.vietnamplus.vn/vinfast-halts-manufacturing-of-petrol-cars-post233814.vnp"
+  },
+  "wvf": {
+   "t": "Wikipedia, VinFast",
+   "u": "https://en.wikipedia.org/wiki/VinFast"
+  },
+  "wvn": {
+   "t": "Wikipedia, Automotive industry in Vietnam",
+   "u": "https://en.wikipedia.org/wiki/Automotive_industry_in_Vietnam"
+  },
+  "cgs": {
+   "t": "China-Global South Project, 2026",
+   "u": "https://chinaglobalsouth.com/analysis/vinfast-china-plus-one-ev-competition-vietnam/"
+  },
+  "sec": {
+   "t": "VinFast 2025 results, US SEC filing",
+   "u": "https://www.sec.gov/Archives/edgar/data/1913510/000118518526000866/vfsex99-1.htm"
+  },
+  "q3": {
+   "t": "The EV Report, VinFast third quarter 2026",
+   "u": "https://theevreport.com/vinfast-q3-2026-results-revenue-net-loss"
+  },
+  "sale": {
+   "t": "The Investor, May 2026",
+   "u": "https://theinvestor.vn/vinfast-to-sell-manufacturing-arm-in-530-mln-restructuring-adopts-asset-light-model-d19067.html"
+  },
+  "exit": {
+   "t": "Viet Nam News, 2026",
+   "u": "https://vietnamnews.vn/economy/1799254/vinfast-auto-exits-manufacturing-unit-after-ownership-restructuring.html"
+  },
+  "icct": {
+   "t": "ICCT, March 2026",
+   "u": "https://theicct.org/wp-content/uploads/2026/05/ID-516-%E2%80%93-Vietnam-EV-policies_policy-brief_final.pdf"
+  },
+  "tax": {
+   "t": "The Investor, 2026",
+   "u": "https://theinvestor.vn/what-opportunities-does-vietnams-art-deal-offer-us-automakers-d20704.html"
+  },
+  "reg": {
+   "t": "Viet Nam News, June 2026",
+   "u": "https://vietnamnews.vn/economy/1783022/evs-continue-to-enjoy-zero-registration-free-until-2030.html"
+  }
+ },
+ "tha_output": {
+  "src": [
+   "mr25",
+   "mr26"
+  ],
+  "rows": [
+   {
+    "p": "2024",
+    "total": 1468997,
+    "ice": 349927,
+    "hev": 190843,
+    "phev": 7981,
+    "bev": 9688,
+    "pickup": 894100,
+    "bevpick": 0
+   },
+   {
+    "p": "2025",
+    "total": 1455569,
+    "ice": 247929,
+    "hev": 214317,
+    "phev": 17296,
+    "bev": 70914,
+    "pickup": 893921,
+    "bevpick": 555
+   },
+   {
+    "p": "Jan–Oct 2026",
+    "total": 1167968,
+    "ice": 134019,
+    "hev": 189540,
+    "phev": 20073,
+    "bev": 84576,
+    "pickup": 724790,
+    "bevpick": 3371
+   }
+  ]
+ },
+ "sales": {
+  "tha": {
+   "src": [
+    "el25",
+    "ja26"
+   ],
+   "rows": [
+    {
+     "p": "2024",
+     "total": 572675,
+     "ev": 66732
+    },
+    {
+     "p": "2025",
+     "total": 621166,
+     "ev": 120301
+    },
+    {
+     "p": "Jan–Oct 2026",
+     "total": 572352,
+     "ev": 178730
+    }
+   ]
+  },
+  "vnm": {
+   "src": [
+    "vx24",
+    "bs25",
+    "vn25",
+    "vp26"
+   ],
+   "rows": [
+    {
+     "p": "2024",
+     "total": 494000,
+     "ev": 87000
+    },
+    {
+     "p": "2025",
+     "total": 604054,
+     "ev": 175099
+    },
+    {
+     "p": "Jan–Nov 2026",
+     "total": 600286,
+     "ev": 220028
+    }
+   ]
+  }
+ },
+ "vnm_output": {
+  "src": [
+   "vp24",
+   "nt25",
+   "nt26"
+  ],
+  "rows": [
+   {
+    "p": "2024",
+    "total": 388500,
+    "months": 12
+   },
+   {
+    "p": "2025",
+    "total": 484500,
+    "months": 12
+   },
+   {
+    "p": "Jan–Nov 2026",
+    "total": 514900,
+    "months": 11
+   }
+  ]
+ },
+ "tha_exports_2025": {
+  "src": [
+   "mx25"
+  ],
+  "total": 935750,
+  "bev": 12695
+ },
+ "tests": [
+  {
+   "claim": "Thailand is converting an industry that is already there",
+   "verdict": "Partly",
+   "why": "The base is real: about 2,200 parts makers and 30 car companies, most of them foreign {boi}. But most battery-electric cars come from Chinese newcomers, who sold 89% of electric cars by the end of 2025 {rhg}. So far a second industry is growing beside the first more than the first is converting. Japanese firms have announced investment in electric models {rhg}."
+  },
+  {
+   "claim": "Thailand's industry is foreign-led",
+   "verdict": "Holds",
+   "why": "It was led by Japanese firms and the new entrants are Chinese {rhg}. The change of technology is also a change in which foreign firms lead."
+  },
+  {
+   "claim": "Vietnam is building an industry around a domestic firm",
+   "verdict": "Partly",
+   "why": "VinFast has driven most of the growth in sales. But foreign brands have been assembled in Vietnam since the 1990s {wvn}, and other brands still sell more than half of all cars {vp26}."
+  },
+  {
+   "claim": "VinFast went straight to electric",
+   "verdict": "No",
+   "why": "It began in 2019 with petrol cars built on BMW platforms {wvf} and announced the end of petrol production in July 2022 {petrol}. It switched early, before it had much of a combustion business to protect."
+  },
+  {
+   "claim": "Vietnam's route is more independent",
+   "verdict": "Not for batteries",
+   "why": "The brand is Vietnamese, but battery cells and motors come largely from Chinese partners {cgs}. In trade data Vietnam buys an even larger share of its batteries from China than Thailand does, though those include batteries for electronics."
+  }
+ ],
+ "levers": [
+  {
+   "k": "Tie support to making cars at home",
+   "tha": "Buyers' subsidies came first. Firms that imported cars must now make them locally {boi25}. From January 2027 excise on imported battery-electric cars rises from 10% to 35%, with lower rates to be negotiated for firms that build in Thailand {pbs}.",
+   "vnm": "Support goes mainly to buyers: 3% special consumption tax to 2030, against 35% or more for petrol cars {tax}, and no registration fee to 2030 {reg}.",
+   "read": "Thailand is moving from buying to building. Its result depends on the local-content terms, which had not been published in the sources read."
+  },
+  {
+   "k": "Bring parts makers along",
+   "tha": "Local content is 40–60% for Chinese makers and 70–80% for Japanese ones {rhg}. The state planning agency says about 110,000 workers, 16% of the workforce, may have to leave the industry {nesdc}. AMRO advises retraining and transition funds for small suppliers {amro}.",
+   "vnm": "VinFast reports about 60% local content and aimed for 84% by 2026 {icct}. This is the firm's own measure and may not match Thailand's. Toyota has 58 suppliers in Vietnam and reached about 40% local content there in 2023 {bna}.",
+   "read": "The main risk in Thailand is losing suppliers it has. In Vietnam it is not gaining enough of them."
+  },
+  {
+   "k": "Make batteries, not only cars",
+   "tha": "Cars made by Chinese firms still use mostly imported Chinese cells. Sunwoda plans a 17.4 GWh cell plant {rhg}.",
+   "vnm": "A 5 GWh plant with Gotion opened in 2024, but cells are still imported from China {cgs}.",
+   "read": "Without local cells, both keep a smaller part of the value of each car."
+  },
+  {
+   "k": "Deal with the part that is hardest to electrify",
+   "tha": "Pickups are the core of Thai output and almost none are electric. Hybrids now outnumber combustion cars in car output {mr26}, and they still need engines and gearboxes.",
+   "vnm": "There is little to convert: it exports few combustion vehicles. But brands other than VinFast still made up 63% of sales in the first 11 months of 2026 {vp26}, and they sell mainly petrol and hybrid cars.",
+   "read": "Hybrids buy Thai suppliers time. An electric car policy without a pickup policy misses most of the industry."
+  },
+  {
+   "k": "Find markets abroad",
+   "tha": "About two-thirds of output is made for export {mr25}. Each electric car exported counts as 1.5 towards a firm's local production target {boi25}.",
+   "vnm": "About 25% of VinFast's deliveries were outside Vietnam in the third quarter of 2026 {q3}. It also has plants in India and Indonesia {sale}, so these are not all exports.",
+   "read": "Thailand needs foreign buyers to switch too. Vietnam still has to show that it can sell widely outside its home market."
+  },
+  {
+   "k": "Decide who carries the risk",
+   "tha": "The budget: about 12 billion baht of subsidies by early 2025. The government is suing to recover 2 billion baht from Neta, a Chinese brand {rhg}.",
+   "vnm": "Mostly one business group. VinFast lost about US$3.9 billion in 2025, sold about 27% of its cars to related firms and had drawn VND28 trillion in grants from its founder {sec}. In 2026 it sold its Vietnamese factories to domestic investors {sale} {exit}.",
+   "read": "Thailand spreads the bet over many firms. Vietnam's rests heavily on one, whose losses are large."
+  }
+ ]
+}
