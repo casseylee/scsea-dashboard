@@ -1,0 +1,74 @@
+country,economy,income,year,scored,highest_score,alarm_line,alarm
+AGO,Angola,Lower middle income,1990,False,,,
+AGO,Angola,Lower middle income,2009,True,-0.316,0.389,False
+ARE,United Arab Emirates,High income,1978,False,,,
+BGR,Bulgaria,High income,1989,True,-0.459,0.641,False
+BOL,Bolivia,Lower middle income,1979,True,0.802,0.61,True
+BOL,Bolivia,Lower middle income,2019,True,-0.343,0.235,False
+BRA,Brazil,Upper middle income,1981,True,-0.078,0.568,False
+BWA,Botswana,Upper middle income,1990,True,-0.954,0.603,False
+CIV,Cote d'Ivoire,Lower middle income,1979,True,1.077,0.526,True
+CMR,Cameroon,Lower middle income,1987,True,0.379,0.641,False
+COD,"Congo, Dem. Rep.",Low income,1990,True,1.005,0.626,True
+COG,"Congo, Rep.",Lower middle income,1984,True,1.817,0.603,True
+COL,Colombia,Upper middle income,1980,True,-0.202,0.526,False
+CRI,Costa Rica,High income,1979,False,,,
+CUB,Cuba,Upper middle income,1989,False,,,
+CYP,Cyprus,High income,1981,False,,,
+CYP,Cyprus,High income,2009,True,1.102,0.389,True
+ECU,Ecuador,Upper middle income,1977,False,,,
+EGY,"Egypt, Arab Rep.",Lower middle income,1985,True,1.053,0.603,True
+ESP,Spain,High income,2008,True,0.88,0.393,True
+FIN,Finland,High income,1990,True,0.196,0.603,False
+FIN,Finland,High income,2008,True,0.173,0.393,False
+GAB,Gabon,Upper middle income,1977,False,,,
+GEO,Georgia,Upper middle income,1990,False,,,
+GNQ,Equatorial Guinea,Upper middle income,2002,True,-0.402,0.465,False
+GRC,Greece,High income,2009,True,0.865,0.393,True
+GTM,Guatemala,Upper middle income,1981,True,-0.389,0.61,False
+HKG,"Hong Kong SAR, China",High income,1989,False,,,
+HND,Honduras,Lower middle income,1981,True,0.833,0.568,True
+HND,Honduras,Lower middle income,1998,True,0.695,0.502,True
+HTI,Haiti,Lower middle income,1981,True,0.412,0.568,False
+HTI,Haiti,Lower middle income,2019,True,-0.276,0.244,False
+HUN,Hungary,High income,1978,False,,,
+IRL,Ireland,High income,2008,True,0.867,0.4,True
+IRN,"Iran, Islamic Rep.",Upper middle income,1977,False,,,
+ITA,Italy,High income,2008,True,0.428,0.393,True
+JOR,Jordan,Upper middle income,1982,False,,,
+JOR,Jordan,Upper middle income,2010,True,0.185,0.393,False
+JPN,Japan,High income,1992,True,0.689,0.603,True
+KOR,"Korea, Rep.",High income,1997,True,-0.06,0.498,False
+KWT,Kuwait,High income,1997,True,-0.904,0.498,False
+LBR,Liberia,Low income,1989,True,1.529,0.609,True
+LBR,Liberia,Low income,2001,True,2.181,0.483,True
+LKA,Sri Lanka,Upper middle income,2018,True,0.258,0.244,True
+MEX,Mexico,Upper middle income,1982,True,1.062,0.562,True
+MNG,Mongolia,Upper middle income,1990,False,,,
+MOZ,Mozambique,Low income,2016,True,1.076,0.265,True
+NAM,Namibia,Lower middle income,2016,True,0.567,0.266,True
+NIC,Nicaragua,Lower middle income,1978,False,,,
+NOR,Norway,High income,1981,True,-0.421,0.568,False
+NOR,Norway,High income,2008,True,-0.37,0.393,False
+PAK,Pakistan,Lower middle income,1993,True,0.135,0.569,False
+PER,Peru,Upper middle income,1988,True,0.233,0.626,False
+PRI,Puerto Rico (US),High income,2005,False,,,
+PRY,Paraguay,Upper middle income,1982,True,0.102,0.647,False
+QAT,Qatar,High income,2012,True,0.093,0.383,False
+RWA,Rwanda,Low income,1990,True,-0.458,0.626,False
+SAU,Saudi Arabia,High income,1982,True,-0.084,0.647,False
+SDN,Sudan,Low income,2011,True,0.697,0.383,True
+SLE,Sierra Leone,Low income,1988,True,0.665,0.626,True
+SLV,El Salvador,Upper middle income,1979,True,0.265,0.61,False
+SWZ,Eswatini,Lower middle income,1976,False,,,
+SWZ,Eswatini,Lower middle income,1991,True,-0.372,0.597,False
+SYR,Syrian Arab Republic,Low income,2012,True,0.393,0.344,True
+TCD,Chad,Low income,2006,True,0.08,0.451,False
+TJK,Tajikistan,Lower middle income,1992,False,,,
+TTO,Trinidad and Tobago,High income,1983,True,-0.845,0.603,False
+TTO,Trinidad and Tobago,High income,2009,True,-0.991,0.393,False
+TUN,Tunisia,Lower middle income,2011,True,-0.137,0.365,False
+UGA,Uganda,Low income,2012,True,-0.064,0.344,False
+VEN,"Venezuela, RB",Lower middle income,2016,True,1.533,0.265,True
+ZWE,Zimbabwe,Lower middle income,2002,True,0.141,0.465,False
+ZWE,Zimbabwe,Lower middle income,2014,True,0.767,0.344,True
