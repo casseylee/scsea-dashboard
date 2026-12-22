@@ -1,0 +1,37 @@
+# Partner flows in AI hardware (UN Comtrade) for the AI page. Needs the repository
+# secret COMTRADE_API_KEY. Monthly or on demand; no push trigger, because a newly queued
+# run would cancel another Comtrade run waiting in the same group.
+name: Update AI hardware flows (Comtrade)
+
+on:
+  schedule:
+    - cron: "0 15 5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trade-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build AI hardware flows
+        run: python scripts/ai_chain.py
+        env:
+          COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ai_flows.json
+          git diff --cached --quiet || (git commit -m "Update AI hardware flows" && git pull --rebase && git push)

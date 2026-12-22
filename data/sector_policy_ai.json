@@ -1,0 +1,129 @@
+{
+ "note": "AI strategies and support, for the geoeconomics part of the AI page. Coded by hand by Claude from the linked sources; not yet reviewed by the SEASC team. Amounts are announced targets or allocations in the source's own terms and are not comparable across rows. Export controls are in data/semi_policy.json, rules on data centres in data/ai_policy.json.",
+ "asof": "2026-12-22",
+ "review": "awaiting",
+ "groupings": [
+  {
+   "name": "Pax Silica (US-led supply-chain group, December 2025)",
+   "short": "Pax Silica",
+   "members": [
+    "SGP",
+    "PHL"
+   ],
+   "asof": "October 2026",
+   "source": "Asia Society",
+   "url": "https://asiapolicy.asiasociety.org/p/asean-hedges-with-pax-silica"
+  },
+  {
+   "name": "San Francisco Declaration on AI supply chains (US-led, non-binding, November 2026)",
+   "short": "San Francisco Declaration",
+   "members": [
+    "SGP"
+   ],
+   "asof": "December 2026",
+   "source": "Covington",
+   "url": "https://www.insidegovernmentcontracts.com/2026/12/the-san-francisco-declaration-a-new-baseline-for-ai-supply-chain-security/"
+  },
+  {
+   "name": "World AI Cooperation Organization (China-led, July 2026)",
+   "short": "World AI Cooperation Organization (China-led)",
+   "members": [
+    "MYS",
+    "IDN",
+    "KHM",
+    "LAO",
+    "MMR"
+   ],
+   "asof": "July 2026",
+   "source": "The Star",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/17/five-asean-countries-among-29-founding-members-of-new-global-ai-organisation"
+  }
+ ],
+ "powers": [
+  {
+   "by": "United States",
+   "status": "In force",
+   "what": "Export programme for complete American AI packages (hardware, data centres, models). The first 33 consortia were named on 16 November 2026 and get government backing and faster export-control review.",
+   "source": "US Commerce Department, November 2026",
+   "url": "https://www.trade.gov/press-release/department-commerce-designates-si-export-packages-announces-next-phase-american-si"
+  },
+  {
+   "by": "China",
+   "status": "In force",
+   "what": "National AI fund of US$8.2 billion, local vouchers for computing power, and a push for home-made chips and software under the AI+ initiative.",
+   "source": "Bruegel, September 2026",
+   "url": "https://www.bruegel.org/analysis/chinas-artificial-intelligence-goals-and-strategic-choices-europe"
+  },
+  {
+   "by": "Japan",
+   "status": "Agreed January 2026",
+   "what": "Co-creation initiative with ASEAN on local-language models, data centres and skills. No amounts were given.",
+   "source": "The Nation, March 2026",
+   "url": "https://www.nationthailand.com/news/world/40064459"
+  },
+  {
+   "by": "Korea",
+   "status": "Proposed budget for 2027",
+   "what": "21.3 trillion won for chips, robotics and AI data centres, up 97% on 2026.",
+   "source": "Korea Times, September 2026",
+   "url": "https://www.koreatimes.co.kr/economy/policy/20260901/govt-bets-big-on-ai-chips-to-break-low-growth-cycle-compete-in-global-tech-race"
+  },
+  {
+   "by": "EU",
+   "status": "Proposed June 2026",
+   "what": "Cloud and AI Development Act, which aims to triple data-centre capacity within five to seven years and build a European cloud and AI offer.",
+   "source": "European Parliament summary",
+   "url": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1903654"
+  }
+ ],
+ "economies": [
+  {
+   "c": "SGP",
+   "status": "In force",
+   "what": "National AI Council chaired by the Prime Minister, AI missions in manufacturing, connectivity, finance and healthcare, and a 400% tax deduction on up to S$50,000 a year of AI spending for assessment years 2027 and 2028.",
+   "source": "Singapore Budget 2026",
+   "url": "https://www.singaporebudget.gov.sg/budget-speech/budget-statement/c-harness-ai-as-a-strategic-advantage"
+  },
+  {
+   "c": "MYS",
+   "status": "In force",
+   "what": "National AI Action Plan 2026–2030, launched with a permanent agency, AI Malaysia, and a safety institute. Budget 2026 set aside RM2 billion for a government-owned AI cloud.",
+   "source": "GovInsider, 2026",
+   "url": "https://govinsider.asia/intl-en/article/malaysia-sets-up-permanent-corporation-and-safety-institute-to-steer-national-ai-agenda",
+   "also": [
+    [
+     "Lowyat, October 2025",
+     "https://www.lowyat.net/2025/369197/budget-2026-mcmc-sovereign-ai-cloud-rm2-billion-investment/"
+    ]
+   ]
+  },
+  {
+   "c": "VNM",
+   "status": "In force since March 2026",
+   "what": "Law on Artificial Intelligence. It sorts systems by risk, sets up a state AI fund and gives small firms vouchers for computing power.",
+   "source": "Government of Vietnam",
+   "url": "https://en.baochinhphu.vn/viet-nams-law-on-artificial-intelligence-111260715113551787.htm"
+  },
+  {
+   "c": "THA",
+   "status": "In force",
+   "what": "Investment incentives: applications for digital projects, mostly data centres and cloud services, reached US$33 billion in the first half of 2026.",
+   "source": "Thailand Board of Investment, July 2026",
+   "url": "https://www.boi.go.th/upload/content/PR117_2569EN.pdf"
+  },
+  {
+   "c": "PHL",
+   "status": "Announced September 2026",
+   "what": "AI infrastructure plan of US$34.4 billion to 2033, about half of it already covered by existing programmes. It aims for 1,500 MW of AI data centres, from 50 MW now.",
+   "source": "Inquirer, September 2026",
+   "url": "https://business.inquirer.net/609950/ph-sets-34-b-plan-to-catch-up-in-ai-race"
+  },
+  {
+   "c": "IDN",
+   "status": "Awaiting the President's signature",
+   "what": "National AI roadmap and ethics guidelines, both drafted as presidential regulations.",
+   "source": "Bisnis, November 2026",
+   "url": "https://teknologi.bisnis.com/read/20261126/84/2024646/jelang-akhir-2026-perpres-ai-masih-menunggu-tanda-tangan-presiden"
+  }
+ ]
+}

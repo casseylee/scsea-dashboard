@@ -1,0 +1,234 @@
+{
+ "note": "Data centres in Southeast Asia: capacity, electricity use and named investments, for the AI page. Coded by hand by Claude from the linked sources; not yet reviewed by the SEASC team. Capacity figures come from different sources, places and dates and must not be added up. Investments are announcements or approvals, not spending. us: true if the firm's headquarters is in the United States, which decides whether it needs a licence under the US rule of November 2026.",
+ "asof": "2026-12-22",
+ "review": "awaiting",
+ "capacity": [
+  {
+   "c": "MYS",
+   "place": "Johor",
+   "run": 1110,
+   "build": 602,
+   "plan": 2486,
+   "period": "mid-2026",
+   "source": "Malaysia Property Trend, citing Cushman & Wakefield, August 2026",
+   "url": "https://www.malaysiapropertytrend.com/post/johor-leads-apac-data-centre-boom-as-malaysia-tops-construction-c-w"
+  },
+  {
+   "c": "SGP",
+   "place": "Whole country",
+   "run": 1000,
+   "build": null,
+   "plan": 200,
+   "period": "early 2025; allocation August 2026",
+   "source": "Ember, May 2025 (CC BY 4.0)",
+   "url": "https://ember-energy.org/latest-insights/from-ai-to-emissions-aligning-asean-digital-growth-with-energy-transition/setting-the-scene/"
+  },
+  {
+   "c": "IDN",
+   "place": "Whole country",
+   "run": 307,
+   "build": 395,
+   "plan": null,
+   "period": "early 2025; mid-2026",
+   "source": "Ember, May 2025 (CC BY 4.0); Cushman & Wakefield, August 2026",
+   "url": "https://www.cushmanwakefield.com/en/singapore/news/2026/08/apac-dc-h1-2026",
+   "build_place": "Jakarta"
+  },
+  {
+   "c": "THA",
+   "place": "Bangkok",
+   "run": 134,
+   "build": 859,
+   "plan": 1225,
+   "period": "mid-2026",
+   "source": "Cushman & Wakefield, August 2026",
+   "url": "https://www.cushmanwakefield.com/en/singapore/news/2026/08/apac-dc-h1-2026"
+  },
+  {
+   "c": "PHL",
+   "place": "Whole country",
+   "run": 140,
+   "build": 43,
+   "plan": 221,
+   "period": "September 2026",
+   "source": "TNGlobal, citing BMI, September 2026",
+   "url": "https://technode.global/2026/09/28/philippines-data-center-pipeline-expands-as-ai-demand-drives-larger-campuses-bmi/"
+  },
+  {
+   "c": "VNM",
+   "place": "Whole country",
+   "run": 104,
+   "build": null,
+   "plan": null,
+   "period": "2026",
+   "source": "VnExpress, 2026",
+   "url": "https://e.vnexpress.net/news/tech/vietnam-innovation/vietnam-data-center-boom-draws-billions-of-dollars-as-ai-demand-accelerates-5113451.html"
+  }
+ ],
+ "power": {
+  "years": [
+   2024,
+   2030
+  ],
+  "unit": "TWh",
+  "source": "Ember, May 2025 (CC BY 4.0)",
+  "url": "https://ember-energy.org/latest-insights/from-ai-to-emissions-aligning-asean-digital-growth-with-energy-transition/setting-the-scene/",
+  "note": "2030 is Ember's projection, made in May 2025.",
+  "values": {
+   "MYS": [
+    8.5,
+    68
+   ],
+   "IDN": [
+    6.7,
+    26
+   ],
+   "SGP": [
+    5,
+    8.4
+   ],
+   "THA": [
+    2.4,
+    6
+   ],
+   "PHL": [
+    1.1,
+    20
+   ],
+   "VNM": [
+    0.7,
+    1.2
+   ]
+  },
+  "malaysia_now": {
+   "text": "In August 2026 data centres in Malaysia had contracted for 2,346 MW of electricity and were using 1,374 MW.",
+   "source": "Malay Mail, October 2026",
+   "url": "https://www.malaymail.com/amp/news/malaysia/2026/10/28/power-hungry-data-centres-told-to-go-greener-as-malaysia-sets-30pc-renewable-energy-rule-says-fadillah/240913"
+  }
+ },
+ "impact": {
+  "text": "In November 2026 the Financial Times reported that Nvidia had told server makers to stop shipping servers with its chips to buyers in Malaysia, Singapore, Thailand and Indonesia. Nvidia had not commented. Lenders also began reviewing data-centre clients, and a US$480 million loan for a Malaysian data centre meant for ByteDance was halted.",
+  "links": [
+   [
+    "The Factum, citing the FT and Reuters",
+    "https://thefactum.ai/articles/55c2b731-50e7-4d78-860f-ad8b4f438b37"
+   ],
+   [
+    "Yahoo Finance, citing Bloomberg",
+    "https://finance.yahoo.com/technology/ai/articles/banks-vet-singapore-malaysia-data-070625820.html"
+   ]
+  ]
+ },
+ "projects": [
+  {
+   "c": "MYS",
+   "firm": "Oracle",
+   "hq": "United States",
+   "us": true,
+   "what": "More than US$6.5 billion for a public cloud region",
+   "date": "2024-10",
+   "status": "Announced",
+   "source": "Oracle",
+   "url": "https://www.oracle.com/asean/news/announcement/oracle-to-invest-in-ai-and-cloud-computing-in-malaysia-2024-10-02/"
+  },
+  {
+   "c": "MYS",
+   "firm": "Amazon Web Services",
+   "hq": "United States",
+   "us": true,
+   "what": "US$6.2 billion",
+   "date": "2024-08",
+   "status": "Region open",
+   "source": "Amazon",
+   "url": "https://press.aboutamazon.com/2024/8/aws-launches-infrastructure-region-in-malaysia"
+  },
+  {
+   "c": "MYS",
+   "firm": "Microsoft",
+   "hq": "United States",
+   "us": true,
+   "what": "US$2.2 billion for cloud and AI",
+   "date": "2024-05",
+   "status": "Announced",
+   "source": "SCMP",
+   "url": "https://www.scmp.com/week-asia/economics/article/3261185/microsoft-invest-us22-billion-malaysia-silicon-valley-eyes-bigger-southeast-asia-footprint"
+  },
+  {
+   "c": "MYS",
+   "firm": "Google",
+   "hq": "United States",
+   "us": true,
+   "what": "US$2 billion for a data centre and cloud region",
+   "date": "2024-05",
+   "status": "Announced",
+   "source": "Google",
+   "url": "https://blog.google/intl/en-my/company-news/technology/2024_05_advancing-malaysia-together/"
+  },
+  {
+   "c": "THA",
+   "firm": "TikTok (ByteDance)",
+   "hq": "China",
+   "us": false,
+   "what": "842 billion baht (about US$25 billion) to expand data centres",
+   "date": "2026-05",
+   "status": "Approved by the Board of Investment",
+   "source": "The Next Web, May 2026",
+   "url": "https://thenextweb.com/news/thailand-29-billion-tiktok-data-center-approval"
+  },
+  {
+   "c": "THA",
+   "firm": "Skyline (DAMAC Group)",
+   "hq": "United Arab Emirates",
+   "us": false,
+   "what": "46 billion baht (about US$1.4 billion) for 200 MW",
+   "date": "2026-05",
+   "status": "Approved by the Board of Investment",
+   "source": "The Next Web, May 2026",
+   "url": "https://thenextweb.com/news/thailand-29-billion-tiktok-data-center-approval"
+  },
+  {
+   "c": "THA",
+   "firm": "Google",
+   "hq": "United States",
+   "us": true,
+   "what": "US$1 billion for a data centre and cloud region",
+   "date": "2024-09",
+   "status": "Announced",
+   "source": "Computer Weekly",
+   "url": "https://www.computerweekly.com/news/366612452/Google-invests-1bn-in-Thailands-cloud-future"
+  },
+  {
+   "c": "SGP",
+   "firm": "Microsoft",
+   "hq": "United States",
+   "us": true,
+   "what": "US$5.5 billion over 2025–2029 for cloud and AI, including running costs",
+   "date": "2026-04",
+   "status": "Announced",
+   "source": "Microsoft",
+   "url": "https://news.microsoft.com/source/asia/2026/04/01/microsoft-announces-5-5-billion-spend-and-new-microsoft-elevate-programs-to-support-every-tertiary-student-educator-and-nonprofit-to-power-singapores-ai-future/"
+  },
+  {
+   "c": "IDN",
+   "firm": "Microsoft",
+   "hq": "United States",
+   "us": true,
+   "what": "US$1.7 billion for cloud and AI",
+   "date": "2024-04",
+   "status": "Announced",
+   "source": "Bloomberg",
+   "url": "https://www.bloomberg.com/news/articles/2024-04-30/microsoft-msft-to-invest-1-7-billion-in-cloud-computing-ai-tech-in-indonesia"
+  },
+  {
+   "c": "VNM",
+   "firm": "G42 with FPT, VinaCapital and Viet Thai",
+   "hq": "United Arab Emirates, Vietnam",
+   "us": false,
+   "what": "US$2 billion in Ho Chi Minh City",
+   "date": "2026-02",
+   "status": "Announced",
+   "source": "VnExpress, 2026",
+   "url": "https://e.vnexpress.net/news/tech/vietnam-innovation/vietnam-data-center-boom-draws-billions-of-dollars-as-ai-demand-accelerates-5113451.html"
+  }
+ ]
+}

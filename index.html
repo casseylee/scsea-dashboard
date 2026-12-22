@@ -59,6 +59,7 @@
   .te-sw { display: inline-block; width: 14px; height: 10px; vertical-align: -1px; margin: 0 4px 0 10px; border-radius: 2px; }
   #view-semi .scroll { overflow-x: auto; } #view-semi table.sct { min-width: 720px; }
   #view-evb .scroll { overflow-x: auto; } #view-evb table.sct { min-width: 720px; }
+  #view-ai .scroll { overflow-x: auto; } #view-ai table.sct { min-width: 720px; }
   h2.sm-q { font-size: 18px; margin: 30px 0 10px; }
   h3.sub { font-size: 13px; margin: 8px 0 4px; color: var(--text-secondary); font-weight: 600; }
   .event { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
@@ -519,7 +520,7 @@
     <div class="th"><h3>Long-run change</h3><p>How economies have transformed since 1960</p><ul><li><a href="#indicators">Indicators</a></li><li><a href="#growth-accounting">Growth accounting</a></li><li><a href="#breaks">Structural breaks</a></li></ul></div>
     <div class="th"><h3>Prospects &amp; policy</h3><p>Where growth can come from next</p><ul><li><a href="#potential">Economic potential</a></li><li><a href="#diagnostics">Growth diagnostics</a></li><li><a href="#policy-horizons">Policy horizons</a></li></ul></div>
     <div class="th"><h3>Linkages</h3><p>Trade, value chains and the major powers</p><ul><li><a href="#trade">Trade linkages</a></li><li><a href="#networks">Production networks</a></li><li><a href="#external">External drivers</a></li><li><a href="#geoeconomics">Geoeconomics</a></li></ul></div>
-    <div class="th"><h3>Technology &amp; strategic sectors</h3><p>Who makes what, and who depends on whom</p><ul><li><a href="#technology">Technology overview</a></li><li><a href="#semiconductors">Semiconductors</a></li><li><a href="#evs-batteries">EVs &amp; batteries</a></li></ul></div>
+    <div class="th"><h3>Technology &amp; strategic sectors</h3><p>Who makes what, and who depends on whom</p><ul><li><a href="#technology">Technology overview</a></li><li><a href="#semiconductors">Semiconductors</a></li><li><a href="#evs-batteries">EVs &amp; batteries</a></li><li><a href="#ai">Artificial intelligence</a></li></ul></div>
     <div class="th"><h3>Shocks &amp; resilience</h3><p>What shocks cost and who is exposed</p><ul><li><a href="#crises">Crises</a></li><li><a href="#shock-watch">Shock watch</a></li><li><a href="#disasters">Natural disasters</a></li><li><a href="#exchange-rates">Exchange rates</a></li></ul></div>
   </div>
 
@@ -1568,6 +1569,7 @@
       <h2 style="margin-top:0">Sector pages</h2>
       <p style="margin:0"><a href="#semiconductors"><b>Semiconductors</b></a>: each economy's place in the chip supply chain, the kinds of chips it exports, who it depends on, what chips add to the economy, and its exposure to tariffs and export controls.</p>
       <p style="margin:8px 0 0"><a href="#evs-batteries"><b>EVs &amp; batteries</b></a>: the chain from nickel ore to electric cars, whether nickel goes into batteries or steel, who builds the plants, and what electric cars mean for the older car industry.</p>
+      <p style="margin:8px 0 0"><a href="#ai"><b>Artificial intelligence</b></a>: who makes AI hardware and who hosts it, data centres and the power they need, who uses AI and which jobs it touches, and what the US limits on AI chips put at stake.</p>
     </div>
     <div class="panel" id="te-chain">
       <h2 style="margin-top:0">Where the economy sits in technology value chains</h2>
@@ -1946,6 +1948,114 @@
     <p class="meta" id="eb-note"></p>
   </section>
 
+  <section id="view-ai" hidden>
+    <p class="lead">Southeast Asia takes part in AI in three ways. It <b>makes</b> the hardware (chips, boards, servers, network equipment), it <b>hosts</b> the data centres where AI runs, and its people and firms <b>use</b> it. This page asks the same questions as every sector page: <b>where each economy sits</b> and whether it is moving up, <b>who it depends on</b>, <b>what AI adds to economic potential</b>, <b>how exposed it is</b>, and <b>how it sits between the major powers</b>. No trade code separates AI hardware from ordinary computers, so the trade figures are proxies.</p>
+    <div id="ai-empty" class="banner" hidden>AI results could not be loaded.</div>
+    <div class="panel" id="ai-find">
+      <h2 style="margin-top:0">What the numbers say</h2>
+      <div class="controls"><label>Economy <select id="ai-country"></select></label></div>
+      <ul class="sct-list" id="ai-find-list" style="margin-top:4px"></ul>
+    </div>
+    <h2 class="sm-q" id="ai-q1">1. Where does each economy sit, and is it moving up?</h2>
+    <div class="panel" id="ai-map">
+      <h2 style="margin-top:0">Makers, hosts and users</h2>
+      <p class="meta">Makes: share of world exports in the latest year of data, with ▲ net exporter and ▼ net importer (net trade ratio beyond ±0.1). Hosts: data-centre capacity running, in megawatts (Johor only for Malaysia, Bangkok only for Thailand). Uses: share of people aged 15–64 who used a generative AI product. Ready: the IMF's index of AI preparedness. Hover for years and details. Vietnam's own trade figures stop in 2023.</p>
+      <div class="scroll"><table class="sct te-heat" id="ai-map-tab"></table></div>
+      <div class="legend" id="ai-map-leg"></div>
+    </div>
+    <div class="panel" id="ai-boom">
+      <h2 style="margin-top:0">Selling servers, passing them on, or keeping them?</h2>
+      <p class="meta">Servers are the best single sign of the AI boom in trade data. An economy that sells far more than it buys is probably making them or, like Singapore, re-exporting some. One that buys and sells similar amounts is assembling or passing them on. One that starts to buy more than it sells is probably filling its own data centres. Change is measured from 2022, the year ChatGPT came out.</p>
+      <div class="cr-charts" id="ai-boom-grid"></div>
+      <div class="scroll"><table class="sct" id="ai-boom-tab"></table></div>
+    </div>
+    <div class="panel" id="ai-mys">
+      <h2 style="margin-top:0">Close-up: AI hardware through Malaysia, month by month</h2>
+      <p class="meta" id="ai-mys-note"></p>
+      <div class="cr-charts" id="ai-mys-grid"></div>
+      <h3>Before and after Malaysia's permit rule of July 2025</h3>
+      <div class="scroll"><table class="sct" id="ai-mys-tab"></table></div>
+      <p id="ai-mys-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <h2 class="sm-q" id="ai-q2">2. Who does it depend on for inputs, markets and investment?</h2>
+    <div class="panel" id="ai-dep">
+      <h2 style="margin-top:0">Suppliers and buyers of AI hardware</h2>
+      <p class="meta">Where the selected economy buys chips, boards and servers, and who buys its servers, boards and network equipment. % of each flow, from bilateral UN Comtrade data. Flows too small to split reliably are left out. Where an economy has not reported, its partners' records are used, as for Vietnam in 2025.</p>
+      <div id="ai-dep-chart"></div>
+      <div class="legend" id="ai-dep-leg"></div>
+      <h3>Economies compared</h3>
+      <div class="scroll"><table class="sct" id="ai-dep-tab"></table></div>
+    </div>
+    <div class="panel" id="ai-dc">
+      <h2 style="margin-top:0">Data centres: how much, and whose</h2>
+      <p class="meta" id="ai-dc-note"></p>
+      <div class="scroll"><table class="sct" id="ai-dc-cap"></table></div>
+      <h3>Large investments</h3>
+      <p id="ai-dc-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <div class="scroll"><table class="sct" id="ai-dc-tab"></table></div>
+    </div>
+    <h2 class="sm-q" id="ai-q3">3. What does it add to economic potential?</h2>
+    <div class="panel" id="ai-pot">
+      <h2 style="margin-top:0">Weight in exports, and what stays at home</h2>
+      <p class="meta">AI hardware here is servers, boards and computer parts, and network equipment. Chips are left out because most are not for AI (see <a href="#semiconductors/sm-pot">Semiconductors</a>). Foreign content is the share of imported inputs in exports of all electronics and electrical equipment, because no table separates AI hardware. A high share means that less of each export dollar stays at home.</p>
+      <div class="cr-charts" id="ai-pot-grid"></div>
+      <div class="scroll"><table class="sct" id="ai-pot-tab"></table></div>
+    </div>
+    <div class="panel" id="ai-power">
+      <h2 style="margin-top:0">The electricity bill</h2>
+      <p class="meta" id="ai-power-note"></p>
+      <div class="scroll"><table class="sct" id="ai-power-tab"></table></div>
+      <p id="ai-power-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="ai-use">
+      <h2 style="margin-top:0">Users, readiness and jobs</h2>
+      <p class="meta" id="ai-use-note"></p>
+      <div id="ai-use-chart"></div>
+      <div class="scroll"><table class="sct" id="ai-use-tab"></table></div>
+      <p id="ai-use-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <h2 class="sm-q" id="ai-q4">4. How exposed is it to shocks, export controls and tariffs?</h2>
+    <div class="panel" id="ai-risk">
+      <h2 style="margin-top:0">Exposure at a glance</h2>
+      <p class="meta">Each column is shaded on its own scale; darker means more exposed. These are exposures, not predicted losses. To trace a shock through domestic industries use <a href="#networks">Production networks</a>.</p>
+      <div class="scroll"><table class="sct te-heat" id="ai-risk-tab"></table></div>
+      <p id="ai-risk-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="ai-policy">
+      <h2 style="margin-top:0">Export controls, tariffs and data-centre rules to watch</h2>
+      <p class="meta" id="ai-policy-note"></p>
+      <div class="scroll"><table class="sct" id="ai-policy-tab"></table></div>
+    </div>
+    <h2 class="sm-q" id="ai-q5">5. In whose orbit? AI between the major powers</h2>
+    <div class="panel" id="ai-wait" hidden><p style="margin:0">Who buys from and sells to each power in AI hardware will appear here once the partner data have been fetched from UN Comtrade.</p></div>
+    <div class="panel" id="ai-geo">
+      <h2 style="margin-top:0">Ties to each power</h2>
+      <p class="meta" id="ai-geo-note"></p>
+      <ul class="sct-list" id="ai-geo-find" style="margin-top:4px"></ul>
+      <div class="scroll"><table class="sct te-heat" id="ai-geo-tab"></table></div>
+    </div>
+    <div class="panel" id="ai-tilt">
+      <h2 style="margin-top:0">China or the United States: which way each economy leans</h2>
+      <p class="meta" id="ai-tilt-note"></p>
+      <div class="scroll"><div id="ai-tilt-chart"></div></div>
+      <div class="legend" id="ai-tilt-leg"></div>
+      <div class="scroll"><table class="sct" id="ai-tilt-tab"></table></div>
+    </div>
+    <div class="panel" id="ai-lever">
+      <h2 style="margin-top:0">Where the powers have leverage</h2>
+      <p class="meta" id="ai-lever-note"></p>
+      <div class="scroll"><table class="sct te-heat" id="ai-lever-tab"></table></div>
+      <p id="ai-lever-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="ai-indpol">
+      <h2 style="margin-top:0">AI strategies: who is backing what</h2>
+      <p class="meta" id="ai-indpol-note"></p>
+      <div class="scroll"><table class="sct" id="ai-indpol-tab"></table></div>
+      <p id="ai-indpol-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <p class="meta" id="ai-note"></p>
+  </section>
+
   <section id="view-events" hidden>
     <div class="controls">
       <label>Search <input id="ev-q" type="search" placeholder="Words in title or text"></label>
@@ -2114,7 +2224,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, quarterly and monthly fast indicators for the quarterly break tests (IMF, BIS) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-home">Home page dashboard</h2>
     <p>The Home page summarises growth, potential and resilience for the 11 economies, how fast different features of an economy change, and current developments. It shows results only; the tests behind them are on the theme pages. Every number on it is recomputed from the site's data at each refresh, and a table under <i>About the numbers on this page</i> lists each precise claim with its data file, calculation and method note.</p>
@@ -2297,6 +2407,7 @@
       <li><b>Transparency International, Corruption Perceptions Index</b> (CPI), latest results workbook from <a href="https://www.transparency.org/en/cpi">transparency.org/en/cpi</a>. CC BY 4.0. Source: Transparency International. Scores are shown as published; changes are SEASC calculations.</li>
       <li><b>Penn World Table 11.0</b> (Feenstra, Inklaar and Timmer 2015, <i>American Economic Review</i> 105(10)), <a href="https://www.ggdc.net/pwt">www.ggdc.net/pwt</a>. CC BY 4.0.</li>
       <li><b>United Nations, DESA, Population Division (2024)</b>, <i>World Population Prospects 2024</i>. CC BY 3.0 IGO.</li>
+      <li><b>AI page.</b> IMF AI Preparedness Index (2023), via World Bank Data360, reused with attribution under the IMF's terms. ILO, <i>Generative AI and labour markets in ASEAN</i> (2026), CC BY 4.0. Ember, <i>From AI to emissions</i> (2025), CC BY 4.0. Single figures quoted with their source from Microsoft's Global AI Diffusion report (Q2 2026), Cushman &amp; Wakefield, BMI and the press; no licensed dataset is reproduced. Malaysia's monthly AI hardware trade: MyEcons (myecons.com), from UN Comtrade.</li>
       <li><b>UN Comtrade</b> (United Nations Statistics Division), annual reported merchandise trade. Only derived shares and indices are published; the underlying records are not redistributed. Source: UN Comtrade.</li>
       <li><b>ISEAS – Yusof Ishak Institute, <i>The State of Southeast Asia</i> survey reports</b> (ASEAN Studies Centre), 2019–2026 editions, <a href="https://www.iseas.edu.sg/centres/asean-studies-centre/state-of-southeast-asia-survey/">iseas.edu.sg</a>. Survey shares on the most influential economic power and the forced choice between China and the US, transcribed from the published reports and cited by edition and page. © ISEAS – Yusof Ishak Institute. Used on Geoeconomics.</li>
       <li><b>United Nations General Assembly Voting Data</b> (Erik Voeten, Anton Strezhnev and Michael Bailey), Harvard Dataverse, <a href="https://doi.org/10.7910/DVN/LEJUQZ">doi:10.7910/DVN/LEJUQZ</a>, CC0 1.0. Dyadic agreement scores; only scores for Southeast Asian economies with the major powers are published. Used on Geoeconomics.</li>
@@ -2767,6 +2878,25 @@
       <li><b>Case study: Thailand and Vietnam.</b> The figures are in <code>data/ev_cases.json</code>, coded by hand and awaiting review. Trade data miss cars made and sold at home, so this part adds single figures on output and sales as reported by the press and trade sites, which cite the Federation of Thai Industries, Vietnam's statistics office and company reports. Only the figures needed for the comparison are quoted, each with its source; no licensed dataset is reproduced. Electric share of sales: battery-electric cars over all vehicles sold in Thailand; VinFast's sales over those of the industry association, VinFast and Hyundai in Vietnam. VinFast's share is close to a lower bound for electric cars there, because other brands also sell some. Electric share of output includes electric pickups. Thai output by type in 2024 is the 2025 figure divided by one plus the published growth rate. The two countries' 2026 figures cover ten and eleven months, so compare shares, not totals. Local content follows each firm's or source's own definition and is not comparable. The verdicts and the last column of the policy table are judgements, not test results.</li>
     </ul>
 
+    <h2 id="m-ai">Artificial intelligence</h2>
+    <p>The AI page follows the design of the <a href="#m-semi">Semiconductors</a> page and asks the same questions, but AI cuts across sectors, so the first question looks at three roles: making the hardware, hosting it in data centres, and using AI. Only derived shares, ratios and indices of trade are published.</p>
+    <ul>
+      <li><b>AI hardware is a proxy.</b> No trade code separates AI hardware. Processors 854231 also covers ordinary processors and microcontrollers; memory chips 854232 includes high-bandwidth memory; boards and computer parts 847330 is where AI accelerator modules are often declared; servers 847150 covers every server; network equipment 851762 covers all switches and routers. Growth since 2022 points to AI but does not measure it. "AI hardware" in shares and growth means servers, boards and parts, and network equipment. Chips are left out because most are not for AI.</li>
+      <li><b>Trade with the world.</b> From <code>data/tech_trade.csv</code> (see <a href="#m-tech">Technology</a>). Unlike the other sector pages, this one uses the latest single year, not a three-year average, because the change is so recent. Vietnam's own reports stop in 2023. World totals leave out Taiwan, a very large server exporter, and economies that have not yet reported 2025, so all shares of world exports are overstated.</li>
+      <li><b>Reading of server trade.</b> By net trade ratio, (exports − imports) ÷ (exports + imports): above 0.1 sells more than it buys, below −0.1 buys more, in between similar amounts. Economies with under 0.1% of world server exports are read as buyers. The thresholds are SEASC's choice. Exports include re-exports, which matter most for Singapore. A shift to net buying fits servers being installed at home, but trade data do not show where a server ends up.</li>
+      <li><b>Multiples and contribution to growth.</b> In current US dollars. Totals are recovered from the electronics export index and electronics' shares of exports and imports. The contribution of AI hardware is the change in its exports since 2022 as a share of total goods exports in 2022, in percentage points. It is not shown with less than two years of data. These are gross exports, so imported parts are counted.</li>
+      <li><b>Malaysia, monthly.</b> Computed by MyEcons (myecons.com) from monthly UN Comtrade data and copied each month by <code>scripts/sync_ai_hardware.py</code> into <code>data/ai_malaysia.json</code>. Servers there include 847180 as well as 847150. The before-and-after comparison takes the 12 months before and after Malaysia's permit rule of 14 July 2025, leaving out July. It is not a causal estimate.</li>
+      <li><b>Partner shares.</b> <code>scripts/ai_chain.py</code> fetches bilateral flows for 2019, 2022 and 2025 into <code>data/ai_flows.json</code>, built as for the supply-chain linkages under <a href="#m-tech">Technology</a>. Boards include 847180. Flows below 0.1% of world server trade in the year are not split. The panels that need these data stay hidden until the file exists.</li>
+      <li><b>Data centres.</b> <code>data/ai_dc.json</code> is coded by hand. No open source gives capacity for all economies on one definition: the figures come from property consultants, Ember and the press, cover a city in some cases and a country in others, and have different dates. Only single figures are quoted, each with its source. Investments are announcements or approvals. The licence column is SEASC's reading of the US rule from each firm's headquarters, not legal advice.</li>
+      <li><b>Electricity.</b> Ember (2025), estimates for 2024 and projections for 2030, CC BY 4.0. They were made before the US rule of November 2026 and before the latest limits in Malaysia and Thailand.</li>
+      <li><b>Use of AI.</b> Microsoft's estimate of the share of people aged 15–64 who used a generative AI product, from its own anonymised usage data adjusted for device and internet use. It leans towards desktop computers and Microsoft's products, and Microsoft sells AI services. The report says that the next edition will add more AI tools, so later figures may not be comparable.</li>
+      <li><b>Readiness.</b> IMF AI Preparedness Index for 2023, from World Bank Data360: the sum of four parts, each up to 0.25. It predates most recent AI strategies.</li>
+      <li><b>Jobs.</b> ILO (2026), share of employment in occupations with more than minimal exposure to generative AI, from national labour force surveys (CC BY 4.0). It shows which jobs could change, not how many will be lost. The brief gives no figure for Malaysia, Cambodia, Laos, Myanmar or Timor-Leste.</li>
+      <li><b>Policy tables.</b> US and Malaysian controls on AI chips come from <code>data/semi_policy.json</code>, shared with the Semiconductors page. Data-centre rules (<code>data/ai_policy.json</code>) and AI strategies (<code>data/sector_policy_ai.json</code>) are coded by hand from government, law-firm and press sources linked in each row, and await review. None is a complete list.</li>
+      <li><b>Geoeconomics.</b> The common design described under <a href="#m-sector-geo">Geoeconomics of a sector</a>. Inputs are processors, memory chips, boards and servers bought abroad; markets are exports of boards, servers and network equipment.</li>
+    </ul>
+    <p class="meta">References: Ember (2025), <i>From AI to emissions: Aligning ASEAN's digital growth with energy transition goals</i>. International Labour Organization (2026), <i>Generative AI and labour markets in ASEAN</i>, doi:10.54394/00034834. Microsoft AI Economy Institute (2026), <i>Global AI Diffusion: Q2 2026 Trends and Insights</i>. Chai, James (2026), <i>Behind Malaysia's Data Centre Boom</i>, Trends in Southeast Asia 22/2026, Singapore: ISEAS – Yusof Ishak Institute.</p>
+
     <h2 id="m-fx">Exchange rates, monetary policy and the balance of payments</h2>
     <p>The Exchange rates page is produced by <code>scripts/fx.py</code>, run monthly by the "Update exchange rates" workflow (<code>data/fx.json</code>, <code>data/fx_monthly.csv</code>). Short-run questions (shocks, pass-through, the Fed) use monthly or quarterly data; long-run questions (trends and the equilibrium exchange rate) use annual data.</p>
     <p><b>Data.</b> Monthly average exchange rates against the US dollar for all eleven economies and nine partners (BIS WS_XRU); the euro before 1999 is the Deutsche mark at the conversion rate. Consumer prices: BIS long series (WS_LONG_CPI) for Indonesia, Malaysia, the Philippines, Singapore, Thailand and the partners (euro area before 1990: Germany); IMF CPI for Brunei, Cambodia, Laos, Myanmar, Timor-Leste and Vietnam, extended back with the IMF's year-on-year rates where the index starts late. Policy rates: BIS WS_CBPOL (Indonesia, Malaysia, the Philippines, Thailand, United States). Annual: IMF WEO real GDP per head at PPP and GDP in US dollars; IMF International Investment Position; IMF Balance of Payments (annual and quarterly); trade openness, government consumption and primary-product exports from <code>series.csv</code>; commodity prices (IMF all-commodities index, deflated by US consumer prices).</p>
@@ -2902,6 +3032,8 @@ async function load() {
   S.smInd = await fetch("data/sector_policy_semi.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.smPol = await fetch("data/semi_policy.json").then(r => r.ok ? r.json() : null).catch(() => null);
   const [ebT, ebF, ebM, ebPl, ebPo, ebIn, ebCa] = await Promise.all([fetch("data/ev_trade.csv").then(r => r.ok ? r.text() : "").catch(() => "")].concat(["ev_flows", "ev_meta", "ev_plants", "ev_policy", "sector_policy_ev", "ev_cases"].map(f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null))));
+  const [aiF, aiI, aiD, aiP, aiS, aiM] = await Promise.all(["ai_flows", "ai_indicators", "ai_dc", "ai_policy", "sector_policy_ai", "ai_malaysia"].map(f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null)));
+  S.ai = { F: aiF, ind: aiI, dc: aiD, pol: aiP, strat: aiS, mys: aiM };
   S.evb = { trade: new Map(), F: ebF, M: ebM, plants: ebPl, pol: ebPo, ind: ebIn, cases: ebCa };
   for (const l of ebT.trim().split("\n").slice(1)) { if (!l) continue; const [c, y, k, ...v] = l.trim().split(","), key = c + "|" + k, [xw, xs, ms, ntr, rca, xidx] = v.map(q => q === "" ? null : +q); if (!S.evb.trade.has(key)) S.evb.trade.set(key, []); S.evb.trade.get(key).push({ y: +y, xw, xs, ms, ntr, rca, xidx }); }
   for (const a of S.evb.trade.values()) a.sort((p, q) => p.y - q.y);
@@ -3032,6 +3164,7 @@ function setup() {
   teSetup();
   smSetup();
   ebSetup();
+  aiSetup();
   dsqSetup();
   hfSetup();
   swSetup();
@@ -3062,7 +3195,8 @@ const NAV = [
   { name: "Technology & strategic sectors", pages: [
     ["tech", "Technology overview", "Technology waves, value-chain position, cycles and super-cycles across sectors"],
     ["semi", "Semiconductors", "Place in the chip chain, dependence, contribution, exposure to tariffs and controls"],
-    ["evb", "EVs & batteries", "Nickel to electric cars: place in the chain, dependence, plants, what happens to the old car industry"]] },
+    ["evb", "EVs & batteries", "Nickel to electric cars: place in the chain, dependence, plants, what happens to the old car industry"],
+    ["ai", "Artificial intelligence", "AI hardware, data centres and power, use and jobs, US chip limits, ties to the major powers"]] },
   { name: "Shocks & resilience", pages: [
     ["crisis", "Crises", "What past crises cost; vulnerability now"],
     ["shock", "Shock watch", "Case studies of live external shocks"],
@@ -3071,10 +3205,10 @@ const NAV = [
   { id: "methods", name: "Methods & sources", short: "Methods", desc: "Framework, methods, licences" },
   { id: "data", name: "Data & download", short: "Data", desc: "Indicator catalogue and CSV files" }];
 const SLUG = { home: "home", overview: "indicators", country: "country", growth: "growth-accounting", potential: "potential", diag: "diagnostics", policy: "policy-horizons",
-  trade: "trade", network: "networks", external: "external", geo: "geoeconomics", breaks: "breaks", crisis: "crises", shock: "shock-watch", disaster: "disasters", fx: "exchange-rates", tech: "technology", semi: "semiconductors", evb: "evs-batteries", events: "timeline", methods: "methods", data: "data" };
+  trade: "trade", network: "networks", external: "external", geo: "geoeconomics", breaks: "breaks", crisis: "crises", shock: "shock-watch", disaster: "disasters", fx: "exchange-rates", tech: "technology", semi: "semiconductors", evb: "evs-batteries", ai: "ai", events: "timeline", methods: "methods", data: "data" };
 const VIEW_OF = Object.fromEntries(Object.entries(SLUG).map(([v, k]) => [k, v]));
 // Economy pickers kept in step: pick an economy once and every page opens on it (the event and break filters keep their own "All").
-const ECON_SEL = ["country-select", "ga-country", "gs-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "geo-country", "sp-country", "cr-country", "ds-country", "hf-country", "fx-country", "te-country", "sm-country", "eb-country"];
+const ECON_SEL = ["country-select", "ga-country", "gs-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "geo-country", "sp-country", "cr-country", "ds-country", "hf-country", "fx-country", "te-country", "sm-country", "eb-country", "ai-country"];
 function navGroupOf(view) { return NAV.find(g => g.id === view || (g.pages || []).some(p => p[0] === view)); }
 function navPage(view) { for (const g of NAV) { if (g.id === view) return [g.id, g.name, g.desc]; const p = (g.pages || []).find(p => p[0] === view); if (p) return p; } return [view, view, ""]; }
 function navSetup() {
@@ -3134,9 +3268,9 @@ function routeFromHash(first) {
 
 
 // ---- panel footers: link to the panel, its method, related pages ----
-const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", geo: "m-geo", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", disaster: "m-disaster", fx: "m-fx", tech: "m-tech", semi: "m-semi", evb: "m-evb", events: "m-events" };
+const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", geo: "m-geo", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", disaster: "m-disaster", fx: "m-fx", tech: "m-tech", semi: "m-semi", evb: "m-evb", ai: "m-ai", events: "m-events" };
 const PF_REL = { growth: ["potential", "diag"], potential: ["growth", "diag", "policy"], diag: ["potential", "policy"], policy: ["diag", "crisis", "disaster"], trade: ["network", "external", "geo"], network: ["trade", "shock"],
-  external: ["trade", "crisis", "geo"], geo: ["trade", "network", "shock", "external"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"], disaster: ["crisis", "policy"], fx: ["crisis", "external", "shock"], evb: ["semi", "tech", "network", "geo"], tech: ["semi", "evb", "trade", "network", "growth"], semi: ["tech", "network", "shock", "geo"] };
+  external: ["trade", "crisis", "geo"], geo: ["trade", "network", "shock", "external"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"], disaster: ["crisis", "policy"], fx: ["crisis", "external", "shock"], evb: ["semi", "tech", "network", "geo"], ai: ["semi", "tech", "geo", "shock"], tech: ["semi", "evb", "ai", "trade", "network", "growth"], semi: ["ai", "tech", "network", "shock", "geo"] };
 const slugify = t => t.toLowerCase().replace(/^\d+\.\s*/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 function panelFooters() {
   for (const [view, m] of Object.entries(PF_METHOD)) {
@@ -3468,6 +3602,7 @@ function show(view, anchor, fromHash, noHash) {
   if (view === "tech") drawTech();
   if (view === "semi") drawSemi();
   if (view === "evb") drawEvb();
+  if (view === "ai") drawAi();
   if (view === "methods") drawGovChain();
   // carry the chosen economy into this page's pickers
   if (S.econ) $("view-" + view).querySelectorAll("select").forEach(sel => {
@@ -7912,7 +8047,7 @@ function sgPattern(i, m) {
 }
 const sgTop = f => { if (!f) return null; const [k, l] = SG_PART.filter(p => p[0] !== "OTH" && p[0] !== "SEA").sort((a, b) => f[b[0]] - f[a[0]])[0]; return [l, f[k]]; };   // largest single partner outside Southeast Asia
 function drawSectorGeo(g, c) {
-  const P = g.pre, ys = sgYears(g); if (!ys.length || !S.geo) { ["-geo", "-tilt", "-lever", "-indpol"].forEach(i => $(P + i).hidden = true); $(g.head).hidden = true; return; }
+  const P = g.pre, ys = sgYears(g); if (!ys.length || !S.geo) { ["-geo", "-tilt", "-lever", "-indpol"].forEach(i => $(P + i).hidden = true); if (g.pol() && g.own) { $(P + "-indpol").hidden = false; sgIndpol(g, c); } else $(g.head).hidden = true; return; }
   const y0 = ys[0], y1 = ys[ys.length - 1], nm = esc(countryName(c)), E = g.econ(), sg = v => fxS(v, 0);
   // 1. ties to each power
   $(P + "-geo-note").innerHTML = `Share of each flow by partner in ${y1}, with the change since ${y0} in percentage points below. Investment covers all industries, because open data do not split it by sector and source. The last two rows show the economy's total goods trade for comparison, from the <a href="#geoeconomics">Geoeconomics</a> page. Goods passing through Hong Kong and Singapore may end up elsewhere.${g.caveat ? " " + g.caveat : ""}`;
@@ -7951,11 +8086,14 @@ function drawSectorGeo(g, c) {
     `<td>${[...new Set(ctl.filter(m => m.economies.includes(x) && m.by !== countryName(x)).map(m => `${esc(m.by)}: ${esc(m.type === "Entity List" ? "firms on the Entity List" : m.type.toLowerCase())}${/^Proposed/.test(m.status) ? " (proposed)" : ""}`))].join("<br>") || "None"}</td><td>${I ? I.groupings.filter(q => q.members.includes(x)).map(q => esc(q.short)).join(", ") || "None" : "–"}</td></tr>`).join("");
   const top = LV.map((l, k) => { const n = V[k].reduce((b, v, i) => v != null && (b < 0 || v > V[k][b]) ? i : b, -1); return n < 0 ? null : `${esc(countryName(E[n]))} ${l[3]} (${V[k][n].toFixed(V[k][n] < 10 ? 1 : 0)}%)`; }).filter(Boolean);
   $(P + "-lever-read").innerHTML = `<b>Most exposed.</b> ${top.join("; ")}.` + (I ? ` Group membership: ${I.groupings.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.name)}</a>, as of ${esc(q.asof)}`).join("; ")}.` : "");
-  // 4. industrial policy
+  sgIndpol(g, c);
+}
+function sgIndpol(g, c) {   // 4. industrial policy: needs no trade data
+  const P = g.pre, I = g.pol();
   if (!I) { $(P + "-indpol").hidden = true; return; }
   const day = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   $(P + "-indpol-note").innerHTML = `As of ${day(I.asof)}. Main measure for each economy, coded by hand from the linked sources${I.review === "awaiting" ? " and awaiting review by the SEASC team" : ""}. Amounts are announced targets or allocations on different definitions, so do not add or compare them. Subsidies by the powers can pull investment away from Southeast Asia, while the region's own schemes compete for the plants that firms move to spread risk.`;
-  const pr = (who, m, b) => `<tr${b ? ' style="font-weight:600"' : ""}><td style="white-space:nowrap">${esc(who)}</td><td style="min-width:300px;font-weight:400">${esc(m.what)} <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)}</a></td><td style="font-weight:400">${esc(m.status)}</td></tr>`;
+  const pr = (who, m, b) => `<tr${b ? ' style="font-weight:600"' : ""}><td style="white-space:nowrap">${esc(who)}</td><td style="min-width:300px;font-weight:400">${esc(m.what)} ${[[m.source, m.url], ...(m.also || [])].map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("; ")}</td><td style="font-weight:400">${esc(m.status)}</td></tr>`;
   $(P + "-indpol-tab").innerHTML = `<tr><th>By</th><th>Measure</th><th>Status</th></tr><tr><td colspan="3" class="meta" style="font-weight:600">Southeast Asia</td></tr>` + I.economies.map(m => pr(countryName(m.c), m, m.c === c)).join("") + `<tr><td colspan="3" class="meta" style="font-weight:600">Major powers and other leading economies</td></tr>` + I.powers.map(m => pr(m.by, m)).join("");
 }
 const SG_SEMI = { pre: "sm", head: "sm-q5", chain: "elec", econ: () => smEcon(),
@@ -8207,6 +8345,184 @@ const SG_EV = { pre: "eb", head: "eb-q5", chain: "evb", F: () => S.evb.F, econ: 
     ["EU rules: batteries and electric cars sold to the EU, % of their exports", `Share of battery and electric-car exports, ${y}`, x => { const f = ebFlow(x, y, [3, 4], "x"); return f ? f.sh.EU || 0 : null; }, "to EU rules on batteries and cars"]],
   controls: () => S.evb.pol ? S.evb.pol.measures : [], caveat: "Batteries include those for phones, laptops and tools, not only cars. Thailand sells little along this chain, so its market shares can swing with a few shipments.",
   polLink: `under <a href="#evs-batteries/eb-policy">Tariffs, export controls and import rules to watch</a>`, pol: () => S.evb.ind };
+// ---- AI page: makers, hosts and users of AI (data/ai_*.json; trade with the world from data/tech_trade.csv) ----
+let aiReady = false;
+const AI_ECON = ["IDN", "MYS", "PHL", "SGP", "THA", "VNM"], AI_HW = ["server", "cpart", "switch"], AI_Y0 = 2022;
+const AI_COL = [["chip_logic", "Processors"], ["chip_mem", "Memory chips"], ["cpart", "Boards and computer parts"], ["server", "Servers"], ["switch", "Network equipment"]];
+const aiAt = (c, k, f, y) => { const p = teSer(c, k).find(q => q.y === y); return p ? p[f] : null; };
+const aiL = c => teLast(teSer(c, "server"));
+const aiHw = (c, f = "xs") => { const m = new Map(); for (const k of AI_HW) for (const p of teSer(c, k)) if (p[f] != null) m.set(p.y, (m.get(p.y) || 0) + p[f]); return [...m.entries()].sort((a, b) => a[0] - b[0]); };
+const aiHwAt = (c, y, f) => { const p = aiHw(c, f).find(q => q[0] === y); return p ? p[1] : null; };
+// total goods exports and imports on one scale (from the electronics index and its shares), so growth can be compared without publishing values
+function aiTot(c, y) { const p = teSer(c, "ict").find(q => q.y === y); if (!p || !p.xidx || !p.xs) return null; const x = 100 * p.xidx / p.xs; return { x, m: p.ms && p.ntr != null && p.ntr > -1 ? 100 * p.xidx * (1 - p.ntr) / (1 + p.ntr) / p.ms : null }; }
+function aiMult(c, k, dir, y1) { const f = dir === "x" ? "xs" : "ms", a = aiTot(c, AI_Y0), b = aiTot(c, y1), p = aiAt(c, k, f, AI_Y0), q = aiAt(c, k, f, y1); return a && b && a[dir] && b[dir] && p >= 0.05 && q != null ? (q * b[dir]) / (p * a[dir]) : null; }
+function aiContrib(c) { const L = aiL(c); if (!L || L - AI_Y0 < 2) return null; const a = aiTot(c, AI_Y0), b = aiTot(c, L), p = aiHwAt(c, AI_Y0), q = aiHwAt(c, L); return a && b ? { pp: (q * b.x - p * a.x) / a.x, tot: 100 * (b.x / a.x - 1) } : null; }   // points added to the growth of goods exports, and that growth, in current US dollars
+const aiSide = n => n == null ? null : n > 0.1 ? 1 : n < -0.1 ? -1 : 0;
+function aiRead(c) {
+  const L = aiL(c), x = aiAt(c, "server", "xw", L), n = aiSide(aiAt(c, "server", "ntr", L)), o = aiSide(aiAt(c, "server", "ntr", AI_Y0)), p = aiAt(c, "server", "ms", AI_Y0), q = aiAt(c, "server", "ms", L);
+  if (x == null) return "–";
+  if (x < 0.1) return p && q / p >= 2 ? "Buyer, buying much more" : "Buyer";
+  if (n < 0) return o > 0 ? "Turned from net seller to net buyer" : "Buys more than it sells";
+  return n > 0 ? "Sells more than it buys" : "Buys and sells similar amounts";
+}
+const aiCap = c => S.ai.dc && S.ai.dc.capacity.find(r => r.c === c), aiUse = c => { const v = S.ai.ind && S.ai.ind.use.values[c]; return v ? v[v.length - 1] : null; };
+const aiRdy = c => S.ai.ind && S.ai.ind.ready.values[c] ? S.ai.ind.ready.values[c][0] : null, aiJob = c => S.ai.ind && S.ai.ind.jobs.values[c] ? S.ai.ind.jobs.values[c][0] : null;
+// rules that bear on AI hardware: the shared list on the Semiconductors page (AI chips), plus data-centre rules
+const aiRules = () => [...(S.smPol ? S.smPol.measures.filter(m => m.link === "ai" || /advanced computing chips/.test(m.what)) : []), ...(S.ai.pol ? S.ai.pol.measures : [])].sort((a, b) => a.date < b.date ? 1 : -1);
+const aiLic = c => aiRules().some(m => m.by === "United States" && m.type === "Export control" && /^In force/.test(m.status) && m.economies.includes(c));
+const aiA = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const aiNum = v => v == null ? "–" : v.toLocaleString("en-GB");
+function aiSetup() {
+  if (!teHasTrade() || !S.ai.ind || !S.ai.dc) { $("ai-empty").hidden = false; document.querySelectorAll("#view-ai .panel, #view-ai .sm-q").forEach(p => p.hidden = true); return; }
+  $("ai-country").innerHTML = S.cat.countries.filter(c => AI_ECON.includes(c.code)).map(c => `<option value="${c.code}">${esc(c.name)}</option>`).join("");
+  $("ai-country").value = "MYS";
+  $("ai-country").onchange = drawAi;
+  let w0 = 0;
+  new ResizeObserver(() => { const w = $("ai-use-chart").clientWidth; if (w && w !== w0) { w0 = w; drawAi(); } }).observe($("ai-use-chart"));
+  aiReady = true;
+}
+function drawAi() {
+  if (!aiReady || $("view-ai").hidden) return;
+  const c = $("ai-country").value;
+  drawAiFind(c); drawAiMap(c); drawAiBoom(c); drawAiMys(); drawAiDep(c); drawAiDc(c); drawAiPot(c); drawAiPower(c); drawAiUse(c); drawAiRisk(c); drawAiPolicy(); $("ai-wait").hidden = !!aiYears().length; drawSectorGeo(SG_AI, c);
+  const st = S.ai.strat; if (st && st.groupings) $("ai-indpol-read").innerHTML = `<b>Groups.</b> ${st.groupings.map(g => `${aiA(g.url, g.name)}: ${g.members.map(x => esc(countryName(x))).join(", ")}`).join(". ")}.`;
+  $("ai-note").innerHTML = `Sources: UN Comtrade, HS 6-digit (derived shares, ratios and indices only; no trade values are published); MyEcons (myecons.com); Microsoft AI Economy Institute; IMF AI Preparedness Index, via World Bank Data360; ILO (CC BY 4.0); Ember (CC BY 4.0); ADB Multiregional Input-Output tables (ADB does not endorse this analysis); company, government and press sources linked in the tables. Method and caveats: <a href="#methods/m-ai">Methods &amp; sources</a>. Downloads: <a href="data/tech_trade.csv" download>trade indicators (CSV)</a>${S.ai.F ? ` · <a href="data/ai_flows.json" download>partner flows (JSON)</a>` : ""} · <a href="data/ai_malaysia.json" download>Malaysia, monthly (JSON)</a> · <a href="data/ai_dc.json" download>data centres (JSON)</a> · <a href="data/ai_indicators.json" download>use, readiness and jobs (JSON)</a> · <a href="data/semi_policy.json" download>chip controls (JSON)</a> · <a href="data/ai_policy.json" download>data-centre rules (JSON)</a> · <a href="data/sector_policy_ai.json" download>AI strategies (JSON)</a>.`;
+  bindTips($("view-ai"));
+}
+function drawAiFind(c) {
+  const nm = ebCap(ebThe(c)), L = aiL(c), li = [], ps = nm + (c === "PHL" ? "'" : "'s");
+  const best = AI_COL.map(([k, l]) => [l, aiAt(c, k, "xw", L)]).filter(p => p[1] != null).sort((a, b) => b[1] - a[1]).slice(0, 2);
+  li.push(`<b>Makes.</b> ${ps} largest shares of world exports of AI-related hardware are in ${best.map(([l, v]) => `${esc(l.toLowerCase())} (${smPct(v)})`).join(" and ")}, ${L}.`);
+  const n0 = aiAt(c, "server", "ntr", AI_Y0), n1 = aiAt(c, "server", "ntr", L), m0 = aiAt(c, "server", "ms", AI_Y0), m1 = aiAt(c, "server", "ms", L);
+  li.push(`<b>Servers.</b> ${esc(aiRead(c))}. The net trade ratio went from ${fxS(n0, 2)} in ${AI_Y0} to ${Math.abs(n1) < 0.005 ? "0" : fxS(n1, 2)} in ${L}, and servers from ${smPct(m0)} to ${smPct(m1)} of goods imports.`);
+  const h0 = aiHwAt(c, AI_Y0), h1 = aiHwAt(c, L), G = aiContrib(c);
+  li.push(`<b>Potential.</b> Servers, boards and network equipment are ${smPct(h1)} of goods exports, against ${smPct(h0)} in ${AI_Y0}.${G ? ` Total goods exports changed by ${fxS(G.tot, 1)}% in US dollars over those years; AI hardware alone added ${fxS(G.pp, 1)} points.` : ""}`);
+  const K = aiCap(c), pw = S.ai.dc.power.values[c]; if (K) li.push(`<b>Hosts.</b> About ${aiNum(K.run)} MW of data centres running (${esc(K.place.toLowerCase() === "whole country" ? "whole country" : K.place)})${K.build ? ` and ${aiNum(K.build)} MW being built${K.build_place ? ` (${esc(K.build_place)})` : ""}` : ""}.${pw ? ` Ember projects that data centres nationwide will use ${(pw[1] / pw[0]).toFixed(1)} times as much electricity in 2030 as in 2024.` : ""}`);
+  const u = aiUse(c), j = aiJob(c); li.push(`<b>Uses.</b> ${u == null ? "" : `About ${u.toFixed(0)}% of people aged 15–64 used a generative AI product in mid-2026, against ${S.ai.ind.use.compare.World[1].toFixed(0)}% worldwide.`}${j == null ? " The ILO gives no figure for jobs exposed to generative AI." : ` About ${j.toFixed(0)}% of jobs have more than minimal exposure to generative AI.`}`);
+  li.push(`<b>Exposure.</b> ${aiLic(c) ? `The US rule of November 2026 names ${ebThe(c)}: advanced AI chips need a US licence to be sent there, unless the user has its headquarters in the United States.` : `The US licence rule of November 2026 does not name ${ebThe(c)}.`}`);
+  $("ai-find-list").innerHTML = li.map(t => `<li>${t}</li>`).join("");
+}
+function drawAiMap(c) {
+  const hd = t => `<th class="c" style="white-space:normal;min-width:66px">${t}</th>`, U = S.ai.ind.use;
+  let h = `<tr><th></th><th class="c" colspan="${AI_COL.length}">Makes: % of world exports</th><th class="c">Hosts</th><th class="c">Uses</th><th class="c">Ready</th><th></th></tr><tr><th>Economy</th>${AI_COL.map(k => hd(k[1])).join("")}${hd("Data centres running, MW")}${hd("Used generative AI, %")}${hd("IMF index, 0–1")}<th>Trade in servers</th></tr>`;
+  for (const x of AI_ECON) { const L = aiL(x), K = aiCap(x), u = aiUse(x), r = aiRdy(x);
+    h += `<tr${smRow(x, c)}><td>${esc(countryName(x))} <span class="meta">(${L})</span></td>` + AI_COL.map(([k, lab]) => { const v = aiAt(x, k, "xw", L), n = aiAt(x, k, "ntr", L), v0 = aiAt(x, k, "xw", AI_Y0); if (v == null) return `<td class="c h0"></td>`;
+      return `<td class="c h${smBin(v)} hit" data-tip="${esc(`<b>${esc(countryName(x))}, ${lab.toLowerCase()}</b><br>${L}: ${fmt(v)}% of world exports<br>${AI_Y0}: ${v0 == null ? "–" : fmt(v0) + "%"}<br>Net trade ratio ${fxS(n, 2)}`)}">${v >= 0.1 ? v.toFixed(1) + (n > 0.1 ? " ▲" : n < -0.1 ? " ▼" : "") : ""}</td>`; }).join("")
+      + `<td class="c hit" data-tip="${esc(K ? `<b>${esc(countryName(x))}</b><br>${esc(K.place)}, ${esc(K.period)}<br>Being built: ${K.build ? aiNum(K.build) + " MW" : "no figure"}<br>${esc(K.source)}` : "No figure")}">${K ? aiNum(K.run) : "–"}</td><td class="c hit" data-tip="${esc(`<b>${esc(countryName(x))}</b><br>${esc(U.periods[1])}: ${U.values[x][1]}%<br>${esc(U.periods[0])}: ${U.values[x][0]}%`)}">${u == null ? "–" : u.toFixed(0)}</td><td class="c">${r == null ? "–" : r.toFixed(2)}</td><td style="min-width:150px">${esc(aiRead(x))}</td></tr>`; }
+  $("ai-map-tab").innerHTML = h;
+  $("ai-map-leg").innerHTML = "Share of world exports:" + [["under 0.1%", 0], ["0.1–1%", 1], ["1–3%", 2], ["3–10%", 3], ["10% or more", 4]].map(([l, i]) => `<span class="te-sw" style="background:var(--seq-${i})"></span>${l}`).join("");
+}
+function drawAiBoom(c) {
+  const box = $("ai-boom-grid"); box.innerHTML = "";
+  const a = smBox(box, `${esc(countryName(c))}: servers bought and sold`, "% of the economy's goods imports and exports"), b = smBox(box, "Net trade ratio in servers", "−1 only buys, 0 even, +1 only sells"), f = k => teSer(c, "server").filter(p => p.y >= 2012 && p[k] != null).map(p => [p.y, p[k]]);
+  smLines(a, [{ lab: "Servers, % of goods imports", col: "--ga-2", pts: f("ms") }, { lab: "Servers, % of goods exports", col: "--ga-1", pts: f("xs") }], { d: 2 });
+  smLines(b, AI_ECON.map(x => ({ lab: countryName(x), col: EB_COL[x], w: x === c ? 3 : 1.4, pts: teSer(x, "server").filter(p => p.y >= 2012 && p.ntr != null).map(p => [p.y, p.ntr]) })), { lo: -1, hi: 1, unit: "", d: 2, zero: true });
+  const mu = v => v == null ? "–" : `${v.toFixed(1)}×`;
+  $("ai-boom-tab").innerHTML = `<tr><th>Economy</th><th>Servers, % of goods imports</th><th class="num">Server imports, multiple of ${AI_Y0}</th><th>Servers, % of goods exports</th><th class="num">Server exports, multiple of ${AI_Y0}</th><th>Share of world server exports</th><th>Reading</th></tr>` + AI_ECON.map(x => { const L = aiL(x), g = k => `${smPct(aiAt(x, "server", k, AI_Y0))} → ${smPct(aiAt(x, "server", k, L))}`;
+    return `<tr${smRow(x, c)}><td>${esc(countryName(x))} <span class="meta">(${AI_Y0}–${L})</span></td><td>${g("ms")}</td><td class="num">${mu(aiMult(x, "server", "m", L))}</td><td>${g("xs")}</td><td class="num">${mu(aiMult(x, "server", "x", L))}</td><td>${g("xw")}</td><td>${esc(aiRead(x))}</td></tr>`; }).join("") + `<tr><td colspan="7" class="meta">Multiples compare values in current US dollars; – where the starting share was under 0.05% or the index is missing. Singapore's figures include goods passing through its port.</td></tr>`;
+}
+function drawAiMys() {
+  const D = S.ai.mys; if (!D) { $("ai-mys").hidden = true; return; }
+  const box = $("ai-mys-grid"), mon = m => new Date(m + "-01T00:00:00").toLocaleDateString("en-GB", { month: "short", year: "numeric" }), T = m => +m.slice(0, 4) + (+m.slice(5) - 1) / 12; box.innerHTML = "";
+  $("ai-mys-note").innerHTML = `Malaysia is the only economy with monthly detail here, to ${mon(D.latest12[1])}. The lines are 12-month totals, ${D.base_year} = 100. "Boards" is the code under which AI accelerator modules are often declared, together with ordinary computer parts. The analysis is by MyEcons (myecons.com), from monthly UN Comtrade data.`;
+  const sr = [["servers", "Servers", "--ga-1"], ["boards", "Boards and computer parts", "--ga-2"], ["network", "Network equipment", "--ga-4"], ["logic", "Processors", "--ga-6"]], perm = T(D.permit);
+  const bx = [["imports", smBox(box, "Imports", `12-month totals, ${D.base_year} = 100`)], ["exports", smBox(box, "Exports", `12-month totals, ${D.base_year} = 100. Dotted line: Malaysia's permit rule`)]];
+  for (const [f, b] of bx) { const S0 = sr.map(([k, lab, col]) => { const x = D.index.find(q => q.stage === k && q.flow === f); return { lab, col, pts: x.points.map(([m, v]) => [T(m), v, m]) }; }), all = S0.flatMap(s => s.pts);
+    fxTs(b, { series: S0.map(s => ({ pts: s.pts.map(p => [p[0], p[1]]), col: s.col, w: 2, gap: 0.3 })), x0: Math.min(...all.map(p => p[0])), x1: Math.max(...all.map(p => p[0])), lo: 0, hi: Math.max(...all.map(p => p[1])) * 1.08, H: 220, vlines: f === "exports" ? [{ t: perm }] : [],
+      tip: t => { const q = S0.map(s => [s.lab, s.pts.reduce((a, p) => Math.abs(p[0] - t) < Math.abs(a[0] - t) ? p : a)]); return `<b>12 months to ${mon(q[0][1][2])}</b><br>${q.map(([l, p]) => `${esc(l)}: ${p[1].toFixed(0)}`).join("<br>")}`; } });
+    b.insertAdjacentHTML("beforeend", `<div class="legend">${fxLeg(sr.map(s => [s[1], s[2], "line"]))}</div>`); }
+  const lab = k => sr.find(q => q[0] === k)[1], R = D.permit_test, pc = v => `${fxS(v, 0)}%`;
+  $("ai-mys-tab").innerHTML = `<tr><th>Malaysia's exports of</th><th class="num">Change to China and Hong Kong</th><th class="num">Change to all other markets</th></tr>` + R.map(r => `<tr><td>${lab(r.stage)}</td><td class="num">${pc(r.china_hk)}</td><td class="num">${pc(r.others)}</td></tr>`).join("") + `<tr><td colspan="3" class="meta">${mon(R[0].post[0])}–${mon(R[0].post[1])} against ${mon(R[0].pre[0])}–${mon(R[0].pre[1])}.</td></tr>`;
+  const mu = (k, f) => (D.multiples.find(m => m.stage === k && m.flow === f) || {}).multiple, rt = D.retained.find(r => r.stage === "servers"), sv = R.find(r => r.stage === "servers"), top = D.shares.find(s => s.stage === "servers" && s.flow === "imports").rows.filter(r => r.partner !== "All others").sort((a, b) => b.latest - a.latest).slice(0, 3);
+  $("ai-mys-read").innerHTML = `<b>Reading.</b> Server imports are ${mu("servers", "imports").toFixed(1)} times their ${D.base_year} level and exports ${mu("servers", "exports").toFixed(1)} times. Server trade moved from a large surplus towards balance (net trade ratio ${fxS(-rt.base / 100, 2)} then, ${fxS(-rt.latest / 100, 2)} in the latest 12 months), which fits servers staying in Malaysian data centres. These figures run to a later month and include one more code (847180) than the annual panel above, where Malaysia is already a small net buyer. They come mainly from ${top.map(r => `${esc(r.partner)} (${r.latest.toFixed(0)}%)`).join(", ")}. After the permit rule, server exports to China and Hong Kong changed by ${pc(sv.china_hk)}, against ${pc(sv.others)} elsewhere. That fits the rule having an effect, but US tariffs, demand and rerouting changed at the same time, so it is not proof.`;
+}
+const aiYears = () => S.ai.F && S.ai.F.chains && S.ai.F.chains.ai ? Object.keys(S.ai.F.chains.ai.years).sort() : [];
+const aiFlow = (c, y, st, dir) => {   // as ebFlow, on the AI hardware flows
+  const Y = aiYears().includes(String(y)) ? S.ai.F.chains.ai.years[y] : null; if (!Y) return null;
+  const sh = {}, own = {}; let t = 0;
+  for (const [s, a, b, v] of Y.flows) { if (!st.includes(s) || a === b || (dir === "m" ? b : a) !== c) continue; const o = dir === "m" ? a : b, k = smNode(o); t += v; sh[k] = (sh[k] || 0) + v; own[o] = (own[o] || 0) + v; }
+  if (t < SM_MIN) return null;
+  for (const k in sh) sh[k] *= 100 / t;
+  return { t, sh, top: Object.entries(own).filter(p => p[0] !== "ROW").map(([k, v]) => [k, 100 * v / t]).sort((p, q) => q[1] - p[1]) };
+};
+const AI_FLOW = [[[0], "m", "Buys chips from"], [[1], "m", "Buys boards from"], [[2], "m", "Buys servers from"], [[1], "x", "Sells boards to"], [[2], "x", "Sells servers to"], [[3], "x", "Sells network equipment to"]];
+function drawAiDep(c) {
+  const ys = aiYears(), box = $("ai-dep-chart"); if (!ys.length) { $("ai-dep").hidden = true; return; }
+  const W = Math.max(520, box.clientWidth || 800), L = 44, R = 8, bh = 22; let y = 4, g = "";
+  for (const [st, dir, lab] of AI_FLOW) { const f = ys.map(yr => aiFlow(c, yr, st, dir)); g += `<text x="0" y="${y + 13}" style="font-weight:600;font-size:12.5px;fill:var(--text-primary)">${lab}${f.some(Boolean) ? "" : `: <tspan style="font-weight:400">too small to split</tspan>`}</text>`; y += 20;
+    if (f.some(Boolean)) ys.forEach((yr, i) => { g += `<text x="0" y="${y + 15}">${yr}</text>`;
+      if (!f[i]) g += `<text x="${L}" y="${y + 15}">Too small to split</text>`;
+      else { let x = L; for (const [k, l, col] of SM_PART) { const v = f[i].sh[k] || 0, w = v / 100 * (W - L - R); if (w <= 0) continue;
+        g += `<rect class="hit" data-tip="${esc(`<b>${esc(countryName(c))}, ${yr}</b><br>${lab}: ${l} ${v.toFixed(0)}%`)}" x="${x}" y="${y}" width="${Math.max(0.5, w - 1)}" height="${bh - 3}" fill="var(${col})"/>`;
+        if (w > 30) g += `<text x="${x + w / 2}" y="${y + 14}" text-anchor="middle" pointer-events="none" style="font-size:11px;font-weight:600;fill:${k === "USA" ? "var(--surface-1)" : k === "OTH" ? "var(--text-primary)" : "#111"}">${v.toFixed(0)}</text>`; x += w; } }
+      y += bh; }); y += 10; }
+  box.innerHTML = `<div class="scroll"><svg width="${W}" height="${y}" role="img" aria-label="Partner shares in ${esc(countryName(c))}'s trade in AI hardware">${g}</svg></div>`;
+  $("ai-dep-leg").innerHTML = fxLeg(SM_PART.map(([, l, col]) => [l, col, "box"]));
+  const Y = ys[ys.length - 1], two = f => f ? f.top.slice(0, 2).map(([k, v]) => `${esc(ebName(k))} ${v.toFixed(0)}%`).join(", ") : "<span class='meta'>too small</span>";
+  $("ai-dep-tab").innerHTML = `<tr><th>Economy (${Y})</th>${AI_FLOW.map(f => `<th>${f[2]}</th>`).join("")}</tr>` + AI_ECON.map(x => `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td>${AI_FLOW.map(([st, dir]) => `<td>${two(aiFlow(x, Y, st, dir))}</td>`).join("")}</tr>`).join("");
+}
+function drawAiDc(c) {
+  const D = S.ai.dc, n = v => v == null ? "No figure" : aiNum(v), A = [...D.projects].sort((a, b) => (b.c === c) - (a.c === c)), lic = A.filter(p => !p.us && aiLic(p.c)), us = A.filter(p => p.us);
+  $("ai-dc-note").innerHTML = `${ebHand(D)} Capacity in megawatts of electricity. The rows come from different sources, places and dates, so read them one by one and do not add them up. Many planned sites are never built.`;
+  $("ai-dc-cap").innerHTML = `<tr><th>Economy</th><th>Covers</th><th class="num">Running</th><th class="num">Being built</th><th class="num">Planned or allocated</th><th class="num">Being built, % of running</th><th>Date</th><th>Source</th></tr>` + D.capacity.map(r => `<tr${smRow(r.c, c)}><td>${esc(countryName(r.c))}</td><td>${esc(r.place)}${r.build_place ? ` (being built: ${esc(r.build_place)})` : ""}</td><td class="num">${n(r.run)}</td><td class="num">${n(r.build)}</td><td class="num">${n(r.plan)}</td><td class="num">${r.build && !r.build_place ? (100 * r.build / r.run).toFixed(0) + "%" : "–"}</td><td>${esc(r.period)}</td><td>${aiA(r.url, r.source)}</td></tr>`).join("");
+  $("ai-dc-read").innerHTML = `Who owns the servers now matters as much as where they stand. The US rule of November 2026 largely exempts firms with a US headquarters, which are behind ${us.length} of the ${A.length} investments listed. ${lic.length} others are in economies the rule names. ${esc(D.impact.text)} (${D.impact.links.map(([t, u]) => aiA(u, t)).join("; ")})`;
+  $("ai-dc-tab").innerHTML = `<tr><th>Economy</th><th>Firm</th><th>Headquarters</th><th>Investment</th><th>Date</th><th>Status</th><th>US licence for advanced AI chips</th><th>Source</th></tr>` + A.map(p => `<tr><td${p.c === c ? ' style="font-weight:600"' : ""}>${esc(countryName(p.c))}</td><td>${esc(p.firm)}</td><td>${esc(p.hq)}</td><td style="min-width:200px">${esc(p.what)}</td><td style="white-space:nowrap">${new Date(p.date + "-01T00:00:00").toLocaleDateString("en-GB", { month: "short", year: "numeric" })}</td><td>${esc(p.status)}</td><td>${!aiLic(p.c) ? "Economy not named" : p.us ? "Largely exempt" : "Needed"}</td><td>${aiA(p.url, p.source)}</td></tr>`).join("") + `<tr><td colspan="8" class="meta">Announcements and approvals, not money spent. The list is not complete. The licence column is SEASC's reading of the rule from the headquarters shown.</td></tr>`;
+}
+function drawAiPot(c) {
+  const box = $("ai-pot-grid"); box.innerHTML = "";
+  const a = smBox(box, `${esc(countryName(c))}: AI hardware in goods exports`, "% of the economy's goods exports"), b = smBox(box, "Foreign content of electronics exports", "Imported inputs, % of exports of electronics and electrical equipment");
+  smLines(a, [["server", "Servers", "--ga-1"], ["cpart", "Boards and computer parts", "--ga-2"], ["switch", "Network equipment", "--ga-4"]].map(([k, lab, col]) => ({ lab, col, pts: teSer(c, k).filter(p => p.y >= 2007 && p.xs != null).map(p => [p.y, p.xs]) })), { d: 2 });
+  const fv = x => smDva(x).filter(r => r.y >= 2007).map(r => [r.y, r.fs]);
+  smLines(b, AI_ECON.map(x => ({ lab: countryName(x), col: EB_COL[x], w: x === c ? 3 : 1.4, pts: fv(x) })), { d: 0 });
+  $("ai-pot-tab").innerHTML = `<tr><th>Economy</th><th>AI hardware, % of goods exports</th><th class="num">Growth of goods exports since ${AI_Y0}</th><th class="num">Points of it from AI hardware</th><th class="num">Foreign content of electronics exports</th><th class="num">Domestic value added in electronics exports, % of GDP</th></tr>` + AI_ECON.map(x => { const L = aiL(x), G = aiContrib(x), D = smDva(x), z = D[D.length - 1];
+    return `<tr${smRow(x, c)}><td>${esc(countryName(x))} <span class="meta">(${AI_Y0}–${L})</span></td><td>${smPct(aiHwAt(x, AI_Y0))} → ${smPct(aiHwAt(x, L))}</td><td class="num">${G ? fxS(G.tot, 1) + "%" : "–"}</td><td class="num">${G ? fxS(G.pp, 1) : "–"}</td><td class="num">${z ? `${z.fs.toFixed(0)}% <span class="meta">(${z.y})</span>` : "–"}</td><td class="num">${z ? z.d.toFixed(1) : "–"}</td></tr>`; }).join("") + `<tr><td colspan="6" class="meta">Growth is in current US dollars and needs at least two years after ${AI_Y0}, so Vietnam has none. If AI hardware added more points than exports grew, other exports fell. The ADB tables understate electronics exports from the Philippines and Thailand.</td></tr>`;
+}
+function drawAiPower(c) {
+  const P = S.ai.dc.power, W = P.malaysia_now, mx = Math.max(...Object.values(P.values).flat());
+  $("ai-power-note").innerHTML = `Data centres bring investment and construction, but <a href="https://www.iseas.edu.sg/wp-content/uploads/2026/08/TRS22_26.pdf" target="_blank" rel="noopener">few jobs for the money</a>, and they compete with homes and factories for power and water. Electricity used by data centres, in terawatt-hours a year. ${esc(P.note)} The US chip rule and new national limits came later, so growth may be slower.`;
+  $("ai-power-tab").innerHTML = `<tr><th>Economy</th><th class="num">${P.years[0]}</th><th class="num">${P.years[1]}, projected</th><th style="min-width:200px">${P.years[1]} (light) and ${P.years[0]} (dark)</th><th class="num">Multiple</th></tr>` + AI_ECON.map(x => [x, P.values[x]]).sort((a, b) => b[1][1] - a[1][1]).map(([x, [a, b]]) => `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td><td class="num">${a}</td><td class="num">${b}</td><td><svg width="200" height="12" role="img" aria-label="${a} to ${b} TWh"><rect width="${200 * b / mx}" height="12" fill="var(--ga-1)" opacity="0.35"/><rect width="${200 * a / mx}" height="12" fill="var(--ga-1)"/></svg></td><td class="num">${(b / a).toFixed(1)}×</td></tr>`).join("");
+  $("ai-power-read").innerHTML = `Source: ${aiA(P.url, P.source)}. In Malaysia, data centres could take about 30% of national electricity use by 2030 on this projection. ${esc(W.text)} (${aiA(W.url, W.source)})`;
+}
+function drawAiUse(c) {
+  const I = S.ai.ind, all = Object.keys(I.ready.values), U = I.use.values, box = $("ai-use-chart");
+  $("ai-use-note").innerHTML = `${ebHand(I)} Three different things: how many people use AI, how well placed the economy is to benefit, and how many jobs it could change. Use is estimated by Microsoft from its own usage data, so it leans towards desktop computers and its own products. Exposure means that generative AI could do some of a job's tasks. It does not mean the job will go.`;
+  const R = [...Object.entries(U).map(([x, v]) => [countryName(x), v[1], x === c ? 2 : 1]), ...Object.entries(I.use.compare).map(([x, v]) => [x, v[1], 0])].sort((a, b) => b[1] - a[1]);
+  const W = Math.max(300, box.clientWidth || 700), Lm = 110, rh = 22, X = v => (W - Lm - 50) * v / 70; let g = "";
+  R.forEach(([n, v, t], i) => { const y = i * rh; g += `<text x="0" y="${y + 15}" style="${t === 2 ? "font-weight:700;fill:var(--text-primary)" : ""}">${esc(n)}</text><rect x="${Lm}" y="${y + 3}" width="${X(v)}" height="${rh - 7}" fill="var(${t ? "--ga-1" : "--ga-mark"})" opacity="${t === 1 ? 0.55 : 1}"/><text x="${Lm + X(v) + 5}" y="${y + 15}">${v.toFixed(0)}%</text>`; });
+  box.innerHTML = `<h3 style="margin-top:0">${esc(I.use.label)}, ${esc(I.use.periods[1])}</h3><svg width="${W}" height="${R.length * rh}" role="img" aria-label="Share of people who used generative AI, by economy">${g}</svg>`;
+  const pt = I.ready.parts, no = v => v == null ? "–" : v;
+  $("ai-use-tab").innerHTML = `<tr><th>Economy</th><th class="num">Used generative AI, %</th><th class="num">IMF preparedness, 0–1 (${I.ready.year})</th>${pt.map(p => `<th class="num" style="white-space:normal">${esc(p)}, 0–0.25</th>`).join("")}<th class="num">Jobs exposed, %</th></tr>` + all.sort((a, b) => I.ready.values[b][0] - I.ready.values[a][0]).map(x => { const r = I.ready.values[x], j = I.jobs.values[x]; return `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td><td class="num">${U[x] ? U[x][1].toFixed(1) : "–"}</td><td class="num">${r[0].toFixed(2)}</td>${r.slice(1).map(v => `<td class="num">${v.toFixed(2)}</td>`).join("")}<td class="num">${j ? `${j[0].toFixed(1)} <span class="meta">(${j[1]})</span>` : "–"}</td></tr>`; }).join("");
+  const A = I.jobs.asean;
+  $("ai-use-read").innerHTML = `<b>Jobs.</b> Across ASEAN about ${A.exposed}% of jobs have more than minimal exposure, but only ${A.highest}% are in the group where most tasks could be done by AI. Women are about twice as likely as men to be in that group (${A.women}% against ${A.men}%), because it is mostly clerical work. After Singapore, exposure is highest in the Philippines, where clerical and finance jobs are the most affected. Sources: ${aiA(I.use.url, I.use.source)}; ${aiA(I.ready.url, I.ready.source)}; ${aiA(I.jobs.url, I.jobs.source)}.`;
+}
+function drawAiRisk(c) {
+  const pw = S.ai.dc.power.values, col = [["AI hardware, % of goods exports", x => aiHwAt(x, aiL(x)), "Servers, boards and computer parts, network equipment; latest year. At risk if the AI boom slows or tariffs widen"],
+    ["Servers, % of goods imports", x => aiAt(x, "server", "ms", aiL(x)), "Latest year. At risk if export controls stop deliveries"],
+    ["Data centres being built, % of those running", x => { const r = aiCap(x); return r && r.build && !r.build_place ? 100 * r.build / r.run : null; }, "Johor for Malaysia, Bangkok for Thailand. At risk if chips or tenants do not come"],
+    ["Data-centre electricity in 2030, multiple of 2024", x => pw[x] ? pw[x][1] / pw[x][0] : null, "Ember projection, May 2025. Pressure on power supply"],
+    ["Jobs exposed to generative AI, %", aiJob, "ILO; no figure for Malaysia"]];
+  const V = col.map(k => AI_ECON.map(k[1])), mx = V.map(v => Math.max(...v.filter(q => q != null)));
+  $("ai-risk-tab").innerHTML = `<tr><th>Economy</th><th class="c" style="white-space:normal;min-width:92px">Named in the US licence rule for AI chips</th>${col.map(k => `<th class="c" style="white-space:normal;min-width:92px">${k[0]}</th>`).join("")}</tr>` + AI_ECON.map((x, n) => `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td><td class="c h${aiLic(x) ? 4 : 0}">${aiLic(x) ? "Yes" : "No"}</td>` + col.map((k, i) => { const v = V[i][n]; return v == null ? `<td class="c h0">–</td>` : `<td class="c h${mx[i] ? Math.min(4, Math.floor(4.999 * v / mx[i])) : 0} hit" data-tip="${esc(`<b>${esc(countryName(x))}</b><br>${k[0]}: ${v.toFixed(1)}<br>${k[2]}`)}">${v.toFixed(v < 10 ? 1 : 0)}</td>`; }).join("") + "</tr>").join("");
+  $("ai-risk-read").innerHTML = `<b>Two kinds of risk.</b> Economies that make AI hardware (${AI_ECON.filter(x => aiHwAt(x, aiL(x)) >= 5).map(x => esc(countryName(x))).join(", ")}) depend on world spending on AI staying high. Economies that host it depend on access to US chips, on foreign tenants and on enough electricity. ${AI_ECON.filter(x => aiHwAt(x, aiL(x)) >= 5 && aiLic(x)).map(x => esc(countryName(x))).join(", ")} face both.`;
+}
+function drawAiPolicy() {
+  const R = aiRules(), LK = { ai: "Supply of AI chips", us: "Sales to the United States", power: "Electricity, water and permits" }, H = S.smPol && S.smPol.highlights;
+  if (!R.length) { $("ai-policy").hidden = true; return; }
+  $("ai-policy-note").innerHTML = `${ebHand(S.smPol || S.ai.pol)} The rows on AI chips are the same as on the <a href="#semiconductors/sm-policy">Semiconductors</a> page. These rules change often, so check the source before relying on a row.`;
+  $("ai-policy-tab").innerHTML = `<tr><th>Date</th><th>By</th><th>Measure</th><th>Status</th><th>Economies named</th><th>Works through</th></tr>` + R.map(m => `<tr><td style="white-space:nowrap">${ebDay(m.date)}</td><td>${esc(m.by)}</td><td style="min-width:300px"><b>${esc(m.type)}.</b> ${esc(m.what)} ${[[m.source, m.url], ...(m.also || [])].map(([t, u]) => aiA(u, t)).join("; ")}</td><td>${esc(m.status)}</td><td>${m.economies.length ? m.economies.map(x => esc(countryName(x))).join(", ") : "None by name"}</td><td>${LK[m.link]}</td></tr>`).join("");
+}
+const SG_AI = { pre: "ai", head: "ai-q5", own: true, chain: "ai", F: () => S.ai.F, econ: () => AI_ECON,
+  rows: [["Buys processors and memory from", [0], "m"], ["Buys boards from", [1], "m"], ["Buys servers from", [2], "m"], ["Sells processors and memory to", [0], "x"], ["Sells boards to", [1], "x"], ["Sells servers to", [2], "x"], ["Sells network equipment to", [3], "x"]],
+  inputs: { st: [0, 1, 2], dir: "m", name: "processors, memory chips, boards and servers bought abroad" },
+  markets: { st: [1, 2, 3], dir: "x", name: "exports of boards, servers and network equipment" },
+  levers: y => [
+    ["US licence rule: boards and servers bought abroad, % of all goods imports", `Boards, computer parts and servers in goods imports, latest year; only economies the rule names`, x => aiLic(x) ? aiAt(x, "server", "ms", aiL(x)) + aiAt(x, "cpart", "ms", aiL(x)) : null, "to the US licence rule"],
+    ["US tariffs: AI hardware sold to the US, % of all goods exports", `AI hardware's share of goods exports × share sold to the US, ${y}`, x => { const f = aiFlow(x, y, [1, 2, 3], "x"), s = aiHwAt(x, aiL(x)); return f && s != null ? (f.sh.USA || 0) * s / 100 : null; }, "to US tariffs"],
+    ["Controls on resale to China: chips, boards and servers sold to China and Hong Kong, % of their exports", `Share of exports of processors, memory, boards and servers, ${y}`, x => ebChn(aiFlow(x, y, [0, 1, 2], "x")), "to controls on resale to China"],
+    ["China as a supplier: boards and servers from China and Hong Kong, %", `Share of imports of boards and servers, ${y}`, x => ebChn(aiFlow(x, y, [1, 2], "m")), "to China as a supplier"],
+    ["Taiwan as a supplier: chips, boards and servers from Taiwan, %", `Share of imports of processors, memory, boards and servers, ${y}`, x => { const f = aiFlow(x, y, [0, 1, 2], "m"); return f ? f.sh.TWN || 0 : null; }, "to supplies from Taiwan"]],
+  controls: aiRules, caveat: "The product codes also cover ordinary computers and parts, not only AI hardware.",
+  polLink: `under <a href="#ai/ai-policy">Export controls, tariffs and data-centre rules to watch</a>`, pol: () => S.ai.strat };
 function fxTs(box, { series, x0, x1, lo, hi, H = 280, yLabel = "", vlines = [], bands = [], strip = null, zero = false, tip, log = false, xStep }) {
   const W = Math.max(320, box.clientWidth || 640), m = { t: strip ? 40 : 18, r: 16, b: 26, l: 46 };
   const tr = v => log ? Math.log(v) : v;

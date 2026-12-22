@@ -16,6 +16,12 @@
     {
       "date": "2026-12-22",
       "kind": "New",
+      "text": "Artificial intelligence: a new sector page on who makes AI hardware, who hosts the data centres and who uses AI, the electricity it needs, the jobs it touches, and exposure to the US limits on AI chips",
+      "link": "#ai"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "New",
       "text": "EVs & batteries: a new sector page covering each economy's place in the chain from nickel ore to electric cars, whether nickel goes into batteries or steel, who builds the plants, what electric cars mean for the older car industry, and ties to the major powers",
       "link": "#evs-batteries"
     },

@@ -1,0 +1,191 @@
+{
+ "note": "AI use, readiness and jobs exposure for the AI page. Coded by hand by Claude from the linked sources; not yet reviewed by the SEASC team. Single published figures, each with its source.",
+ "asof": "2026-12-22",
+ "review": "awaiting",
+ "use": {
+  "label": "People aged 15–64 who used a generative AI product, %",
+  "periods": [
+   "Q1 2026",
+   "Q2 2026"
+  ],
+  "source": "Microsoft AI Economy Institute, Global AI Diffusion, Q2 2026",
+  "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/09/Microsoft-AI-Diffusion-Report-2026-Q2.pdf",
+  "values": {
+   "SGP": [
+    63.4,
+    64.3
+   ],
+   "VNM": [
+    26.5,
+    27.9
+   ],
+   "MYS": [
+    21.8,
+    22.6
+   ],
+   "PHL": [
+    20.1,
+    20.7
+   ],
+   "IDN": [
+    14.1,
+    14.8
+   ],
+   "THA": [
+    12.4,
+    13.4
+   ],
+   "MMR": [
+    10.0,
+    10.4
+   ],
+   "LAO": [
+    7.8,
+    8.4
+   ],
+   "KHM": [
+    5.8,
+    6.1
+   ]
+  },
+  "compare": {
+   "World": [
+    17.8,
+    18.8
+   ],
+   "China": [
+    16.4,
+    17.5
+   ],
+   "United States": [
+    31.3,
+    33.0
+   ]
+  }
+ },
+ "ready": {
+  "label": "AI Preparedness Index, 0 to 1",
+  "year": 2023,
+  "source": "IMF AI Preparedness Index, via World Bank Data360",
+  "url": "https://www.imf.org/external/datamapper/datasets/AIPI",
+  "parts": [
+   "Digital infrastructure",
+   "Human capital and labour market policies",
+   "Innovation and economic integration",
+   "Regulation and ethics"
+  ],
+  "values": {
+   "BRN": [
+    0.495,
+    0.119,
+    0.146,
+    0.109,
+    0.122
+   ],
+   "KHM": [
+    0.37,
+    0.081,
+    0.094,
+    0.114,
+    0.081
+   ],
+   "IDN": [
+    0.516,
+    0.12,
+    0.13,
+    0.106,
+    0.161
+   ],
+   "LAO": [
+    0.33,
+    0.059,
+    0.105,
+    0.089,
+    0.077
+   ],
+   "MYS": [
+    0.632,
+    0.15,
+    0.169,
+    0.14,
+    0.174
+   ],
+   "MMR": [
+    0.327,
+    0.071,
+    0.118,
+    0.087,
+    0.052
+   ],
+   "PHL": [
+    0.498,
+    0.102,
+    0.152,
+    0.121,
+    0.124
+   ],
+   "SGP": [
+    0.801,
+    0.209,
+    0.195,
+    0.181,
+    0.216
+   ],
+   "THA": [
+    0.536,
+    0.141,
+    0.137,
+    0.124,
+    0.134
+   ],
+   "TLS": [
+    0.428,
+    0.075,
+    0.108,
+    0.125,
+    0.119
+   ],
+   "VNM": [
+    0.482,
+    0.141,
+    0.121,
+    0.111,
+    0.109
+   ]
+  }
+ },
+ "jobs": {
+  "label": "Jobs with more than minimal exposure to generative AI, % of employment",
+  "source": "ILO, Generative AI and labour markets in ASEAN, 2026 (CC BY 4.0)",
+  "url": "https://researchrepository.ilo.org/esploro/outputs/encyclopediaEntry/Generative-AI-and-labour-markets-in/995708387302676",
+  "values": {
+   "SGP": [
+    42.2,
+    2023
+   ],
+   "PHL": [
+    28.1,
+    2023
+   ],
+   "IDN": [
+    21.7,
+    2023
+   ],
+   "VNM": [
+    20.8,
+    2024
+   ],
+   "THA": [
+    20.6,
+    2024
+   ]
+  },
+  "asean": {
+   "exposed": 22.9,
+   "highest": 3.3,
+   "women": 4.8,
+   "men": 2.3,
+   "year": 2025
+  }
+ }
+}

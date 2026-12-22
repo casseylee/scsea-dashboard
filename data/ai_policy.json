@@ -1,0 +1,59 @@
+{
+ "note": "Host-country rules on data centres, for the AI page. Coded by hand by Claude from the linked sources; not yet reviewed by the SEASC team. US and Malaysian controls on AI chips are in data/semi_policy.json, which the AI page also reads, so that both pages show the same rows. Same layout as that file; link power = electricity, water and permits.",
+ "asof": "2026-12-22",
+ "review": "awaiting",
+ "measures": [
+  {
+   "date": "2026-12-03",
+   "by": "Malaysia",
+   "type": "Grid charge",
+   "status": "In force",
+   "economies": [
+    "MYS"
+   ],
+   "link": "power",
+   "what": "The connection charge for new data centres rises from RM8.50 to RM89.64 per kilowatt. New projects must also use at least 30% renewable energy.",
+   "source": "Bernama, December 2026",
+   "url": "https://www.bernama.com/en/general/news.php?id=2643470"
+  },
+  {
+   "date": "2026-11-10",
+   "by": "Thailand",
+   "type": "Permits",
+   "status": "Approved by Cabinet; being phased in",
+   "economies": [
+    "THA"
+   ],
+   "link": "power",
+   "what": "Seven-tier framework by power use, with tighter conditions from 20 MW. It follows a pause on 166 projects in September (49 being built, 117 awaiting permission). No formal order lifting the pause had been issued by early December.",
+   "source": "Mayer Brown, December 2026",
+   "url": "https://www.mayerbrown.com/en/insights/publications/2026/12/thailand-overhauls-its-data-center-regulatory-framework"
+  },
+  {
+   "date": "2026-08-21",
+   "by": "Singapore",
+   "type": "Capacity limit",
+   "status": "Provisionally allocated",
+   "economies": [
+    "SGP"
+   ],
+   "link": "power",
+   "what": "200 MW of new data-centre capacity allocated to four operators. New capacity is released only through such calls.",
+   "source": "IMDA, August 2026",
+   "url": "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/four-data-centre-proposals-selected-as-part-of-second-data-centre-call-for-application"
+  },
+  {
+   "date": "2026-02-24",
+   "by": "Malaysia",
+   "type": "Permits",
+   "status": "In force",
+   "economies": [
+    "MYS"
+   ],
+   "link": "power",
+   "what": "No new approvals for data centres that are not for AI, because of pressure on power and water.",
+   "source": "Malay Mail, February 2026",
+   "url": "https://www.malaymail.com/news/malaysia/2026/02/24/malaysia-freezes-new-non-ai-data-centres-over-power-and-water-concerns-says-anwar/210287"
+  }
+ ]
+}
