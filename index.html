@@ -8506,7 +8506,7 @@ function drawAiRisk(c) {
   $("ai-risk-read").innerHTML = `<b>Two kinds of risk.</b> Economies that make AI hardware (${AI_ECON.filter(x => aiHwAt(x, aiL(x)) >= 5).map(x => esc(countryName(x))).join(", ")}) depend on world spending on AI staying high. Economies that host it depend on access to US chips, on foreign tenants and on enough electricity. ${AI_ECON.filter(x => aiHwAt(x, aiL(x)) >= 5 && aiLic(x)).map(x => esc(countryName(x))).join(", ")} face both.`;
 }
 function drawAiPolicy() {
-  const R = aiRules(), LK = { ai: "Supply of AI chips", us: "Sales to the United States", power: "Electricity, water and permits" }, H = S.smPol && S.smPol.highlights;
+  const R = aiRules(), LK = { ai: "Supply of AI chips", us: "Sales to the United States", power: "Electricity, water and permits" };
   if (!R.length) { $("ai-policy").hidden = true; return; }
   $("ai-policy-note").innerHTML = `${ebHand(S.smPol || S.ai.pol)} The rows on AI chips are the same as on the <a href="#semiconductors/sm-policy">Semiconductors</a> page. These rules change often, so check the source before relying on a row.`;
   $("ai-policy-tab").innerHTML = `<tr><th>Date</th><th>By</th><th>Measure</th><th>Status</th><th>Economies named</th><th>Works through</th></tr>` + R.map(m => `<tr><td style="white-space:nowrap">${ebDay(m.date)}</td><td>${esc(m.by)}</td><td style="min-width:300px"><b>${esc(m.type)}.</b> ${esc(m.what)} ${[[m.source, m.url], ...(m.also || [])].map(([t, u]) => aiA(u, t)).join("; ")}</td><td>${esc(m.status)}</td><td>${m.economies.length ? m.economies.map(x => esc(countryName(x))).join(", ") : "None by name"}</td><td>${LK[m.link]}</td></tr>`).join("");
