@@ -1,0 +1,13 @@
+{
+ "note": "Published figures used on the Semiconductors page, taken from Lee and Hutchinson (2026). Typed in, not updated automatically.",
+ "paper": "Lee, Cassey and Francis E. Hutchinson (2026). Malaysia's Semiconductor Industry: Performance, Pitfalls and Potential. Trends in Southeast Asia TRS16/26. Singapore: ISEAS – Yusof Ishak Institute.",
+ "value_capture": {
+  "source": "Altman Solon (2022), cited in Said and Tan (2024), via Lee and Hutchinson (2026)",
+  "segments": [["Chip design and integrated device makers", 57], ["Wafer fabrication", 19], ["Capital equipment", 12], ["Assembly, test and packaging", 6], ["Not attributed in the source", 6]]
+ },
+ "patents": {
+  "source": "Rasiah et al. (2024), via Lee and Hutchinson (2026), Table 4",
+  "periods": ["2001–11", "2012–20"],
+  "rows": [["Malaysia", [7, 309], [34, 644]], ["Thailand", [0, 48], [39, 68]], ["South Korea", [13595, 697], [23843, 1339]], ["Taiwan", [12398, 873], [21521, 1404]]]
+ }
+}
