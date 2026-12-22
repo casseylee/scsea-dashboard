@@ -1818,7 +1818,7 @@
   </section>
 
   <section id="view-evb" hidden>
-    <p class="lead">Electric cars tie Southeast Asia's mines to its car plants. Indonesia and the Philippines dig nickel, Malaysia and Vietnam make batteries, and Thailand builds cars. This page asks the same questions as every sector page: <b>where each economy sits in the chain</b> and whether it is moving up, <b>who it depends on</b>, <b>what the sector adds to economic potential</b>, <b>how exposed it is</b>, and <b>how it sits between the major powers</b>. Other battery minerals such as cobalt, tin and rare earths will have their own page.</p>
+    <p class="lead">Electric cars tie Southeast Asia's mines to its car plants. Indonesia and the Philippines dig nickel, Malaysia and Vietnam make batteries, and Thailand builds cars. This page asks the same questions as every sector page: <b>where each economy sits in the chain</b> and whether it is moving up, <b>who it depends on</b>, <b>what the sector adds to economic potential</b>, <b>how exposed it is</b>, and <b>how it sits between the major powers</b>. A <a href="#evs-batteries/eb-case">case study</a> compares Thailand and Vietnam. Other battery minerals such as cobalt, tin and rare earths will have their own page.</p>
     <div id="eb-empty" class="banner" hidden>EV and battery results have not been produced yet. They appear after the "Update EVs and batteries" workflow runs <code>scripts/ev_chain.py</code>.</div>
     <div class="panel" id="eb-find">
       <h2 style="margin-top:0">What the numbers say</h2>
@@ -1913,6 +1913,34 @@
       <h2 style="margin-top:0">Industrial policy: who is paying for batteries and electric cars</h2>
       <p class="meta" id="eb-indpol-note"></p>
       <div class="scroll"><table class="sct" id="eb-indpol-tab"></table></div>
+    </div>
+
+    <h2 class="sm-q" id="eb-q6">Case study: two routes to electric cars, Thailand and Vietnam</h2>
+    <div class="panel" id="eb-case">
+      <h2 style="margin-top:0">What the comparison says</h2>
+      <p class="meta" id="eb-case-note"></p>
+      <ul class="sct-list" id="eb-case-list" style="margin-top:4px"></ul>
+      <h3>Does the simple contrast hold?</h3>
+      <p class="meta">The simple story is that Thailand converts an old, foreign-led industry while Vietnam builds a new one around a domestic firm that went straight to electric. Each part is checked here.</p>
+      <div class="scroll"><table class="sct" id="eb-case-test"></table></div>
+    </div>
+    <div class="panel" id="eb-case-far">
+      <h2 style="margin-top:0">How far has the change gone?</h2>
+      <p class="meta">Buying and building are different things. The first chart shows what buyers choose, the second what Thai factories make. For Vietnam no split of output by type was found. Its sales line is VinFast alone, which has made only electric cars since 2022, so it slightly understates electric sales. The 2026 figures cover part of the year, and floods cut Thai output in October 2026.</p>
+      <div class="cr-charts" id="eb-case-far-grid"></div>
+      <div class="scroll"><table class="sct" id="eb-case-far-tab"></table></div>
+      <p class="meta" id="eb-case-far-src"></p>
+    </div>
+    <div class="panel" id="eb-case-stake">
+      <h2 style="margin-top:0">What is at stake</h2>
+      <p class="meta">Left: combustion vehicles and engines as a share of goods exports, the part most exposed to the change. Right: domestic value added in exports of all transport equipment, which also includes motorcycles, ships and aircraft parts. Vietnam's own trade figures stop in 2023.</p>
+      <div class="cr-charts" id="eb-case-stake-grid"></div>
+      <p id="eb-case-stake-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="eb-case-how">
+      <h2 style="margin-top:0">How to make the change: what each country is doing, and what is missing</h2>
+      <p class="meta">The last column is SEASC's reading of the evidence, a draft for discussion and not a forecast.</p>
+      <div class="scroll"><table class="sct" id="eb-case-how-tab"></table></div>
     </div>
     <p class="meta" id="eb-note"></p>
   </section>
@@ -2735,6 +2763,7 @@
       <li><b>Nickel price.</b> World Bank Pink Sheet, constant 2010 US dollars, rebased to 2015 (CC BY 4.0).</li>
       <li><b>Geoeconomics.</b> The common design described under <a href="#m-sector-geo">Geoeconomics of a sector</a>. Inputs are battery nickel, battery chemicals and batteries bought abroad; markets are exports of nickel, batteries and electric cars.</li>
       <li><b>Hand-coded tables.</b> Plants (<code>data/ev_plants.json</code>), tariffs and rules (<code>data/ev_policy.json</code>) and industrial policy (<code>data/sector_policy_ev.json</code>) are coded by hand from company, government, law-firm and press sources, linked in each row, with the date of the last check. None is a complete list, and announced capacity is not output.</li>
+      <li><b>Case study: Thailand and Vietnam.</b> The figures are in <code>data/ev_cases.json</code>, coded by hand and awaiting review. Trade data miss cars made and sold at home, so this part adds single figures on output and sales as reported by the press and trade sites, which cite the Federation of Thai Industries, Vietnam's statistics office and company reports. Only the figures needed for the comparison are quoted, each with its source; no licensed dataset is reproduced. Electric share of sales: battery-electric cars over all vehicles sold in Thailand; VinFast's sales over those of the industry association, VinFast and Hyundai in Vietnam. VinFast's share is close to a lower bound for electric cars there, because other brands also sell some. Electric share of output includes electric pickups. Thai output by type in 2024 is the 2025 figure divided by one plus the published growth rate. The two countries' 2026 figures cover ten and eleven months, so compare shares, not totals. Local content follows each firm's or source's own definition and is not comparable. The verdicts and the last column of the policy table are judgements, not test results.</li>
     </ul>
 
     <h2 id="m-fx">Exchange rates, monetary policy and the balance of payments</h2>
@@ -2871,8 +2900,8 @@ async function load() {
   S.smDyn = await fetch("data/chip_monthly.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.smInd = await fetch("data/sector_policy_semi.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.smPol = await fetch("data/semi_policy.json").then(r => r.ok ? r.json() : null).catch(() => null);
-  const [ebT, ebF, ebM, ebPl, ebPo, ebIn] = await Promise.all([fetch("data/ev_trade.csv").then(r => r.ok ? r.text() : "").catch(() => "")].concat(["ev_flows", "ev_meta", "ev_plants", "ev_policy", "sector_policy_ev"].map(f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null))));
-  S.evb = { trade: new Map(), F: ebF, M: ebM, plants: ebPl, pol: ebPo, ind: ebIn };
+  const [ebT, ebF, ebM, ebPl, ebPo, ebIn, ebCa] = await Promise.all([fetch("data/ev_trade.csv").then(r => r.ok ? r.text() : "").catch(() => "")].concat(["ev_flows", "ev_meta", "ev_plants", "ev_policy", "sector_policy_ev", "ev_cases"].map(f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null))));
+  S.evb = { trade: new Map(), F: ebF, M: ebM, plants: ebPl, pol: ebPo, ind: ebIn, cases: ebCa };
   for (const l of ebT.trim().split("\n").slice(1)) { if (!l) continue; const [c, y, k, ...v] = l.trim().split(","), key = c + "|" + k, [xw, xs, ms, ntr, rca, xidx] = v.map(q => q === "" ? null : +q); if (!S.evb.trade.has(key)) S.evb.trade.set(key, []); S.evb.trade.get(key).push({ y: +y, xw, xs, ms, ntr, rca, xidx }); }
   for (const a of S.evb.trade.values()) a.sort((p, q) => p.y - q.y);
   S.te = { trade: new Map(), cyc: new Map(), J: teJ, M: teM, F: await fetch("data/tech_flows.json").then(r => r.ok ? r.json() : null).catch(() => null) };
@@ -8011,8 +8040,8 @@ function ebEvImp(c) {   // electric and plug-in cars, % of the value of all cars
 function drawEvb() {
   if (!ebReady || $("view-evb").hidden) return;
   const c = $("eb-country").value;
-  drawEbFind(c); drawEbMap(c); drawEbNickel(c); drawEbUp(c); drawEbDep(c); drawEbPlants(c); drawEbPot(c); drawEbOld(c); drawEbRisk(c); drawEbPolicy(); drawSectorGeo(SG_EV, c);
-  $("eb-note").innerHTML = `Sources: UN Comtrade, HS 6-digit (derived shares, ratios and indices only; no trade values are published); World Bank Pink Sheet (CC BY 4.0); IMF Direct Investment Positions; ADB Multiregional Input-Output tables (ADB does not endorse this analysis). Method and caveats: <a href="#methods/m-evb">Methods &amp; sources</a>. Downloads: <a href="data/ev_trade.csv" download>trade indicators (CSV)</a> · <a href="data/ev_flows.json" download>partner flows (JSON)</a> · <a href="data/ev_plants.json" download>plants (JSON)</a> · <a href="data/ev_policy.json" download>tariffs and rules (JSON)</a> · <a href="data/sector_policy_ev.json" download>industrial policy (JSON)</a>.${S.evb.M && S.evb.M.updated ? ` Trade data updated ${esc(S.evb.M.updated)}.` : ""}`;
+  drawEbFind(c); drawEbMap(c); drawEbNickel(c); drawEbUp(c); drawEbDep(c); drawEbPlants(c); drawEbPot(c); drawEbOld(c); drawEbRisk(c); drawEbPolicy(); drawSectorGeo(SG_EV, c); drawEbCase();
+  $("eb-note").innerHTML = `Sources: UN Comtrade, HS 6-digit (derived shares, ratios and indices only; no trade values are published); World Bank Pink Sheet (CC BY 4.0); IMF Direct Investment Positions; ADB Multiregional Input-Output tables (ADB does not endorse this analysis). Method and caveats: <a href="#methods/m-evb">Methods &amp; sources</a>. Downloads: <a href="data/ev_trade.csv" download>trade indicators (CSV)</a> · <a href="data/ev_flows.json" download>partner flows (JSON)</a> · <a href="data/ev_plants.json" download>plants (JSON)</a> · <a href="data/ev_policy.json" download>tariffs and rules (JSON)</a> · <a href="data/sector_policy_ev.json" download>industrial policy (JSON)</a> · <a href="data/ev_cases.json" download>Thailand and Vietnam (JSON)</a>.${S.evb.M && S.evb.M.updated ? ` Trade data updated ${esc(S.evb.M.updated)}.` : ""}`;
   bindTips($("view-evb"));
 }
 function drawEbFind(c) {
@@ -8120,6 +8149,48 @@ function drawEbPolicy() {
   const LK = { ni: "Nickel exports", in: "Inputs and technology from China", us: "Sales to the United States", eu: "Sales to the EU", home: "The home car market" };
   $("eb-policy-note").innerHTML = `${ebHand(P)} These rules change often, so check the source before relying on a row.`;
   $("eb-policy-tab").innerHTML = `<tr><th>Date</th><th>By</th><th>Measure</th><th>Status</th><th>Economies named</th><th>Works through</th></tr>` + P.measures.map(m => `<tr><td style="white-space:nowrap">${ebDay(m.date)}</td><td>${esc(m.by)}</td><td style="min-width:300px"><b>${esc(m.type)}.</b> ${esc(m.what)} <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)}</a></td><td>${esc(m.status)}</td><td>${m.economies.length ? m.economies.map(c => esc(countryName(c))).join(", ") : "None by name"}</td><td>${LK[m.link]}</td></tr>`).join("");
+}
+// ---- case study: Thailand and Vietnam (data/ev_cases.json, hand-coded; shares are worked out here) ----
+const EB_MIX = [["Pickups, combustion", r => r.pickup - r.bevpick, "--ga-6"], ["Cars, combustion", r => r.ice, "--ga-2"], ["Cars, hybrid", r => r.hev, "--ga-4"], ["Cars, plug-in hybrid", r => r.phev, "--ga-3"], ["Battery-electric, cars and pickups", r => r.bev + r.bevpick, "--ga-1"], ["Other trucks and buses", r => r.total - r.ice - r.hev - r.phev - r.bev - r.pickup, "--ga-5"]];
+function ebBars(box, rows, lo, tip) {   // horizontal 100% bars: rows = [label, [[name, share, colour]]]
+  const W = Math.max(300, box.clientWidth || 400), bh = 40, L = 0; let y = 0, g = "";
+  for (const [lab, seg] of rows) { let x = L; g += `<text x="0" y="${y + 12}">${esc(lab)}</text>`;
+    for (const [n, v, col] of seg) { const w = v / lo * (W - L - 2); g += `<rect class="hit" data-tip="${esc(`<b>${esc(lab)}</b><br>${esc(n)}: ${v.toFixed(1)}%`)}" x="${x}" y="${y + 17}" width="${Math.max(0.5, w - 1)}" height="17" fill="var(${col})"/>`;
+      if (w > 30) g += `<text x="${x + w / 2}" y="${y + 30}" text-anchor="middle" pointer-events="none" style="font-size:11px;font-weight:600;fill:#111">${v.toFixed(0)}%</text>`; x += w; }
+    y += bh; }
+  box.innerHTML = `<svg width="${W}" height="${y}" role="img" aria-label="${esc(tip)}">${g}</svg>`;
+}
+function drawEbCase() {
+  const K = S.evb.cases; if (!K) { ["eb-q6", "eb-case", "eb-case-far", "eb-case-stake", "eb-case-how"].forEach(i => $(i).hidden = true); return; }
+  const link = k => { const s = K.sources[k]; return `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`; }, txt = t => esc(t).replace(/\{(\w+)\}/g, (m, k) => K.sources[k] ? `(${link(k)})` : "");
+  const last = a => a[a.length - 1], sh = r => 100 * r.ev / r.total, bevOut = r => 100 * (r.bev + r.bevpick) / r.total, n0 = v => Math.round(v).toLocaleString("en-GB");
+  const TO = K.tha_output.rows, TS = K.sales.tha.rows, VS = K.sales.vnm.rows, VO = K.vnm_output.rows, o = last(TO), t = last(TS), v = last(VS), ys = ebYears(), Y = ys[ys.length - 1];
+  const bat = c => ebChn(ebFlow(c, Y, [3], "m")), old = c => ebSum(c, ["ice", "engine"]), yr = (p, y) => (p.find(q => q[0] === y) || [])[1];
+  const grow = 100 * (VS[1].ev - VS[0].ev) / (VS[1].total - VS[0].total);
+  $("eb-case-note").innerHTML = `${ebHand(K)} Trade figures come from the same data as the rest of this page.`;
+  $("eb-case-list").innerHTML = [
+    `<b>Thailand buys electric faster than it builds electric.</b> Battery-electric cars were ${sh(t).toFixed(0)}% of vehicle sales in ${t.p}, up from ${sh(TS[0]).toFixed(0)}% in ${TS[0].p}, but only ${bevOut(o).toFixed(1)}% of vehicles made. The target is 30% of output by 2030 (${link("nesdc")}).`,
+    `<b>Pickups are the gap.</b> They are ${(100 * o.pickup / o.total).toFixed(0)}% of Thai output, and ${(100 * o.bevpick / o.pickup).toFixed(1)}% of them are electric.`,
+    `<b>Vietnam's change is mostly one firm.</b> VinFast's share of sales rose from ${sh(VS[0]).toFixed(0)}% in ${VS[0].p} to ${sh(v).toFixed(0)}% in ${v.p}. It accounted for about ${grow.toFixed(0)}% of the growth in the market in 2025.`,
+    `<b>Vietnam is catching up in volume.</b> It made ${n0(VO[1].total / 1000)},000 vehicles in 2025, ${(100 * VO[1].total / TO[1].total).toFixed(0)}% of Thailand's output, against ${(100 * VO[0].total / TO[0].total).toFixed(0)}% a year earlier.`,
+    ...(bat("THA") != null && bat("VNM") != null ? [`<b>Both routes run through China.</b> China and Hong Kong supplied ${bat("THA").toFixed(0)}% of Thailand's imported batteries and ${bat("VNM").toFixed(0)}% of Vietnam's in ${Y}. These include batteries for electronics.`] : [])].map(x => `<li>${x}</li>`).join("");
+  $("eb-case-test").innerHTML = `<tr><th>The simple story</th><th>Verdict</th><th>Evidence</th></tr>` + K.tests.map(r => `<tr><td style="min-width:170px">${esc(r.claim)}</td><td style="font-weight:600">${esc(r.verdict)}</td><td style="min-width:320px">${txt(r.why)}</td></tr>`).join("");
+  const box = $("eb-case-far-grid"); box.innerHTML = "";
+  const a = smBox(box, "Electric share of vehicle sales", "Thailand: battery-electric cars. Vietnam: VinFast. % of all vehicles sold"), b = smBox(box, "What Thai factories make", "% of all vehicles made");
+  ebBars(a, [...TS.map(r => ["Thailand, " + r.p, [["Battery-electric", sh(r), "--ga-1"]]]), ...VS.map(r => ["Vietnam, " + r.p, [["VinFast", sh(r), "--ga-4"]]])], 50, "Electric share of vehicle sales in Thailand and Vietnam");
+  ebBars(b, TO.map(r => [r.p, EB_MIX.map(([l, f, col]) => [l, 100 * f(r) / r.total, col])]), 100, "Thai vehicle output by type");
+  b.insertAdjacentHTML("beforeend", `<div class="legend">${fxLeg(EB_MIX.map(([l, , col]) => [l, col, "box"]))}</div>`);
+  const row = (l, A, f) => `<tr><td>${l}</td>${A.map(r => `<td class="num">${f(r)}${/^\d+$/.test(r.p) ? "" : ` <span class="meta">(${r.p.replace(/ \d+$/, "")})</span>`}</td>`).join("")}</tr>`;
+  $("eb-case-far-tab").innerHTML = `<tr><th>Measure</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026 so far</th></tr>` +
+    row("Thailand: vehicles made", TO, r => n0(r.total)) + row("Thailand: battery-electric vehicles made", TO, r => n0(r.bev + r.bevpick)) + row("Thailand: combustion cars made", TO, r => n0(r.ice)) + row("Thailand: vehicles sold", TS, r => n0(r.total)) + row("Thailand: battery-electric cars sold", TS, r => n0(r.ev)) +
+    row("Vietnam: vehicles made", VO, r => n0(r.total)) + row("Vietnam: vehicles sold", VS, r => n0(r.total)) + row("Vietnam: VinFast cars sold", VS, r => n0(r.ev));
+  $("eb-case-far-src").innerHTML = `Sources: Thai output ${K.tha_output.src.map(link).join(", ")} and ${link("jetro")}; 2024 by type is worked back from published growth rates. Thai sales ${K.sales.tha.src.map(link).join(", ")}. Vietnamese sales ${K.sales.vnm.src.map(link).join(", ")}; they cover the industry association, VinFast and Hyundai, not every importer, and 2024 is rounded. Vietnamese output ${K.vnm_output.src.map(link).join(", ")}.`;
+  const g = $("eb-case-stake-grid"); g.innerHTML = "";
+  const p = smBox(g, "Combustion vehicles and engines", "% of goods exports"), q = smBox(g, "Domestic value added in transport equipment exports", "% of GDP"), two = f => [["THA", "--ga-1"], ["VNM", "--ga-4"]].map(([c, col]) => ({ lab: countryName(c), col, pts: f(c) })), dv = c => ebDva(c, "c15").filter(r => r.y >= 2007).map(r => [r.y, r.d]);
+  smLines(p, two(old), { d: 1 }); smLines(q, two(dv), { d: 2 });
+  const T = old("THA"), V = old("VNM"), X = K.tha_exports_2025, dT = dv("THA"), dV = dv("VNM"), e = c => last(ebPts(c, "ev", "xs"));
+  $("eb-case-stake-read").innerHTML = `<b>Thailand has much more to lose.</b> Combustion vehicles and engines were ${last(T)[1].toFixed(1)}% of its goods exports in ${last(T)[0]}, down from ${yr(T, 2017).toFixed(1)}% in 2017. Electric and plug-in cars were ${e("THA")[1].toFixed(2)}%, so they have not filled the gap. Of ${n0(X.total)} vehicles exported in 2025, ${n0(X.bev)} were battery-electric cars (${link("mx25")}). In Vietnam combustion vehicles and engines were ${last(V)[1].toFixed(1)}% of goods exports in ${last(V)[0]}, so there is little to lose and little to build on. Domestic value added from transport equipment exports went from ${yr(dT, 2017).toFixed(1)}% to ${last(dT)[1].toFixed(1)}% of GDP in Thailand between 2017 and ${last(dT)[0]}, and from ${yr(dV, 2017).toFixed(1)}% to ${last(dV)[1].toFixed(1)}% in Vietnam. So the shift shows in the mix of Thai exports but not yet in what the sector as a whole earns. The fall in the export share is not all due to electric cars: other exports also grew faster, and demand was weak.`;
+  $("eb-case-how-tab").innerHTML = `<tr><th>What it takes</th><th>Thailand</th><th>Vietnam</th><th>SEASC's reading</th></tr>` + K.levers.map(r => `<tr><td style="font-weight:600;min-width:120px">${esc(r.k)}</td><td style="min-width:220px">${txt(r.tha)}</td><td style="min-width:220px">${txt(r.vnm)}</td><td style="min-width:170px">${esc(r.read)}</td></tr>`).join("");
 }
 const SG_EV = { pre: "eb", head: "eb-q5", chain: "evb", F: () => S.evb.F, econ: () => EB_ECON,
   rows: [["Sells nickel ore to", [0], "x"], ["Sells ferronickel and pig iron to", [1], "x"], ["Sells battery nickel and chemicals to", [2], "x"], ["Buys batteries from", [3], "m"], ["Sells batteries to", [3], "x"], ["Buys electric cars from", [4], "m"], ["Sells electric cars to", [4], "x"], ["Sells combustion vehicles to", [5], "x"]],
