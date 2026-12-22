@@ -61,6 +61,7 @@
   #view-evb .scroll { overflow-x: auto; } #view-evb table.sct { min-width: 720px; }
   #view-ai .scroll { overflow-x: auto; } #view-ai table.sct { min-width: 720px; }
   #gb-panel .scroll { overflow-x: auto; } #gb-panel table.sct { min-width: 720px; }
+  #gst-panel .scroll { overflow-x: auto; } #gst-panel table.sct { min-width: 640px; }
   #view-min .scroll { overflow-x: auto; } #view-min table.sct { min-width: 720px; }
   h2.sm-q { font-size: 18px; margin: 30px 0 10px; }
   h3.sub { font-size: 13px; margin: 8px 0 4px; color: var(--text-secondary); font-weight: 600; }
@@ -1269,7 +1270,7 @@
     </div>
     <div class="panel" id="cr-vuln">
       <h2 style="margin-top:0">Vulnerability now</h2>
-      <p class="meta">Standard early-warning indicators, each with a watch mark and a high mark from the literature where one exists (hover over "basis" under each name; the full list is on Methods &amp; sources). Compare today with the eve of the Global Financial Crisis (2007) and of the Asian Financial Crisis (1996). Flags count vulnerabilities; they are not weighted into a score, and they are <b>not a forecast</b>. Grey values are more than five years old and are not counted.</p>
+      <p class="meta">Standard early-warning indicators, each with a watch mark and a high mark from the literature where one exists (hover over "basis" under each name; the full list is on Methods &amp; sources). Compare today with the eve of the Global Financial Crisis (2007) and of the Asian Financial Crisis (1996). Flags count vulnerabilities; they are not weighted into a score (an experimental score is in the next panel), and they are <b>not a forecast</b>. Grey values are more than five years old and are not counted.</p>
       <div class="controls"><label>Show values for <select id="cr-year"><option value="latest">Latest available</option><option value="2007">2007, eve of the GFC</option><option value="1996">1996, eve of the AFC</option></select></label></div>
       <div class="scroll"><table class="sct ep cr-v" id="cr-vtab"></table></div>
       <div class="legend"><span><i class="st-a"></i>Watch</span><span><i class="st-r"></i>High</span><span><i style="background:var(--surface-0);border:1px solid var(--border)"></i>Not scored or stale</span><span>SEASC = estimated here (see Methods)</span></div>
@@ -1284,6 +1285,23 @@
         <li>Credit-to-GDP gaps from the BIS cover only Indonesia, Malaysia, Singapore and Thailand; for the others SEASC estimates the gap from World Bank bank-credit data, which is shorter and noisier.</li>
       </ul>
       <p><button class="dl" id="dl-cr-vuln">Download the vulnerability table (CSV)</button></p>
+    </div>
+    <div class="panel" id="gst-panel" hidden>
+      <h2 style="margin-top:0">Growth stress gauge (experimental)</h2>
+      <p class="meta">One score per economy: the equal-weighted average of up to eight vulnerabilities, each measured against what the region had seen up to that year. The <b>alarm line</b> marks the top fifth of all scores so far. The gauge was tested against past downward breaks in average GDP growth. <b>It flags stress and misses about half of the breaks, so it is not a forecast, and no break probabilities are given.</b> Details on <a href="#" data-goto="methods" data-anchor="m-stress">Methods &amp; sources</a>.</p>
+      <h3 class="sub" id="gst-now-h">1. Latest reading</h3>
+      <svg id="gst-now" role="img" aria-label="Latest stress score by economy against the alarm line"></svg>
+      <div class="legend" id="gst-now-legend"></div>
+      <p id="gst-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <h3 class="sub" style="margin-top:18px">2. The score over time</h3>
+      <div class="controls"><label>Economy <select id="gst-country"></select></label></div>
+      <svg id="gst-hist" role="img" aria-label="Stress score over time for one economy, with the alarm line and growth breaks"></svg>
+      <div class="legend" id="gst-hist-legend"></div>
+      <h3 class="sub" style="margin-top:18px">3. Track record: did the alarm sound before past growth breaks?</h3>
+      <p class="meta" id="gst-tr-note"></p>
+      <div class="scroll"><table class="sct" id="gst-tab"></table></div>
+      <p id="gst-tr-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <p><a class="dl" href="data/growth_stress.csv" download>Stress scores by year (CSV)</a></p>
     </div>
   </section>
 
@@ -2364,7 +2382,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, quarterly and monthly fast indicators for the quarterly break tests (IMF, BIS) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-growthbreaks">Growth breaks and duration</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-min">Critical minerals</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-growthbreaks">Growth breaks and duration</a> · <a href="#m-crisis">Crises</a> · <a href="#m-stress">Growth stress gauge</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-min">Critical minerals</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-home">Home page dashboard</h2>
     <p>The Home page summarises growth, potential and resilience for the 11 economies, how fast different features of an economy change, and current developments. It shows results only; the tests behind them are on the theme pages. Every number on it is recomputed from the site's data at each refresh, and a table under <i>About the numbers on this page</i> lists each precise claim with its data file, calculation and method note.</p>
@@ -2907,6 +2925,21 @@
     </ul>
     </details>
 
+    <h2 id="m-stress">Growth stress gauge (experimental)</h2>
+    <p>The gauge on the Crises tab is produced by <code>scripts/growth_stress.py</code> (outputs <code>data/growth_stress.json</code> and <code>data/growth_stress.csv</code>) in the monthly indicator update. It asks whether a simple measure of vulnerability was high before past downward breaks in real GDP growth. It flags stress; it is <b>not a forecast</b>, and there are too few breaks to publish probabilities. Test figures below are from the first run (December 2026); the panel shows the current ones.</p>
+    <ul>
+      <li><b>Score.</b> The equal-weighted average of up to eight measures, at least three of them needed: the three-year rise in credit/GDP (BIS credit for Indonesia, Malaysia, Singapore and Thailand, else WDI bank credit); investment/GDP above its own previous ten-year average; the current account deficit; short-term external debt as % of reserves; low reserves (months of imports); external debt (% of GNI); general government debt (IMF WEO); and consumer price inflation (capped at 50%). No weight is estimated, so none is fitted to past breaks. Singapore's public debt is left out because it is matched by government assets. Timor-Leste is left out because oil dominates its GDP.</li>
+      <li><b>Using only what was known.</b> Each measure is standardised against all economies' values up to and including that year, capped at three standard deviations. Later years never enter, but the data are today's revised figures, not those published at the time, and many come out a year late. With scores one year older, the ranking measure below falls from 0.77 to 0.73.</li>
+      <li><b>Alarm line.</b> The 80th percentile of all scores from 1970 up to that year, a judgement. It moves as history accumulates.</li>
+      <li><b>Breaks.</b> Downward breaks in average growth from <a href="#m-growthbreaks">How long growth breaks last</a>. A year counts as followed by a break if one starts in the next three years. The break year and the two years after it are left out, so high scores caused by the break itself do not count. Breaks can be dated only once five years of the new growth rate are known, so the most recent years are not tested.</li>
+      <li><b>Severe external shock.</b> A year in which the worse of the real and financial external shocks from <a href="#m-turning">Speed and turning points</a> reached at least one standard deviation within the next two years. This is known only afterwards: it answers "what if a shock comes", not "will one come".</li>
+      <li><b>How good is the ranking?</b> The measure (area under the ROC curve) is the chance that a year before a break scores higher than a calm year: 0.5 is a coin toss, 1 is perfect. It is 0.77 for the breaks in average growth, between 0.74 and 0.84 when any one economy is left out. Moving the breaks to random years and economies, with breaks in the same episode kept together, gives a score this high about 3% of the time. Against the wider set of downward turning points it is 0.53, no better than chance, so the result depends on which definition of a break is used.</li>
+      <li><b>Why fast growth is not in the score.</b> Fast recent growth also seems to warn of breaks (0.71 to 0.72). It does as well or better on 400 sets of simulated growth series that have no break but the same average, spread and persistence (0.76 to 0.81 on average). Dating methods pick out stretches of high growth as the "before" period, so the link is built in. On the same simulations the stress score averages 0.54 and matches its actual result in about 6% of runs.</li>
+      <li><b>A choice made after testing.</b> A version that added fast growth scored higher at first (0.80) and was dropped after the simulation test. The eight measures and equal weights were set before testing, but the choice to publish this version was made after seeing the results.</li>
+      <li><b>Latest reading.</b> Measures missing in the latest year are carried forward up to two years. Myanmar is not scored now because too few of its measures are recent.</li>
+      <li><b>Not covered.</b> Contagion, banking weakness, currency mismatches, politics and pandemics. The gauge missed Thailand and Indonesia in 1997, and the Laos and Myanmar breaks of 2020 coincide with COVID-19.</li>
+    </ul>
+
     <h2 id="m-shock">Shock watch: case studies of external shocks</h2>
     <p>The Shock watch tab holds dated case studies of large external shocks: the current <b>Middle East conflict 2026</b> (US and Israeli strikes on Iran from 28 February 2026 and disruption of shipping through the Strait of Hormuz), the <b>US–China trade conflict</b> since 2018, four past shocks compared on realised data (including the <b>Russia–Ukraine war 2022</b>), and forward-looking <b>Taiwan crisis scenarios</b> (a blockade or quarantine, and a war). Each case is an entry in <code>scripts/shock_watch.py</code> (<code>CASES</code>), so later shocks (tariffs, a slowdown in China) can be added without changing the page. Data are rebuilt monthly by the "Update shock watch" workflow (<code>data/shock_watch.json</code>); the input-output components come from the ADB MRIO workflow (<code>data/shock_energy.csv</code>, <code>data/shock_energy_sectors.csv</code>). Results are <b>exposure and first-round scenario effects, not measured impacts</b>: annual national accounts for 2026 are not yet available.</p>
     <ul>
@@ -3223,6 +3256,7 @@ async function load() {
   S.gb = await fetch("data/growth_breaks.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.hf = await fetch("data/hf_breaks.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.cr = await fetch("data/crisis.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  S.gst = await fetch("data/growth_stress.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.dg = await fetch("data/diagnostics.json").then(r => r.ok ? r.json() : null).catch(() => null);
   const [phJ, phC] = await Promise.all([fetch("data/policy_horizons.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/policy_horizons_panel.csv").then(r => r.ok ? r.text() : "").catch(() => "")]);
   S.ph = phJ; { const ln = phC.trim().split("\n"), hd = (ln[0] || "").split(",");
@@ -3381,7 +3415,7 @@ const NAV = [
     ["min", "Critical minerals", "Rare earths, tin, nickel and others: who digs, who refines, what trade data miss, export bans and controls"],
     ["ai", "Artificial intelligence", "AI hardware, data centres and power, use and jobs, US chip limits, ties to the major powers"]] },
   { name: "Shocks & resilience", pages: [
-    ["crisis", "Crises", "What past crises cost; vulnerability now"],
+    ["crisis", "Crises", "What past crises cost; vulnerability now; growth stress gauge"],
     ["shock", "Shock watch", "Case studies of live external shocks"],
     ["disaster", "Natural disasters", "Floods, storms, drought, haze, earthquakes: how long effects last"],
     ["fx", "Exchange rates & monetary policy", "Short and long swings, equilibrium, pass-through, the Fed, balance of payments"]] },
@@ -5338,6 +5372,7 @@ const crLoss = v => v == null ? "–" : v < 0 ? `${crSign(v)}% (output stayed ab
 const crRecover = v => v.peak == null ? "no fall" : v.recovered ? `${v.recover}` : `not yet (${v.not_yet}+)`;
 
 function crisisSetup() {
+  gstSetup();
   if (!S.cr) { $("view-crisis").innerHTML = `<p>Crisis data not available yet.</p>`; return; }
   const have = new Set(Object.values(S.cr.back).flatMap(o => Object.keys(o)));
   $("cr-country").innerHTML = S.cat.countries.filter(c => have.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("cr-country").value = "IDN";
@@ -5361,10 +5396,73 @@ function crisisSetup() {
   };
 }
 
+// ---- Growth stress gauge (data/growth_stress.json, scripts/growth_stress.py) ----
+const gstNum = (v, k = 2) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(k);
+function gstSetup() {
+  if (!S.gst) return;
+  $("gst-panel").hidden = false;
+  $("gst-country").innerHTML = Object.keys(S.gst.now).filter(c => S.gst.history[c].length).map(c => `<option value="${c}">${esc(countryName(c))}</option>`).join("");
+  $("gst-country").value = "IDN"; $("gst-country").onchange = drawStress;
+  let w0 = 0;
+  new ResizeObserver(() => { const w = $("gst-panel").clientWidth; if (w && w !== w0) { w0 = w; drawStress(); } }).observe($("gst-panel"));
+}
+
+function drawStress() {
+  if (!S.gst || $("view-crisis").hidden) return;
+  const D = S.gst, nm = c => esc(countryName(c)), line = new Map(D.line), T = D.track.breaks, U = D.track.turning, H = D.settings.horizon, pc = a => Math.round(100 * a.breaks / a.years);
+  const ON = "var(--ga-2)", OFF = "var(--ga-1)", INKL = "stroke:var(--text-primary)";
+  // 1. latest reading
+  { const el = $("gst-now"), W = spW(el), L = line.get(D.year), sc = Object.keys(D.now).filter(c => D.now[c].score != null).sort((a, b) => D.now[b].score - D.now[a].score), no = Object.keys(D.now).filter(c => D.now[c].score == null);
+    const v = sc.map(c => D.now[c].score), lo = Math.floor(Math.min(...v, 0) * 2 - .2) / 2, hi = Math.ceil(Math.max(...v, L) * 2 + .4) / 2, m = { t: 18, r: 44, b: 34, l: 88 }, rh = 24, H1 = m.t + (sc.length + no.length) * rh + m.b;
+    const x = q => m.l + (q - lo) / (hi - lo) * (W - m.l - m.r); let g = "";
+    for (let q = lo; q <= hi + 1e-9; q += .5) g += `<line x1="${x(q)}" x2="${x(q)}" y1="${m.t}" y2="${H1 - m.b}" stroke="var(--grid)"/><text x="${x(q)}" y="${H1 - m.b + 14}" text-anchor="middle">${gstNum(q, 1)}</text>`;
+    sc.concat(no).forEach((c, i) => {
+      const n = D.now[c], y = m.t + i * rh + rh / 2, col = n.alarm ? ON : OFF;
+      g += `<text x="${m.l - 8}" y="${y + 3.5}" text-anchor="end" style="fill:var(--text-primary)">${nm(c)}</text>`;
+      if (n.score == null) { g += `<text x="${m.l + 4}" y="${y + 3.5}">not scored: too few recent data${n.last_scored ? ` (last score ${n.last_scored})` : ""}</text>`; return; }
+      const tip = `<b>${nm(c)}, ${D.year}</b><br>Score ${gstNum(n.score)} against an alarm line of ${gstNum(L)}<br>` + D.parts.map(p => { const q = n.parts[p.id]; return q ? `${esc(p.measure)}: ${gstNum(q.value, 1)} ${esc(p.unit)}${q.year < D.year ? ` (${q.year})` : ""}, stress ${q.z > 0 ? "+" : ""}${gstNum(q.z, 1)}` : `${esc(p.measure)}: no data`; }).join("<br>");
+      g += `<line x1="${x(0)}" x2="${x(n.score)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/>` + (n.alarm ? `<rect x="${x(n.score) - 4.5}" y="${y - 4.5}" width="9" height="9" transform="rotate(45 ${x(n.score)} ${y})" fill="${col}"/>` : `<circle cx="${x(n.score)}" cy="${y}" r="5" fill="${col}"/>`) +
+        `<text x="${n.score < 0 ? x(n.score) - 9 : Math.max(x(n.score), Math.abs(x(n.score) - x(L)) < 40 ? x(L) : 0) + 9}" y="${y + 3.5}" text-anchor="${n.score < 0 ? "end" : "start"}">${gstNum(n.score)}</text><rect class="hit" data-tip="${esc(tip)}" x="0" y="${y - rh / 2}" width="${W}" height="${rh}" fill="transparent"/>`;
+    });
+    g = `<line x1="${x(0)}" x2="${x(0)}" y1="${m.t}" y2="${H1 - m.b}" stroke="var(--text-secondary)"/>` + g + `<line x1="${x(L)}" x2="${x(L)}" y1="${m.t - 4}" y2="${m.t + sc.length * rh}" style="${INKL}" stroke-dasharray="4 3" stroke-width="1.5" pointer-events="none"/><text x="${x(L)}" y="${m.t - 8}" text-anchor="middle" style="fill:var(--text-primary)">alarm line ${gstNum(L)}</text><text x="${(m.l + W - m.r) / 2}" y="${H1 - 4}" text-anchor="middle">Stress score (0 = the region's average so far)</text>`;
+    el.outerHTML = `<svg id="gst-now" role="img" aria-label="Latest stress score by economy against the alarm line" viewBox="0 0 ${W} ${H1}" width="${W}" height="${H1}">${g}</svg>`;
+    $("gst-now-h").textContent = `1. Latest reading (${D.year})`;
+    $("gst-now-legend").innerHTML = `<span><i style="background:${OFF};border-radius:50%"></i>Below the alarm line</span><span><i style="background:${ON};transform:rotate(45deg) scale(.8)"></i>At or above it</span><span>Hover or tap a row for the eight parts</span>`;
+    const up = sc.filter(c => D.now[c].alarm), top = c => D.parts.filter(p => D.now[c].parts[p.id] && D.now[c].parts[p.id].z >= .5).sort((a, b) => D.now[c].parts[b.id].z - D.now[c].parts[a.id].z).map(p => p.label.toLowerCase());
+    $("gst-read").innerHTML = up.length ? up.map(c => { const h = new Map(D.history[c]), pv = h.get(D.year - 1), t = top(c); return `<b>${nm(c)}</b> is ${D.now[c].score - L < .1 ? "only just " : ""}above the line${t.length ? `, mainly on ${gbList(t)}` : ""}${pv != null && Math.abs(pv - D.now[c].score) >= .1 ? `. Its score ${pv > D.now[c].score ? "fell" : "rose"} from ${gstNum(pv)} in ${D.year - 1} to ${gstNum(D.now[c].score)}` : ""}.`; }).join(" ") + (up.length < sc.length ? " The other scored economies are below it." : "") : "No scored economy is above the alarm line.";
+    $("gst-read").innerHTML += " A low score does not mean safe: see the misses below."; }
+  // 2. history
+  { const c = $("gst-country").value, el = $("gst-hist"), W = spW(el), H2 = 240, m = { t: 20, r: 12, b: 24, l: 36 }, h = D.history[c], y0 = D.settings.start, y1 = D.year;
+    const vals = h.map(p => p[1]).concat(D.line.map(p => p[1])), lo = Math.floor(Math.min(...vals, 0) * 2) / 2, hi = Math.ceil(Math.max(...vals) * 2) / 2;
+    const x = v => m.l + (v - y0) / (y1 - y0) * (W - m.l - m.r), y = v => m.t + (hi - v) / (hi - lo) * (H2 - m.t - m.b); let g = "";
+    for (let v = lo; v <= hi + 1e-9; v += .5) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(v) + 3}" text-anchor="end">${gstNum(v, 1)}</text>`;
+    for (let v = Math.ceil(y0 / 10) * 10; v <= y1; v += 10) g += `<text x="${x(v)}" y="${H2 - 6}" text-anchor="middle">${v}</text>`;
+    const br = D.breaks.filter(b => b.country === c && b.year >= y0);
+    for (const b of br) g += `<line x1="${x(b.year)}" x2="${x(b.year)}" y1="${m.t}" y2="${H2 - m.b}" style="${INKL}" stroke-width="1.5"/><text x="${x(b.year)}" y="${m.t - 6}" text-anchor="${x(b.year) > W - 70 ? "end" : "middle"}" style="fill:var(--text-primary)">break ${b.year}</text>`;
+    const path = a => a.map((p, i) => `${i && p[0] - a[i - 1][0] === 1 ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+    g += `<path d="${path(D.line)}" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" stroke-dasharray="4 3"/><path d="${path(h)}" fill="none" stroke="${OFF}" stroke-width="2"/>`;
+    const bw = (W - m.l - m.r) / (y1 - y0);
+    for (const [t, v] of h) { const al = v >= line.get(t);
+      if (al) g += `<rect x="${x(t) - 4}" y="${y(v) - 4}" width="8" height="8" transform="rotate(45 ${x(t)} ${y(v)})" fill="${ON}" stroke="var(--surface-1)"/>`;
+      g += `<rect class="hit" data-tip="${esc(`<b>${nm(c)}, ${t}</b><br>Score ${gstNum(v)}, alarm line ${gstNum(line.get(t))}${al ? "<br>Alarm" : ""}`)}" x="${x(t) - bw / 2}" y="${m.t}" width="${bw}" height="${H2 - m.t - m.b}" fill="transparent"/>`; }
+    el.outerHTML = `<svg id="gst-hist" role="img" aria-label="Stress score over time, ${nm(c)}, with the alarm line and growth breaks" viewBox="0 0 ${W} ${H2}" width="${W}" height="${H2}">${g}</svg>`;
+    $("gst-hist-legend").innerHTML = `<span><i style="background:${OFF};height:3px;vertical-align:3px"></i>Stress score</span><span><i style="background:${ON};transform:rotate(45deg) scale(.8)"></i>Alarm year</span><span><i style="background:none;border:0;border-top:2px dashed var(--text-secondary);border-radius:0;height:0;vertical-align:3px"></i>Alarm line</span><span>${br.length ? "Vertical line: downward growth break" : `No downward growth break found since ${y0}`}</span>`; }
+  // 3. track record
+  { const E = T.events, S1 = E.filter(e => e.scored), hit = S1.filter(e => e.flagged), miss = S1.filter(e => !e.flagged), bn = e => `${nm(e.country)} ${e.year}`;
+    $("gst-tr-note").innerHTML = `Each downward break in average growth since ${D.settings.start} (dates from the Structural breaks tab), with the highest score in the ${H} years before it. Scores use only data up to each year, as revised since.`;
+    $("gst-tab").innerHTML = `<thead><tr><th>Break</th><th>Alarm before it?</th><th>Alarm years</th><th class="num">Highest score</th><th class="num">Alarm line that year</th></tr></thead><tbody>` +
+      E.map(e => `<tr><td>${bn(e)}</td>` + (e.scored ? `<td><span class="chip ${e.flagged ? "st-g" : "st-r"}">${e.flagged ? (e.gap < .01 ? "✓ Only just" : "✓ Yes") : "✕ Missed"}</span></td><td>${e.alarm_years.join(", ") || "–"}</td><td class="num">${gstNum(e.score)} (${e.peak_year})</td><td class="num">${gstNum(e.line)}</td></tr>` : `<td colspan="4" class="meta">No score: too few data before the break</td></tr>`)).join("") + `</tbody>`;
+    const as = T.alarm_shock, ns = T.no_alarm_shock;
+    $("gst-tr-read").innerHTML = `<b>Caught ${hit.length} of ${S1.length}; missed ${gbList(miss.map(bn)) || "none"}.</b> A break followed within ${H} years in ${T.alarm.breaks} of ${T.alarm.years} alarm years (${pc(T.alarm)}%), against ${T.no_alarm.breaks} of ${T.no_alarm.years} years without an alarm (${pc(T.no_alarm)}%). The other ${T.alarm.years - T.alarm.breaks} alarm years were false alarms. ` +
+      `<b>When a severe external shock followed,</b> the counts were ${as.breaks} of ${as.years} years with an alarm and ${ns.breaks} of ${ns.years} without one; these rest on very few breaks. ` +
+      `<b>The result is fragile:</b> against the wider set of ${U.events.filter(e => e.scored).length} downward turning points, the score ranks years ${U.score.auc < .6 ? "little better than" : "better than"} a coin toss (${gstNum(U.score.auc)}, where 0.5 is a coin toss and 1 is perfect; ${gstNum(T.score.auc)} for the breaks in the table).`; }
+  bindTips($("gst-panel"));
+}
+
 function drawCrisis() {
   if (!S.cr || $("view-crisis").hidden) return;
   const code = $("cr-country").value, kid = $("cr-crisis").value;
-  drawCrCharts(code); drawCrTable(kid, code); drawCrScars(kid, code); drawCrVuln(code);
+  drawCrCharts(code); drawCrTable(kid, code); drawCrScars(kid, code); drawCrVuln(code); drawStress();
   bindTips($("view-crisis"));
 }
 
