@@ -32,7 +32,7 @@ ORDER = list(SEA) + ["CHN", "TWN", "HKG", "JPN", "KOR", "IND", "USA", "MEX", "EU
 
 # chain -> stages: (label, plus codes, minus codes)
 CHAINS = {
-    "elec": {"label": "Electronics and semiconductors", "years": [2010, 2017, 2023], "stages": [
+    "elec": {"label": "Electronics and semiconductors", "years": [2010, 2017, 2023, 2025], "stages": [
         ("Materials (silicon, rare earths)", ["280461", "280469", "280530", "2846"], []),
         ("Wafers and chip-making machines", ["381800", "8486"], []),
         ("Chips and discrete semiconductors", ["8542", "854110", "854121", "854129", "854130", "854160", "854190", "852351", "852352", "852359"], []),

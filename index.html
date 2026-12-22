@@ -1663,7 +1663,7 @@
   </section>
 
   <section id="view-semi" hidden>
-    <p class="lead">Chips are Southeast Asia's largest strategic technology sector. This page asks the same four questions that every sector page will ask: <b>where each economy sits in the chain</b> and whether it is moving up, <b>who it depends on</b>, <b>what the sector adds to economic potential</b>, and <b>how exposed it is</b> to shocks, export controls and tariffs. Technology waves and the electronics cycle are on the <a href="#technology">Technology overview</a>.</p>
+    <p class="lead">Chips are Southeast Asia's largest strategic technology sector. This page asks the same five questions that every sector page will ask: <b>where each economy sits in the chain</b> and whether it is moving up, <b>who it depends on</b>, <b>what the sector adds to economic potential</b>, <b>how exposed it is</b> to shocks, export controls and tariffs, and <b>how it sits between the major powers</b>. Technology waves and the electronics cycle are on the <a href="#technology">Technology overview</a>.</p>
     <div id="sm-empty" class="banner" hidden>Semiconductor results have not been produced yet. They appear after the "Update technology" workflow runs <code>scripts/tech.py</code>.</div>
     <div class="panel" id="sm-find">
       <h2 style="margin-top:0">What the numbers say</h2>
@@ -1768,6 +1768,31 @@
       <h2 style="margin-top:0">Tariffs and export controls to watch</h2>
       <p class="meta" id="sm-policy-note"></p>
       <div class="scroll"><table class="sct" id="sm-policy-tab"></table></div>
+    </div>
+    <h2 class="sm-q" id="sm-q5">5. In whose orbit? The sector between the major powers</h2>
+    <div class="panel" id="sm-geo">
+      <h2 style="margin-top:0">Ties to each power</h2>
+      <p class="meta" id="sm-geo-note"></p>
+      <ul class="sct-list" id="sm-geo-find" style="margin-top:4px"></ul>
+      <div class="scroll"><table class="sct te-heat" id="sm-geo-tab"></table></div>
+    </div>
+    <div class="panel" id="sm-tilt">
+      <h2 style="margin-top:0">China or the United States: which way each economy leans</h2>
+      <p class="meta" id="sm-tilt-note"></p>
+      <div class="scroll"><div id="sm-tilt-chart"></div></div>
+      <div class="legend" id="sm-tilt-leg"></div>
+      <div class="scroll"><table class="sct" id="sm-tilt-tab"></table></div>
+    </div>
+    <div class="panel" id="sm-lever">
+      <h2 style="margin-top:0">Where the powers have leverage</h2>
+      <p class="meta" id="sm-lever-note"></p>
+      <div class="scroll"><table class="sct te-heat" id="sm-lever-tab"></table></div>
+      <p id="sm-lever-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="sm-indpol">
+      <h2 style="margin-top:0">Industrial policy: who is paying for chips</h2>
+      <p class="meta" id="sm-indpol-note"></p>
+      <div class="scroll"><table class="sct" id="sm-indpol-tab"></table></div>
     </div>
     <p class="meta" id="sm-note"></p>
   </section>
@@ -2552,7 +2577,7 @@
     </ul></details>
 
     <h2 id="m-semi">Semiconductors</h2>
-    <p>The Semiconductors page is the template for sector pages. Each asks four questions tied to the analytical framework: position in the chain (structure), dependence on suppliers, buyers and investors (external linkages), contribution to exports and value added (economic potential), and exposure (resilience). It uses the product groups, HS codes and measures set out under <a href="#m-tech">Technology</a>, and adds the following.</p>
+    <p>The Semiconductors page is the template for sector pages. Each asks five questions tied to the analytical framework: position in the chain (structure), dependence on suppliers, buyers and investors (external linkages), contribution to exports and value added (economic potential), exposure (resilience), and ties to the major powers (geoeconomics). It uses the product groups, HS codes and measures set out under <a href="#m-tech">Technology</a>, and adds the following.</p>
     <ul>
       <li><b>Averages.</b> "Latest" is the average of an economy's latest three years of data; "ten years earlier" is the three years ending ten years before. World totals leave out Taiwan, which does not report to UN Comtrade, so all shares of world exports are somewhat overstated.</li>
       <li><b>Role.</b> Buyer: under 0.5% of world chip exports. Otherwise by net trade ratio in chips: exporter (above 0.1), hub (between −0.1 and 0.1) or exports chips but imports more (below −0.1). An economy also exports machines if it has at least 1% of world exports of chip manufacturing equipment and a net trade ratio above 0.1.</li>
@@ -2565,6 +2590,9 @@
       <li><b>Trade network.</b> Computed by MyEcons (myecons.com) from annual bilateral UN Comtrade data for 50 economies from 2010, and copied each month by <code>scripts/sync_chip_network.py</code> into <code>data/chip_network.json</code>. Seven Southeast Asian economies are covered (Cambodia, Indonesia, Malaysia, the Philippines, Singapore, Thailand and Vietnam). Four parts of the chain (equipment and wafers, chips, boards and components, computers and phones) and the whole chain are analysed separately. Flows are importer-reported where available, otherwise exporter-reported, always so for imports into Taiwan. Because Taiwan is included and the rest of the world is not, shares differ from the world shares elsewhere on the page. For chips in 2010, a year in both data sets, the largest flows match SEASC's own supply-chain data to within a few percent in most cases.</li>
       <li><b>Network measures.</b> The map shows up to 120 of the strongest links that pass a disparity filter (α = 0.05), which keeps flows that are large relative to both partners' other flows. PageRank counts links to central partners more: on the export side it is high for suppliers of central buyers, on the import side for buyers from central suppliers. Betweenness is how often an economy lies on the strongest paths between others (distance = 1 ÷ flow). Ties share a rank. Trading blocs are Louvain communities on the undirected, weighted web (resolution 1); boundaries can move with small changes in flows, so the page calls a pattern lasting only if it holds in at least three-quarters of the years. Re-exports raise the centrality of Singapore and Hong Kong, and values mix prices with volumes.</li>
       <li><b>Gains in the US market.</b> PPML gravity estimates by stage with exporter-year, importer-year and country-pair fixed effects, standard errors clustered by pair. Each figure is the change in a pair's trade from 2019 relative to its earlier trade and to both economies' overall trade in the same year. It is consistent with trade diversion after the US tariffs on China but does not prove it, and the pandemic, the chip shortage and the AI boom fall in the same years.</li>
+      <li id="m-sector-geo"><b>Geoeconomics of a sector.</b> The same design is used on every sector page. Partner shares come from <code>data/tech_flows.json</code>, over the first and latest years it holds. The partners follow the <a href="#m-geo">Geoeconomics</a> page, plus Taiwan and Hong Kong, which matter for technology trade; Australia and the UK are within "Others". The tilt uses that page's formula, 100 × (China − US) ÷ (China + US), but counts Hong Kong with China, because most chips shipped there move on to the mainland. The whole-economy tilt beside it covers trade, value added and investment and counts mainland China alone, so compare directions, not exact values. For semiconductors, inputs are wafers, machines and chips bought abroad; markets are sales of chips, components and finished electronics. No tilt is shown where trade with either is below the data's rounding limit. A tilt of 20 or more either way counts as leaning, SEASC's choice of threshold. "Connector" means inputs lean to China and markets to the United States; it does not show that the same goods are passed on.</li>
+      <li><b>Leverage.</b> Each column pairs a type of policy with the trade it would act on. For chips sold to the US or China, the partner's share of chip exports is multiplied by chips' share of all goods exports (latest three-year average), to show what is at stake for the whole economy. The other columns are shares of the flow itself. The columns are not added up, since they are in different units and the weights would be arbitrary.</li>
+      <li><b>Industrial policy.</b> <code>data/sector_policy_semi.json</code> holds one main measure per economy, coded by hand from government documents, law-firm notes and the press, linked in each row, with the date of the last check. It is not a complete list, and announced amounts are on different definitions.</li>
       <li><b>Related work.</b> The questions and the niche and value-capture views follow the semiconductor section of MyEcons (myecons.com), which studies Malaysia in more depth.</li>
       <li><b>Policy measures.</b> <code>data/semi_policy.json</code> is coded by hand from government notices, law-firm notes and trade press, linked in each row, with the date of the last check. It is not a complete list.</li>
     </ul>
@@ -2701,6 +2729,7 @@ async function load() {
     fetch("data/tech_cycles.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/tech_meta.json").then(r => r.ok ? r.json() : null).catch(() => null)]);
   S.smNet = await fetch("data/chip_network.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.smRef = await fetch("data/semi_reference.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  S.smInd = await fetch("data/sector_policy_semi.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.smPol = await fetch("data/semi_policy.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.te = { trade: new Map(), cyc: new Map(), J: teJ, M: teM, F: await fetch("data/tech_flows.json").then(r => r.ok ? r.json() : null).catch(() => null) };
   const tn = v => v === "" || v == null ? null : +v;
@@ -7463,9 +7492,9 @@ function smDva(c) {   // domestic value added in c14 exports, % of GDP
 function drawSemi() {
   if (!S.te || !smReady || $("view-semi").hidden) return;
   const c = $("sm-country").value;
-  drawSmFind(c); drawSmMap(c); drawTeChain2(c); drawTeChips(c); drawSmUp(c); drawSmDep(c); drawSmPot(c); drawSmNet(c); drawSmRisk(c); drawSmOwn(); drawSmPolicy();
+  drawSmFind(c); drawSmMap(c); drawTeChain2(c); drawTeChips(c); drawSmUp(c); drawSmDep(c); drawSmPot(c); drawSmNet(c); drawSmRisk(c); drawSmOwn(); drawSmPolicy(); drawSectorGeo(SG_SEMI, c);
   const M = S.te.M;
-  $("sm-note").innerHTML = `Sources: UN Comtrade, HS 6-digit (derived shares, ratios and indices only; no trade values are published); OECD product lists (2024, 2025); IMF Direct Investment Positions; ADB Multiregional Input-Output tables (ADB does not endorse this analysis). Method and caveats: <a href="#methods/m-semi">Methods &amp; sources</a>. Downloads: <a href="data/tech_trade.csv" download>trade indicators (CSV)</a> · <a href="data/tech_flows.json" download>partner flows (JSON)</a> · <a href="data/semi_policy.json" download>policy measures (JSON)</a> · <a href="data/chip_network.json" download>trade network (JSON)</a>. Network and gravity results: MyEcons (myecons.com), from UN Comtrade.${M.updated ? ` Trade data updated ${esc(M.updated)}.` : ""}`;
+  $("sm-note").innerHTML = `Sources: UN Comtrade, HS 6-digit (derived shares, ratios and indices only; no trade values are published); OECD product lists (2024, 2025); IMF Direct Investment Positions; ADB Multiregional Input-Output tables (ADB does not endorse this analysis). Method and caveats: <a href="#methods/m-semi">Methods &amp; sources</a>. Downloads: <a href="data/tech_trade.csv" download>trade indicators (CSV)</a> · <a href="data/tech_flows.json" download>partner flows (JSON)</a> · <a href="data/semi_policy.json" download>tariffs and controls (JSON)</a> · <a href="data/sector_policy_semi.json" download>industrial policy (JSON)</a> · <a href="data/chip_network.json" download>trade network (JSON)</a>. Network and gravity results: MyEcons (myecons.com), from UN Comtrade.${M.updated ? ` Trade data updated ${esc(M.updated)}.` : ""}`;
   bindTips($("view-semi"));
 }
 const smPct = v => v == null ? "–" : fmt(v) + "%";
@@ -7635,6 +7664,93 @@ function drawSmPolicy() {
   $("sm-policy-note").innerHTML = `As of ${day(P.asof)}. Coded by hand from the linked sources${P.review === "awaiting" ? " and awaiting review by the SEASC team" : ""}. These rules change often, so check the source before relying on a row.`;
   $("sm-policy-tab").innerHTML = `<tr><th>Date</th><th>By</th><th>Measure</th><th>Status</th><th>Economies named</th><th>Works through</th></tr>` + P.measures.map(m => `<tr><td style="white-space:nowrap">${day(m.date)}</td><td>${esc(m.by)}</td><td style="min-width:300px"><b>${esc(m.type)}.</b> ${esc(m.what)} <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)}</a></td><td>${esc(m.status)}</td><td>${m.economies.length ? m.economies.map(c => esc(countryName(c))).join(", ") : "None by name"}</td><td>${LK[m.link]}</td></tr>`).join("");
 }
+// ---- Geoeconomics of a sector: shared by the sector pages. Each page passes a config:
+//   pre: id prefix of its panels (<pre>-geo, -tilt, -lever, -indpol); chain and years from data/tech_flows.json (or F, same format);
+//   rows: [label, stages, "m" suppliers | "x" buyers]; inputs/markets: indices of the rows used for the tilt;
+//   levers: [heading, tooltip, c => value]; pol: () => industrial-policy file; econ: () => economies to compare ----
+const SG_PART = [["CHN", "China"], ["HKG", "Hong Kong"], ["USA", "United States"], ["JPN", "Japan"], ["KOR", "Korea"], ["TWN", "Taiwan"], ["EU", "EU-27"], ["IND", "India"], ["SEA", "Southeast Asia"], ["OTH", "Others"]];
+const sgYears = g => { const F = g.F ? g.F() : S.te.F; return F && F.chains && F.chains[g.chain] ? Object.keys(F.chains[g.chain].years).sort() : []; };
+function sgFlow(g, c, y, stages, dir) {   // partner shares (%) of an economy's purchases or sales over one or more stages
+  const Y = (g.F ? g.F() : S.te.F).chains[g.chain].years[y], sh = {}; let t = 0;
+  for (const [s, a, b, v] of Y.flows) { if (!stages.includes(s) || a === b || (dir === "m" ? b : a) !== c) continue; const o = dir === "m" ? a : b, k = TE_ECON.includes(o) ? "SEA" : SG_PART.some(p => p[0] === o) ? o : "OTH"; t += v; sh[k] = (sh[k] || 0) + v; }
+  if (t < SM_MIN) return null;
+  for (const [k] of SG_PART) sh[k] = 100 * (sh[k] || 0) / t;
+  return sh;
+}
+const sgCn = f => f ? f.CHN + f.HKG : null;
+const sgTilt = f => f && f.USA && sgCn(f) ? geoTilt(sgCn(f), f.USA) : null;   // same formula as the Geoeconomics page, with Hong Kong counted with China
+const sgSide = t => t == null ? null : t >= 20 ? "China" : t <= -20 ? "the United States" : "neither";
+const sgRow = (g, c, y, i) => sgFlow(g, c, y, g.rows[i][1], g.rows[i][2]);
+function sgPattern(i, m) {
+  if (i == null || m == null) return "Not enough data to read";
+  const a = sgSide(i), b = sgSide(m);
+  if (a === "China" && b === "the United States") return "Connector: inputs from China, markets in the US";
+  if (a === "China" && b === "China") return "Leans to China more than the US on both sides";
+  if (a === "the United States" && b === "the United States") return "Leans to the US more than China on both sides";
+  if (a === "the United States" && b === "China") return "Inputs from the US, markets in China";
+  if (a === "neither" && b === "neither") return "Balanced";
+  return a === "neither" ? `Balanced inputs, markets lean to ${b === "China" ? "China" : "the US"}` : `Inputs lean to ${a === "China" ? "China" : "the US"}, balanced markets`;
+}
+const sgTop = f => { if (!f) return null; const [k, l] = SG_PART.filter(p => p[0] !== "OTH" && p[0] !== "SEA").sort((a, b) => f[b[0]] - f[a[0]])[0]; return [l, f[k]]; };   // largest single partner outside Southeast Asia
+function drawSectorGeo(g, c) {
+  const P = g.pre, ys = sgYears(g); if (!ys.length || !S.geo) { ["-geo", "-tilt", "-lever", "-indpol"].forEach(i => $(P + i).hidden = true); $(g.head).hidden = true; return; }
+  const y0 = ys[0], y1 = ys[ys.length - 1], nm = esc(countryName(c)), E = g.econ(), sg = v => fxS(v, 0);
+  // 1. ties to each power
+  $(P + "-geo-note").innerHTML = `Share of each flow by partner in ${y1}, with the change since ${y0} in percentage points below. Investment covers all industries, because open data do not split it by sector and source. The last two rows show the economy's total goods trade for comparison, from the <a href="#geoeconomics">Geoeconomics</a> page. Goods passing through Hong Kong and Singapore may end up elsewhere.${g.caveat ? " " + g.caveat : ""}`;
+  const inv = teFdiRow(c), fd = k => inv.y1 ? inv.sh(k === "SEA" ? "ASEAN" : k, inv.y1) : null, f0 = k => inv.y0 ? inv.sh(k === "SEA" ? "ASEAN" : k, inv.y0) : null;
+  const cell = (v, d, tip) => v == null ? `<td class="c h0">–</td>` : `<td class="c h${v < 5 ? 0 : v < 15 ? 1 : v < 30 ? 2 : v < 50 ? 3 : 4} hit" data-tip="${esc(tip)}">${v.toFixed(0)}${d == null ? "" : `<br><span style="font-weight:400;font-size:11px">${Math.abs(d) < 0.5 ? "0" : sg(d)}</span>`}</td>`;
+  const T = g.rows.map(([lab], i) => { const a = sgRow(g, c, y0, i), b = sgRow(g, c, y1, i);
+    return `<tr><td>${esc(lab)}</td>` + (b ? SG_PART.map(([k, l]) => cell(b[k], a ? b[k] - a[k] : null, `<b>${esc(lab)}: ${l}</b><br>${y0}: ${a ? a[k].toFixed(0) + "%" : "too small"}<br>${y1}: ${b[k].toFixed(0)}%`)).join("") : `<td colspan="${SG_PART.length}" class="meta">Too small to split by partner</td>`) + "</tr>"; });
+  if (inv.y1) T.push(`<tr><td>Foreign investment held, all industries (${inv.y1})</td>` + SG_PART.map(([k, l]) => { const v = k === "OTH" ? null : fd(k), w = k === "OTH" ? null : f0(k); return cell(v, v != null && w != null ? v - w : null, `<b>Investment: ${l}</b><br>${inv.y0}: ${w == null ? "–" : w.toFixed(0) + "%"}<br>${inv.y1}: ${v == null ? "–" : v.toFixed(0) + "%"}`); }).join("") + "</tr>");
+  for (const [k, lab] of [["m", "All goods imports"], ["x", "All goods exports"]]) { const L = geoLast(c, "CHN", k); if (!L) continue;
+    T.push(`<tr style="font-style:italic"><td>${lab} (${L[0]})</td>` + SG_PART.map(([q, l]) => { const v = geoAt(c, q === "SEA" ? "ASEAN" : q, k, L[0]); return cell(v, null, `<b>${lab}: ${l}</b><br>${L[0]}: ${v == null ? "–" : v.toFixed(0) + "%"}`); }).join("") + "</tr>"); }
+  $(P + "-geo-tab").innerHTML = `<tr><th>${nm}</th>${SG_PART.map(([, l]) => `<th class="c" style="white-space:normal;min-width:58px">${l}</th>`).join("")}</tr>` + T.join("");
+  // 2. tilt
+  const til = (x, y, w) => sgTilt(sgFlow(g, x, y, g[w].st, g[w].dir)), R = E.map(x => ({ x, i0: til(x, y0, "inputs"), i1: til(x, y1, "inputs"), m0: til(x, y0, "markets"), m1: til(x, y1, "markets") })), me = R.find(r => r.x === c);
+  const both = (x, y, w) => sgFlow(g, x, y, g[w].st, g[w].dir), li = [];
+  if (me && me.i1 != null) { const a = both(c, y0, "inputs"), b = both(c, y1, "inputs"); li.push(`<b>Inputs.</b> China and Hong Kong supplied ${sgCn(b).toFixed(0)}% of ${nm}'s ${g.inputs.name} in ${y1}${a ? `, against ${sgCn(a).toFixed(0)}% in ${y0}` : ""}. The United States supplied ${b.USA.toFixed(0)}%${a ? `, against ${a.USA.toFixed(0)}%` : ""}.`); }
+  if (me && me.m1 != null) { const a = both(c, y0, "markets"), b = both(c, y1, "markets"); li.push(`<b>Markets.</b> China and Hong Kong bought ${sgCn(b).toFixed(0)}% of its ${g.markets.name}${a ? ` (${sgCn(a).toFixed(0)}% in ${y0})` : ""}, and the United States ${b.USA.toFixed(0)}%${a ? ` (${a.USA.toFixed(0)}%)` : ""}.`); }
+  if (me && me.i1 != null) { const t = sgTop(both(c, y1, "inputs")); if (!/China|United/.test(t[0])) li.push(`<b>Beyond the two.</b> The largest outside supplier is ${esc(t[0])}, with ${t[1].toFixed(0)}% of inputs, so the China–US balance is only part of the picture.`); }
+  if (me) li.push(`<b>Pattern.</b> ${esc(sgPattern(me.i1, me.m1))}.`); else li.push(`${nm}'s trade in this sector is too small to read.`);
+  $(P + "-geo-find").innerHTML = li.map(t => `<li>${t}</li>`).join("");
+  $(P + "-tilt-note").innerHTML = `The tilt compares two partners only: +100 means all of the trade with these two is with China (including Hong Kong), −100 all with the United States, 0 an even split. Inputs are ${g.inputs.name}; markets are ${g.markets.name}. The line runs from ${y0} (hollow) to ${y1} (filled). It measures trade ties, not political alignment, and says nothing about other partners, which are often larger: see the last columns of the table. For the whole economy see <a href="#geoeconomics">Geoeconomics</a>.`;
+  const W = Math.max(300, $(P + "-tilt-chart").parentElement.clientWidth || 800), Lm = 82, rh = 40, H = 30 + R.length * rh + 6, X = v => Lm + (v + 100) / 200 * (W - Lm - 16);
+  let s = ""; for (const v of [-100, -50, 0, 50, 100]) s += `<line x1="${X(v)}" x2="${X(v)}" y1="22" y2="${H - 4}" stroke="var(${v ? "--grid" : "--text-secondary"})"/><text x="${X(v)}" y="14" text-anchor="${v === -100 ? "start" : v === 100 ? "end" : "middle"}">${v === -100 ? (W < 480 ? "All US" : "All United States") : v === 100 ? "All China" : v && W < 480 ? "" : v ? fxS(v, 0) : "Even"}</text>`;
+  R.forEach((r, n) => { const y = 30 + n * rh; s += `<text x="0" y="${y + 20}" style="font-size:12.5px;${r.x === c ? "font-weight:700;fill:var(--text-primary)" : ""}">${esc(countryName(r.x))}</text>`;
+    for (const [a, b, col, dy, lab] of [[r.i0, r.i1, "--ga-1", 9, "Inputs"], [r.m0, r.m1, "--ga-2", 24, "Markets"]]) { if (b == null) { s += `<text x="${X(0) + 6}" y="${y + dy + 4}" style="font-size:11px">${lab}: no reading</text>`; continue; }
+      if (a != null && Math.abs(X(b) - X(a)) > 1) s += `<line x1="${X(a)}" x2="${X(b)}" y1="${y + dy}" y2="${y + dy}" stroke="var(${col})" stroke-width="2.5" opacity="0.55"/><circle cx="${X(a)}" cy="${y + dy}" r="3" fill="var(--surface-1)" stroke="var(${col})" stroke-width="1.5"/>`;
+      s += `<circle cx="${X(b)}" cy="${y + dy}" r="5" fill="var(${col})"/><rect class="hit" data-tip="${esc(`<b>${esc(countryName(r.x))}: ${lab.toLowerCase()}</b><br>${y0}: ${a == null ? "no reading" : sg(a)}<br>${y1}: ${sg(b)}`)}" x="${Math.min(X(a ?? b), X(b)) - 7}" y="${y + dy - 7}" width="${Math.abs(X(a ?? b) - X(b)) + 14}" height="14" fill="transparent"/>`; } });
+  $(P + "-tilt-chart").innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Tilt between China and the United States in inputs and markets, by economy">${s}</svg>`;
+  $(P + "-tilt-leg").innerHTML = fxLeg([["Inputs", "--ga-1", "box"], ["Markets", "--ga-2", "box"]]) + ` <span class="meta">Hollow: ${y0}. Filled: ${y1}.</span>`;
+  const tt = (a, b) => b == null ? "–" : `${a == null ? "–" : sg(a)} → ${sg(b)}`;
+  $(P + "-tilt-tab").innerHTML = `<tr><th>Economy</th><th>Inputs, ${y0} → ${y1}</th><th>Markets, ${y0} → ${y1}</th><th>Whole economy, latest</th><th>Largest outside partner, ${y1}: inputs / markets</th><th>Pattern in the sector, ${y1}</th></tr>` + R.map(r => { const a = geoLast(r.x, "CHN", "idx"), v = a ? geoTilt(a[1], geoAt(r.x, "USA", "idx", a[0])) : null;
+    return `<tr${smRow(r.x, c)}><td>${esc(countryName(r.x))}</td><td>${tt(r.i0, r.i1)}</td><td>${tt(r.m0, r.m1)}</td><td>${v == null ? "–" : `${sg(v)} <span class="meta">(${a[0]})</span>`}</td><td>${["inputs", "markets"].map(w => { const t = sgTop(both(r.x, y1, w)); return t ? `${esc(t[0])} ${t[1].toFixed(0)}%` : "–"; }).join(" / ")}</td><td>${esc(sgPattern(r.i1, r.m1))}</td></tr>`; }).join("");
+  // 3. leverage
+  const LV = g.levers(y1), V = LV.map(l => E.map(l[2])), I = g.pol(), ctl = g.controls ? g.controls() : [];
+  $(P + "-lever-note").innerHTML = `Each column is one way a power's policy can reach the sector, and how much each economy has at stake. Darker means more exposed within that column. These are exposures, not predicted losses: exemptions, rerouting and stockpiles are not counted. "Named in measures" lists only economies named one by one; general tariffs apply to the others too. The measures themselves are listed ${g.polLink}.`;
+  $(P + "-lever-tab").innerHTML = `<tr><th>Economy</th>${LV.map(l => `<th class="c" style="white-space:normal;min-width:110px">${l[0]}</th>`).join("")}<th style="white-space:normal;min-width:110px">Named in measures by</th><th style="white-space:normal;min-width:110px">US-led supply-chain groups</th></tr>` + E.map((x, n) => `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td>` + LV.map((l, k) => { const v = V[k][n], mx = Math.max(...V[k].filter(q => q != null)); return v == null ? `<td class="c h0">–</td>` : `<td class="c h${mx ? Math.min(4, Math.floor(4.999 * v / mx)) : 0} hit" data-tip="${esc(`<b>${esc(countryName(x))}</b><br>${l[1]}: ${v.toFixed(1)}%`)}">${v.toFixed(v < 10 ? 1 : 0)}</td>`; }).join("") +
+    `<td>${[...new Set(ctl.filter(m => m.economies.includes(x) && m.by !== countryName(x)).map(m => `${esc(m.by)}: ${esc(m.type.toLowerCase())}${/^Proposed/.test(m.status) ? " (proposed)" : ""}`))].join("<br>") || "None"}</td><td>${I ? I.groupings.filter(q => q.members.includes(x)).map(q => esc(q.short)).join(", ") || "None" : "–"}</td></tr>`).join("");
+  const top = LV.map((l, k) => { const n = V[k].reduce((b, v, i) => v != null && (b < 0 || v > V[k][b]) ? i : b, -1); return n < 0 ? null : `${esc(countryName(E[n]))} ${l[3]} (${V[k][n].toFixed(V[k][n] < 10 ? 1 : 0)}%)`; }).filter(Boolean);
+  $(P + "-lever-read").innerHTML = `<b>Most exposed.</b> ${top.join("; ")}.` + (I ? ` Group membership: ${I.groupings.map(q => `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.name)}</a>, as of ${esc(q.asof)}`).join("; ")}.` : "");
+  // 4. industrial policy
+  if (!I) { $(P + "-indpol").hidden = true; return; }
+  const day = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  $(P + "-indpol-note").innerHTML = `As of ${day(I.asof)}. Main measure for each economy, coded by hand from the linked sources${I.review === "awaiting" ? " and awaiting review by the SEASC team" : ""}. Amounts are announced targets or allocations on different definitions, so do not add or compare them. Subsidies by the powers can pull investment away from Southeast Asia, while the region's own schemes compete for the plants that firms move to spread risk.`;
+  const pr = (who, m, b) => `<tr${b ? ' style="font-weight:600"' : ""}><td style="white-space:nowrap">${esc(who)}</td><td style="min-width:300px;font-weight:400">${esc(m.what)} <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)}</a></td><td style="font-weight:400">${esc(m.status)}</td></tr>`;
+  $(P + "-indpol-tab").innerHTML = `<tr><th>By</th><th>Measure</th><th>Status</th></tr><tr><td colspan="3" class="meta" style="font-weight:600">Southeast Asia</td></tr>` + I.economies.map(m => pr(countryName(m.c), m, m.c === c)).join("") + `<tr><td colspan="3" class="meta" style="font-weight:600">Major powers and other leading economies</td></tr>` + I.powers.map(m => pr(m.by, m)).join("");
+}
+const SG_SEMI = { pre: "sm", head: "sm-q5", chain: "elec", econ: () => smEcon(),
+  rows: [["Buys wafers and machines from", [1], "m"], ["Buys chips from", [2], "m"], ["Sells chips to", [2], "x"], ["Sells boards and components to", [3], "x"], ["Sells computers and phones to", [4], "x"]],
+  inputs: { st: [1, 2], dir: "m", name: "wafers, chip-making machines and chips bought abroad" },
+  markets: { st: [2, 3, 4], dir: "x", name: "exports of chips, components and finished electronics" },
+  levers: y => [
+    ["US chip tariffs: chips sold to the US, % of all goods exports", `Chips' share of goods exports × share sold to the US, ${y}`, x => { const f = sgRow(SG_SEMI, x, y, 2), s = smNow(x, "chips", "xs"); return f && s != null ? f.USA * s / 100 : null; }, "to US tariffs on chips"],
+    ["US tariffs on electronics: finished electronics sold to the US, % of sales", `Share of computers, phones and TVs sold to the US, ${y}`, x => { const f = sgRow(SG_SEMI, x, y, 4); return f ? f.USA : null; }, "to US tariffs on electronics"],
+    ["China's drive to buy at home: chips sold to China and Hong Kong, % of all goods exports", `Chips' share of goods exports × share sold to China and Hong Kong, ${y}`, x => { const f = sgRow(SG_SEMI, x, y, 2), s = smNow(x, "chips", "xs"); return f && s != null ? sgCn(f) * s / 100 : null; }, "to China buying at home"],
+    ["Controls by the US and its allies: wafers and machines from the US, Japan and the EU, %", `Share of wafers and chip-making machines bought from the US, Japan and the EU, ${y}`, x => { const f = sgRow(SG_SEMI, x, y, 0); return f ? f.USA + f.JPN + f.EU : null; }, "to equipment controls by the US and its allies"],
+    ["China's controls on inputs: wafers, machines and chips from China and Hong Kong, %", `Share of wafers, machines and chips bought from China and Hong Kong, ${y}. Raw materials such as gallium are not separated.`, x => sgCn(sgFlow(SG_SEMI, x, y, [1, 2], "m")), "to Chinese controls on inputs"]],
+  controls: () => S.smPol ? S.smPol.measures : [], caveat: "The wafer code also covers solar wafers, so China's share of supplies to Vietnam and Thailand partly reflects solar panels.",
+  polLink: `under <a href="#semiconductors/sm-policy">Tariffs and export controls to watch</a>`, pol: () => S.smInd };
 function fxTs(box, { series, x0, x1, lo, hi, H = 280, yLabel = "", vlines = [], bands = [], strip = null, zero = false, tip, log = false, xStep }) {
   const W = Math.max(320, box.clientWidth || 640), m = { t: strip ? 40 : 18, r: 16, b: 26, l: 46 };
   const tr = v => log ? Math.log(v) : v;

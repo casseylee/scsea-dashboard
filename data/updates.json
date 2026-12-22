@@ -4,6 +4,12 @@
     {
       "date": "2026-12-22",
       "kind": "New",
+      "text": "Semiconductors: geoeconomics of the sector, showing how each economy's inputs, markets and investment split between the major powers, which way it leans between China and the United States, where each power has leverage, and who is subsidising chips",
+      "link": "#semiconductors/sm-geo"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "New",
       "text": "Semiconductors: network analysis of the chip trade among 50 economies, showing who has become more central, which trading bloc each economy sits in, and who gained in the US market after 2019",
       "link": "#semiconductors/sm-web"
     },
