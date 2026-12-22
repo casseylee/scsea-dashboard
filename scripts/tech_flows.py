@@ -76,7 +76,8 @@ def comtrade(**params):
             return data
         except urllib.error.HTTPError as e:
             if e.code in (401, 403):
-                sys.exit("Comtrade refused the key (401/403); check the COMTRADE_API_KEY secret.")
+                why = e.read().decode("utf-8", "replace")[:300]   # says whether the key is wrong or the daily quota is used up
+                sys.exit(f"Comtrade refused the request ({e.code}): {why or 'no reason given; check the COMTRADE_API_KEY secret'}. Keeping the old file.")
             wait = 60 if e.code == 429 else 10 * (attempt + 1)
             print(f"  HTTP {e.code}, retry in {wait}s"); time.sleep(wait)
         except Exception as e:
