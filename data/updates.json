@@ -4,6 +4,12 @@
     {
       "date": "2026-12-22",
       "kind": "New",
+      "text": "Semiconductors: monthly dynamics of the chip chain, showing which flows move first and how swings grow from computers and phones up to chips and equipment",
+      "link": "#semiconductors/sm-lead"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "New",
       "text": "Semiconductors: geoeconomics of the sector, showing how each economy's inputs, markets and investment split between the major powers, which way it leans between China and the United States, where each power has leverage, and who is subsidising chips",
       "link": "#semiconductors/sm-geo"
     },
