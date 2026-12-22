@@ -1,0 +1,44 @@
+# Fragmentation, gravity benchmark and partner links of the chip trade (UN Comtrade).
+# Needs the repository secret COMTRADE_API_KEY. About 50 to 85 Comtrade calls.
+name: Update chip fragmentation and links (Comtrade)
+
+on:
+  schedule:
+    - cron: "0 9 24 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trade-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pandas pyfixest==0.70.1
+      - name: Bloc tests and gravity benchmark
+        run: python scripts/chip_panel.py
+        env:
+          COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+      - name: Monthly links between partners
+        if: ${{ !cancelled() }}
+        run: python scripts/chip_links.py
+        env:
+          COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+      - name: Commit if changed
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/chip_frag.json data/chip_links.json; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet || (git commit -m "Update chip fragmentation and links" && git pull --rebase && git push)

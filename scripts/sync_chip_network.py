@@ -20,6 +20,10 @@ def get(name):
         return json.loads(r.read())
 
 
+def rank(v, c):
+    return 1 + sum((x["pr_exp"] or 0) > v[c]["pr_exp"] for x in v.values())
+
+
 try:
     N, G = get("network.json"), get("gravity.json")
     eco = sorted(N["names"])
@@ -31,6 +35,8 @@ try:
         "nodes": {k: {y: [[v[c][m] if c in v else None for m in MEASURES] for c in eco] for y, v in N["nodes"][k].items()} for k in LAYERS},
         "net": {k: {y: {m: v[m] for m in NET} for y, v in N["net"][k].items()} for k in LAYERS},
         "edges": {k: N["edges"][k] for k in LAYERS},
+        # supplier rank (PageRank) in all industrial parts and components, BEC end-use classes 42 and 53
+        "parts_rank": {y: {c: rank(v, c) for c in SEA if c in v and v[c]["pr_exp"]} for y, v in N["nodes"]["bec_parts"].items()},
         "gravity": {"updated": G["updated"], "years": G["years"], "stages": G["stages"],
                     "to_usa": {s: {c: G["structural"][s]["coef"]["to_usa_" + c] for c in SEA if "to_usa_" + c in G["structural"][s]["coef"]} for s in G["stages"]},
                     "from_chn": {s: {c: G["structural"][s]["coef"]["from_chn_" + c] for c in SEA if "from_chn_" + c in G["structural"][s]["coef"]} for s in G["stages"]}},
