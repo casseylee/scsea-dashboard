@@ -60,6 +60,7 @@
   #view-semi .scroll { overflow-x: auto; } #view-semi table.sct { min-width: 720px; }
   #view-evb .scroll { overflow-x: auto; } #view-evb table.sct { min-width: 720px; }
   #view-ai .scroll { overflow-x: auto; } #view-ai table.sct { min-width: 720px; }
+  #view-min .scroll { overflow-x: auto; } #view-min table.sct { min-width: 720px; }
   h2.sm-q { font-size: 18px; margin: 30px 0 10px; }
   h3.sub { font-size: 13px; margin: 8px 0 4px; color: var(--text-secondary); font-weight: 600; }
   .event { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
@@ -520,7 +521,7 @@
     <div class="th"><h3>Long-run change</h3><p>How economies have transformed since 1960</p><ul><li><a href="#indicators">Indicators</a></li><li><a href="#growth-accounting">Growth accounting</a></li><li><a href="#breaks">Structural breaks</a></li></ul></div>
     <div class="th"><h3>Prospects &amp; policy</h3><p>Where growth can come from next</p><ul><li><a href="#potential">Economic potential</a></li><li><a href="#diagnostics">Growth diagnostics</a></li><li><a href="#policy-horizons">Policy horizons</a></li></ul></div>
     <div class="th"><h3>Linkages</h3><p>Trade, value chains and the major powers</p><ul><li><a href="#trade">Trade linkages</a></li><li><a href="#networks">Production networks</a></li><li><a href="#external">External drivers</a></li><li><a href="#geoeconomics">Geoeconomics</a></li></ul></div>
-    <div class="th"><h3>Technology &amp; strategic sectors</h3><p>Who makes what, and who depends on whom</p><ul><li><a href="#technology">Technology overview</a></li><li><a href="#semiconductors">Semiconductors</a></li><li><a href="#evs-batteries">EVs &amp; batteries</a></li><li><a href="#ai">Artificial intelligence</a></li></ul></div>
+    <div class="th"><h3>Technology &amp; strategic sectors</h3><p>Who makes what, and who depends on whom</p><ul><li><a href="#technology">Technology overview</a></li><li><a href="#semiconductors">Semiconductors</a></li><li><a href="#evs-batteries">EVs &amp; batteries</a></li><li><a href="#critical-minerals">Critical minerals</a></li><li><a href="#ai">Artificial intelligence</a></li></ul></div>
     <div class="th"><h3>Shocks &amp; resilience</h3><p>What shocks cost and who is exposed</p><ul><li><a href="#crises">Crises</a></li><li><a href="#shock-watch">Shock watch</a></li><li><a href="#disasters">Natural disasters</a></li><li><a href="#exchange-rates">Exchange rates</a></li></ul></div>
   </div>
 
@@ -1569,6 +1570,7 @@
       <h2 style="margin-top:0">Sector pages</h2>
       <p style="margin:0"><a href="#semiconductors"><b>Semiconductors</b></a>: each economy's place in the chip supply chain, the kinds of chips it exports, who it depends on, what chips add to the economy, and its exposure to tariffs and export controls.</p>
       <p style="margin:8px 0 0"><a href="#evs-batteries"><b>EVs &amp; batteries</b></a>: the chain from nickel ore to electric cars, whether nickel goes into batteries or steel, who builds the plants, and what electric cars mean for the older car industry.</p>
+      <p style="margin:8px 0 0"><a href="#critical-minerals"><b>Critical minerals</b></a>: who digs rare earths, tin, nickel and other minerals and who refines them, what trade records miss, new plants, and export bans and controls.</p>
       <p style="margin:8px 0 0"><a href="#ai"><b>Artificial intelligence</b></a>: who makes AI hardware and who hosts it, data centres and the power they need, who uses AI and which jobs it touches, and what the US limits on AI chips put at stake.</p>
     </div>
     <div class="panel" id="te-chain">
@@ -1821,7 +1823,7 @@
   </section>
 
   <section id="view-evb" hidden>
-    <p class="lead">Electric cars tie Southeast Asia's mines to its car plants. Indonesia and the Philippines dig nickel, Malaysia and Vietnam make batteries, and Thailand builds cars. This page asks the same questions as every sector page: <b>where each economy sits in the chain</b> and whether it is moving up, <b>who it depends on</b>, <b>what the sector adds to economic potential</b>, <b>how exposed it is</b>, and <b>how it sits between the major powers</b>. A <a href="#evs-batteries/eb-case">case study</a> compares Thailand and Vietnam. Other battery minerals such as cobalt, tin and rare earths will have their own page.</p>
+    <p class="lead">Electric cars tie Southeast Asia's mines to its car plants. Indonesia and the Philippines dig nickel, Malaysia and Vietnam make batteries, and Thailand builds cars. This page asks the same questions as every sector page: <b>where each economy sits in the chain</b> and whether it is moving up, <b>who it depends on</b>, <b>what the sector adds to economic potential</b>, <b>how exposed it is</b>, and <b>how it sits between the major powers</b>. A <a href="#evs-batteries/eb-case">case study</a> compares Thailand and Vietnam. Rare earths, tin, cobalt and other minerals have <a href="#critical-minerals">their own page</a>.</p>
     <div id="eb-empty" class="banner" hidden>EV and battery results have not been produced yet. They appear after the "Update EVs and batteries" workflow runs <code>scripts/ev_chain.py</code>.</div>
     <div class="panel" id="eb-find">
       <h2 style="margin-top:0">What the numbers say</h2>
@@ -1946,6 +1948,116 @@
       <div class="scroll"><table class="sct" id="eb-case-how-tab"></table></div>
     </div>
     <p class="meta" id="eb-note"></p>
+  </section>
+
+  <section id="view-min" hidden>
+    <p class="lead">Magnets, solder, batteries and weapons all start with minerals that few countries dig and fewer refine. Southeast Asia is on both sides: Myanmar and Laos dig rare earths, Malaysia separates them, and Indonesia leads the world in nickel and is a large producer of tin. This page asks the same questions as every sector page: <b>where each economy sits</b> and whether it is moving up, <b>who it depends on</b>, <b>what minerals add to economic potential</b>, <b>how exposed it is</b>, and <b>how it sits between the major powers</b>. Nickel for batteries is covered in more depth on <a href="#evs-batteries">EVs &amp; batteries</a>.</p>
+    <div id="cm-empty" class="banner" hidden>Critical minerals results could not be loaded.</div>
+    <div class="panel" id="cm-find">
+      <h2 style="margin-top:0">What the numbers say</h2>
+      <div class="controls"><label>Economy <select id="cm-country"></select></label></div>
+      <ul class="sct-list" id="cm-find-list" style="margin-top:4px"></ul>
+    </div>
+
+    <h2 class="sm-q" id="cm-q1">1. Where does each economy sit in the chain, and is it moving up?</h2>
+    <div class="panel" id="cm-mine">
+      <h2 style="margin-top:0">Who digs what</h2>
+      <p class="meta" id="cm-mine-note"></p>
+      <div class="scroll"><table class="sct te-heat" id="cm-mine-tab"></table></div>
+      <div class="legend" id="cm-mine-leg"></div>
+    </div>
+    <div class="panel" id="cm-rare">
+      <h2 style="margin-top:0">Rare earths: dug in one place, refined in another</h2>
+      <p class="meta">Left: share of world mine output. Right: share of world exports of rare earth compounds and metals, the step after the mine, as each economy reports them. Gaps in a line are years with no report.</p>
+      <div class="cr-charts" id="cm-rare-grid"></div>
+      <p id="cm-rare-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <p class="meta" id="cm-rare-src"></p>
+    </div>
+    <div class="panel" id="cm-map">
+      <h2 style="margin-top:0">Who sells what, from ore to metal</h2>
+      <p class="meta" id="cm-map-note"></p>
+      <div class="scroll"><table class="sct te-heat" id="cm-map-tab"></table></div>
+      <div class="legend" id="cm-map-leg"></div>
+    </div>
+    <div class="panel" id="cm-up">
+      <h2 style="margin-top:0">Moving up, or not yet?</h2>
+      <p class="meta">Share of world exports, latest three years against the three years ending five years earlier. An economy moves up when it gains in processed minerals, not only in ore. The reading follows fixed rules (see Method).</p>
+      <div class="scroll"><table class="sct" id="cm-up-tab"></table></div>
+    </div>
+
+    <h2 class="sm-q" id="cm-q2">2. Who does it depend on for inputs, markets and investment?</h2>
+    <div class="panel" id="cm-data">
+      <h2 style="margin-top:0">How far can the trade data be trusted?</h2>
+      <p class="meta">Mineral exports from conflict areas and small border crossings often go unrecorded. This table sets what each economy reports against what the US Geological Survey thinks it digs.</p>
+      <div class="scroll"><table class="sct" id="cm-data-tab"></table></div>
+      <p id="cm-data-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="cm-china">
+      <h2 style="margin-top:0">What China records</h2>
+      <p class="meta">China is the main buyer of the region's rare earths and tin ore, and it reports its imports every year. Its records show supplies that the sellers do not report. Share of China's imports by weight, or by value where weights are missing.</p>
+      <div class="cr-charts" id="cm-china-grid"></div>
+      <p id="cm-china-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="cm-dep">
+      <h2 style="margin-top:0">Suppliers and buyers</h2>
+      <p class="meta" id="cm-dep-note"></p>
+      <div class="scroll"><table class="sct" id="cm-dep-tab"></table></div>
+    </div>
+    <div class="panel" id="cm-plants">
+      <h2 style="margin-top:0">Who is building the plants</h2>
+      <p class="meta" id="cm-plants-note"></p>
+      <p id="cm-plants-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <div class="scroll"><table class="sct" id="cm-plants-tab"></table></div>
+    </div>
+
+    <h2 class="sm-q" id="cm-q3">3. What does it add to economic potential?</h2>
+    <div class="panel" id="cm-pot">
+      <h2 style="margin-top:0">Weight in exports, and what stays at home</h2>
+      <p class="meta">Minerals here are ore and first-stage products: rare earths, tin, nickel, bauxite and alumina. Domestic value added shows what is left after paying for imported inputs. It covers all metals (ADB sector c12), because no table separates critical minerals. The tables do not include Myanmar.</p>
+      <div class="cr-charts" id="cm-pot-grid"></div>
+      <div class="scroll"><table class="sct" id="cm-pot-tab"></table></div>
+      <p id="cm-pot-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+
+    <h2 class="sm-q" id="cm-q4">4. How exposed is it to shocks, export controls and tariffs?</h2>
+    <div class="panel" id="cm-risk">
+      <h2 style="margin-top:0">Exposure at a glance</h2>
+      <p class="meta">Each column is shaded on its own scale; darker means more exposed. These are exposures, not predicted losses. To trace a shock through domestic industries use <a href="#networks">Production networks</a>.</p>
+      <div class="scroll"><table class="sct te-heat" id="cm-risk-tab"></table></div>
+      <div class="cr-charts" id="cm-risk-grid"></div>
+    </div>
+    <div class="panel" id="cm-policy">
+      <h2 style="margin-top:0">Export bans, controls and agreements to watch</h2>
+      <p class="meta" id="cm-policy-note"></p>
+      <div class="scroll"><table class="sct" id="cm-policy-tab"></table></div>
+    </div>
+
+    <h2 class="sm-q" id="cm-q5">5. In whose orbit? The sector between the major powers</h2>
+    <div class="panel" id="cm-geo">
+      <h2 style="margin-top:0">Ties to each power</h2>
+      <p class="meta" id="cm-geo-note"></p>
+      <ul class="sct-list" id="cm-geo-find" style="margin-top:4px"></ul>
+      <div class="scroll"><table class="sct te-heat" id="cm-geo-tab"></table></div>
+    </div>
+    <div class="panel" id="cm-tilt">
+      <h2 style="margin-top:0">China or the United States: which way each economy leans</h2>
+      <p class="meta" id="cm-tilt-note"></p>
+      <div class="scroll"><div id="cm-tilt-chart"></div></div>
+      <div class="legend" id="cm-tilt-leg"></div>
+      <div class="scroll"><table class="sct" id="cm-tilt-tab"></table></div>
+    </div>
+    <div class="panel" id="cm-lever">
+      <h2 style="margin-top:0">Where the powers have leverage</h2>
+      <p class="meta" id="cm-lever-note"></p>
+      <div class="scroll"><table class="sct te-heat" id="cm-lever-tab"></table></div>
+      <p id="cm-lever-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="cm-indpol">
+      <h2 style="margin-top:0">Industrial policy: who is paying for minerals</h2>
+      <p class="meta" id="cm-indpol-note"></p>
+      <div class="scroll"><table class="sct" id="cm-indpol-tab"></table></div>
+    </div>
+    <p class="meta" id="cm-note"></p>
   </section>
 
   <section id="view-ai" hidden>
@@ -2231,7 +2343,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, quarterly and monthly fast indicators for the quarterly break tests (IMF, BIS) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-min">Critical minerals</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-home">Home page dashboard</h2>
     <p>The Home page summarises growth, potential and resilience for the 11 economies, how fast different features of an economy change, and current developments. It shows results only; the tests behind them are on the theme pages. Every number on it is recomputed from the site's data at each refresh, and a table under <i>About the numbers on this page</i> lists each precise claim with its data file, calculation and method note.</p>
@@ -2414,6 +2526,7 @@
       <li><b>Transparency International, Corruption Perceptions Index</b> (CPI), latest results workbook from <a href="https://www.transparency.org/en/cpi">transparency.org/en/cpi</a>. CC BY 4.0. Source: Transparency International. Scores are shown as published; changes are SEASC calculations.</li>
       <li><b>Penn World Table 11.0</b> (Feenstra, Inklaar and Timmer 2015, <i>American Economic Review</i> 105(10)), <a href="https://www.ggdc.net/pwt">www.ggdc.net/pwt</a>. CC BY 4.0.</li>
       <li><b>United Nations, DESA, Population Division (2024)</b>, <i>World Population Prospects 2024</i>. CC BY 3.0 IGO.</li>
+      <li><b>U.S. Geological Survey</b>, <i>Mineral Commodity Summaries</i> 2024, 2025 and 2026: mine production and reserves on the Critical minerals page. Public domain (US government work). Single figures from RUSI, Fastmarkets, company reports and the press are quoted with a link beside each one.</li>
       <li><b>AI page.</b> IMF AI Preparedness Index (2023), via World Bank Data360, reused with attribution under the IMF's terms. ILO, <i>Generative AI and labour markets in ASEAN</i> (2026), CC BY 4.0. Ember, <i>From AI to emissions</i> (2025), CC BY 4.0. Single figures quoted with their source from Microsoft's Global AI Diffusion report (Q2 2026), Cushman &amp; Wakefield, BMI and the press; no licensed dataset is reproduced. Malaysia's monthly AI hardware trade: MyEcons (myecons.com), from UN Comtrade.</li>
       <li><b>UN Comtrade</b> (United Nations Statistics Division), annual reported merchandise trade. Only derived shares and indices are published; the underlying records are not redistributed. Source: UN Comtrade.</li>
       <li><b>ISEAS – Yusof Ishak Institute, <i>The State of Southeast Asia</i> survey reports</b> (ASEAN Studies Centre), 2019–2026 editions, <a href="https://www.iseas.edu.sg/centres/asean-studies-centre/state-of-southeast-asia-survey/">iseas.edu.sg</a>. Survey shares on the most influential economic power and the forced choice between China and the US, transcribed from the published reports and cited by edition and page. © ISEAS – Yusof Ishak Institute. Used on Geoeconomics.</li>
@@ -2885,6 +2998,24 @@
       <li><b>Case study: Thailand and Vietnam.</b> The figures are in <code>data/ev_cases.json</code>, coded by hand and awaiting review. Trade data miss cars made and sold at home, so this part adds single figures on output and sales as reported by the press and trade sites, which cite the Federation of Thai Industries, Vietnam's statistics office and company reports. Only the figures needed for the comparison are quoted, each with its source; no licensed dataset is reproduced. Electric share of sales: battery-electric cars over all vehicles sold in Thailand; VinFast's sales over those of the industry association, VinFast and Hyundai in Vietnam. VinFast's share is close to a lower bound for electric cars there, because other brands also sell some. Electric share of output includes electric pickups. Thai output by type in 2024 is the 2025 figure divided by one plus the published growth rate. The two countries' 2026 figures cover ten and eleven months, so compare shares, not totals. Local content follows each firm's or source's own definition and is not comparable. The verdicts and the last column of the policy table are judgements, not test results.</li>
     </ul>
 
+    <h2 id="m-min">Critical minerals</h2>
+    <p>The Critical minerals page follows the design of the <a href="#m-semi">Semiconductors</a> page and asks the same questions. It covers rare earths, tin, nickel, cobalt, tungsten, antimony, and bauxite and alumina. Copper, gallium and germanium are left out. In the <a href="#m-framework">analytical framework</a>, mining and refining are part of sectoral structure, and export controls and mineral agreements are external drivers.</p>
+    <ul>
+      <li><b>Mine output and reserves.</b> U.S. Geological Survey, <i>Mineral Commodity Summaries 2026</i>, copied by hand into <code>data/min_production.json</code> and awaiting review. The 2025 figures are estimates. Shares are output divided by the rounded world total. Where the USGS gives world reserves as "more than", an economy's share is a maximum. For rare earths the USGS estimates Southeast Asian output from China's import records, does not list Laos, and counts only China's official quota for China.</li>
+      <li><b>Rare earth output over time.</b> 2022 is from the 2024 edition, 2023 from the 2025 edition, and 2024 and 2025 from the 2026 edition, because each edition revises the year before. The method for Southeast Asia changed between editions, so small movements mean little.</li>
+      <li><b>Trade in broad groups.</b> From <code>data/tech_trade.csv</code> (see <a href="#m-tech">Technology</a>): rare earth metals and compounds 280530 and 2846; tin ore and metal 2609 and 8001; nickel 2604, 7501, 7502 and 720260; bauxite and alumina 2606 and 281820.</li>
+      <li><b>Trade by step.</b> <code>scripts/minerals.py</code>, run monthly by the "Update critical minerals" workflow, separates ore, processed products and magnets, and adds cobalt (2605, 282200, 8105), tungsten (2611, 284180, 8101) and antimony (261710, 282580, 8110). Magnets are 850511, which covers all metal magnets, with or without rare earths. It also fetches partner flows for 2017, 2020, 2023 and 2025, built as for the supply-chain linkages under <a href="#m-tech">Technology</a>. Flows below 0.1% of world magnet trade in the year are not split. Panels that need these data stay hidden until the files exist.</li>
+      <li><b>What the codes miss.</b> Rare earth ore has no international code of its own. Some is declared under "other minerals" (253090), with many unrelated goods, and monazite is counted as thorium ore (261220). Cobalt in Indonesia's mixed hydroxide is counted as nickel. Smuggled ore is not recorded by anyone.</li>
+      <li><b>Averages and gaps.</b> "Latest" is the average of the three years to the economy's last trade report, and "five years earlier" the three years ending five years before. An average needs at least two reported years, so a gap is not read as zero. Laos's and Vietnam's reports end in 2023.</li>
+      <li><b>Reading of the data.</b> Hidden: at least 1,000 tonnes of rare earths dug, but under 0.1% of world exports in the economy's own reports. Gaps: rare earth trade reported in fewer than seven of the last ten reported years. Late: no report after 2023. The thresholds are SEASC's choice.</li>
+      <li><b>China's records.</b> Southeast Asian suppliers' shares of China's imports, by weight where weights are given for the item, otherwise by value. "Own reports as % of what China records" divides the supplier's reported exports to China by China's reported imports from it. Exports leave out freight, so 90 to 100% is normal. A low figure points to trade that the seller does not record.</li>
+      <li><b>Moving up.</b> A gain is a rise of at least 25% in the share of world exports, ending at 1% or more. A loss is a fall of at least 20% from 1% or more. Gains in ore are reported separately from gains in processed products once trade by step is available.</li>
+      <li><b>Domestic value added.</b> As on <a href="#m-evb">EVs and batteries</a>, for all metals (ADB MRIO sector c12).</li>
+      <li><b>Hand-coded tables.</b> Plants (<code>data/min_plants.json</code>), bans and controls (<code>data/min_policy.json</code>) and industrial policy (<code>data/sector_policy_minerals.json</code>) are coded by hand from the sources linked in each row and await review. None is a complete list. The bans and controls table says what was read for each row. "Official text" means all operative clauses. "Official text, in part" means the relevant clauses only, or text read through an extraction or translation tool. "Summary only" means the row rests on a report by others.</li>
+      <li><b>Geoeconomics.</b> The common design described under <a href="#m-sector-geo">Geoeconomics of a sector</a>. Inputs are rare earths and magnets bought abroad; markets are exports of all the minerals, without magnets.</li>
+    </ul>
+    <p class="meta">References: U.S. Geological Survey (2026), <i>Mineral Commodity Summaries 2026</i>; also the 2024 and 2025 editions. RUSI (2026), <i>China and Rare Earths Supply Chain</i>, June.</p>
+
     <h2 id="m-ai">Artificial intelligence</h2>
     <p>The AI page follows the design of the <a href="#m-semi">Semiconductors</a> page and asks the same questions, but AI cuts across sectors, so the first question looks at three roles: making the hardware, hosting it in data centres, and using AI. Only derived shares, ratios and indices of trade are published.</p>
     <ul>
@@ -3041,6 +3172,10 @@ async function load() {
   const [ebT, ebF, ebM, ebPl, ebPo, ebIn, ebCa] = await Promise.all([fetch("data/ev_trade.csv").then(r => r.ok ? r.text() : "").catch(() => "")].concat(["ev_flows", "ev_meta", "ev_plants", "ev_policy", "sector_policy_ev", "ev_cases"].map(f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null))));
   const [aiF, aiI, aiD, aiP, aiS, aiM] = await Promise.all(["ai_flows", "ai_indicators", "ai_dc", "ai_policy", "sector_policy_ai", "ai_malaysia"].map(f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null)));
   S.ai = { F: aiF, ind: aiI, dc: aiD, pol: aiP, strat: aiS, mys: aiM };
+  const [mnT, mnF, mnM, mnC, mnR, mnL, mnP, mnI] = await Promise.all([fetch("data/min_trade.csv").then(r => r.ok ? r.text() : "").catch(() => "")].concat(["min_flows", "min_meta", "min_china", "min_production", "min_plants", "min_policy", "sector_policy_minerals"].map(f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null))));
+  S.min = { trade: new Map(), F: mnF, M: mnM, cn: mnC, prod: mnR, plants: mnL, pol: mnP, ind: mnI };
+  for (const l of mnT.trim().split("\n").slice(1)) { if (!l) continue; const [c, y, k, ...v] = l.trim().split(","), key = c + "|" + k, [xw, xs, ms, ntr, rca, xidx] = v.map(q => q === "" ? null : +q); if (!S.min.trade.has(key)) S.min.trade.set(key, []); S.min.trade.get(key).push({ y: +y, xw, xs, ms, ntr, rca, xidx }); }
+  for (const a of S.min.trade.values()) a.sort((p, q) => p.y - q.y);
   S.evb = { trade: new Map(), F: ebF, M: ebM, plants: ebPl, pol: ebPo, ind: ebIn, cases: ebCa };
   for (const l of ebT.trim().split("\n").slice(1)) { if (!l) continue; const [c, y, k, ...v] = l.trim().split(","), key = c + "|" + k, [xw, xs, ms, ntr, rca, xidx] = v.map(q => q === "" ? null : +q); if (!S.evb.trade.has(key)) S.evb.trade.set(key, []); S.evb.trade.get(key).push({ y: +y, xw, xs, ms, ntr, rca, xidx }); }
   for (const a of S.evb.trade.values()) a.sort((p, q) => p.y - q.y);
@@ -3172,6 +3307,7 @@ function setup() {
   smSetup();
   ebSetup();
   aiSetup();
+  cmSetup();
   dsqSetup();
   hfSetup();
   swSetup();
@@ -3203,6 +3339,7 @@ const NAV = [
     ["tech", "Technology overview", "Technology waves, value-chain position, cycles and super-cycles across sectors"],
     ["semi", "Semiconductors", "Place in the chip chain, dependence, contribution, exposure to tariffs and controls"],
     ["evb", "EVs & batteries", "Nickel to electric cars: place in the chain, dependence, plants, what happens to the old car industry"],
+    ["min", "Critical minerals", "Rare earths, tin, nickel and others: who digs, who refines, what trade data miss, export bans and controls"],
     ["ai", "Artificial intelligence", "AI hardware, data centres and power, use and jobs, US chip limits, ties to the major powers"]] },
   { name: "Shocks & resilience", pages: [
     ["crisis", "Crises", "What past crises cost; vulnerability now"],
@@ -3212,10 +3349,10 @@ const NAV = [
   { id: "methods", name: "Methods & sources", short: "Methods", desc: "Framework, methods, licences" },
   { id: "data", name: "Data & download", short: "Data", desc: "Indicator catalogue and CSV files" }];
 const SLUG = { home: "home", overview: "indicators", country: "country", growth: "growth-accounting", potential: "potential", diag: "diagnostics", policy: "policy-horizons",
-  trade: "trade", network: "networks", external: "external", geo: "geoeconomics", breaks: "breaks", crisis: "crises", shock: "shock-watch", disaster: "disasters", fx: "exchange-rates", tech: "technology", semi: "semiconductors", evb: "evs-batteries", ai: "ai", events: "timeline", methods: "methods", data: "data" };
+  trade: "trade", network: "networks", external: "external", geo: "geoeconomics", breaks: "breaks", crisis: "crises", shock: "shock-watch", disaster: "disasters", fx: "exchange-rates", tech: "technology", semi: "semiconductors", evb: "evs-batteries", ai: "ai", min: "critical-minerals", events: "timeline", methods: "methods", data: "data" };
 const VIEW_OF = Object.fromEntries(Object.entries(SLUG).map(([v, k]) => [k, v]));
 // Economy pickers kept in step: pick an economy once and every page opens on it (the event and break filters keep their own "All").
-const ECON_SEL = ["country-select", "ga-country", "gs-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "geo-country", "sp-country", "cr-country", "ds-country", "hf-country", "fx-country", "te-country", "sm-country", "eb-country", "ai-country"];
+const ECON_SEL = ["country-select", "ga-country", "gs-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "geo-country", "sp-country", "cr-country", "ds-country", "hf-country", "fx-country", "te-country", "sm-country", "eb-country", "ai-country", "cm-country"];
 function navGroupOf(view) { return NAV.find(g => g.id === view || (g.pages || []).some(p => p[0] === view)); }
 function navPage(view) { for (const g of NAV) { if (g.id === view) return [g.id, g.name, g.desc]; const p = (g.pages || []).find(p => p[0] === view); if (p) return p; } return [view, view, ""]; }
 function navSetup() {
@@ -3275,9 +3412,9 @@ function routeFromHash(first) {
 
 
 // ---- panel footers: link to the panel, its method, related pages ----
-const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", geo: "m-geo", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", disaster: "m-disaster", fx: "m-fx", tech: "m-tech", semi: "m-semi", evb: "m-evb", ai: "m-ai", events: "m-events" };
+const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", geo: "m-geo", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", disaster: "m-disaster", fx: "m-fx", tech: "m-tech", semi: "m-semi", evb: "m-evb", ai: "m-ai", min: "m-min", events: "m-events" };
 const PF_REL = { growth: ["potential", "diag"], potential: ["growth", "diag", "policy"], diag: ["potential", "policy"], policy: ["diag", "crisis", "disaster"], trade: ["network", "external", "geo"], network: ["trade", "shock"],
-  external: ["trade", "crisis", "geo"], geo: ["trade", "network", "shock", "external"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"], disaster: ["crisis", "policy"], fx: ["crisis", "external", "shock"], evb: ["semi", "tech", "network", "geo"], ai: ["semi", "tech", "geo", "shock"], tech: ["semi", "evb", "ai", "trade", "network", "growth"], semi: ["ai", "tech", "network", "shock", "geo"] };
+  external: ["trade", "crisis", "geo"], geo: ["trade", "network", "shock", "external"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"], disaster: ["crisis", "policy"], fx: ["crisis", "external", "shock"], evb: ["min", "semi", "tech", "geo"], min: ["evb", "semi", "geo", "shock"], ai: ["semi", "tech", "geo", "shock"], tech: ["semi", "evb", "ai", "trade", "network", "growth"], semi: ["ai", "tech", "network", "shock", "geo"] };
 const slugify = t => t.toLowerCase().replace(/^\d+\.\s*/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 function panelFooters() {
   for (const [view, m] of Object.entries(PF_METHOD)) {
@@ -3610,6 +3747,7 @@ function show(view, anchor, fromHash, noHash) {
   if (view === "semi") drawSemi();
   if (view === "evb") drawEvb();
   if (view === "ai") drawAi();
+  if (view === "min") drawMin();
   if (view === "methods") drawGovChain();
   // carry the chosen economy into this page's pickers
   if (S.econ) $("view-" + view).querySelectorAll("select").forEach(sel => {
@@ -8352,6 +8490,167 @@ const SG_EV = { pre: "eb", head: "eb-q5", chain: "evb", F: () => S.evb.F, econ: 
     ["EU rules: batteries and electric cars sold to the EU, % of their exports", `Share of battery and electric-car exports, ${y}`, x => { const f = ebFlow(x, y, [3, 4], "x"); return f ? f.sh.EU || 0 : null; }, "to EU rules on batteries and cars"]],
   controls: () => S.evb.pol ? S.evb.pol.measures : [], caveat: "Batteries include those for phones, laptops and tools, not only cars. Thailand sells little along this chain, so its market shares can swing with a few shipments.",
   polLink: `under <a href="#evs-batteries/eb-policy">Tariffs, export controls and import rules to watch</a>`, pol: () => S.evb.ind };
+// ---- Critical minerals page (data/min_*.json|csv; trade in broad groups from data/tech_trade.csv, detail from scripts/minerals.py) ----
+let cmReady = false;
+const CM_ECON = ["IDN", "LAO", "MMR", "MYS", "PHL", "SGP", "THA", "VNM"];
+const CM_BROAD = [["rare", "Rare earth compounds and metals"], ["tin", "Tin ore and metal"], ["nickel", "Nickel, ore to metal"], ["bauxite", "Bauxite and alumina"]];
+const CM_FINE = [["re_cmp", "Rare earth compounds"], ["re_met", "Rare earth metals"], ["magnet", "Magnets"], ["tin_ore", "Tin ore"], ["tin_met", "Tin metal"], ["ni_ore", "Nickel ore"], ["ni_proc", "Processed nickel"], ["co", "Cobalt"], ["w_ore", "Tungsten ore"], ["w_proc", "Processed tungsten"], ["sb_ore", "Antimony ore"], ["sb_proc", "Processed antimony"], ["bauxite", "Bauxite"], ["alumina", "Alumina"]];
+const CM_ORE = ["tin_ore", "ni_ore", "w_ore", "sb_ore", "bauxite"];
+const cmFine = () => S.min.trade.size > 0, cmCols = () => cmFine() ? CM_FINE : CM_BROAD;
+const cmSer = (c, k) => cmFine() && CM_FINE.some(p => p[0] === k) ? S.min.trade.get(c + "|" + k) || [] : teSer(c, k);   // "bauxite" means bauxite alone once the fine data exist
+const cmL = c => teLast(teSer(c, "ict"));   // last year the economy reported any trade
+// average over the three years ending in y; null unless at least two of them were reported, so gaps are not read as zero
+const cmAvg = (s, f, y) => { const v = s.filter(p => p.y > y - 3 && p.y <= y && p[f] != null); return v.length >= 2 ? v.reduce((a, p) => a + p[f], 0) / v.length : null; };
+const cmNow = (c, k, f) => cmAvg(cmSer(c, k), f, cmL(c)), cmThen = (c, k, f) => cmAvg(cmSer(c, k), f, cmL(c) - 5);
+const cmBroad = (c, f, back = 0) => { const v = CM_BROAD.map(([k]) => cmAvg(teSer(c, k), f, cmL(c) - back)).filter(q => q != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
+const cmProd = k => S.min.prod.minerals.find(m => m.k === k);
+const cmMine = (c, k, i = 1) => { const m = cmProd(k), r = m.rows[c]; return r ? 100 * r[i] / m.world[i] : null; };
+const cmYears = () => S.min.F ? Object.keys(S.min.F.chains.min.years).sort() : [];
+const cmFlow = (c, y, st, dir) => y ? sgFlow(SG_MIN, c, y, st, dir) : null;
+const cmA = m => [[m.source, m.url], ...(m.also || [])].map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("; ");
+const cmList = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0];
+function cmSetup() {
+  if (!teHasTrade() || !S.min.prod || !S.min.plants) { $("cm-empty").hidden = false; document.querySelectorAll("#view-min .panel, #view-min .sm-q").forEach(p => p.hidden = true); return; }
+  $("cm-country").innerHTML = S.cat.countries.filter(c => CM_ECON.includes(c.code)).map(c => `<option value="${c.code}">${esc(c.name)}</option>`).join("");
+  $("cm-country").value = "MYS";
+  $("cm-country").onchange = drawMin;
+  let w0 = 0;
+  new ResizeObserver(() => { const w = $("cm-rare-grid").clientWidth; if (w && w !== w0) { w0 = w; drawMin(); } }).observe($("cm-rare-grid"));
+  cmReady = true;
+}
+function drawMin() {
+  if (!cmReady || $("view-min").hidden) return;
+  const c = $("cm-country").value, dl = (f, t) => ` · <a href="data/${f}" download>${t}</a>`;
+  drawCmFind(c); drawCmMine(c); drawCmRare(); drawCmMap(c); drawCmUp(c); drawCmData(c); drawCmChina(); drawCmDep(c); drawCmPlants(c); drawCmPot(c); drawCmRisk(c); drawCmPolicy(); drawSectorGeo(SG_MIN, c);
+  $("cm-note").innerHTML = `Sources: U.S. Geological Survey, Mineral Commodity Summaries (public domain); UN Comtrade, HS 6-digit (derived shares, ratios and indices only; no trade values are published); World Bank Pink Sheet (CC BY 4.0); ADB Multiregional Input-Output tables (ADB does not endorse this analysis); official, company and press sources linked in the tables. Method and caveats: <a href="#methods/m-min">Methods &amp; sources</a>. Downloads: <a href="data/min_production.json" download>mine production (JSON)</a>${cmFine() ? dl("min_trade.csv", "trade indicators (CSV)") : dl("tech_trade.csv", "trade indicators (CSV)")}${S.min.F ? dl("min_flows.json", "partner flows (JSON)") : ""}${S.min.cn ? dl("min_china.json", "China's records (JSON)") : ""}${dl("min_plants.json", "plants (JSON)")}${dl("min_policy.json", "bans and controls (JSON)")}${dl("sector_policy_minerals.json", "industrial policy (JSON)")}.`;
+  bindTips($("view-min"));
+}
+// can the economy's own reports be used for rare earths? returns [short label, explanation]
+function cmTrust(c) {
+  const L = cmL(c), s = teSer(c, "rare").filter(p => p.y > L - 10 && p.y <= L), xw = cmAvg(teSer(c, "rare"), "xw", L), m = cmProd("rare").rows[c];
+  if (m && m[1] >= 1000 && (xw || 0) < 0.1) return ["Hidden", "Digs rare earths but reports almost no exports of them"];
+  if (s.length < 7) return ["Gaps", `Rare earth trade reported in only ${s.length} of the last 10 reported years`];
+  if (L < 2024) return ["Late", `No reports after ${L}`];
+  return ["Usable", "Reported in most years"];
+}
+function drawCmFind(c) {
+  const its = ebThe(c) + (c === "PHL" ? "'" : "'s"), li = [], L = cmL(c);
+  const dig = S.min.prod.minerals.filter(m => m.k !== "alumina").map(m => [m.label.toLowerCase(), cmMine(c, m.k)]).filter(p => p[1] >= 0.1).sort((a, b) => b[1] - a[1]);
+  li.push(dig.length ? `<b>Mining.</b> In 2025 ${ebThe(c)} dug ${cmList(dig.slice(0, 4).map(([l, v]) => `${v < 10 ? v.toFixed(1) : v.toFixed(0)}% of the world's ${esc(l)}`))}.` : `<b>Mining.</b> The US Geological Survey lists no sizeable output of these minerals in ${ebThe(c)}${c === "LAO" ? ", although China records large rare earth imports from it" : ""}.`);
+  const sell = cmCols().map(([k, l]) => [l, cmNow(c, k, "xw")]).filter(p => p[1] >= 0.5).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  li.push(sell.length ? `<b>Selling.</b> Its largest shares of world exports are in ${cmList(sell.map(([l, v]) => `${esc(l.toLowerCase())} (${smPct(v)})`))}, ${L - 2}–${L}.` : `<b>Selling.</b> Its own reports show less than 0.5% of world exports in every group.`);
+  const u = cmUp(c); li.push(`<b>Moving up.</b> Reading over five years: ${esc(u.read[0].toLowerCase() + u.read.slice(1))}.`);
+  const w = cmBroad(c, "xs"); if (w != null) li.push(`<b>Potential.</b> Rare earths, tin, nickel, bauxite and alumina are ${smPct(w)} of ${its} reported goods exports.`);
+  const t = cmTrust(c); if (t[0] !== "Usable") li.push(`<b>Data warning.</b> ${esc(t[1])}. Trade figures for rare earths understate its role.`);
+  const y = cmYears().pop(), f = cmFlow(c, y, SG_MIN.markets.st, "x"); if (f) li.push(`<b>Dependence (${y}).</b> China and Hong Kong buy ${sgCn(f).toFixed(0)}% of its mineral exports.`);
+  const own = S.min.pol.measures.filter(m => m.economies.includes(c)); if (own.length) li.push(`<b>Rules.</b> ${own.length === 1 ? "One measure" : own.length + " measures"} in the <a href="#critical-minerals/cm-policy">table below</a> ${own.length === 1 ? "names" : "name"} ${ebThe(c)}: ${esc([...new Set(own.map(m => `${m.type.toLowerCase()} (${m.by}, ${m.date.slice(0, 4)})`))].join("; "))}.`);
+  $("cm-find-list").innerHTML = li.map(x => `<li>${x}</li>`).join("");
+}
+const cmLeg = t => t + [["under 0.1%", 0], ["0.1–1%", 1], ["1–3%", 2], ["3–10%", 3], ["10% or more", 4]].map(([l, i]) => `<span class="te-sw" style="background:var(--seq-${i})"></span>${l}`).join("");
+function drawCmMine(c) {
+  const P = S.min.prod;
+  $("cm-mine-note").innerHTML = `Share of world output in 2025, % (US Geological Survey estimates). A dash means the USGS does not list the economy separately, which is not the same as zero: it does not list Laos for rare earths. ${esc(P.china_imports.text)} (<a href="${esc(P.china_imports.url)}" target="_blank" rel="noopener">${esc(P.china_imports.source)}</a>). Hover for tonnes and reserves.`;
+  $("cm-mine-tab").innerHTML = `<tr><th>Economy</th>${P.minerals.map(m => `<th class="c" style="white-space:normal;min-width:72px"><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label)}</a></th>`).join("")}</tr>` + CM_ECON.map(x => `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td>` + P.minerals.map(m => { const r = m.rows[x], v = cmMine(x, m.k); if (!r) return `<td class="c h0">–</td>`;
+    const res = r[2] == null ? "Reserves: not available" : m.reserves ? `Reserves: ${r[2].toLocaleString("en-GB")} (${m.min ? "at most " : ""}${(100 * r[2] / m.reserves).toFixed(1)}% of the world)` : "";
+    return `<td class="c h${smBin(v)} hit" data-tip="${esc(`<b>${esc(countryName(x))}, ${esc(m.label.toLowerCase())}</b><br>2025: ${r[1].toLocaleString("en-GB")} ${esc(m.unit)}<br>2024: ${r[0].toLocaleString("en-GB")}${res ? "<br>" + res : ""}`)}">${v < 0.1 ? "<0.1" : v.toFixed(1)}</td>`; }).join("") + "</tr>").join("");
+  $("cm-mine-leg").innerHTML = cmLeg("Share of world output:");
+}
+const CM_COL = { MMR: "--ga-2", MYS: "--ga-1", THA: "--ga-5", VNM: "--ga-4", LAO: "--ga-3", IDN: "--ga-6", PHL: "--ga-7", SGP: "--ga-mark" };
+function drawCmRare() {
+  const H = S.min.prod.rare_history, box = $("cm-rare-grid"); box.innerHTML = "";
+  const a = smBox(box, "Digging", "% of world mine output"), b = smBox(box, "Refining", "% of world exports of compounds and metals"), E = ["MMR", "MYS", "THA", "VNM"];
+  smLines(a, E.map(x => ({ lab: countryName(x), col: CM_COL[x], pts: H.years.map((y, i) => [y, 100 * H.rows[x][i] / H.world[i]]) })), { d: 1 });
+  smLines(b, [...E, "LAO"].map(x => ({ lab: countryName(x), col: CM_COL[x], pts: teSer(x, "rare").filter(p => p.y >= 2010 && p.xw != null).map(p => [p.y, p.xw]) })), { d: 1 });
+  const my = teSer("MYS", "rare"), l = my[my.length - 1], mm = teSer("MMR", "rare"), lm = mm[mm.length - 1], v = teSer("VNM", "rare").filter(p => p.xw >= 1), lv = v[v.length - 1];
+  $("cm-rare-read").innerHTML = `<b>The mine and the refinery are in different countries.</b> Myanmar dug about ${cmMine("MMR", "rare").toFixed(0)}% of the world's rare earths in 2025, down from ${(100 * H.rows.MMR[1] / H.world[1]).toFixed(0)}% in 2023, but reports almost no exports (${lm.xw.toFixed(1)}% of the world in ${lm.y}). Malaysia digs almost none, yet had ${l.xw.toFixed(0)}% of reported world exports of compounds and metals in ${l.y}, because Lynas refines Australian ore there.${lv ? ` Vietnam had ${lv.xw.toFixed(0)}% in ${lv.y}, but its later reports leave them out or show almost none.` : ""}`;
+  $("cm-rare-src").innerHTML = `Mine output: USGS, ${H.sources.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(", ")}. ${esc(H.note)} So Thailand's figure may include ore dug elsewhere and shipped through it.`;
+}
+function drawCmMap(c) {
+  const K = cmCols();
+  $("cm-map-note").innerHTML = `Share of world exports, average of the latest three reported years. ▲ net exporter, ▼ net importer (net trade ratio beyond ±0.1). A dash means fewer than two of the three years were reported. ${cmFine() ? "Ores, metals and magnets are shown separately. Magnets include kinds made without rare earths, because one code covers both." : "Ore and refined products are combined here. A split into ore, metal and magnets follows with the next trade data update."} Ore that contains rare earths has no code of its own, except monazite, which is counted as thorium ore. Exports include goods passing through, which matters for Singapore.`;
+  $("cm-map-tab").innerHTML = `<tr><th>Economy</th>${K.map(k => `<th class="c" style="white-space:normal;min-width:62px">${k[1]}</th>`).join("")}</tr>` + CM_ECON.map(x => `<tr${smRow(x, c)}><td>${esc(countryName(x))} <span class="meta">(${cmL(x) - 2}–${cmL(x)})</span></td>` + K.map(([k, lab]) => { const v = cmNow(x, k, "xw"), n = cmNow(x, k, "ntr"); if (v == null) return `<td class="c h0">–</td>`;
+    return `<td class="c h${smBin(v)} hit" data-tip="${esc(`<b>${esc(countryName(x))}, ${lab.toLowerCase()}</b><br>${fmt(v)}% of world exports${n == null ? "" : `<br>Net trade ratio ${fxS(n, 2)}`}`)}">${v >= 0.1 ? v.toFixed(1) + (n > 0.1 ? " ▲" : n < -0.1 ? " ▼" : "") : ""}</td>`; }).join("") + "</tr>").join("");
+  $("cm-map-leg").innerHTML = cmLeg("Share of world exports:");
+}
+function cmUp(c) {
+  const K = cmCols(), g = Object.fromEntries(K.map(([k]) => [k, [cmThen(c, k, "xw"), cmNow(c, k, "xw")]])), up = [], dn = [], ore = [];
+  for (const [k, lab] of K) { const [a, b] = g[k], l = lab.toLowerCase(); if (a == null || b == null) continue; if (b >= 1 && b >= a * 1.25) (cmFine() && CM_ORE.includes(k) ? ore : up).push(l); else if (a >= 1 && b <= a * 0.8) dn.push(l); }
+  const big = K.some(([k]) => Math.max(g[k][0] || 0, g[k][1] || 0) >= 1), pt = [up.length ? `gaining in ${cmList(up)}` : "", ore.length ? `selling more ore (${cmList(ore)})` : "", dn.length ? `losing ground in ${cmList(dn)}` : ""].filter(Boolean).join("; ");
+  return { g, read: pt ? pt[0].toUpperCase() + pt.slice(1) : big ? "Holding its share" : "Too small, or too poorly reported, to read" };
+}
+function drawCmUp(c) {
+  const K = CM_BROAD, sh = (x, k) => `${smPct(cmAvg(teSer(x, k), "xw", cmL(x) - 5))} → ${smPct(cmAvg(teSer(x, k), "xw", cmL(x)))}`;
+  $("cm-up-tab").innerHTML = `<tr><th>Economy</th>${K.map(k => `<th>${k[1]}</th>`).join("")}<th>Reading${cmFine() ? ", by step" : ""}</th></tr>` + CM_ECON.map(x => `<tr${smRow(x, c)}><td>${esc(countryName(x))} <span class="meta">(${cmL(x) - 5}–${cmL(x)})</span></td>${K.map(([k]) => `<td>${sh(x, k)}</td>`).join("")}<td>${esc(cmUp(x).read)}</td></tr>`).join("");
+}
+const cmCn = (k, x) => S.min.cn ? S.min.cn.rows.filter(r => r[0] === k && r[2] === x) : [];
+function drawCmData(c) {
+  const mir = S.min.cn, m = cmProd("rare");
+  $("cm-data-tab").innerHTML = `<tr><th>Economy</th><th>Last year of trade reports</th><th class="num">Years with rare earth trade, last 10 reported</th><th class="num">Rare earths dug in 2025, tonnes (USGS)</th><th class="num">Share of world rare earth exports in own reports</th>${mir ? `<th class="num">Own reports as % of what China records, rare earths</th>` : ""}<th>Reading for rare earths</th></tr>` + CM_ECON.map(x => { const L = cmL(x), s = teSer(x, "rare").filter(p => p.y > L - 10 && p.y <= L), r = m.rows[x], t = cmTrust(x), q = cmCn("rare", x).filter(p => p[5] != null).pop();
+    return `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td><td>${L}</td><td class="num">${s.length}</td><td class="num">${r ? r[1].toLocaleString("en-GB") : "Not listed"}</td><td class="num">${smPct(cmAvg(teSer(x, "rare"), "xw", L))}</td>${mir ? `<td class="num">${q ? `${q[5].toFixed(0)}% <span class="meta">(${q[1]})</span>` : "–"}</td>` : ""}<td><b>${t[0]}.</b> ${esc(t[1])}</td></tr>`; }).join("");
+  $("cm-data-read").innerHTML = `<b>Myanmar is the main blind spot.</b> Its rare earths come largely from Kachin State, where the Kachin Independence Army took over the main mining areas in late 2024 (<a href="https://www.tbsnews.net/worldbiz/asia/myanmars-critical-minerals-link-civil-war-global-supply-chains-crisis-group-1540601" target="_blank" rel="noopener">Crisis Group, September 2026</a>), so they do not pass through the central government's customs. The USGS works backwards from China's import records. Those records miss smuggling, and other estimates differ. Laos has the same problem on a smaller scale and is not in the USGS table at all. Treat every rare earth figure for these two as a rough guide.`;
+}
+function drawCmChina() {
+  const C = S.min.cn; $("cm-china").hidden = !C; if (!C) return;
+  const box = $("cm-china-grid"); box.innerHTML = "";
+  const pt = (k, x) => cmCn(k, x).map(r => [r[1], r[4] != null ? r[4] : r[3]]), B = [["rare", "Rare earth compounds and metals"], ["tin_ore", "Tin ore"]].map(([k, l]) => [k, smBox(box, l, "% of China's imports")]), rd = [];
+  for (const [k, b] of B) { const it = CM_ECON.map(x => ({ x, lab: countryName(x), col: CM_COL[x], pts: pt(k, x) })).filter(s => s.pts.some(p => p[1] >= 2)); smLines(b, it, { d: 0 });
+    const L = Math.max(...it.flatMap(s => s.pts.map(p => p[0]))), top = it.map(s => [ebThe(s.x), (s.pts.find(p => p[0] === L) || [])[1]]).filter(p => p[1] >= 1).sort((p, q) => q[1] - p[1]);
+    if (top.length) rd.push(`${k === "rare" ? "Rare earths" : "Tin ore"} in ${L}: ${cmList(top.map(([l, v]) => `${l} ${v.toFixed(0)}%`))}.`); }
+  $("cm-china-read").innerHTML = `<b>Southeast Asia's share of what China buys.</b> ${rd.join(" ")}`;
+}
+function drawCmDep(c) {
+  const y = cmYears().pop(); $("cm-dep").hidden = !y; if (!y) return;
+  const R = SG_MIN.rows, two = f => f ? SG_PART.map(([k, l]) => [l, f[k]]).sort((a, b) => b[1] - a[1]).slice(0, 2).filter(p => p[1] >= 1).map(([l, v]) => `${esc(l)} ${v.toFixed(0)}%`).join(", ") : `<span class="meta">too small</span>`;
+  $("cm-dep-note").innerHTML = `The two largest partners in each flow in ${y}, from bilateral UN Comtrade data. The buyer's records are used where they exist, so Myanmar's and Laos's sales to China are included. Flows too small to split reliably are left out. The full picture for one economy is under <a href="#critical-minerals/cm-geo">Ties to each power</a>.`;
+  $("cm-dep-tab").innerHTML = `<tr><th>Economy (${y})</th>${R.map(r => `<th>${r[0]}</th>`).join("")}</tr>` + CM_ECON.map(x => `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td>${R.map((r, i) => `<td>${two(sgRow(SG_MIN, x, y, i))}</td>`).join("")}</tr>`).join("");
+}
+function drawCmPlants(c) {
+  const P = S.min.plants, A = P.plants, re = A.filter(p => /^Rare/.test(p.mineral)), who = k => k === "CAN" ? "Canada" : ebName(k);
+  $("cm-plants-note").innerHTML = `${ebHand(P)} Not a complete list. Capacity is what was announced, not output, unless stated. Nickel plants and battery plants are on <a href="#evs-batteries/eb-plants">EVs &amp; batteries</a>.`;
+  const run = re.filter(p => /^Operating/.test(p.status)), step = re.filter(p => p.step !== "Mining"); $("cm-plants-read").innerHTML = `Of the ${step.length} rare earth projects listed beyond the mine, ${run.length} are confirmed as operating: ${cmList(run.map(p => `${esc(p.firm)} in ${esc(countryName(p.c))}`))}. For the others, the sources show plans, building work or trials, but not output.`;
+  $("cm-plants-tab").innerHTML = `<tr><th>Economy</th><th>Mineral</th><th>Step</th><th>Firm</th><th>Place</th><th>Size</th><th>Status</th><th>Source</th></tr>` + [...A].sort((a, b) => (b.c === c) - (a.c === c)).map(p => `<tr><td${p.c === c ? ' style="font-weight:600"' : ""}>${esc(countryName(p.c))}</td><td>${esc(p.mineral)}</td><td>${esc(p.step)}</td><td>${esc(p.firm)} <span class="meta">(${p.from.map(k => esc(who(k))).join(", ")})</span></td><td>${esc(p.place)}</td><td>${esc(p.capacity)}</td><td>${esc(p.status)}</td><td>${cmA(p)}</td></tr>`).join("");
+}
+function drawCmPot(c) {
+  const box = $("cm-pot-grid"); box.innerHTML = "";
+  const a = smBox(box, `${esc(countryName(c))}: minerals in goods exports`, "% of the economy's reported goods exports"), b = smBox(box, "Domestic value added in metals exports", "% of GDP"), dv = x => ebDva(x, "c12").filter(r => r.y >= 2007).map(r => [r.y, r.d]);
+  smLines(a, CM_BROAD.map(([k, lab], i) => ({ lab, col: ["--ga-1", "--ga-2", "--ga-4", "--ga-5"][i], pts: teSer(c, k).filter(p => p.y >= 2007 && p.xs != null).map(p => [p.y, p.xs]) })), { d: 2 });
+  smLines(b, CM_ECON.filter(x => dv(x).length).map(x => ({ lab: countryName(x), col: CM_COL[x], w: x === c ? 3 : 1.5, pts: dv(x) })), { d: 2 });
+  $("cm-pot-tab").innerHTML = `<tr><th>Economy</th>${CM_BROAD.map(k => `<th class="num">${k[1]}, % of goods exports</th>`).join("")}<th>All four, five years earlier → latest</th><th>Domestic value added in metals exports, % of GDP</th></tr>` + CM_ECON.map(x => { const d = dv(x), z = d[d.length - 1], s = d.find(p => p[0] >= 2017);
+    return `<tr${smRow(x, c)}><td>${esc(countryName(x))} <span class="meta">(${cmL(x) - 2}–${cmL(x)})</span></td>${CM_BROAD.map(([k]) => `<td class="num">${smPct(cmAvg(teSer(x, k), "xs", cmL(x)))}</td>`).join("")}<td>${smPct(cmBroad(x, "xs", 5))} → ${smPct(cmBroad(x, "xs"))}</td><td>${z ? `${s[1].toFixed(2)} → ${z[1].toFixed(2)} <span class="meta">(${s[0]}–${z[0]})</span>${x === "THA" ? " *" : ""}` : "–"}</td></tr>`; }).join("") + `<tr><td colspan="7" class="meta">* Thailand's metals exports in the ADB tables drop by about 70% between 2018 and 2019, which looks like a break in the data.</td></tr>`;
+  const id = cmBroad("IDN", "xs"), rare = cmAvg(teSer("MYS", "rare"), "xs", cmL("MYS"));
+  $("cm-pot-read").innerHTML = `<b>Strategic weight is not economic weight.</b> These minerals are ${smPct(id)} of Indonesia's goods exports, mostly nickel. Rare earths are only ${smPct(rare)} of Malaysia's, even though it is one of the few places outside China that refines them at scale. The gain for the region would have to come from the steps after refining, such as magnets and motors, not from the mineral itself.`;
+}
+function drawCmRisk(c) {
+  const y = cmYears().pop(), col = [["Rare earths, tin, nickel, bauxite and alumina, % of goods exports", x => cmBroad(x, "xs"), "Average of the latest three reported years"],
+    ["Largest single mineral group, % of goods exports", x => { const v = CM_BROAD.map(([k]) => cmAvg(teSer(x, k), "xs", cmL(x))).filter(q => q != null); return v.length ? Math.max(...v) : null; }, "How much rests on one mineral"],
+    ["Share of world mine output, largest mineral, %", x => { const v = S.min.prod.minerals.map(m => cmMine(x, m.k)).filter(q => q != null); return v.length ? Math.max(...v) : null; }, "A supply disruption here would be felt abroad; USGS, 2025"],
+    ...(y ? [["Minerals sold to China, % of mineral exports", x => sgCn(cmFlow(x, y, SG_MIN.markets.st, "x")), `With Hong Kong, ${y}`], ["Rare earths and magnets bought from China, %", x => sgCn(cmFlow(x, y, [0, 1], "m")), `With Hong Kong, ${y}`]] : [])];
+  const V = col.map(k => CM_ECON.map(k[1])), mx = V.map(v => Math.max(...v.filter(q => q != null)));
+  $("cm-risk-tab").innerHTML = `<tr><th>Economy</th>${col.map(k => `<th class="c" style="white-space:normal;min-width:110px">${k[0]}</th>`).join("")}</tr>` + CM_ECON.map((x, n) => `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td>` + col.map((k, i) => { const v = V[i][n]; return v == null ? `<td class="c h0">–</td>` : `<td class="c h${mx[i] ? Math.min(4, Math.floor(4.999 * v / mx[i])) : 0} hit" data-tip="${esc(`<b>${esc(countryName(x))}</b><br>${k[0]}: ${v.toFixed(2)}<br>${k[2]}`)}">${v.toFixed(v < 10 ? 1 : 0)}</td>`; }).join("") + "</tr>").join("");
+  const box = $("cm-risk-grid"); box.innerHTML = "";
+  const a = smBox(box, "Prices", "Real price, 2015 = 100 (World Bank Pink Sheet)"), pr = k => { const s = (S.te.cyc.get(k + "|WLD") || []).filter(p => p.y >= 2000), b = s.find(p => p.y === 2015); return b ? s.map(p => [p.y, 100 * Math.exp(p.log - b.log)]) : []; };
+  smLines(a, [["tin", "Tin", "--ga-2"], ["nickel", "Nickel", "--ga-4"], ["aluminum", "Aluminium", "--ga-5"]].map(([k, lab, col]) => ({ lab, col, pts: pr(k) })), { unit: "", d: 0 });
+  a.insertAdjacentHTML("beforeend", `<p class="meta">Rare earths, cobalt, tungsten and antimony have no open price series that can be shown here.</p>`);
+}
+const CM_READ = { full: ["Official text", "All operative clauses were read"], part: ["Official text, in part", "Only the relevant clauses were checked, or they were read through a text extraction or translation"], sum: ["Summary only", "The row rests on a report by others; the official text was not read"] };
+const cmRules = () => S.min.pol ? S.min.pol.measures : [];
+function drawCmPolicy() {
+  const P = S.min.pol; if (!P) { $("cm-policy").hidden = true; return; }
+  const LK = { mine: "Digging and exporting ore", cn: "Chinese supplies and technology", us: "Access to the US market" }, n = k => P.measures.filter(m => m.read === k).length, ga = S.smPol && S.smPol.measures.find(m => /gallium, germanium and antimony/.test(m.what));
+  $("cm-policy-note").innerHTML = `${ebHand(P)} These rules change often, so check the source before relying on a row. The last column says what was read: the official text for ${n("full")} rows, parts of it for ${n("part")}, and only a summary for ${n("sum")}. Indonesia's nickel rules are on <a href="#evs-batteries/eb-policy">EVs &amp; batteries</a>.${ga ? ` China's ban on antimony, gallium and germanium exports to the US is on <a href="#semiconductors/sm-policy">Semiconductors</a> (${esc(ga.status.toLowerCase().replace("jan", "January"))}).` : ""}`;
+  $("cm-policy-tab").innerHTML = `<tr><th>Date</th><th>By</th><th>Measure</th><th>Status</th><th>Economies named</th><th>Works through</th><th>What was read</th></tr>` + P.measures.map(m => `<tr><td style="white-space:nowrap">${ebDay(m.date)}</td><td>${esc(m.by)}</td><td style="min-width:300px"><b>${esc(m.type)}.</b> ${esc(m.what)} ${cmA(m)}</td><td>${esc(m.status)}</td><td>${m.economies.length ? m.economies.map(x => esc(countryName(x))).join(", ") : "None by name"}</td><td>${LK[m.link]}</td><td class="hit" data-tip="${esc(CM_READ[m.read][1])}"${m.read === "sum" ? ' style="font-style:italic"' : ""}>${CM_READ[m.read][0]}</td></tr>`).join("");
+}
+const SG_MIN = { pre: "cm", head: "cm-q5", own: true, chain: "min", F: () => S.min.F, econ: () => CM_ECON,
+  rows: [["Sells rare earths to", [0], "x"], ["Buys rare earths from", [0], "m"], ["Buys magnets from", [1], "m"], ["Sells magnets to", [1], "x"], ["Sells tin to", [2, 3], "x"], ["Sells nickel to", [4], "x"], ["Sells cobalt, tungsten and antimony to", [5], "x"], ["Sells bauxite and alumina to", [6], "x"]],
+  inputs: { st: [0, 1], dir: "m", name: "rare earths and magnets bought abroad" },
+  markets: { st: [0, 2, 3, 4, 5, 6], dir: "x", name: "exports of rare earths, tin, nickel and other minerals" },
+  levers: y => [
+    ["China as the buyer: minerals sold to China and Hong Kong, % of all goods exports", `Rare earths, tin, nickel, bauxite and alumina in goods exports × share sold to China and Hong Kong, ${y}`, x => { const f = cmFlow(x, y, [0, 2, 3, 4, 6], "x"), s = cmBroad(x, "xs"); return f && s != null ? sgCn(f) * s / 100 : null; }, "to China as a buyer"],
+    ["China's rare earth controls: rare earths and magnets from China and Hong Kong, %", `Share of rare earths and magnets bought abroad, ${y}`, x => sgCn(cmFlow(x, y, [0, 1], "m")), "to Chinese controls on rare earths"],
+    ["US tariffs or price floors: minerals and magnets sold to the US, %", `Share of mineral and magnet exports, ${y}`, x => { const f = cmFlow(x, y, [0, 1, 2, 3, 4, 5, 6], "x"); return f ? f.USA : null; }, "to US measures"],
+    ["Buyers seeking supplies outside China: rare earths and magnets sold to the US, Japan, Korea and the EU, %", `Share of rare earth and magnet exports, ${y}`, x => { const f = cmFlow(x, y, [0, 1], "x"); return f ? f.USA + f.JPN + f.KOR + f.EU : null; }, "to demand from the US and its allies"]],
+  controls: cmRules, caveat: "Magnets include kinds made without rare earths.",
+  polLink: `under <a href="#critical-minerals/cm-policy">Export bans, controls and agreements to watch</a>`, pol: () => S.min.ind };
 // ---- AI page: makers, hosts and users of AI (data/ai_*.json; trade with the world from data/tech_trade.csv) ----
 let aiReady = false;
 const AI_ECON = ["IDN", "MYS", "PHL", "SGP", "THA", "VNM"], AI_HW = ["server", "cpart", "switch"], AI_Y0 = 2022;
