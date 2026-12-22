@@ -11,7 +11,7 @@ are kept). Two parts:
 Only derived indicators are published (shares, ratios, indices), never trade values.
 Writes:
   data/ev_trade.csv   country,year,item,xw,xs,ms,ntr,rca,xidx
-  data/ev_flows.json  partner flows, % of each step's trade
+  data/ev_flows.json  partner flows, % of electric-car trade that year (same layout as tech_flows.json)
   data/ev_meta.json   product groups with HS codes, coverage, notes
 """
 import csv, json, os, sys, time, urllib.error, urllib.parse, urllib.request
@@ -231,19 +231,20 @@ def matrix(M, X, k):
 
 
 def flows():
-    out = {"updated": date.today().isoformat(), "stages": [[k, lab, sum(codes_of(k), [])] for k, lab in STAGES], "years": {}}
+    C = {"label": "Batteries and electric cars, from nickel ore", "stages": [lab for _, lab in STAGES], "keys": [k for k, _ in STAGES],
+         "hs": [codes_of(k) for k, _ in STAGES], "years": {}}
     for y in FLOW_YEARS:
         M, X = fetch_flows(y, "M"), fetch_flows(y, "X")
-        rows, size, reps = [], {}, []
-        for i, (k, _) in enumerate(STAGES):
-            F, reps = matrix(M, X, k)
-            tot = sum(F.values()); size[k] = tot
-            rows += [[i, a, b, round(100 * v / tot, 4)] for (a, b), v in sorted(F.items(), key=lambda q: -q[1]) if tot and 100 * v / tot >= 0.0005]
-        out["years"][str(y)] = {"flows": rows, "reporters": reps, "size": {k: round(100 * v / size["ev"], 2) if size.get("ev") else None for k, v in size.items()}}
+        mats = [matrix(M, X, k) for k, _ in STAGES]
+        base = sum(mats[C["keys"].index("ev")][0].values())
+        if base <= 0:
+            print("  no electric-car trade for", y); continue
+        rows = [[i, a, b, round(100 * v / base, 4)] for i, (F, _) in enumerate(mats) for (a, b), v in sorted(F.items(), key=lambda q: -q[1]) if 100 * v / base >= 0.0005]
+        C["years"][str(y)] = {"flows": rows, "stage_size": [round(100 * sum(F.values()) / base, 2) for F, _ in mats], "reporters": mats[0][1]}
         print(f"  {y}: {len(rows)} flows")
-    out["note"] = ("flows: [step index, exporter, importer, % of the step's trade shown that year]; size: the step's trade as % of electric-car trade. "
-                   "Importer-reported, or exporter-reported where the importer does not report; Taiwan mirrored; EU-27 one node; ROW = residual. Derived shares only.")
-    return out
+    return {"updated": date.today().isoformat(), "chains": {"evb": C},
+            "note": "flows: [step index, exporter, importer, % of electric-car trade that year]. Importer-reported, or exporter-reported where the importer "
+                    "does not report; Taiwan mirrored; EU-27 one node; ROW = residual. Derived shares only."}
 
 
 if not KEY:
