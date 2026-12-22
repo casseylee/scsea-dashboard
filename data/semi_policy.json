@@ -1,0 +1,22 @@
+{
+ "note": "Tariffs and export controls that bear on semiconductors in Southeast Asia, for the Semiconductors page. Coded by hand by Claude from the linked sources; not yet reviewed by the SEASC team. Rules change often: check the source before relying on a row, and update asof when the table is re-checked. link: which exposure column of the page the measure works through (us = sales to the US, cn = sales to China and Hong Kong, in = imported inputs, ai = trade in AI chips).",
+ "asof": "2026-12-21",
+ "review": "awaiting",
+ "measures": [
+  {"date": "2026-11-25", "by": "United States", "type": "Tariff", "status": "Proposed", "economies": ["KHM", "IDN", "MYS", "SGP", "THA", "VNM"], "link": "us",
+   "what": "Section 301 excess-capacity tariffs on 14 economies: up to 18% for Cambodia, Indonesia, Malaysia and Thailand, 20% for Singapore, 35% for Vietnam, net of existing Section 301 duties. Law-firm summaries say semiconductor articles already under Section 232 are exempt. Comments close 5 January 2027; hearings start 25 January.",
+   "source": "Holland & Knight, November 2026", "url": "https://www.hklaw.com/en/insights/publications/2026/11/ustr-proposes-tariffs-following-14-section-301"},
+  {"date": "2026-11-23", "by": "China", "type": "Export control", "status": "Suspended to 27 Jan 2027", "economies": [], "link": "in",
+   "what": "The ban on exporting gallium, germanium and antimony to the United States stays suspended (MOFCOM Announcement 59 of 2026). Export licences are still required, and the bar on military users remains.",
+   "source": "ChemRadar, November 2026", "url": "https://www.chemradar.com/en/news/detail/g5frxayd7chs"},
+  {"date": "2026-11-19", "by": "United States", "type": "Export control", "status": "In force", "economies": ["IDN", "MYS", "SGP", "THA"], "link": "ai",
+   "what": "A licence is needed to send advanced AI chips and related items to or within Indonesia, Malaysia, Singapore and Thailand (and Brazil), except for users with a US headquarters, who are covered by monthly reports. Large data centres serving Chinese firms are also covered. Interim final rule; comments close 19 January 2027.",
+   "source": "Akin Gump, November 2026", "url": "https://www.akingump.com/en/insights/alerts/bis-issues-interim-final-rule-restricting-remote-access-to-advanced-semiconductors-adding-five-countries-to-advanced-computing-license-requirements-and-formally-rescinding-ai-diffusion-rule"},
+  {"date": "2026-01-15", "by": "United States", "type": "Tariff", "status": "In force", "economies": [], "link": "us",
+   "what": "Section 232 tariff of 25% on certain advanced computing chips and products containing them, with exemptions such as chips for US data centres. The proclamation says broader tariffs on semiconductors may follow.",
+   "source": "White House proclamation, January 2026", "url": "https://www.whitehouse.gov/presidential-actions/2026/01/adjusting-imports-of-semiconductors-semiconductor-manufacturing-equipment-and-their-derivative-products-into-the-united-states/"},
+  {"date": "2025-07-14", "by": "Malaysia", "type": "Export control", "status": "In force", "economies": ["MYS"], "link": "ai",
+   "what": "Exports, transhipments and transits of high-performance AI chips of US origin need a Strategic Trade Permit (Strategic Trade Act 2010, section 12).",
+   "source": "MITI, July 2025", "url": "https://www.miti.gov.my/miti/resources/Media%20Release/[FINAL]%5FMITI%5FPress%5FStmt%5FMalaysia%5FRegulates%5FTrade%5Fof%5FUS%5FAI%5FChips%5F2025-07-14.pdf"}
+ ]
+}

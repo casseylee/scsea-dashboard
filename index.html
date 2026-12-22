@@ -53,6 +53,12 @@
   .tip { position: fixed; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
          border-radius: 6px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; z-index: 10; }
   h2 { font-size: 16px; margin: 24px 0 10px; }
+  .te-heat td.c { text-align: center; font-variant-numeric: tabular-nums; font-size: 12px; padding: 4px 3px; min-width: 42px; border: 1px solid var(--surface-1); }
+  .te-heat th.c { text-align: center; font-size: 12px; padding: 4px 3px; }
+  .te-heat .h0 { background: var(--seq-0); } .te-heat .h1 { background: var(--seq-1); } .te-heat .h2 { background: var(--seq-2); } .te-heat .h3 { background: var(--seq-3); color: var(--ink-s3); } .te-heat .h4 { background: var(--seq-4); color: var(--ink-s4); }
+  .te-sw { display: inline-block; width: 14px; height: 10px; vertical-align: -1px; margin: 0 4px 0 10px; border-radius: 2px; }
+  #view-semi .scroll { overflow-x: auto; } #view-semi table.sct { min-width: 720px; }
+  h2.sm-q { font-size: 18px; margin: 30px 0 10px; }
   h3.sub { font-size: 13px; margin: 8px 0 4px; color: var(--text-secondary); font-weight: 600; }
   .event { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
   .event h3 { margin: 4px 0; font-size: 15px; }
@@ -125,7 +131,7 @@
   #navbar .nb-in { max-width: none; display: flex; align-items: center; padding: 0 16px; min-height: 48px; }
   #topnav { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
   #topnav > div { position: relative; }
-  #topnav button.ni { border: 0; background: none; font: inherit; color: var(--text-secondary); padding: 12px 12px; cursor: pointer; border-bottom: 2px solid transparent; }
+  #topnav button.ni { border: 0; background: none; font: inherit; color: var(--text-secondary); padding: 12px 9px; cursor: pointer; border-bottom: 2px solid transparent; }
   #topnav button.ni:hover { color: var(--text-primary); }
   #topnav button.ni.on { color: var(--text-primary); font-weight: 600; border-bottom-color: var(--series-1); }
   #topnav button.ni:focus-visible, .dd button:focus-visible, #nav-sheet button:focus-visible, #crumbs button:focus-visible { outline: 2px solid var(--series-1); outline-offset: -2px; }
@@ -217,7 +223,7 @@
 #view-home .ups li{padding:5px 0;border-top:1px solid var(--border)}
 #view-home .ups time{color:var(--text-secondary);margin-right:6px}
 #view-home .chip{display:inline-block;background:var(--accent-soft);border-radius:10px;padding:0 7px;font-size:11px;margin-right:4px}
-#view-home .explore{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+#view-home .explore{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
 #view-home .th{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
 #view-home .th h3{margin:0 0 2px;font-size:14px}
 #view-home .th p{margin:0 0 6px;font-size:12.5px;color:var(--text-secondary)}
@@ -509,9 +515,10 @@
   <h2 class="sec" id="hm-explore-h">Explore</h2>
   <div class="econs" id="hm-econs"></div>
   <div class="explore">
-    <div class="th"><h3>Long-run change</h3><p>How economies have transformed since 1960</p><ul><li><a href="#indicators">Indicators</a></li><li><a href="#growth-accounting">Growth accounting</a></li><li><a href="#breaks">Structural breaks</a></li><li><a href="#technology">Technology</a></li></ul></div>
+    <div class="th"><h3>Long-run change</h3><p>How economies have transformed since 1960</p><ul><li><a href="#indicators">Indicators</a></li><li><a href="#growth-accounting">Growth accounting</a></li><li><a href="#breaks">Structural breaks</a></li></ul></div>
     <div class="th"><h3>Prospects &amp; policy</h3><p>Where growth can come from next</p><ul><li><a href="#potential">Economic potential</a></li><li><a href="#diagnostics">Growth diagnostics</a></li><li><a href="#policy-horizons">Policy horizons</a></li></ul></div>
     <div class="th"><h3>Linkages</h3><p>Trade, value chains and the major powers</p><ul><li><a href="#trade">Trade linkages</a></li><li><a href="#networks">Production networks</a></li><li><a href="#external">External drivers</a></li><li><a href="#geoeconomics">Geoeconomics</a></li></ul></div>
+    <div class="th"><h3>Technology &amp; strategic sectors</h3><p>Who makes what, and who depends on whom</p><ul><li><a href="#technology">Technology overview</a></li><li><a href="#semiconductors">Semiconductors</a></li></ul></div>
     <div class="th"><h3>Shocks &amp; resilience</h3><p>What shocks cost and who is exposed</p><ul><li><a href="#crises">Crises</a></li><li><a href="#shock-watch">Shock watch</a></li><li><a href="#disasters">Natural disasters</a></li><li><a href="#exchange-rates">Exchange rates</a></li></ul></div>
   </div>
 
@@ -1461,7 +1468,7 @@
     </div>
     <div class="panel sw-scen">
       <h2>3. Chips and electronics: how much comes from Taiwan</h2>
-      <p class="meta">Taiwan's share of each economy's imports at each stage of the electronics supply chain, %, and of its exports going to Taiwan (UN Comtrade, Taiwan's trade mirrored from partners; the same chain as the supply-chain Sankey on the <a href="#technology">Technology</a> page). A blockade would cut the chips stage first: assembly and test lines in Penang, northern Vietnam and the Philippines hold weeks, not months, of stocks.</p>
+      <p class="meta">Taiwan's share of each economy's imports at each stage of the electronics supply chain, %, and of its exports going to Taiwan (UN Comtrade, Taiwan's trade mirrored from partners; the same chain as the supply-chain Sankey on the <a href="#technology/te-flow">Technology overview</a> page). A blockade would cut the chips stage first: assembly and test lines in Penang, northern Vietnam and the Philippines hold weeks, not months, of stocks.</p>
       <div class="controls"><label>Year <select id="swt-cy"></select></label><label>Direction <select id="swt-cd"><option value="imp">Imports from Taiwan, % of the stage's imports</option><option value="exp">Exports to Taiwan, % of the stage's exports</option></select></label></div>
       <div class="scroll-x"><table class="ep sw-hm" id="swt-chain"></table></div>
       <h3 class="sub" style="margin-top:14px">Cost push: which Taiwanese sectors matter most</h3>
@@ -1556,6 +1563,10 @@
       <div class="controls"><label>Economy <select id="te-country"></select></label></div>
       <ul class="sct-list" id="te-find-list" style="margin-top:4px"></ul>
     </div>
+    <div class="panel" id="te-sectors">
+      <h2 style="margin-top:0">Sector pages</h2>
+      <p style="margin:0"><a href="#semiconductors"><b>Semiconductors</b></a>: each economy's place in the chip supply chain, the kinds of chips it exports, who it depends on, what chips add to the economy, and its exposure to tariffs and export controls.</p>
+    </div>
     <div class="panel" id="te-chain">
       <h2 style="margin-top:0">Where the economy sits in technology value chains</h2>
       <p class="meta">Each product group is tagged with its stage in the chain, following the end-use logic of the UN Broad Economic Categories: <b>raw</b> materials, <b>parts</b> and components (intermediate goods), finished <b>capital</b> goods and finished <b>consumer</b> goods. Share of world exports, revealed comparative advantage (above 1 = the economy exports relatively more of the product than the world does) and the net trade ratio, (exports − imports) / (exports + imports), from −1 (only imports) to +1 (only exports). Average of the latest three years; change against ten years earlier. Hover a row for details.</p>
@@ -1579,17 +1590,6 @@
       <p class="meta">Rows are exporters, columns importers; each cell is the flow as a share of all trade at this stage in the diagram (%). Hover for details.</p>
       <div class="scroll"><table class="sct te-heat" id="te-flow-mat"></table></div>
       <div class="legend" id="te-flow-mleg"></div>
-    </div>
-    <div class="panel" id="te-chain2">
-      <h2 style="margin-top:0">Where in the chip supply chain?</h2>
-      <p class="meta">The semiconductor supply chain in the segments and 6-digit HS lists of the OECD's <i>Mapping the semiconductor value chain</i> (OECD 2025, Annex D), from raw materials and gases through wafer-fabrication inputs, wafers, foundry optics and inspection tools and manufacturing equipment to the chips themselves. Bars: net trade ratio, average of the latest three years (right = net exporter, left = net importer); the number is the share of world exports. An economy that imports equipment, wafers and inputs but exports chips is a processing location; one that exports inputs or equipment sits upstream.</p>
-      <div id="te-chain2-chart"></div>
-    </div>
-    <div class="panel" id="te-chips">
-      <h2 style="margin-top:0">What kind of chips?</h2>
-      <p class="meta">Share of world exports by type of integrated circuit, using the 6-digit HS codes for semiconductors in the OECD's taxonomy for semiconductor data (OECD 2024, Annex A, after the Semiconductor Industry Association's list). Processors and controllers are logic chips, the most design-intensive; memory is dominated by a few large producers; amplifiers stand for analog chips. These codes start in 2007. A high share in exports with a net trade ratio near zero often means testing and packaging of imported dies rather than wafer fabrication.</p>
-      <div id="te-chips-chart"></div>
-      <div class="legend" id="te-chips-legend"></div>
     </div>
     <div class="panel" id="te-share">
       <h2 style="margin-top:0">Share of world exports over time</h2>
@@ -1660,6 +1660,76 @@
         <tr><td>Digital services: outsourcing, platforms, payments</td><td>2000s (outsourcing), 2010s (platforms)</td><td>Services exports without a factory stage; urban services jobs</td><td>Philippines (business process outsourcing), Singapore</td><td>Indonesia, Vietnam, Malaysia, Thailand</td></tr></table></div>
     </div>
     <p class="meta" id="te-note"></p>
+  </section>
+
+  <section id="view-semi" hidden>
+    <p class="lead">Chips are Southeast Asia's largest strategic technology sector. This page asks the same four questions that every sector page will ask: <b>where each economy sits in the chain</b> and whether it is moving up, <b>who it depends on</b>, <b>what the sector adds to economic potential</b>, and <b>how exposed it is</b> to shocks, export controls and tariffs. Technology waves and the electronics cycle are on the <a href="#technology">Technology overview</a>.</p>
+    <div id="sm-empty" class="banner" hidden>Semiconductor results have not been produced yet. They appear after the "Update technology" workflow runs <code>scripts/tech.py</code>.</div>
+    <div class="panel" id="sm-find">
+      <h2 style="margin-top:0">What the numbers say</h2>
+      <div class="controls"><label>Economy <select id="sm-country"></select></label></div>
+      <ul class="sct-list" id="sm-find-list" style="margin-top:4px"></ul>
+    </div>
+
+    <h2 class="sm-q" id="sm-q1">1. Where does each economy sit in the chain, and is it moving up?</h2>
+    <div class="panel" id="sm-map">
+      <h2 style="margin-top:0">Who does what in the chip supply chain</h2>
+      <p class="meta">Share of world exports at each step, average of the latest three years, from materials (left) to chips (right). ▲ net exporter, ▼ net importer (net trade ratio beyond ±0.1). Taiwan does not report to UN Comtrade, so it is missing from the world total and every share is somewhat overstated. Hover for details.</p>
+      <div class="scroll"><table class="sct te-heat" id="sm-map-tab"></table></div>
+      <div class="legend" id="sm-map-leg"></div>
+    </div>
+    <div class="panel" id="te-chain2">
+      <h2 style="margin-top:0">Where in the chip supply chain?</h2>
+      <p class="meta">The semiconductor supply chain in the segments and 6-digit HS lists of the OECD's <i>Mapping the semiconductor value chain</i> (OECD 2025, Annex D), from raw materials and gases through wafer-fabrication inputs, wafers, foundry optics and inspection tools and manufacturing equipment to the chips themselves. Bars: net trade ratio, average of the latest three years (right = net exporter, left = net importer); the number is the share of world exports. An economy that imports equipment, wafers and inputs but exports chips is a processing location; one that exports inputs or equipment sits upstream.</p>
+      <div id="te-chain2-chart"></div>
+    </div>
+    <div class="panel" id="te-chips">
+      <h2 style="margin-top:0">What kind of chips?</h2>
+      <p class="meta">Share of world exports by type of integrated circuit, using the 6-digit HS codes for semiconductors in the OECD's taxonomy for semiconductor data (OECD 2024, Annex A, after the Semiconductor Industry Association's list). Processors and controllers are logic chips, the most design-intensive; memory is dominated by a few large producers; amplifiers stand for analog chips. These codes start in 2007. A high share in exports with a net trade ratio near zero often means testing and packaging of imported dies rather than wafer fabrication.</p>
+      <div id="te-chips-chart"></div>
+      <div class="legend" id="te-chips-legend"></div>
+    </div>
+    <div class="panel" id="sm-up">
+      <h2 style="margin-top:0">Moving up, or just growing?</h2>
+      <p class="meta">Moving up here means gaining ground in the harder steps: making the machines, or making logic chips. Shares of world exports, latest three years against the three years ending ten years earlier. The reading follows fixed rules (see Method). Export prices per kilogram are not used, because chip weights are missing for most recent years.</p>
+      <div class="cr-charts" id="sm-up-grid"></div>
+      <div class="scroll"><table class="sct" id="sm-up-tab"></table></div>
+    </div>
+
+    <h2 class="sm-q" id="sm-q2">2. Who does it depend on for inputs, markets and investment?</h2>
+    <div class="panel" id="sm-dep">
+      <h2 style="margin-top:0">Suppliers and buyers</h2>
+      <p class="meta">Where the selected economy buys wafers and chip-making machines, where it buys chips, and who buys its chips. % of each flow, from bilateral UN Comtrade data. Flows too small to split reliably are left out. Hong Kong and Singapore re-export heavily, so the final user is often elsewhere. The wafer code also covers solar wafers, so China's share of supplies to Vietnam and Thailand partly reflects solar panels.</p>
+      <div id="sm-dep-chart"></div>
+      <div class="legend" id="sm-dep-leg"></div>
+      <h3>All chip economies compared</h3>
+      <div class="scroll"><table class="sct" id="sm-dep-tab"></table></div>
+      <p class="meta">Investors are for all industries: open data do not split foreign investment by sector and source. More on the <a href="#technology/te-fdi">Technology overview</a>.</p>
+    </div>
+
+    <h2 class="sm-q" id="sm-q3">3. What does it add to economic potential?</h2>
+    <div class="panel" id="sm-pot">
+      <h2 style="margin-top:0">Weight in exports, and what stays at home</h2>
+      <p class="meta">Chips' share of goods exports shows how much the economy relies on the sector. Domestic value added shows what is left after paying for imported inputs. It covers all electrical and optical equipment (ADB sector c14), because no table separates chips. The sharp dips in chip shares for Singapore in 2005–06 and Malaysia in 2008 are probably gaps in how chip codes were reported, not real falls.</p>
+      <div class="cr-charts" id="sm-pot-grid"></div>
+      <div class="scroll"><table class="sct" id="sm-pot-tab"></table></div>
+    </div>
+
+    <h2 class="sm-q" id="sm-q4">4. How exposed is it to shocks, export controls and tariffs?</h2>
+    <div class="panel" id="sm-risk">
+      <h2 style="margin-top:0">Exposure at a glance</h2>
+      <p class="meta">Each column is shaded on its own scale; darker means more exposed. These are exposures, not predicted losses. For losses under a Taiwan blockade or war see <a href="#shock-watch">Shock watch</a>; to trace a shock through domestic industries use <a href="#networks">Production networks</a>.</p>
+      <div class="scroll"><table class="sct te-heat" id="sm-risk-tab"></table></div>
+      <h3 id="sm-cyc-title">Chip exports, yearly change</h3>
+      <div id="sm-cyc-chart"></div>
+      <div class="legend" id="sm-cyc-leg"></div>
+    </div>
+    <div class="panel" id="sm-policy">
+      <h2 style="margin-top:0">Tariffs and export controls to watch</h2>
+      <p class="meta" id="sm-policy-note"></p>
+      <div class="scroll"><table class="sct" id="sm-policy-tab"></table></div>
+    </div>
+    <p class="meta" id="sm-note"></p>
   </section>
 
   <section id="view-events" hidden>
@@ -1830,7 +1900,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, quarterly and monthly fast indicators for the quarterly break tests (IMF, BIS) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-home">Home page dashboard</h2>
     <p>The Home page summarises growth, potential and resilience for the 11 economies, how fast different features of an economy change, and current developments. It shows results only; the tests behind them are on the theme pages. Every number on it is recomputed from the site's data at each refresh, and a table under <i>About the numbers on this page</i> lists each precise claim with its data file, calculation and method note.</p>
@@ -1893,7 +1963,7 @@
 
     <h3 class="sub">How the framework maps to the site</h3>
     <p><b>Also on the site, beyond the supply-side framework above:</b> a crisis look back and vulnerability check (Crises tab), which applies the stability side of the framework to 1997–98, 2008–09 and COVID-19; demand-side sources of growth (GDP by expenditure and contributions to growth), bilateral and intra-ASEAN trade linkages, distribution (Gini index, top 10% income share), environment and transition (CO₂ per person, renewable energy), a backtest of the projection method, structural-break tests and dated event annotations.</p>
-    <p><b>In the framework but not yet measured:</b> firm-level and listed-corporate data (size distribution, concentration, state and family ownership), state–business linkages, economic complexity and product-space measures, partner trade-policy and geoeconomic measures (Global Trade Alert needs a paid licence), the technology frontier beyond trade (partner R&amp;D, patents, AI and semiconductor investment), skilled migration, informality and trend–cycle decomposition. These boxes are drawn with a dashed grey outline in the diagram.</p>
+    <p><b>In the framework but not yet measured:</b> firm-level and listed-corporate data (size distribution, concentration, state and family ownership), state–business linkages, economic complexity and product-space measures, partner trade-policy and geoeconomic measures (Global Trade Alert needs a paid licence), the technology frontier beyond trade (partner R&amp;D, patents, AI and semiconductor investment; trade-based measures are on the Technology and Semiconductors pages), skilled migration, informality and trend–cycle decomposition. These boxes are drawn with a dashed grey outline in the diagram.</p>
 
     <details class="method"><summary>References</summary>
     <p class="meta">All references are from the MASC-SEA research proposal except those marked †: four added for the discussion of growth spells and financial cycles behind the Speed and turning points panel, and the rest for the Production networks tab.</p>
@@ -2441,6 +2511,19 @@
       <li>United Nations. 2018. Classification by Broad Economic Categories Rev.5. Statistical Papers Series M No. 53, Rev.5. New York: United Nations.</li>
     </ul></details>
 
+    <h2 id="m-semi">Semiconductors</h2>
+    <p>The Semiconductors page is the template for sector pages. Each asks four questions tied to the analytical framework: position in the chain (structure), dependence on suppliers, buyers and investors (external linkages), contribution to exports and value added (economic potential), and exposure (resilience). It uses the product groups, HS codes and measures set out under <a href="#m-tech">Technology</a>, and adds the following.</p>
+    <ul>
+      <li><b>Averages.</b> "Latest" is the average of an economy's latest three years of data; "ten years earlier" is the three years ending ten years before. World totals leave out Taiwan, which does not report to UN Comtrade, so all shares of world exports are somewhat overstated.</li>
+      <li><b>Role.</b> Buyer: under 0.5% of world chip exports. Otherwise by net trade ratio in chips: exporter (above 0.1), hub (between −0.1 and 0.1) or exports chips but imports more (below −0.1). An economy also exports machines if it has at least 1% of world exports of chip manufacturing equipment and a net trade ratio above 0.1.</li>
+      <li><b>Moving up.</b> A gain is a rise of at least 25% in the share of world exports, ending at 0.5% or more for chips and logic chips and 1% or more for machines. A loss is a fall of at least 20% from a share of 0.5% or more. Economies below 0.5% in both periods are not read. The thresholds are SEASC's choice. Trade data cannot tell chip design or fabrication from assembly, testing and re-export, so a gain is a sign of upgrading, not proof. Unit values are left out because net weights for integrated circuits are missing for most economies in recent years.</li>
+      <li><b>Partner shares.</b> From the electronics chain in <code>data/tech_flows.json</code> (2010, 2017 and 2023): stage 2 (wafers 381800 and chip-making machines 8486) and stage 3 (chips and discrete semiconductors). Flows below 0.1% of the chain's final-goods trade are not split, because very small partner flows are rounded away. HS 381800 does not separate chip wafers from solar wafers.</li>
+      <li><b>Contribution to export growth.</b> The change in chip exports divided by the change in total goods exports over ten years, in current US dollars. Totals are recovered from the chip export value index and chips' share of exports. Not shown if total exports grew by less than 10%.</li>
+      <li><b>Domestic value added.</b> Exports of electrical and optical equipment (ADB MRIO sector c14) times one minus their foreign value-added share, as % of GDP in the same table. The sector is much wider than chips. For the Philippines and Thailand the ADB tables show far smaller electronics exports than UN Comtrade, so their figures are probably understated.</li>
+      <li><b>Exposure.</b> Shares are of chip exports or imports in 2023. The worst year is the largest annual fall in chip exports since 2013, and its effect is the fall as a share of the previous year's total goods exports. Years before 2013 are left out because code changes and reporting gaps distort growth rates (Malaysia in 2008–09, the Philippines in 2010–12). Exposure is not a predicted loss.</li>
+      <li><b>Policy measures.</b> <code>data/semi_policy.json</code> is coded by hand from government notices, law-firm notes and trade press, linked in each row, with the date of the last check. It is not a complete list.</li>
+    </ul>
+
     <h2 id="m-fx">Exchange rates, monetary policy and the balance of payments</h2>
     <p>The Exchange rates page is produced by <code>scripts/fx.py</code>, run monthly by the "Update exchange rates" workflow (<code>data/fx.json</code>, <code>data/fx_monthly.csv</code>). Short-run questions (shocks, pass-through, the Fed) use monthly or quarterly data; long-run questions (trends and the equilibrium exchange rate) use annual data.</p>
     <p><b>Data.</b> Monthly average exchange rates against the US dollar for all eleven economies and nine partners (BIS WS_XRU); the euro before 1999 is the Deutsche mark at the conversion rate. Consumer prices: BIS long series (WS_LONG_CPI) for Indonesia, Malaysia, the Philippines, Singapore, Thailand and the partners (euro area before 1990: Germany); IMF CPI for Brunei, Cambodia, Laos, Myanmar, Timor-Leste and Vietnam, extended back with the IMF's year-on-year rates where the index starts late. Policy rates: BIS WS_CBPOL (Indonesia, Malaysia, the Philippines, Thailand, United States). Annual: IMF WEO real GDP per head at PPP and GDP in US dollars; IMF International Investment Position; IMF Balance of Payments (annual and quarterly); trade openness, government consumption and primary-product exports from <code>series.csv</code>; commodity prices (IMF all-commodities index, deflated by US consumer prices).</p>
@@ -2546,7 +2629,7 @@ async function load() {
   S.gvcS = rowsOf(gvcS).map(([c, y, k, e, fs]) => ({ c, y: +y, k, e: +e, fs: +fs }));
   S.gvcMeta = gvcMeta;
   const [netE, netS, netP, netX] = await Promise.all(["data/net.csv", "data/net_sectors.csv", "data/net_partners.csv", "data/net_shock.csv"].map(u => fetch(u).then(r => r.ok ? r.text() : "").catch(() => "")));
-  S.net = rowsOf(netE).map(([c, y, gdp, out, ds, vn, vv, amp, ne, t5, cv, up, upx, dn, dm, dd, fva, nk, top]) => ({ c, y: +y, ds: +ds, vol_net: +vn, vol_va: +vv, n_eff: +ne, top5: +t5, up: +up, dn: +dn, dd: +dd, fva: +fva, nk: +nk, top }));
+  S.net = rowsOf(netE).map(([c, y, gdp, out, ds, vn, vv, amp, ne, t5, cv, up, upx, dn, dm, dd, fva, nk, top]) => ({ c, y: +y, gdp: +gdp, ds: +ds, vol_net: +vn, vol_va: +vv, n_eff: +ne, top5: +t5, up: +up, dn: +dn, dd: +dd, fva: +fva, nk: +nk, top }));
   S.netS = rowsOf(netS).map(([c, y, k, d, va, od, bl, fl, key, up, dn, dd, fva]) => ({ c, y: +y, k, domar: +d, va: +va, od: +od, bl: +bl, fl: +fl, key: key === "1", up: +up, dn: +dn, dd: +dd, fva: +fva }));
   S.netP = rowsOf(netP).map(([c, y, p, va, dg]) => ({ c, y: +y, p, va: +va, dg: +dg }));
   S.netX = rowsOf(netX).map(([c, y, s, k, v, h1, h1v, h2, h2v]) => ({ c, y: +y, s, k, v: +v, h1, h1v: +h1v, h2, h2v: +h2v }));
@@ -2570,6 +2653,7 @@ async function load() {
   S.rpd = await fetch("data/risk_dynamics.json").then(r => r.ok ? r.json() : null).catch(() => null);
   const [teT, teC, teJ, teM] = await Promise.all([fetch("data/tech_trade.csv").then(r => r.ok ? r.text() : "").catch(() => ""), fetch("data/tech_cycles.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
     fetch("data/tech_cycles.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/tech_meta.json").then(r => r.ok ? r.json() : null).catch(() => null)]);
+  S.smPol = await fetch("data/semi_policy.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.te = { trade: new Map(), cyc: new Map(), J: teJ, M: teM, F: await fetch("data/tech_flows.json").then(r => r.ok ? r.json() : null).catch(() => null) };
   const tn = v => v === "" || v == null ? null : +v;
   for (const l of teT.trim().split("\n").slice(1)) { if (!l) continue; const [c, y, k, xw, xs, ms, ntr, rca, xidx, ruv] = l.split(","); const key = c + "|" + k; if (!S.te.trade.has(key)) S.te.trade.set(key, []); S.te.trade.get(key).push({ y: +y, xw: tn(xw), xs: tn(xs), ms: tn(ms), ntr: tn(ntr), rca: tn(rca), xidx: tn(xidx), ruv: tn(ruv) }); }
@@ -2695,6 +2779,7 @@ function setup() {
   dsSetup();
   fxSetup();
   teSetup();
+  smSetup();
   dsqSetup();
   hfSetup();
   swSetup();
@@ -2712,7 +2797,6 @@ const NAV = [
     ["overview", "Indicators", "Any series, all 11 economies, since 1960"],
     ["growth", "Growth accounting", "Where growth came from: capital, labour, skills, productivity"],
     ["breaks", "Structural breaks", "When economies shifted gear; speed and turning points"],
-    ["tech", "Technology", "Electronics, robots, EVs, AI: value-chain position, cycles and super-cycles"],
     ["events", "Timeline of events", "Annotated history of reforms, crises and agreements"]] },
   { name: "Prospects & policy", pages: [
     ["potential", "Economic potential", "Growth scenarios, drivers scorecard, resilience"],
@@ -2723,24 +2807,27 @@ const NAV = [
     ["network", "Production networks", "Key sectors, exposure, shock simulator"],
     ["external", "External drivers", "Partner economies, FDI, global finance, climate"],
     ["geo", "Geoeconomics", "Ties to China, the US, Japan, the EU and others; data vs perceived influence"]] },
+  { name: "Technology & strategic sectors", pages: [
+    ["tech", "Technology overview", "Technology waves, value-chain position, cycles and super-cycles across sectors"],
+    ["semi", "Semiconductors", "Place in the chip chain, dependence, contribution, exposure to tariffs and controls"]] },
   { name: "Shocks & resilience", pages: [
     ["crisis", "Crises", "What past crises cost; vulnerability now"],
     ["shock", "Shock watch", "Case studies of live external shocks"],
     ["disaster", "Natural disasters", "Floods, storms, drought, haze, earthquakes: how long effects last"],
     ["fx", "Exchange rates & monetary policy", "Short and long swings, equilibrium, pass-through, the Fed, balance of payments"]] },
-  { id: "methods", name: "Methods & sources", desc: "Framework, methods, licences" },
-  { id: "data", name: "Data & download", desc: "Indicator catalogue and CSV files" }];
+  { id: "methods", name: "Methods & sources", short: "Methods", desc: "Framework, methods, licences" },
+  { id: "data", name: "Data & download", short: "Data", desc: "Indicator catalogue and CSV files" }];
 const SLUG = { home: "home", overview: "indicators", country: "country", growth: "growth-accounting", potential: "potential", diag: "diagnostics", policy: "policy-horizons",
-  trade: "trade", network: "networks", external: "external", geo: "geoeconomics", breaks: "breaks", crisis: "crises", shock: "shock-watch", disaster: "disasters", fx: "exchange-rates", tech: "technology", events: "timeline", methods: "methods", data: "data" };
+  trade: "trade", network: "networks", external: "external", geo: "geoeconomics", breaks: "breaks", crisis: "crises", shock: "shock-watch", disaster: "disasters", fx: "exchange-rates", tech: "technology", semi: "semiconductors", events: "timeline", methods: "methods", data: "data" };
 const VIEW_OF = Object.fromEntries(Object.entries(SLUG).map(([v, k]) => [k, v]));
 // Economy pickers kept in step: pick an economy once and every page opens on it (the event and break filters keep their own "All").
-const ECON_SEL = ["country-select", "ga-country", "gs-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "geo-country", "sp-country", "cr-country", "ds-country", "hf-country", "fx-country", "te-country"];
+const ECON_SEL = ["country-select", "ga-country", "gs-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "geo-country", "sp-country", "cr-country", "ds-country", "hf-country", "fx-country", "te-country", "sm-country"];
 function navGroupOf(view) { return NAV.find(g => g.id === view || (g.pages || []).some(p => p[0] === view)); }
 function navPage(view) { for (const g of NAV) { if (g.id === view) return [g.id, g.name, g.desc]; const p = (g.pages || []).find(p => p[0] === view); if (p) return p; } return [view, view, ""]; }
 function navSetup() {
   const top = $("topnav");
   top.innerHTML = NAV.map((g, i) => g.id
-    ? `<div><button type="button" class="ni" data-view="${g.id}">${g.name}</button></div>`
+    ? `<div><button type="button" class="ni" data-view="${g.id}">${g.short || g.name}</button></div>`
     : `<div><button type="button" class="ni" data-grp="${i}" aria-expanded="false" aria-haspopup="true">${g.name}<span class="caret">▾</span></button>
         <div class="dd" hidden>${g.pages.map(p => `<button type="button" data-view="${p[0]}">${p[1]}<span>${p[2]}</span></button>`).join("")}</div></div>`).join("");
   const closeAll = except => top.querySelectorAll("[data-grp]").forEach(b => { if (b !== except) { b.setAttribute("aria-expanded", "false"); b.nextElementSibling.hidden = true; } });
@@ -2769,7 +2856,10 @@ function parseHash() {
   const [slug, arg] = h.split("/"); const view = VIEW_OF[slug] || (SLUG[slug] ? slug : null);
   if (!view) return {};
   const iso = arg && /^[A-Z]{3}$/.test(arg);
-  return { view, econ: iso ? arg : null, ind: view === "overview" ? arg : null, anchor: arg && !iso && view !== "overview" ? arg : null };
+  const anchor = arg && !iso && view !== "overview" ? arg : null;
+  // a panel that has moved to another page keeps its old address: open the page it is on now
+  const host = anchor && $(anchor) ? $(anchor).closest("main > section") : null;
+  return { view: host ? host.id.slice(5) : view, econ: iso ? arg : null, ind: view === "overview" ? arg : null, anchor };
 }
 function currentHash() {
   const v = S.view, slug = SLUG[v] || v;
@@ -2791,9 +2881,9 @@ function routeFromHash(first) {
 
 
 // ---- panel footers: link to the panel, its method, related pages ----
-const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", geo: "m-geo", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", disaster: "m-disaster", fx: "m-fx", tech: "m-tech", events: "m-events" };
+const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", geo: "m-geo", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", disaster: "m-disaster", fx: "m-fx", tech: "m-tech", semi: "m-semi", events: "m-events" };
 const PF_REL = { growth: ["potential", "diag"], potential: ["growth", "diag", "policy"], diag: ["potential", "policy"], policy: ["diag", "crisis", "disaster"], trade: ["network", "external", "geo"], network: ["trade", "shock"],
-  external: ["trade", "crisis", "geo"], geo: ["trade", "network", "shock", "external"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"], disaster: ["crisis", "policy"], fx: ["crisis", "external", "shock"], tech: ["trade", "network", "growth"] };
+  external: ["trade", "crisis", "geo"], geo: ["trade", "network", "shock", "external"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"], disaster: ["crisis", "policy"], fx: ["crisis", "external", "shock"], tech: ["semi", "trade", "network", "growth"], semi: ["tech", "network", "shock", "geo"] };
 const slugify = t => t.toLowerCase().replace(/^\d+\.\s*/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 function panelFooters() {
   for (const [view, m] of Object.entries(PF_METHOD)) {
@@ -3123,6 +3213,7 @@ function show(view, anchor, fromHash, noHash) {
   if (view === "disaster") drawDisaster();
   if (view === "fx") drawFx();
   if (view === "tech") drawTech();
+  if (view === "semi") drawSemi();
   if (view === "methods") drawGovChain();
   // carry the chosen economy into this page's pickers
   if (S.econ) $("view-" + view).querySelectorAll("select").forEach(sel => {
@@ -6811,7 +6902,7 @@ function teSetup() {
   if (!S.te || (!teHasTrade() && !S.te.cyc.size)) { $("te-empty").hidden = false; document.querySelectorAll("#view-tech .panel").forEach(p => p.hidden = true); return; }
   if (!teHasTrade()) {
     $("te-empty").hidden = false; $("te-empty").textContent = "Value-chain results appear after the \"Update technology\" workflow has run with the Comtrade key; the metal super-cycles below are already available.";
-    ["te-find", "te-chain", "te-stage", "te-chain2", "te-chips", "te-share", "te-cycle", "te-impact", "te-watch"].forEach(id => $(id).hidden = true);
+    ["te-find", "te-chain", "te-stage", "te-share", "te-cycle", "te-impact", "te-watch"].forEach(id => $(id).hidden = true);
   } else {
     const B = S.te.M.basket;
     $("te-country").innerHTML = S.cat.countries.filter(c => teSer(c.code, "ict").length).map(c => `<option value="${c.code}">${esc(c.name)}</option>`).join("");
@@ -7095,7 +7186,7 @@ function drawTeHistory(c) {
 }
 function drawTech() {
   if (!S.te || !teReady || $("view-tech").hidden) return;
-  if (teHasTrade()) { const c = $("te-country").value; drawTeFind(c); drawTeChain(c); drawTeStage(c); drawTeChain2(c); drawTeChips(c); drawTeShare(c); drawTeCycle(c); drawTeImpact(c); drawTeWatch(c); drawTeHistory(c); drawTeUpg(c); drawTeFdi(c); drawTeFlow(); }
+  if (teHasTrade()) { const c = $("te-country").value; drawTeFind(c); drawTeChain(c); drawTeStage(c); drawTeShare(c); drawTeCycle(c); drawTeImpact(c); drawTeWatch(c); drawTeHistory(c); drawTeUpg(c); drawTeFdi(c); drawTeFlow(); }
   drawTeSuper();
   const M = S.te.M || {};
   $("te-note").innerHTML = `Sources: UN Comtrade, HS 6-digit as reported, trade with the world (derived shares and ratios only; no trade values are published); World Bank Commodity Price Data (Pink Sheet), real 2010 US dollars and MUV index, CC BY 4.0. FDI by investing economy: IMF Direct Investment Positions. Foreign value added: ADB Multiregional Input-Output tables (ADB does not endorse this analysis). Stage tags are SEASC's, modelled on the UN Broad Economic Categories. Method and caveats: <a href="#methods/m-tech">Methods &amp; sources</a>. Downloads: <a href="data/tech_trade.csv" download>value-chain indicators (CSV)</a> · <a href="data/tech_cycles.csv" download>cycles (CSV)</a> · <a href="data/tech_meta.json" download>product basket and HS codes (JSON)</a>.${M.updated ? ` Updated ${esc(M.updated)}.` : ""}`;
@@ -7261,6 +7352,161 @@ async function drawFx() {
   bindTips($("view-fx"));
 }
 // generic time-series frame with a hover column every few pixels
+// ---- Semiconductors page: template for sector pages (position, dependence, potential, exposure) ----
+let smReady = false;
+const SM_SEG = [["sc_raw", "Raw materials"], ["sc_fabin", "Fabrication inputs"], ["wafer", "Wafers"], ["sc_equip", "Machines"], ["semi", "Discrete devices"], ["chip_logic", "Logic chips"], ["chip_mem", "Memory chips"], ["chip_amp", "Analog chips"], ["chip_oth", "Other chips"], ["chips", "All chips"]];
+const SM_PART = [["SEA", "Southeast Asia", "--ga-1"], ["CHN", "China", "--ga-2"], ["HKG", "Hong Kong", "--ga-7"], ["TWN", "Taiwan", "--ga-4"], ["KOR", "Korea", "--ga-3"], ["JPN", "Japan", "--ga-5"], ["USA", "United States", "--ga-mark"], ["EU", "EU-27", "--ga-6"], ["OTH", "Others", "--grid"]];
+const SM_MIN = 0.1;   // smallest flow (% of the chain's final-goods trade) that is split by partner; smaller ones lose too much to rounding
+const smEcon = () => TE_ECON.filter(c => { const s = teSer(c, "chips"), y = teLast(s); return y && teAvg(s, "xw", y) >= 0.05; });
+const smNow = (c, k, f) => { const s = teSer(c, k), y = teLast(s); return y ? teAvg(s, f, y) : null; };
+const smThen = (c, k, f) => { const s = teSer(c, k), y = teLast(s); return y ? teAvg(s, f, y - 10) : null; };
+const smBin = v => v < 0.1 ? 0 : v < 1 ? 1 : v < 3 ? 2 : v < 10 ? 3 : 4;
+function smSetup() {
+  if (!teHasTrade()) { $("sm-empty").hidden = false; document.querySelectorAll("#view-semi .panel, #view-semi .sm-q").forEach(p => p.hidden = true); return; }
+  $("sm-country").innerHTML = S.cat.countries.filter(c => teSer(c.code, "chips").length).map(c => `<option value="${c.code}">${esc(c.name)}</option>`).join("");
+  $("sm-country").value = "MYS";
+  $("sm-country").onchange = drawSemi;
+  let w0 = 0;
+  new ResizeObserver(() => { const w = $("sm-cyc-chart").clientWidth; if (w && w !== w0) { w0 = w; drawSemi(); } }).observe($("sm-cyc-chart"));
+  smReady = true;
+}
+function smRole(c) {
+  const x = smNow(c, "chips", "xw"), n = smNow(c, "chips", "ntr"), e = smNow(c, "sc_equip", "xw"), en = smNow(c, "sc_equip", "ntr");
+  if (x == null || n == null) return "–";
+  if (x < 0.5) return "Buyer";
+  const mk = e != null && e >= 1 && en > 0.1;
+  return n > 0.1 ? (mk ? "Exporter of chips and machines" : "Chip exporter") : n < -0.1 ? "Exports chips, imports more" : (mk ? "Chip hub that exports machines" : "Chip hub, trade balanced");
+}
+function smUp(c) {
+  const g = k => [smThen(c, k, "xw"), smNow(c, k, "xw")], ch = g("chips"), lo = g("chip_logic"), eq = g("sc_equip"), L = teLast(teSer(c, "chips"));
+  if (ch[1] == null) return null;
+  const up = ([a, b], min) => a != null && b != null && b >= min && b >= a * 1.25, dn = ([a, b], min) => a != null && b != null && a >= min && b <= a * 0.8;
+  let read = "Holding its share";
+  if (Math.max(ch[0] || 0, ch[1]) < 0.5) read = "Too small to read";
+  else { const cu = up(ch, 0.5), cd = dn(ch, 0.5), eu = up(eq, 1), lu = up(lo, 0.5);
+    read = eu && cd ? "Shifting from chips to machines" : eu && cu ? "Moving up: more chips and more machines" : eu ? "Moving up into machines" : cu && lu ? "Growing, led by logic chips" : cu ? "Growing in chips" : cd ? "Losing ground in chips" : read; }
+  return { c, L, ch, lo, eq, read };
+}
+const smNode = c => TE_ECON.includes(c) ? "SEA" : SM_PART.some(p => p[0] === c) ? c : "OTH";
+// partner shares of one flow: dir "m" = suppliers, "x" = buyers; null when the flow is too small to split
+function smFlow(c, year, stage, dir) {
+  const Y = S.te.F && S.te.F.chains && S.te.F.chains.elec && S.te.F.chains.elec.years[year]; if (!Y) return null;
+  const by = {}, own = {}; let t = 0;
+  for (const [s, a, b, v] of Y.flows) { if (s !== stage || a === b) continue; const me = dir === "m" ? b : a, o = dir === "m" ? a : b; if (me !== c) continue; t += v; by[smNode(o)] = (by[smNode(o)] || 0) + v; own[o] = (own[o] || 0) + v; }
+  if (t < SM_MIN) return null;
+  const sh = {}; for (const k in by) sh[k] = 100 * by[k] / t;
+  const top = Object.entries(own).filter(p => p[0] !== "ROW").map(([k, v]) => [k, 100 * v / t]).sort((p, q) => q[1] - p[1]);
+  return { sh, top };
+}
+const smYears = () => S.te.F && S.te.F.chains && S.te.F.chains.elec ? Object.keys(S.te.F.chains.elec.years) : [];
+// growth of chip exports and its effect on total goods exports; totals follow from the value index and the share
+function smGrowth(c) {
+  const s = teSer(c, "chips").filter(p => p.xidx > 0 && p.xs > 0).map(p => ({ y: p.y, v: p.xidx, t: 100 * p.xidx / p.xs })), out = [];
+  for (let i = 1; i < s.length; i++) if (s[i].y - s[i - 1].y === 1) out.push({ y: s[i].y, g: 100 * (s[i].v / s[i - 1].v - 1), pp: 100 * (s[i].v - s[i - 1].v) / s[i - 1].t });
+  const av = (f, y) => { const q = s.filter(p => p.y > y - 3 && p.y <= y); return q.length ? q.reduce((a, p) => a + p[f], 0) / q.length : null; };
+  const L = s.length ? s[s.length - 1].y : null, v1 = av("v", L), v0 = av("v", L - 10), t1 = av("t", L), t0 = av("t", L - 10);
+  return { yr: out, contrib: t0 && t1 / t0 >= 1.1 ? 100 * (v1 - v0) / (t1 - t0) : null, L, worst: out.filter(p => p.y >= 2013).sort((a, b) => a.g - b.g)[0] };
+}
+function smDva(c) {   // domestic value added in c14 exports, % of GDP
+  const G = new Map(S.net.filter(r => r.c === c).map(r => [r.y, r.gdp]));
+  return S.gvcS.filter(r => r.c === c && r.k === "c14" && G.get(r.y)).map(r => ({ y: r.y, d: r.e * (1 - r.fs / 100) / G.get(r.y) * 100, fs: r.fs })).sort((a, b) => a.y - b.y);
+}
+function drawSemi() {
+  if (!S.te || !smReady || $("view-semi").hidden) return;
+  const c = $("sm-country").value;
+  drawSmFind(c); drawSmMap(c); drawTeChain2(c); drawTeChips(c); drawSmUp(c); drawSmDep(c); drawSmPot(c); drawSmRisk(c); drawSmPolicy();
+  const M = S.te.M;
+  $("sm-note").innerHTML = `Sources: UN Comtrade, HS 6-digit (derived shares, ratios and indices only; no trade values are published); OECD product lists (2024, 2025); IMF Direct Investment Positions; ADB Multiregional Input-Output tables (ADB does not endorse this analysis). Method and caveats: <a href="#methods/m-semi">Methods &amp; sources</a>. Downloads: <a href="data/tech_trade.csv" download>trade indicators (CSV)</a> · <a href="data/tech_flows.json" download>partner flows (JSON)</a> · <a href="data/semi_policy.json" download>policy measures (JSON)</a>.${M.updated ? ` Trade data updated ${esc(M.updated)}.` : ""}`;
+  bindTips($("view-semi"));
+}
+const smPct = v => v == null ? "–" : fmt(v) + "%";
+const smRow = (x, c) => x === c ? ' style="font-weight:600"' : "";
+function drawSmFind(c) {
+  const nm = (c === "PHL" ? "The " : "") + esc(countryName(c)), li = [], R = smUp(c), G = smGrowth(c), ys = smYears(), y = ys[ys.length - 1];
+  if (R) li.push(`<b>Position.</b> ${nm} makes up ${smPct(R.ch[1])} of world chip exports (${R.L - 2}–${R.L})${R.ch[0] != null ? `, against ${smPct(R.ch[0])} ten years earlier` : ""}. Its role is ${esc(smRole(c).toLowerCase())}, and the reading is “${esc(R.read.toLowerCase())}”.`);
+  const m = y && smFlow(c, y, 2, "m"), x = y && smFlow(c, y, 2, "x"), two = f => f.top.slice(0, 2).map(([k, v]) => `${esc(teFlowName(k))} (${v.toFixed(0)}%)`).join(" and ");
+  if (m || x) li.push(`<b>Dependence (${y}).</b>${m ? ` Its largest chip suppliers are ${two(m)}.` : ""}${x ? ` Its largest buyers are ${two(x)}.` : ""}`);
+  const xs = smNow(c, "chips", "xs"), D = smDva(c), d = D[D.length - 1];
+  if (xs != null) li.push(`<b>Potential.</b> Chips are ${smPct(xs)} of its goods exports${G.contrib != null && G.contrib >= 1 ? ` and account for ${G.contrib.toFixed(0)}% of export growth over ten years (in US dollars)` : ""}.${d ? ` Domestic value added in all electronics exports is ${d.d.toFixed(1)}% of GDP (${d.y}).` : ""}`);
+  if (G.worst && smEcon().includes(c)) li.push(`<b>Exposure.</b> ${G.worst.g < 0 ? `Its worst year for chip exports since 2013 was ${G.worst.y}, a fall of ${Math.abs(G.worst.g).toFixed(0)}% that took ${Math.abs(G.worst.pp).toFixed(1)} points off total export growth.` : "Its chip exports have not fallen in any year since 2013."}${x ? ` China and Hong Kong buy ${((x.sh.CHN || 0) + (x.sh.HKG || 0)).toFixed(0)}% of its chips and the United States ${(x.sh.USA || 0).toFixed(0)}%.` : ""}`);
+  $("sm-find-list").innerHTML = li.map(t => `<li>${t}</li>`).join("") || `<li>No semiconductor trade data for ${nm}.</li>`;
+}
+function drawSmMap(c) {
+  let h = `<tr><th>Economy</th>${SM_SEG.map(s => `<th class="c">${s[1]}</th>`).join("")}<th>Role</th></tr>`;
+  for (const x of [...TE_ECON, "SEA"]) { const L = teLast(teSer(x, "chips")); if (!L) continue; const nm = x === "SEA" ? "Southeast Asia" : countryName(x);
+    h += `<tr${smRow(x, c)}><td>${esc(nm)}</td>` + SM_SEG.map(([k, lab]) => { const v = smNow(x, k, "xw"), n = smNow(x, k, "ntr"), y = teLast(teSer(x, k)); if (v == null) return `<td class="c h0"></td>`;
+      return `<td class="c h${smBin(v)} hit" data-tip="${esc(`<b>${esc(nm)}, ${lab.toLowerCase()}</b>, ${y - 2}–${y}<br>${fmt(v)}% of world exports<br>Net trade ratio ${fxS(n, 2)}`)}">${v >= 0.1 ? v.toFixed(1) + (n > 0.1 ? " ▲" : n < -0.1 ? " ▼" : "") : ""}</td>`; }).join("") + `<td>${x === "SEA" ? "" : esc(smRole(x))}</td></tr>`; }
+  $("sm-map-tab").innerHTML = h;
+  $("sm-map-leg").innerHTML = "Share of world exports:" + [["under 0.1%", 0], ["0.1–1%", 1], ["1–3%", 2], ["3–10%", 3], ["10% or more", 4]].map(([l, i]) => `<span class="te-sw" style="background:var(--seq-${i})"></span>${l}`).join("");
+}
+function smLines(box, items, { lo = 0, hi, H = 200, unit = "%", d = 1, x0, zero } = {}) {
+  const all = items.flatMap(s => s.pts).filter(p => p[1] != null); if (!all.length) { box.innerHTML = "<p class='meta'>No data.</p>"; return; }
+  const ys = all.map(p => p[0]);
+  fxTs(box, { series: items.map(s => ({ pts: s.pts, col: s.col, w: s.w || 2, dash: s.dash, gap: 1.5 })), x0: x0 || Math.min(...ys), x1: Math.max(...ys), lo, hi: hi || Math.max(0.1, ...all.filter(p => !x0 || p[0] >= x0).map(p => p[1])) * 1.1, H, zero,
+    tip: t => { const y = Math.round(t), v = items.map(s => { const p = s.pts.find(q => q[0] === y); return p && p[1] != null ? `${esc(s.lab)}: ${p[1].toFixed(d)}${unit}` : ""; }).filter(Boolean); return v.length ? `<b>${y}</b><br>${v.join("<br>")}` : ""; } });
+  box.insertAdjacentHTML("beforeend", `<div class="legend">${fxLeg(items.map(s => [s.lab, s.dash ? { c: s.col, dash: 1 } : s.col, "line"]))}</div>`);
+}
+function smBox(box, t, s) { const d = document.createElement("div"); d.innerHTML = `<h3>${t}</h3><p class="meta" style="margin:0 0 4px">${s}</p><div></div>`; box.appendChild(d); return d.lastChild; }
+const smPts = (c, k, f) => teSer(c, k).filter(p => p[f] != null).map(p => [p.y, p[f]]);
+function drawSmUp(c) {
+  const box = $("sm-up-grid"); box.innerHTML = "";
+  const a = smBox(box, "Share of world exports", "%, chips and the machines that make them"), b = smBox(box, "Net trade ratio", "−1 only imports, +1 only exports");
+  const it = f => [["chips", "Chips", "--ga-1"], ["sc_equip", "Machines", "--ga-2"], ["wafer", "Wafers", "--ga-3"]].map(([k, lab, col]) => ({ lab, col, pts: smPts(c, k, f) }));
+  smLines(a, it("xw"), { d: 2, x0: 2007 }); smLines(b, it("ntr"), { lo: -1, hi: 1, unit: "", d: 2, x0: 2007, zero: true });
+  const ar = p => `${smPct(p[0])} → ${smPct(p[1])}`;
+  $("sm-up-tab").innerHTML = `<tr><th>Economy</th><th>All chips</th><th>Logic chips</th><th>Machines</th><th>Reading</th></tr>` + smEcon().map(x => { const r = smUp(x); return `<tr${smRow(x, c)}><td>${esc(countryName(x))} <span class="meta">(${r.L - 10}–${r.L})</span></td><td>${ar(r.ch)}</td><td>${ar(r.lo)}</td><td>${ar(r.eq)}</td><td>${esc(r.read)}</td></tr>`; }).join("");
+}
+function drawSmDep(c) {
+  const ys = smYears(), box = $("sm-dep-chart"), F = [[1, "m", "Buys wafers and machines from"], [2, "m", "Buys chips from"], [2, "x", "Sells chips to"]];
+  if (!ys.length) { $("sm-dep").hidden = true; return; }
+  const W = Math.max(520, box.clientWidth || 800), L = 44, R = 8, bh = 22; let y = 4, g = "", any = false;
+  for (const [st, dir, lab] of F) { g += `<text x="0" y="${y + 13}" style="font-weight:600;font-size:12.5px;fill:var(--text-primary)">${lab}</text>`; y += 20;
+    for (const yr of ys) { const f = smFlow(c, yr, st, dir); g += `<text x="0" y="${y + 15}">${yr}</text>`;
+      if (!f) g += `<text x="${L}" y="${y + 15}">Too small to split</text>`;
+      else { any = true; let x = L; for (const [k, l, col] of SM_PART) { const v = f.sh[k] || 0, w = v / 100 * (W - L - R); if (w <= 0) continue;
+        g += `<rect class="hit" data-tip="${esc(`<b>${esc(countryName(c))}, ${yr}</b><br>${lab}: ${l} ${v.toFixed(0)}%`)}" x="${x}" y="${y}" width="${Math.max(0.5, w - 1)}" height="${bh - 3}" fill="var(${col})"/>`;
+        if (w > 30) g += `<text x="${x + w / 2}" y="${y + 14}" text-anchor="middle" pointer-events="none" style="font-size:11px;font-weight:600;fill:${k === "USA" ? "var(--surface-1)" : k === "OTH" ? "var(--text-primary)" : "#111"}">${v.toFixed(0)}</text>`; x += w; } }
+      y += bh; } y += 10; }
+  box.innerHTML = any ? `<div class="scroll"><svg width="${W}" height="${y}" role="img" aria-label="Partner shares in ${esc(countryName(c))}'s semiconductor trade">${g}</svg></div>` : `<p class="meta">${esc(countryName(c))}'s semiconductor trade is too small to split by partner.</p>`;
+  $("sm-dep-leg").innerHTML = any ? fxLeg(SM_PART.map(([, l, col]) => [l, col, "box"])) : "";
+  const Y = ys[ys.length - 1], two = f => f ? f.top.slice(0, 2).map(([k, v]) => `${esc(teFlowName(k))} ${v.toFixed(0)}%`).join(", ") : "<span class='meta'>too small</span>";
+  $("sm-dep-tab").innerHTML = `<tr><th>Economy</th><th>Wafers and machines from (${Y})</th><th>Chips from (${Y})</th><th>Chips to (${Y})</th><th>Largest foreign investors, all industries</th></tr>` + smEcon().map(x => { const r = teFdiRow(x);
+    return `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td><td>${two(smFlow(x, Y, 1, "m"))}</td><td>${two(smFlow(x, Y, 2, "m"))}</td><td>${two(smFlow(x, Y, 2, "x"))}</td><td>${r.top.length ? r.top.slice(0, 2).map(([l, v]) => `${esc(l)} ${v.toFixed(0)}%`).join(", ") + ` <span class="meta">(${r.y1})</span>` : "–"}</td></tr>`; }).join("");
+}
+function drawSmPot(c) {
+  const box = $("sm-pot-grid"); box.innerHTML = "";
+  const a = smBox(box, "Chips in goods exports", "% of the economy's goods exports"), b = smBox(box, "Domestic value added in electronics exports", "% of GDP, all electrical and optical equipment");
+  smLines(a, [{ lab: countryName(c), col: "--ga-1", w: 2.4, pts: smPts(c, "chips", "xs") }, { lab: "Southeast Asia", col: "--ga-mark", dash: "5 4", w: 1.5, pts: smPts("SEA", "chips", "xs") }], { d: 1 });
+  const D = smDva(c); if (D.length) smLines(b, [{ lab: countryName(c), col: "--ga-1", w: 2.4, pts: D.filter(r => r.y >= 2007).map(r => [r.y, r.d]) }]); else b.innerHTML = "<p class='meta'>Not in the ADB tables (Myanmar and Timor-Leste are not covered).</p>";
+  $("sm-pot-tab").innerHTML = `<tr><th>Economy</th><th>Chips, % of goods exports, ten years earlier → latest</th><th class="num">Share of ten-year export growth from chips</th><th>Domestic value added in electronics exports, % of GDP</th><th class="num">Foreign content of electronics exports</th></tr>` + smEcon().map(x => { const G = smGrowth(x), d = smDva(x), d0 = d.find(r => r.y >= 2010), d1 = d[d.length - 1];
+    return `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td><td>${smPct(smThen(x, "chips", "xs"))} → ${smPct(smNow(x, "chips", "xs"))}</td><td class="num">${G.contrib == null ? "–" : G.contrib.toFixed(0) + "%"}</td><td>${d1 ? `${d0.d.toFixed(1)} → ${d1.d.toFixed(1)} <span class="meta">(${d0.y}–${d1.y})</span>${["PHL", "THA"].includes(x) ? " *" : ""}` : "–"}</td><td class="num">${d1 ? d1.fs.toFixed(0) + "%" : "–"}</td></tr>`; }).join("") + `<tr><td colspan="5" class="meta">* The ADB tables show far smaller electronics exports for the Philippines and Thailand than UN Comtrade does, so their value added is probably understated.</td></tr>`;
+}
+function drawSmRisk(c) {
+  const ys = smYears(), Y = ys[ys.length - 1], E = smEcon();
+  const col = [["Chips, % of goods exports", x => smNow(x, "chips", "xs"), "Average of the latest three years"],
+    [`Sold to China and Hong Kong, %`, x => { const f = smFlow(x, Y, 2, "x"); return f ? (f.sh.CHN || 0) + (f.sh.HKG || 0) : null; }, `Share of chip exports, ${Y}`],
+    [`Sold to the United States, %`, x => { const f = smFlow(x, Y, 2, "x"); return f ? f.sh.USA || 0 : null; }, `Share of chip exports, ${Y}`],
+    [`Chips bought from Taiwan, %`, x => { const f = smFlow(x, Y, 2, "m"); return f ? f.sh.TWN || 0 : null; }, `Share of chip imports, ${Y}`],
+    [`Largest single supplier of chips, %`, x => { const f = smFlow(x, Y, 2, "m"); return f ? f.top[0][1] : null; }, `Share of chip imports, ${Y}`],
+    ["Worst year since 2013, points off export growth", x => { const w = smGrowth(x).worst; return w ? Math.max(0, -w.pp) : null; }, "Fall in chip exports as a share of the previous year's total goods exports"]];
+  const V = col.map(([, f]) => new Map(E.map(x => [x, f(x)]))), mx = V.map(m => Math.max(...[...m.values()].filter(v => v != null)));
+  $("sm-risk-tab").innerHTML = `<tr><th>Economy</th>${col.map(k => `<th class="c" style="white-space:normal;min-width:92px">${k[0]}</th>`).join("")}</tr>` + E.map(x => `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td>` + col.map((k, i) => { const v = V[i].get(x); if (v == null) return `<td class="c h0">–</td>`; const w = i === 5 ? smGrowth(x).worst : null;
+    return `<td class="c h${mx[i] ? Math.min(4, Math.floor(4.999 * v / mx[i])) : 0} hit" data-tip="${esc(`<b>${esc(countryName(x))}</b><br>${k[0]}: ${v.toFixed(1)}<br>${k[2]}${w ? `<br>${w.y}: chip exports ${w.g < 0 ? "fell" : "rose"} ${Math.abs(w.g).toFixed(0)}%` : ""}`)}">${v.toFixed(i === 5 || v < 10 ? 1 : 0)}${w ? ` <span style="font-weight:400">(${w.y})</span>` : ""}</td>`; }).join("") + "</tr>").join("");
+  $("sm-cyc-title").textContent = `Chip exports, yearly change: ${countryName(c)}`;
+  const g = smGrowth(c).yr.filter(p => p.y >= 2013), box = $("sm-cyc-chart");
+  if (!E.includes(c) || !g.length) { box.innerHTML = `<p class="meta">${esc(countryName(c))}'s chip exports are too small for a meaningful growth rate.</p>`; $("sm-cyc-leg").innerHTML = ""; return; }
+  const m = Math.min(100, Math.max(20, ...g.map(p => Math.abs(p.g))) * 1.1);
+  fxTs(box, { series: [{ pts: g.map(p => [p.y, p.g]), col: "--ga-1", w: 2.2, gap: 1.5 }, { pts: g.map(p => [p.y, p.pp]), col: "--ga-2", w: 2, dash: "5 4", gap: 1.5 }], x0: g[0].y, x1: g[g.length - 1].y, lo: -m, hi: m, H: 220, zero: true, yLabel: "% a year, US dollars",
+    tip: t => { const p = g.find(q => q.y === Math.round(t)); return p ? `<b>${p.y}</b><br>Chip exports: ${fxS(p.g, 0)}%<br>Effect on total export growth: ${fxS(p.pp, 1)} points` : ""; } });
+  $("sm-cyc-leg").innerHTML = fxLeg([["Chip exports, % change", "--ga-1", "line"], ["Effect on total goods export growth, points", { c: "--ga-2", dash: 1 }, "line"]]) + (g.some(p => Math.abs(p.g) > m) ? ` <span class="meta">Changes above 100% are cut off; hover for values.</span>` : "");
+}
+function drawSmPolicy() {
+  const P = S.smPol; if (!P) { $("sm-policy").hidden = true; return; }
+  const day = s => new Date(s + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const LK = { us: "Sales to the United States", cn: "Sales to China and Hong Kong", in: "Imported inputs", ai: "Trade in AI chips" };
+  $("sm-policy-note").innerHTML = `As of ${day(P.asof)}. Coded by hand from the linked sources${P.review === "awaiting" ? " and awaiting review by the SEASC team" : ""}. These rules change often, so check the source before relying on a row.`;
+  $("sm-policy-tab").innerHTML = `<tr><th>Date</th><th>By</th><th>Measure</th><th>Status</th><th>Economies named</th><th>Works through</th></tr>` + P.measures.map(m => `<tr><td style="white-space:nowrap">${day(m.date)}</td><td>${esc(m.by)}</td><td style="min-width:300px"><b>${esc(m.type)}.</b> ${esc(m.what)} <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)}</a></td><td>${esc(m.status)}</td><td>${m.economies.length ? m.economies.map(c => esc(countryName(c))).join(", ") : "None by name"}</td><td>${LK[m.link]}</td></tr>`).join("");
+}
 function fxTs(box, { series, x0, x1, lo, hi, H = 280, yLabel = "", vlines = [], bands = [], strip = null, zero = false, tip, log = false, xStep }) {
   const W = Math.max(320, box.clientWidth || 640), m = { t: strip ? 40 : 18, r: 16, b: 26, l: 46 };
   const tr = v => log ? Math.log(v) : v;
