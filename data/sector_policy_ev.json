@@ -1,0 +1,23 @@
+{
+ "note": "Industrial policy for nickel, batteries and electric cars, for the geoeconomics part of the EVs & batteries page. Coded by hand by Claude from the linked sources; not yet reviewed by the SEASC team. Amounts are announced targets or allocations in the source's own terms and are not comparable across rows. Tariffs, export controls and import rules are in data/ev_policy.json.",
+ "asof": "2026-12-22",
+ "review": "awaiting",
+ "groupings": [
+  {"name": "Critical minerals commitments with the United States (Malaysia and Thailand, October 2025; Philippines and Indonesia, February 2026; mostly non-binding)", "short": "US minerals arrangement", "members": ["IDN", "MYS", "PHL", "THA"], "asof": "May 2026", "source": "Heinrich Böll Foundation", "url": "https://th.boell.org/en/2026/05/29/us-resource-partnerships-southeast-asia-what-stake-critical-minerals"},
+  {"name": "Pax Silica (US-led supply-chain group, December 2025)", "short": "Pax Silica", "members": ["SGP", "PHL"], "asof": "June 2026", "source": "Asia Society", "url": "https://asiapolicy.asiasociety.org/p/asean-hedges-with-pax-silica"}
+ ],
+ "powers": [
+  {"by": "China", "status": "Plan in force; sector guidance pending", "what": "The 15th Five-Year Plan (2026–2030) shifts battery support towards solid-state cells, after a 6 billion yuan research fund launched in 2024.", "source": "Carnegie Endowment, September 2026", "url": "https://carnegieendowment.org/research/2026/09/battery-ecosystems-a-comparative-analysis-of-lithium-ion-tech-policy"},
+  {"by": "United States", "status": "In force", "what": "Tax credits for making battery parts and for storage projects, closed to firms tied to China and, from 2026, to products with too much material from them.", "source": "Foley Hoag, July 2026", "url": "https://foleyhoag.com/news-and-insights/blogs/energy-and-climate-counsel/2026/july/the-prohibited-foreign-entity-(or-feoc)-rules-and-battery-storage/"},
+  {"by": "Japan", "status": "Certified August 2026", "what": "Up to 350 billion yen for battery makers including Toyota, Panasonic and Nissan, to raise home capacity from 80 to 120 GWh a year.", "source": "East Asia Brief, August 2026", "url": "https://eastasiabrief.com/batteries-ev/japan-certifies-2-4-billion-battery-subsidies-lock-solid-65"},
+  {"by": "Korea", "status": "Planned from 2027", "what": "Production tax credit covering batteries among six strategic industries. Critics say it offers little to battery makers that are losing money.", "source": "Seoul Economic Daily, September 2026", "url": "https://en.sedaily.com/opinion/2026/09/28/koreas-battery-support-plan-offers-little-to-loss-making"},
+  {"by": "EU", "status": "Proposed; in negotiation", "what": "Industrial Accelerator Act: EU-made cells and parts for publicly supported electric cars, and conditions on investments above €100 million from countries that dominate a sector.", "source": "ICES, November 2026", "url": "https://iceseu.substack.com/p/eu-china-policy-deep-dives-the-industrial"}
+ ],
+ "economies": [
+  {"c": "IDN", "status": "In force", "what": "Processing at home: the nickel ore export ban, and local content for electric cars of 40% through 2026, 60% from 2027 and 80% from 2030. A new tax break for buyers was still not in force in September 2026.", "source": "IndoEVs, September 2026", "url": "https://indoevs.com/ev-tax-incentives-indonesia-2026-guide/"},
+  {"c": "THA", "status": "In force", "what": "EV3 and EV3.5 schemes: subsidies for buyers and lower taxes for firms that commit to make cars in Thailand. Payments are now held back when a firm misses its production target.", "source": "Thailand Board of Investment, November 2025", "url": "https://osos.boi.go.th/article_attach/PR168_2568EN.pdf"},
+  {"c": "PHL", "status": "Guidelines signed December 2026", "what": "Electric Vehicle Incentive Strategy (Executive Order 121): up to 60 billion pesos for carmakers that invest at least 5 billion pesos and reach 10,000 cars a year. Executive Order 122 adds incentives for refining minerals at home, without an ore export ban.", "source": "Daily Tribune, December 2026", "url": "https://tribune.net.ph/2026/12/21/phl-courts-ev-makers-with-p60b-incentives"},
+  {"c": "VNM", "status": "Extended to 2030", "what": "Buyers of battery-electric cars pay no registration fee until the end of 2030 (Decree 202 of 2026).", "source": "Viet Nam News, June 2026", "url": "https://vietnamnews.vn/economy/1783022/evs-continue-to-enjoy-zero-registration-free-until-2030.html"},
+  {"c": "MYS", "status": "In force to end-2027", "what": "Tax exemption for electric cars assembled in Malaysia. The exemption for imported cars ended in 2025.", "source": "The Edge Malaysia, October 2025", "url": "https://theedgemalaysia.com/node/773448"}
+ ]
+}
