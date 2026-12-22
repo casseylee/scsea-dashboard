@@ -58,6 +58,7 @@
   .te-heat .h0 { background: var(--seq-0); } .te-heat .h1 { background: var(--seq-1); } .te-heat .h2 { background: var(--seq-2); } .te-heat .h3 { background: var(--seq-3); color: var(--ink-s3); } .te-heat .h4 { background: var(--seq-4); color: var(--ink-s4); }
   .te-sw { display: inline-block; width: 14px; height: 10px; vertical-align: -1px; margin: 0 4px 0 10px; border-radius: 2px; }
   #view-semi .scroll { overflow-x: auto; } #view-semi table.sct { min-width: 720px; }
+  #view-evb .scroll { overflow-x: auto; } #view-evb table.sct { min-width: 720px; }
   h2.sm-q { font-size: 18px; margin: 30px 0 10px; }
   h3.sub { font-size: 13px; margin: 8px 0 4px; color: var(--text-secondary); font-weight: 600; }
   .event { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
@@ -518,7 +519,7 @@
     <div class="th"><h3>Long-run change</h3><p>How economies have transformed since 1960</p><ul><li><a href="#indicators">Indicators</a></li><li><a href="#growth-accounting">Growth accounting</a></li><li><a href="#breaks">Structural breaks</a></li></ul></div>
     <div class="th"><h3>Prospects &amp; policy</h3><p>Where growth can come from next</p><ul><li><a href="#potential">Economic potential</a></li><li><a href="#diagnostics">Growth diagnostics</a></li><li><a href="#policy-horizons">Policy horizons</a></li></ul></div>
     <div class="th"><h3>Linkages</h3><p>Trade, value chains and the major powers</p><ul><li><a href="#trade">Trade linkages</a></li><li><a href="#networks">Production networks</a></li><li><a href="#external">External drivers</a></li><li><a href="#geoeconomics">Geoeconomics</a></li></ul></div>
-    <div class="th"><h3>Technology &amp; strategic sectors</h3><p>Who makes what, and who depends on whom</p><ul><li><a href="#technology">Technology overview</a></li><li><a href="#semiconductors">Semiconductors</a></li></ul></div>
+    <div class="th"><h3>Technology &amp; strategic sectors</h3><p>Who makes what, and who depends on whom</p><ul><li><a href="#technology">Technology overview</a></li><li><a href="#semiconductors">Semiconductors</a></li><li><a href="#evs-batteries">EVs &amp; batteries</a></li></ul></div>
     <div class="th"><h3>Shocks &amp; resilience</h3><p>What shocks cost and who is exposed</p><ul><li><a href="#crises">Crises</a></li><li><a href="#shock-watch">Shock watch</a></li><li><a href="#disasters">Natural disasters</a></li><li><a href="#exchange-rates">Exchange rates</a></li></ul></div>
   </div>
 
@@ -1566,6 +1567,7 @@
     <div class="panel" id="te-sectors">
       <h2 style="margin-top:0">Sector pages</h2>
       <p style="margin:0"><a href="#semiconductors"><b>Semiconductors</b></a>: each economy's place in the chip supply chain, the kinds of chips it exports, who it depends on, what chips add to the economy, and its exposure to tariffs and export controls.</p>
+      <p style="margin:8px 0 0"><a href="#evs-batteries"><b>EVs &amp; batteries</b></a>: the chain from nickel ore to electric cars, whether nickel goes into batteries or steel, who builds the plants, and what electric cars mean for the older car industry.</p>
     </div>
     <div class="panel" id="te-chain">
       <h2 style="margin-top:0">Where the economy sits in technology value chains</h2>
@@ -1815,6 +1817,106 @@
     <p class="meta" id="sm-note"></p>
   </section>
 
+  <section id="view-evb" hidden>
+    <p class="lead">Electric cars tie Southeast Asia's mines to its car plants. Indonesia and the Philippines dig nickel, Malaysia and Vietnam make batteries, and Thailand builds cars. This page asks the same questions as every sector page: <b>where each economy sits in the chain</b> and whether it is moving up, <b>who it depends on</b>, <b>what the sector adds to economic potential</b>, <b>how exposed it is</b>, and <b>how it sits between the major powers</b>. Other battery minerals such as cobalt, tin and rare earths will have their own page.</p>
+    <div id="eb-empty" class="banner" hidden>EV and battery results have not been produced yet. They appear after the "Update EVs and batteries" workflow runs <code>scripts/ev_chain.py</code>.</div>
+    <div class="panel" id="eb-find">
+      <h2 style="margin-top:0">What the numbers say</h2>
+      <div class="controls"><label>Economy <select id="eb-country"></select></label></div>
+      <ul class="sct-list" id="eb-find-list" style="margin-top:4px"></ul>
+    </div>
+
+    <h2 class="sm-q" id="eb-q1">1. Where does each economy sit in the chain, and is it moving up?</h2>
+    <div class="panel" id="eb-map">
+      <h2 style="margin-top:0">Who does what, from ore to car</h2>
+      <p class="meta">Share of world exports at each step, average of the latest three years. ▲ net exporter, ▼ net importer (net trade ratio beyond ±0.1). Trade shows only what crosses a border: cars made and sold at home, such as most of VinFast's, do not appear. Vietnam's own figures stop in 2023, before its electric-car exports grew: its partners' records put them at about 0.5% of recorded trade in 2025. Hover for details and the latest single year.</p>
+      <div class="scroll"><table class="sct te-heat" id="eb-map-tab"></table></div>
+      <div class="legend" id="eb-map-leg"></div>
+    </div>
+    <div class="panel" id="eb-nickel">
+      <h2 style="margin-top:0">Is nickel going into batteries or into steel?</h2>
+      <p class="meta">Nickel leaves the mine on two roads. One goes through ferronickel and nickel pig iron to stainless steel. The other goes through matte and mixed hydroxide to nickel metal and battery chemicals. Lines show each group's share of the economy's goods exports. The split is approximate: some matte and metal ends up in steel and alloys, and some pig iron is turned into matte.</p>
+      <div class="cr-charts" id="eb-nickel-grid"></div>
+      <p id="eb-nickel-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="eb-up">
+      <h2 style="margin-top:0">Moving up, or not yet?</h2>
+      <p class="meta">Moving up here means gaining ground in the steps after the mine: refining nickel for batteries, making batteries, and making electric cars. Shares of world exports, latest three years against the three years ending five years earlier, because electric cars have had their own trade code only since 2017. The reading follows fixed rules (see Method).</p>
+      <div class="cr-charts" id="eb-up-grid"></div>
+      <div class="scroll"><table class="sct" id="eb-up-tab"></table></div>
+    </div>
+
+    <h2 class="sm-q" id="eb-q2">2. Who does it depend on for inputs, markets and investment?</h2>
+    <div class="panel" id="eb-dep">
+      <h2 style="margin-top:0">Suppliers and buyers</h2>
+      <p class="meta">Where the selected economy buys batteries and electric cars, and who buys its nickel, batteries and electric cars. % of each flow, from bilateral UN Comtrade data. Flows too small to split reliably are left out. Where an economy has not reported, its partners' records are used, as for Vietnam in 2025.</p>
+      <div id="eb-dep-chart"></div>
+      <div class="legend" id="eb-dep-leg"></div>
+      <h3>Economies compared</h3>
+      <div class="scroll"><table class="sct" id="eb-dep-tab"></table></div>
+    </div>
+    <div class="panel" id="eb-plants">
+      <h2 style="margin-top:0">Who is building the plants</h2>
+      <p class="meta" id="eb-plants-note"></p>
+      <p id="eb-plants-read" style="margin:0 0 10px;max-width:90ch"></p>
+      <div class="scroll"><table class="sct" id="eb-plants-tab"></table></div>
+    </div>
+
+    <h2 class="sm-q" id="eb-q3">3. What does it add to economic potential?</h2>
+    <div class="panel" id="eb-pot">
+      <h2 style="margin-top:0">Weight in exports, and what stays at home</h2>
+      <p class="meta">The new chain here is nickel intermediates and metal, battery chemicals, batteries and electric cars. Domestic value added shows what is left after paying for imported inputs. It covers all metals (ADB sector c12) and all transport equipment (c15), because no table separates batteries or electric cars.</p>
+      <div class="cr-charts" id="eb-pot-grid"></div>
+      <div class="scroll"><table class="sct" id="eb-pot-tab"></table></div>
+    </div>
+    <div class="panel" id="eb-old">
+      <h2 style="margin-top:0">The car industry that electric cars may replace</h2>
+      <p class="meta">Electric cars add a new industry but can shrink an old one. Left: combustion vehicles, engines and vehicle parts as a share of goods exports. Many parts, such as seats and wiring, are used in both kinds of car, while engines are not. Right: electric and plug-in hybrid cars as a share of the value of all cars imported, an open measure of how fast buyers are switching. Locally made electric cars are not in it.</p>
+      <div class="cr-charts" id="eb-old-grid"></div>
+      <div class="scroll"><table class="sct" id="eb-old-tab"></table></div>
+    </div>
+
+    <h2 class="sm-q" id="eb-q4">4. How exposed is it to shocks, export controls and tariffs?</h2>
+    <div class="panel" id="eb-risk">
+      <h2 style="margin-top:0">Exposure at a glance</h2>
+      <p class="meta">Each column is shaded on its own scale; darker means more exposed. These are exposures, not predicted losses. To trace a shock through domestic industries use <a href="#networks">Production networks</a>.</p>
+      <div class="scroll"><table class="sct te-heat" id="eb-risk-tab"></table></div>
+      <div class="cr-charts" id="eb-risk-grid"></div>
+    </div>
+    <div class="panel" id="eb-policy">
+      <h2 style="margin-top:0">Tariffs, export controls and import rules to watch</h2>
+      <p class="meta" id="eb-policy-note"></p>
+      <div class="scroll"><table class="sct" id="eb-policy-tab"></table></div>
+    </div>
+
+    <h2 class="sm-q" id="eb-q5">5. In whose orbit? The sector between the major powers</h2>
+    <div class="panel" id="eb-geo">
+      <h2 style="margin-top:0">Ties to each power</h2>
+      <p class="meta" id="eb-geo-note"></p>
+      <ul class="sct-list" id="eb-geo-find" style="margin-top:4px"></ul>
+      <div class="scroll"><table class="sct te-heat" id="eb-geo-tab"></table></div>
+    </div>
+    <div class="panel" id="eb-tilt">
+      <h2 style="margin-top:0">China or the United States: which way each economy leans</h2>
+      <p class="meta" id="eb-tilt-note"></p>
+      <div class="scroll"><div id="eb-tilt-chart"></div></div>
+      <div class="legend" id="eb-tilt-leg"></div>
+      <div class="scroll"><table class="sct" id="eb-tilt-tab"></table></div>
+    </div>
+    <div class="panel" id="eb-lever">
+      <h2 style="margin-top:0">Where the powers have leverage</h2>
+      <p class="meta" id="eb-lever-note"></p>
+      <div class="scroll"><table class="sct te-heat" id="eb-lever-tab"></table></div>
+      <p id="eb-lever-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="eb-indpol">
+      <h2 style="margin-top:0">Industrial policy: who is paying for batteries and electric cars</h2>
+      <p class="meta" id="eb-indpol-note"></p>
+      <div class="scroll"><table class="sct" id="eb-indpol-tab"></table></div>
+    </div>
+    <p class="meta" id="eb-note"></p>
+  </section>
+
   <section id="view-events" hidden>
     <div class="controls">
       <label>Search <input id="ev-q" type="search" placeholder="Words in title or text"></label>
@@ -1983,7 +2085,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, quarterly and monthly fast indicators for the quarterly break tests (IMF, BIS) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-home">Home page dashboard</h2>
     <p>The Home page summarises growth, potential and resilience for the 11 economies, how fast different features of an economy change, and current developments. It shows results only; the tests behind them are on the theme pages. Every number on it is recomputed from the site's data at each refresh, and a table under <i>About the numbers on this page</i> lists each precise claim with its data file, calculation and method note.</p>
@@ -2617,6 +2719,24 @@
     </ul>
     <p class="meta">References: Bartlett, M. S. (1946), "On the theoretical specification and sampling properties of autocorrelated time-series", <i>Supplement to the Journal of the Royal Statistical Society</i> 8(1). Lee, Cassey and Francis E. Hutchinson (2026), <i>Malaysia's Semiconductor Industry: Performance, Pitfalls and Potential</i>, Trends in Southeast Asia TRS16/26, Singapore: ISEAS – Yusof Ishak Institute. Blondel, V. et al. (2008), "Fast unfolding of communities in large networks", <i>Journal of Statistical Mechanics</i> P10008. Brin, S. and Page, L. (1998), "The anatomy of a large-scale hypertextual web search engine", <i>Computer Networks</i> 30. Santos Silva, J. and Tenreyro, S. (2006), "The log of gravity", <i>Review of Economics and Statistics</i> 88(4). Serrano, M., Boguñá, M. and Vespignani, A. (2009), "Extracting the multiscale backbone of complex weighted networks", <i>PNAS</i> 106(16).</p>
 
+    <h2 id="m-evb">EVs and batteries</h2>
+    <p>The EVs &amp; batteries page follows the design of the <a href="#m-semi">Semiconductors</a> page and asks the same questions. Its trade data come from <code>scripts/ev_chain.py</code>, run monthly by the "Update EVs and batteries" workflow (<code>data/ev_trade.csv</code>, <code>ev_flows.json</code>, <code>ev_meta.json</code>). Measures are defined as under <a href="#m-tech">Technology</a>, and only derived shares, ratios and indices are published.</p>
+    <ul>
+      <li><b>Steps and codes.</b> Nickel ore 2604; ferronickel and nickel pig iron 720260; stainless steel 7218–7220; matte, mixed hydroxide and other intermediates 7501; nickel metal 7502; battery chemicals 283324, 282540, 282200, 282520 and 283691 (nickel sulphate, nickel and cobalt oxides and hydroxides, lithium hydroxide and carbonate); electrode materials 285390, 284190, 284290, 380110 and 250410, from 2017; lithium-ion batteries 850760, from 2012; wiring harnesses 854430; electric and plug-in hybrid cars 870360, 870370 and 870380, from 2017; vehicle parts 8708; engines and their parts 8407, 8408, 840991 and 840999. Combustion vehicles are 8703 and 8704 less hybrid, plug-in and electric cars and electric trucks. Hybrid trucks, which have codes only from 2022, are still counted as combustion vehicles.</li>
+      <li><b>What the codes miss.</b> Lithium-ion batteries include those for phones, laptops and tools, which dominate exports from Vietnam and Malaysia. The electrode codes also cover other chemicals. Ferronickel and nickel pig iron share one code. Exports say nothing about cars made and sold at home, so Vietnam's and Thailand's electric-car production is understated. Sales and production data from the International Energy Agency and industry bodies are licensed and not used.</li>
+      <li><b>Averages.</b> "Latest" is the average of an economy's latest three years; "five years earlier" is the three years ending five years before. Five years, not ten as for chips, because electric cars have had their own code only since 2017. Vietnam's own reports end in 2023, so its latest period is 2021–2023. Taiwan does not report, and in 2024 and 2025 some smaller economies had not reported yet (economies with about 95% of world exports had), so shares of world exports are slightly overstated.</li>
+      <li><b>Role.</b> Ore exporter or nickel refiner: at least 3% of world exports of nickel ore, or of intermediates or metal. Exporter of batteries or electric cars: at least 0.25% of world exports, with a net trade ratio above 0.1; below that, "exports, imports more". Combustion-vehicle exporter: at least 0.5%. The thresholds are SEASC's choice.</li>
+      <li><b>Moving up.</b> A gain is a rise of at least 25% in the share of world exports, ending at 1% or more for nickel products and battery chemicals and 0.25% or more for batteries and electric cars. A loss is a fall of at least 20% from a share at or above the same levels.</li>
+      <li><b>Steel road and battery road.</b> Steel: ferronickel, nickel pig iron and stainless steel. Battery: intermediates, nickel metal and battery chemicals. The split is approximate. Some matte and nickel metal goes into steel and alloys, and some nickel pig iron is converted to matte.</li>
+      <li><b>Partner shares.</b> Built as for the supply-chain linkages under <a href="#m-tech">Technology</a>, for 2017, 2020, 2023 and 2025, with Australia added as a partner. "Nickel" is ore, ferronickel, intermediates and battery chemicals; it leaves out metal and stainless steel. Flows below 0.1% of world electric-car trade in the year are not split.</li>
+      <li><b>Contribution to export growth.</b> The change in exports of the new chain divided by the change in total goods exports over five years, in current US dollars. All items of an economy are indexed to its own average total exports in 2015–2017, so they can be added without publishing values. Not shown if total exports grew by less than 10%.</li>
+      <li><b>Domestic value added.</b> Exports of metals (ADB MRIO sector c12) and transport equipment (c15) times one minus their foreign value-added share, as % of GDP. Both sectors are much wider than this chain. Batteries fall in electrical equipment and are not included. Thailand's metals exports in these tables drop by about 70% between 2018 and 2019, which looks like a break in the data.</li>
+      <li><b>Electric cars in car imports.</b> Imports of electric and plug-in hybrid cars divided by imports of all passenger cars, by value. It is a proxy for how fast buyers are switching. It falls when firms move from importing cars to making them locally, and electric cars may cost more or less than others.</li>
+      <li><b>Nickel price.</b> World Bank Pink Sheet, constant 2010 US dollars, rebased to 2015 (CC BY 4.0).</li>
+      <li><b>Geoeconomics.</b> The common design described under <a href="#m-sector-geo">Geoeconomics of a sector</a>. Inputs are battery nickel, battery chemicals and batteries bought abroad; markets are exports of nickel, batteries and electric cars.</li>
+      <li><b>Hand-coded tables.</b> Plants (<code>data/ev_plants.json</code>), tariffs and rules (<code>data/ev_policy.json</code>) and industrial policy (<code>data/sector_policy_ev.json</code>) are coded by hand from company, government, law-firm and press sources, linked in each row, with the date of the last check. None is a complete list, and announced capacity is not output.</li>
+    </ul>
+
     <h2 id="m-fx">Exchange rates, monetary policy and the balance of payments</h2>
     <p>The Exchange rates page is produced by <code>scripts/fx.py</code>, run monthly by the "Update exchange rates" workflow (<code>data/fx.json</code>, <code>data/fx_monthly.csv</code>). Short-run questions (shocks, pass-through, the Fed) use monthly or quarterly data; long-run questions (trends and the equilibrium exchange rate) use annual data.</p>
     <p><b>Data.</b> Monthly average exchange rates against the US dollar for all eleven economies and nine partners (BIS WS_XRU); the euro before 1999 is the Deutsche mark at the conversion rate. Consumer prices: BIS long series (WS_LONG_CPI) for Indonesia, Malaysia, the Philippines, Singapore, Thailand and the partners (euro area before 1990: Germany); IMF CPI for Brunei, Cambodia, Laos, Myanmar, Timor-Leste and Vietnam, extended back with the IMF's year-on-year rates where the index starts late. Policy rates: BIS WS_CBPOL (Indonesia, Malaysia, the Philippines, Thailand, United States). Annual: IMF WEO real GDP per head at PPP and GDP in US dollars; IMF International Investment Position; IMF Balance of Payments (annual and quarterly); trade openness, government consumption and primary-product exports from <code>series.csv</code>; commodity prices (IMF all-commodities index, deflated by US consumer prices).</p>
@@ -2751,6 +2871,10 @@ async function load() {
   S.smDyn = await fetch("data/chip_monthly.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.smInd = await fetch("data/sector_policy_semi.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.smPol = await fetch("data/semi_policy.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  const [ebT, ebF, ebM, ebPl, ebPo, ebIn] = await Promise.all([fetch("data/ev_trade.csv").then(r => r.ok ? r.text() : "").catch(() => "")].concat(["ev_flows", "ev_meta", "ev_plants", "ev_policy", "sector_policy_ev"].map(f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null))));
+  S.evb = { trade: new Map(), F: ebF, M: ebM, plants: ebPl, pol: ebPo, ind: ebIn };
+  for (const l of ebT.trim().split("\n").slice(1)) { if (!l) continue; const [c, y, k, ...v] = l.trim().split(","), key = c + "|" + k, [xw, xs, ms, ntr, rca, xidx] = v.map(q => q === "" ? null : +q); if (!S.evb.trade.has(key)) S.evb.trade.set(key, []); S.evb.trade.get(key).push({ y: +y, xw, xs, ms, ntr, rca, xidx }); }
+  for (const a of S.evb.trade.values()) a.sort((p, q) => p.y - q.y);
   S.te = { trade: new Map(), cyc: new Map(), J: teJ, M: teM, F: await fetch("data/tech_flows.json").then(r => r.ok ? r.json() : null).catch(() => null) };
   const tn = v => v === "" || v == null ? null : +v;
   for (const l of teT.trim().split("\n").slice(1)) { if (!l) continue; const [c, y, k, xw, xs, ms, ntr, rca, xidx, ruv] = l.split(","); const key = c + "|" + k; if (!S.te.trade.has(key)) S.te.trade.set(key, []); S.te.trade.get(key).push({ y: +y, xw: tn(xw), xs: tn(xs), ms: tn(ms), ntr: tn(ntr), rca: tn(rca), xidx: tn(xidx), ruv: tn(ruv) }); }
@@ -2877,6 +3001,7 @@ function setup() {
   fxSetup();
   teSetup();
   smSetup();
+  ebSetup();
   dsqSetup();
   hfSetup();
   swSetup();
@@ -2906,7 +3031,8 @@ const NAV = [
     ["geo", "Geoeconomics", "Ties to China, the US, Japan, the EU and others; data vs perceived influence"]] },
   { name: "Technology & strategic sectors", pages: [
     ["tech", "Technology overview", "Technology waves, value-chain position, cycles and super-cycles across sectors"],
-    ["semi", "Semiconductors", "Place in the chip chain, dependence, contribution, exposure to tariffs and controls"]] },
+    ["semi", "Semiconductors", "Place in the chip chain, dependence, contribution, exposure to tariffs and controls"],
+    ["evb", "EVs & batteries", "Nickel to electric cars: place in the chain, dependence, plants, what happens to the old car industry"]] },
   { name: "Shocks & resilience", pages: [
     ["crisis", "Crises", "What past crises cost; vulnerability now"],
     ["shock", "Shock watch", "Case studies of live external shocks"],
@@ -2915,10 +3041,10 @@ const NAV = [
   { id: "methods", name: "Methods & sources", short: "Methods", desc: "Framework, methods, licences" },
   { id: "data", name: "Data & download", short: "Data", desc: "Indicator catalogue and CSV files" }];
 const SLUG = { home: "home", overview: "indicators", country: "country", growth: "growth-accounting", potential: "potential", diag: "diagnostics", policy: "policy-horizons",
-  trade: "trade", network: "networks", external: "external", geo: "geoeconomics", breaks: "breaks", crisis: "crises", shock: "shock-watch", disaster: "disasters", fx: "exchange-rates", tech: "technology", semi: "semiconductors", events: "timeline", methods: "methods", data: "data" };
+  trade: "trade", network: "networks", external: "external", geo: "geoeconomics", breaks: "breaks", crisis: "crises", shock: "shock-watch", disaster: "disasters", fx: "exchange-rates", tech: "technology", semi: "semiconductors", evb: "evs-batteries", events: "timeline", methods: "methods", data: "data" };
 const VIEW_OF = Object.fromEntries(Object.entries(SLUG).map(([v, k]) => [k, v]));
 // Economy pickers kept in step: pick an economy once and every page opens on it (the event and break filters keep their own "All").
-const ECON_SEL = ["country-select", "ga-country", "gs-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "geo-country", "sp-country", "cr-country", "ds-country", "hf-country", "fx-country", "te-country", "sm-country"];
+const ECON_SEL = ["country-select", "ga-country", "gs-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "geo-country", "sp-country", "cr-country", "ds-country", "hf-country", "fx-country", "te-country", "sm-country", "eb-country"];
 function navGroupOf(view) { return NAV.find(g => g.id === view || (g.pages || []).some(p => p[0] === view)); }
 function navPage(view) { for (const g of NAV) { if (g.id === view) return [g.id, g.name, g.desc]; const p = (g.pages || []).find(p => p[0] === view); if (p) return p; } return [view, view, ""]; }
 function navSetup() {
@@ -2978,9 +3104,9 @@ function routeFromHash(first) {
 
 
 // ---- panel footers: link to the panel, its method, related pages ----
-const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", geo: "m-geo", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", disaster: "m-disaster", fx: "m-fx", tech: "m-tech", semi: "m-semi", events: "m-events" };
+const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", geo: "m-geo", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", disaster: "m-disaster", fx: "m-fx", tech: "m-tech", semi: "m-semi", evb: "m-evb", events: "m-events" };
 const PF_REL = { growth: ["potential", "diag"], potential: ["growth", "diag", "policy"], diag: ["potential", "policy"], policy: ["diag", "crisis", "disaster"], trade: ["network", "external", "geo"], network: ["trade", "shock"],
-  external: ["trade", "crisis", "geo"], geo: ["trade", "network", "shock", "external"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"], disaster: ["crisis", "policy"], fx: ["crisis", "external", "shock"], tech: ["semi", "trade", "network", "growth"], semi: ["tech", "network", "shock", "geo"] };
+  external: ["trade", "crisis", "geo"], geo: ["trade", "network", "shock", "external"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"], disaster: ["crisis", "policy"], fx: ["crisis", "external", "shock"], evb: ["semi", "tech", "network", "geo"], tech: ["semi", "evb", "trade", "network", "growth"], semi: ["tech", "network", "shock", "geo"] };
 const slugify = t => t.toLowerCase().replace(/^\d+\.\s*/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 function panelFooters() {
   for (const [view, m] of Object.entries(PF_METHOD)) {
@@ -3311,6 +3437,7 @@ function show(view, anchor, fromHash, noHash) {
   if (view === "fx") drawFx();
   if (view === "tech") drawTech();
   if (view === "semi") drawSemi();
+  if (view === "evb") drawEvb();
   if (view === "methods") drawGovChain();
   // carry the chosen economy into this page's pickers
   if (S.econ) $("view-" + view).querySelectorAll("select").forEach(sel => {
@@ -7808,6 +7935,200 @@ const SG_SEMI = { pre: "sm", head: "sm-q5", chain: "elec", econ: () => smEcon(),
     ["China's controls on inputs: wafers, machines and chips from China and Hong Kong, %", `Share of wafers, machines and chips bought from China and Hong Kong, ${y}. Raw materials such as gallium are not separated.`, x => sgCn(sgFlow(SG_SEMI, x, y, [1, 2], "m")), "to Chinese controls on inputs"]],
   controls: () => S.smPol ? S.smPol.measures : [], caveat: "The wafer code also covers solar wafers, so China's share of supplies to Vietnam and Thailand partly reflects solar panels.",
   polLink: `under <a href="#semiconductors/sm-policy">Tariffs and export controls to watch</a>`, pol: () => S.smInd };
+// ---- EVs & batteries page: nickel ore to electric cars (data/ev_*.json|csv from scripts/ev_chain.py) ----
+let ebReady = false;
+const EB_STEP = [["ni_ore", "Nickel ore"], ["ni_fe", "Ferronickel and pig iron"], ["steel", "Stainless steel"], ["ni_int", "Matte and mixed hydroxide"], ["ni_ref", "Nickel metal"], ["bchem", "Battery chemicals"], ["bmat", "Electrode materials"], ["cell", "Lithium-ion batteries"], ["harness", "Wiring harnesses"], ["ev", "Electric cars"], ["ice", "Combustion vehicles"]];
+const EB_ECON = ["IDN", "MYS", "PHL", "SGP", "THA", "VNM"];
+const ebSer = (c, k) => S.evb.trade.get(c + "|" + k) || [];
+const ebNow = (c, k, f) => { const s = ebSer(c, k), y = teLast(s); return y ? teAvg(s, f, y) : null; };
+const ebThen = (c, k, f) => { const s = ebSer(c, k), y = teLast(s); return y ? teAvg(s, f, y - 5) : null; };
+const ebPts = (c, k, f) => ebSer(c, k).filter(p => p[f] != null).map(p => [p.y, p[f]]);
+const ebThe = c => (c === "PHL" ? "the " : "") + esc(countryName(c)), ebCap = s => s[0].toUpperCase() + s.slice(1);
+// sum of several items' shares of the economy's exports, by year
+function ebSum(c, ks) { const m = new Map(); for (const k of ks) for (const p of ebSer(c, k)) if (p.xs != null) m.set(p.y, (m.get(p.y) || 0) + p.xs); return [...m.entries()].sort((a, b) => a[0] - b[0]); }
+const ebAvg = (pts, y, n = 3) => { const v = pts.filter(p => p[0] > y - n && p[0] <= y).map(p => p[1]); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+const EB_STEEL = ["ni_fe", "steel"], EB_BATT = ["ni_int", "ni_ref", "bchem"], EB_CHAIN = [...EB_BATT, "cell", "ev"], EB_NI = ["ni_ore", "ni_fe", "steel", "ni_int", "ni_ref"];
+function ebSetup() {
+  if (!S.evb || !S.evb.trade.size) { $("eb-empty").hidden = false; document.querySelectorAll("#view-evb .panel, #view-evb .sm-q").forEach(p => p.hidden = true); return; }
+  $("eb-country").innerHTML = S.cat.countries.filter(c => EB_ECON.includes(c.code)).map(c => `<option value="${c.code}">${esc(c.name)}</option>`).join("");
+  $("eb-country").value = "IDN";
+  $("eb-country").onchange = drawEvb;
+  let w0 = 0;
+  new ResizeObserver(() => { const w = $("eb-dep-chart").clientWidth; if (w && w !== w0) { w0 = w; drawEvb(); } }).observe($("eb-dep-chart"));
+  ebReady = true;
+}
+function ebRoles(c) {
+  const v = k => ebNow(c, k, "xw") || 0, n = k => ebNow(c, k, "ntr") || 0, out = [];
+  if (v("ni_ore") >= 3) out.push("ore exporter");
+  if (v("ni_int") >= 3 || v("ni_ref") >= 3) out.push("nickel refiner");
+  if (v("cell") >= 0.25) out.push(n("cell") > 0.1 ? "battery exporter" : "exports batteries, imports more");
+  if (v("ev") >= 0.25) out.push(n("ev") > 0.1 ? "electric-car exporter" : "exports electric cars, imports more");
+  if (v("ice") >= 0.5) out.push("combustion-vehicle exporter");
+  return out.length ? ebCap(out.join("; ")) : "Buyer";
+}
+const EB_UP = [["ni_int", "nickel intermediates", 1], ["ni_ref", "nickel metal", 1], ["bchem", "battery chemicals", 1], ["cell", "batteries", 0.25], ["ev", "electric cars", 0.25]];
+function ebUp(c) {
+  const g = Object.fromEntries(EB_UP.map(([k]) => [k, [ebThen(c, k, "xw"), ebNow(c, k, "xw")]])), up = [], dn = [];
+  for (const [k, lab, min] of EB_UP) { const [a, b] = g[k]; if (b == null) continue; if (b >= min && b >= (a || 0) * 1.25) up.push(lab); else if (a != null && a >= min && b <= a * 0.8) dn.push(lab); }
+  const big = EB_UP.some(([k, , min]) => Math.max(g[k][0] || 0, g[k][1] || 0) >= min), j = l => l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l[l.length - 1] : l[0];
+  return { L: teLast(ebSer(c, "cell")), g, up, dn, read: up.length ? `Gaining in ${j(up)}${dn.length ? `; losing ground in ${j(dn)}` : ""}` : dn.length ? `Losing ground in ${j(dn)}` : big ? "Holding its share" : "Too small to read" };
+}
+const ebYears = () => S.evb.F ? Object.keys(S.evb.F.chains.evb.years).sort() : [];
+// partner shares of one flow over one or more steps: "m" = suppliers, "x" = buyers; null when too small to split
+function ebFlow(c, year, st, dir) {
+  const Y = S.evb.F && S.evb.F.chains.evb.years[year]; if (!Y) return null;
+  const by = {}, own = {}; let t = 0;
+  for (const [s, a, b, v] of Y.flows) { if (!st.includes(s) || a === b || (dir === "m" ? b : a) !== c) continue; const o = dir === "m" ? a : b, k = smNode(o); t += v; by[k] = (by[k] || 0) + v; own[o] = (own[o] || 0) + v; }
+  if (t < SM_MIN) return null;
+  const sh = {}; for (const k in by) sh[k] = 100 * by[k] / t;
+  return { t, sh, top: Object.entries(own).filter(p => p[0] !== "ROW").map(([k, v]) => [k, 100 * v / t]).sort((p, q) => q[1] - p[1]) };
+}
+const ebChn = f => f ? (f.sh.CHN || 0) + (f.sh.HKG || 0) : null;
+const ebName = k => k === "AUS" ? "Australia" : k === "EU" ? "EU-27" : teFlowName(k);
+const ebNameIn = k => ({ USA: "the United States", EU: "the EU", PHL: "the Philippines" })[k] || ebName(k);   // inside a sentence
+// yearly growth of the new chain and its effect on total goods exports; xidx puts all items of an economy on one scale
+function ebGrowth(c, ks) {
+  const val = new Map(), tot = new Map();
+  for (const k of ks) for (const p of ebSer(c, k)) if (p.xidx != null) val.set(p.y, (val.get(p.y) || 0) + p.xidx);
+  for (const k of ["auto", "nickel", "cell"]) for (const p of ebSer(c, k)) if (p.xs >= 0.05 && p.xidx > 0) { const q = tot.get(p.y); if (!q || p.xs > q.xs) tot.set(p.y, { xs: p.xs, t: 100 * p.xidx / p.xs }); }
+  const s = [...val.entries()].filter(([y]) => tot.has(y)).sort((a, b) => a[0] - b[0]).map(([y, v]) => ({ y, v, t: tot.get(y).t })), yr = [];
+  for (let i = 1; i < s.length; i++) if (s[i].y - s[i - 1].y === 1) yr.push({ y: s[i].y, g: s[i - 1].v ? 100 * (s[i].v / s[i - 1].v - 1) : null, pp: 100 * (s[i].v - s[i - 1].v) / s[i - 1].t });
+  const av = (f, y) => { const q = s.filter(p => p.y > y - 3 && p.y <= y); return q.length ? q.reduce((a, p) => a + p[f], 0) / q.length : null; };
+  const L = s.length ? s[s.length - 1].y : null, t1 = av("t", L), t0 = av("t", L - 5);
+  return { yr, L, contrib: t0 && t1 / t0 >= 1.1 ? 100 * (av("v", L) - av("v", L - 5)) / (t1 - t0) : null };
+}
+function ebDva(c, k) {   // domestic value added in a sector's exports, % of GDP
+  const G = new Map(S.net.filter(r => r.c === c).map(r => [r.y, r.gdp]));
+  return S.gvcS.filter(r => r.c === c && r.k === k && G.get(r.y)).map(r => ({ y: r.y, d: r.e * (1 - r.fs / 100) / G.get(r.y) * 100, fs: r.fs })).sort((a, b) => a.y - b.y);
+}
+function ebEvImp(c) {   // electric and plug-in cars, % of the value of all cars imported
+  const m = new Map(ebSer(c, "cars").map(p => [p.y, p.ms])); return ebSer(c, "ev").filter(p => p.ms != null && m.get(p.y) >= 0.05).map(p => [p.y, 100 * p.ms / m.get(p.y)]);
+}
+function drawEvb() {
+  if (!ebReady || $("view-evb").hidden) return;
+  const c = $("eb-country").value;
+  drawEbFind(c); drawEbMap(c); drawEbNickel(c); drawEbUp(c); drawEbDep(c); drawEbPlants(c); drawEbPot(c); drawEbOld(c); drawEbRisk(c); drawEbPolicy(); drawSectorGeo(SG_EV, c);
+  $("eb-note").innerHTML = `Sources: UN Comtrade, HS 6-digit (derived shares, ratios and indices only; no trade values are published); World Bank Pink Sheet (CC BY 4.0); IMF Direct Investment Positions; ADB Multiregional Input-Output tables (ADB does not endorse this analysis). Method and caveats: <a href="#methods/m-evb">Methods &amp; sources</a>. Downloads: <a href="data/ev_trade.csv" download>trade indicators (CSV)</a> · <a href="data/ev_flows.json" download>partner flows (JSON)</a> · <a href="data/ev_plants.json" download>plants (JSON)</a> · <a href="data/ev_policy.json" download>tariffs and rules (JSON)</a> · <a href="data/sector_policy_ev.json" download>industrial policy (JSON)</a>.${S.evb.M && S.evb.M.updated ? ` Trade data updated ${esc(S.evb.M.updated)}.` : ""}`;
+  bindTips($("view-evb"));
+}
+function drawEbFind(c) {
+  const nm = ebCap(ebThe(c)), li = [], U = ebUp(c), ys = ebYears(), y = ys[ys.length - 1], two = f => f.top.slice(0, 2).map(([k, v]) => `${esc(ebNameIn(k))} (${v.toFixed(0)}%)`).join(" and ");
+  const best = EB_STEP.map(([k, l]) => [l, ebNow(c, k, "xw")]).filter(p => p[1] != null).sort((a, b) => b[1] - a[1]).slice(0, 2);
+  li.push(`<b>Position.</b> ${nm}${c === "PHL" ? "'" : "'s"} largest shares of world exports in this chain are ${best.map(([l, v]) => `${esc(l.toLowerCase())} (${smPct(v)})`).join(" and ")}, ${U.L - 2}–${U.L}. Reading over five years: ${esc(U.read[0].toLowerCase() + U.read.slice(1))}.`);
+  const st = ebSum(c, EB_STEEL), ba = ebSum(c, EB_BATT), L = st.length ? st[st.length - 1][0] : null, sA = ebAvg(st, L), bA = ebAvg(ba, L);
+  if (sA + bA >= 1) li.push(`<b>Nickel.</b> The steel road (ferronickel and stainless steel) makes up ${smPct(sA)} of its goods exports, the battery road ${smPct(bA)}.`);
+  const m = y && ebFlow(c, y, [3], "m"), e = y && ebFlow(c, y, [4], "m"), x = y && ebFlow(c, y, [0, 1, 2], "x"), z = y && ebFlow(c, y, [3], "x");
+  li.push(`<b>Dependence (${y}).</b>${m ? ` Batteries come mainly from ${two(m)}.` : ""}${e ? ` Imported electric cars come mainly from ${two(e)}.` : ""}${x ? ` Its nickel goes mainly to ${two(x)}.` : ""}${z ? ` Its batteries go mainly to ${two(z)}.` : ""}`);
+  const ch = ebSum(c, EB_CHAIN), au = ebNow(c, "auto", "xs"), G = ebGrowth(c, EB_CHAIN);
+  li.push(`<b>Potential.</b> The new chain is ${smPct(ebAvg(ch, ch[ch.length - 1][0]))} of its goods exports${G.contrib != null && G.contrib >= 1 ? ` and accounts for ${G.contrib.toFixed(0)}% of export growth over five years (in US dollars)` : ""}. Combustion vehicles, engines and vehicle parts are ${smPct(au)}.`);
+  const im = ebEvImp(c), w = im[im.length - 1]; if (w) li.push(`<b>Switching.</b> Electric and plug-in cars were ${w[1].toFixed(0)}% of the value of its car imports in ${w[0]}.`);
+  $("eb-find-list").innerHTML = li.map(t => `<li>${t}</li>`).join("");
+}
+function drawEbMap(c) {
+  let h = `<tr><th>Economy</th>${EB_STEP.map(s => `<th class="c" style="white-space:normal;min-width:62px">${s[1]}</th>`).join("")}<th>Role</th></tr>`;
+  for (const x of EB_ECON) h += `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td>` + EB_STEP.map(([k, lab]) => { const s = ebSer(x, k), v = ebNow(x, k, "xw"), n = ebNow(x, k, "ntr"), y = teLast(s); if (v == null) return `<td class="c h0"></td>`;
+    return `<td class="c h${smBin(v)} hit" data-tip="${esc(`<b>${esc(countryName(x))}, ${lab.toLowerCase()}</b><br>${y - 2}–${y}: ${fmt(v)}% of world exports<br>${y} alone: ${fmt(s[s.length - 1].xw)}%<br>Net trade ratio ${fxS(n, 2)}`)}">${v >= 0.1 ? v.toFixed(1) + (n > 0.1 ? " ▲" : n < -0.1 ? " ▼" : "") : ""}</td>`; }).join("") + `<td style="min-width:150px">${esc(ebRoles(x))}</td></tr>`;
+  $("eb-map-tab").innerHTML = h;
+  $("eb-map-leg").innerHTML = "Share of world exports:" + [["under 0.1%", 0], ["0.1–1%", 1], ["1–3%", 2], ["3–10%", 3], ["10% or more", 4]].map(([l, i]) => `<span class="te-sw" style="background:var(--seq-${i})"></span>${l}`).join("");
+}
+function drawEbNickel() {
+  const box = $("eb-nickel-grid"); box.innerHTML = "";
+  const R = x => [["Ore", ["ni_ore"], "--ga-4"], ["Steel road", EB_STEEL, "--ga-2"], ["Battery road", EB_BATT, "--ga-1"]].map(([lab, ks, col]) => ({ lab, col, pts: ebSum(x, ks) }));
+  const rd = [], bx = ["IDN", "PHL"].map(x => [x, smBox(box, esc(countryName(x)), "% of goods exports")]);   // both boxes first, so each chart measures its final width
+  for (const [x, b] of bx) { const r = R(x); smLines(b, r, { d: 2 });
+    const L = r[1].pts[r[1].pts.length - 1][0], f = i => ebAvg(r[i].pts, L), g = i => ebAvg(r[i].pts, L - 5);
+    rd.push(x === "IDN" ? `<b>Indonesia</b> has left the ore trade. The battery road rose from ${g(2).toFixed(1)}% to ${f(2).toFixed(1)}% of its exports in five years, but the steel road is still ${(f(1) / f(2)).toFixed(1)} times as large (${f(1).toFixed(1)}%).` : `<b>The Philippines</b> still sells mostly ore: ${f(0).toFixed(1)}% of its exports, against ${f(2).toFixed(1)}% for the battery road.`); }
+  $("eb-nickel-read").innerHTML = rd.join(" ");
+}
+function drawEbUp(c) {
+  const box = $("eb-up-grid"); box.innerHTML = "";
+  const it = f => [["ni_int", "Nickel intermediates", "--ga-4"], ["cell", "Batteries", "--ga-1"], ["ev", "Electric cars", "--ga-2"]].map(([k, lab, col]) => ({ lab, col, pts: ebPts(c, k, f) }));
+  const sm = it("xw").slice(1);
+  const a = smBox(box, "Batteries and electric cars", "Share of world exports, %"), b = smBox(box, "Net trade ratio", "−1 only imports, +1 only exports");
+  smLines(a, sm, { d: 2, x0: 2012 });
+  smLines(b, it("ntr"), { lo: -1, hi: 1, unit: "", d: 2, x0: 2012, zero: true });
+  const ar = p => `${smPct(p[0])} → ${smPct(p[1])}`;
+  $("eb-up-tab").innerHTML = `<tr><th>Economy</th>${["Nickel intermediates", "Nickel metal", "Battery chemicals", "Batteries", "Electric cars"].map(l => `<th>${l}</th>`).join("")}<th>Reading</th></tr>` + EB_ECON.map(x => { const r = ebUp(x); return `<tr${smRow(x, c)}><td>${esc(countryName(x))} <span class="meta">(${r.L - 5}–${r.L})</span></td>${EB_UP.map(([k]) => `<td>${ar(r.g[k])}</td>`).join("")}<td>${esc(r.read)}</td></tr>`; }).join("");
+}
+const EB_FLOW = [[[3], "m", "Buys batteries from"], [[4], "m", "Buys electric cars from"], [[0, 1, 2], "x", "Sells nickel to"], [[3], "x", "Sells batteries to"], [[4], "x", "Sells electric cars to"]];
+function drawEbDep(c) {
+  const ys = ebYears(), box = $("eb-dep-chart"); if (!ys.length) { $("eb-dep").hidden = true; return; }
+  const W = Math.max(520, box.clientWidth || 800), L = 44, R = 8, bh = 22; let y = 4, g = "";
+  for (const [st, dir, lab] of EB_FLOW) { const f = ys.map(yr => ebFlow(c, yr, st, dir)); g += `<text x="0" y="${y + 13}" style="font-weight:600;font-size:12.5px;fill:var(--text-primary)">${lab}${f.some(Boolean) ? "" : `: <tspan style="font-weight:400">too small to split</tspan>`}</text>`; y += 20;
+    if (f.some(Boolean)) ys.forEach((yr, i) => { g += `<text x="0" y="${y + 15}">${yr}</text>`;
+      if (!f[i]) g += `<text x="${L}" y="${y + 15}">Too small to split</text>`;
+      else { let x = L; for (const [k, l, col] of SM_PART) { const v = f[i].sh[k] || 0, w = v / 100 * (W - L - R); if (w <= 0) continue;
+        g += `<rect class="hit" data-tip="${esc(`<b>${esc(countryName(c))}, ${yr}</b><br>${lab}: ${l} ${v.toFixed(0)}%`)}" x="${x}" y="${y}" width="${Math.max(0.5, w - 1)}" height="${bh - 3}" fill="var(${col})"/>`;
+        if (w > 30) g += `<text x="${x + w / 2}" y="${y + 14}" text-anchor="middle" pointer-events="none" style="font-size:11px;font-weight:600;fill:${k === "USA" ? "var(--surface-1)" : k === "OTH" ? "var(--text-primary)" : "#111"}">${v.toFixed(0)}</text>`; x += w; } }
+      y += bh; }); y += 10; }
+  box.innerHTML = `<div class="scroll"><svg width="${W}" height="${y}" role="img" aria-label="Partner shares in ${esc(countryName(c))}'s nickel, battery and electric-car trade">${g}</svg></div>`;
+  $("eb-dep-leg").innerHTML = fxLeg(SM_PART.map(([, l, col]) => [l, col, "box"]));
+  const Y = ys[ys.length - 1], two = f => f ? f.top.slice(0, 2).map(([k, v]) => `${esc(ebName(k))} ${v.toFixed(0)}%`).join(", ") : "<span class='meta'>too small</span>";
+  $("eb-dep-tab").innerHTML = `<tr><th>Economy (${Y})</th>${EB_FLOW.map(f => `<th>${f[2]}</th>`).join("")}</tr>` + EB_ECON.map(x => `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td>${EB_FLOW.map(([st, dir]) => `<td>${two(ebFlow(x, Y, st, dir))}</td>`).join("")}</tr>`).join("");
+}
+const ebDay = s => new Date(s + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const ebHand = P => `As of ${ebDay(P.asof)}. Coded by hand from the linked sources${P.review === "awaiting" ? " and awaiting review by the SEASC team" : ""}.`;
+function drawEbPlants(c) {
+  const P = S.evb.plants; if (!P) { $("eb-plants").hidden = true; return; }
+  const A = P.plants, cn = A.filter(p => p.from.includes("CHN")).length, o = P.ownership;
+  $("eb-plants-note").innerHTML = `${ebHand(P)} Open data do not split foreign investment by sector and source, so this lists named plants. It is not complete, and capacity is what was announced, not what is made.`;
+  $("eb-plants-read").innerHTML = `Chinese firms are behind ${cn} of the ${A.length} plants listed. ${esc(o.text)} <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.source)}</a>`;
+  $("eb-plants-tab").innerHTML = `<tr><th>Economy</th><th>Makes</th><th>Firm</th><th>Place</th><th>Announced capacity</th><th>Status</th><th>Source</th></tr>` + [...A].sort((a, b) => (b.c === c) - (a.c === c)).map(p => `<tr><td${p.c === c ? ' style="font-weight:600"' : ""}>${esc(countryName(p.c))}</td><td>${esc(p.kind)}</td><td>${esc(p.firm)} <span class="meta">(${p.from.map(k => esc(ebName(k))).join(", ")})</span></td><td>${esc(p.place)}</td><td>${esc(p.capacity)}</td><td>${esc(p.status)}</td><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a></td></tr>`).join("");
+}
+function drawEbPot(c) {
+  const box = $("eb-pot-grid"); box.innerHTML = "";
+  const a = smBox(box, "Old and new industries in goods exports", "% of the economy's goods exports"), b = smBox(box, "Domestic value added in exports", "% of GDP");
+  smLines(a, [{ lab: "New chain (battery nickel to electric cars)", col: "--ga-1", w: 2.4, pts: ebSum(c, EB_CHAIN) }, { lab: "Ore and the steel road", col: "--ga-4", pts: ebSum(c, ["ni_ore", ...EB_STEEL]) }, { lab: "Combustion vehicles, engines and parts", col: "--ga-2", pts: ebPts(c, "auto", "xs") }], { d: 2 });
+  const D = [["c12", "Metals", "--ga-4"], ["c15", "Transport equipment", "--ga-2"]].map(([k, lab, col]) => ({ lab, col, pts: ebDva(c, k).filter(r => r.y >= 2007).map(r => [r.y, r.d]) }));
+  smLines(b, D, { d: 2 });
+  const rng = (x, k) => { const d = ebDva(x, k), a = d.find(r => r.y >= 2017), z = d[d.length - 1]; return z ? `${a.d.toFixed(2)} → ${z.d.toFixed(2)} <span class="meta">(${a.y}–${z.y})</span>` : "–"; };
+  $("eb-pot-tab").innerHTML = `<tr><th>Economy</th><th>New chain, % of goods exports, five years earlier → latest</th><th class="num">Share of five-year export growth from the new chain</th><th>Domestic value added in metals exports, % of GDP</th><th>Domestic value added in transport equipment exports, % of GDP</th></tr>` + EB_ECON.map(x => { const p = ebSum(x, EB_CHAIN), L = p[p.length - 1][0], G = ebGrowth(x, EB_CHAIN);
+    return `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td><td>${smPct(ebAvg(p, L - 5))} → ${smPct(ebAvg(p, L))}</td><td class="num">${G.contrib == null ? "–" : (Math.abs(G.contrib) < 0.05 ? 0 : G.contrib).toFixed(1) + "%"}</td><td>${rng(x, "c12")}${x === "THA" ? " *" : ""}</td><td>${rng(x, "c15")}</td></tr>`; }).join("") + `<tr><td colspan="5" class="meta">* In the ADB tables Thailand's metals exports drop by about 70% between 2018 and 2019. That looks like a break in the data, possibly in gold trade, not a real fall.</td></tr>`;
+}
+const EB_COL = { IDN: "--ga-1", MYS: "--ga-2", PHL: "--ga-3", SGP: "--ga-4", THA: "--ga-5", VNM: "--ga-6" };
+function drawEbOld(c) {
+  const box = $("eb-old-grid"); box.innerHTML = "";
+  const a = smBox(box, `${esc(countryName(c))}: vehicle exports`, "% of goods exports"), b = smBox(box, "Electric cars in car imports", "% of the value of all cars imported");
+  smLines(a, [["ice", "Combustion vehicles", "--ga-2"], ["engine", "Engines and engine parts", "--ga-mark"], ["apart", "Other vehicle parts", "--ga-6"], ["ev", "Electric cars", "--ga-1"]].map(([k, lab, col]) => ({ lab, col, pts: ebPts(c, k, "xs") })), { d: 2 });
+  smLines(b, EB_ECON.map(x => ({ lab: countryName(x), col: EB_COL[x], w: x === c ? 3 : 1.5, pts: ebEvImp(x) })), { d: 0 });
+  $("eb-old-tab").innerHTML = `<tr><th>Economy</th><th>Combustion vehicles, % of goods exports</th><th>Engines, % of goods exports</th><th class="num">Electric cars, % of goods exports</th><th>Electric cars, % of car imports</th></tr>` + EB_ECON.map(x => { const im = ebEvImp(x), L = im.length ? im[im.length - 1] : null, a = im.find(p => p[0] === (L ? L[0] - 5 : 0));
+    return `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td><td>${smPct(ebThen(x, "ice", "xs"))} → ${smPct(ebNow(x, "ice", "xs"))}</td><td>${smPct(ebThen(x, "engine", "xs"))} → ${smPct(ebNow(x, "engine", "xs"))}</td><td class="num">${smPct(ebNow(x, "ev", "xs"))}</td><td>${L ? `${a ? a[1].toFixed(0) + "% → " : ""}${L[1].toFixed(0)}% <span class="meta">(${a ? a[0] + "–" : ""}${L[0]})</span>` : "–"}</td></tr>`; }).join("");
+}
+function drawEbRisk(c) {
+  const ys = ebYears(), Y = ys[ys.length - 1], ni = x => ebAvg(ebSum(x, EB_NI), teLast(ebSer(x, "nickel")));
+  const col = [["Nickel products, % of goods exports", ni, "Ore, ferronickel, stainless steel, intermediates and metal; average of the latest three years"],
+    ["Nickel sold to China, % of nickel sales", x => ebChn(ebFlow(x, Y, [0, 1, 2], "x")), `Ore, ferronickel, intermediates and battery chemicals, with Hong Kong, ${Y}`],
+    ["Batteries bought from China, %", x => ebChn(ebFlow(x, Y, [3], "m")), `Share of battery imports, with Hong Kong, ${Y}`],
+    ["Electric cars bought from China, %", x => ebChn(ebFlow(x, Y, [4], "m")), `Share of electric-car imports, with Hong Kong, ${Y}`],
+    ["Batteries and electric cars sold to the US, %", x => { const f = ebFlow(x, Y, [3, 4], "x"); return f ? f.sh.USA || 0 : null; }, `Share of battery and electric-car exports, ${Y}`],
+    ["Combustion vehicles and engines, % of goods exports", x => ebNow(x, "ice", "xs") + ebNow(x, "engine", "xs"), "At risk if buyers switch faster than local plants do; average of the latest three years"]];
+  const V = col.map(([, f]) => EB_ECON.map(f)), mx = V.map(v => Math.max(...v.filter(q => q != null)));
+  $("eb-risk-tab").innerHTML = `<tr><th>Economy</th>${col.map(k => `<th class="c" style="white-space:normal;min-width:92px">${k[0]}</th>`).join("")}</tr>` + EB_ECON.map((x, n) => `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td>` + col.map((k, i) => { const v = V[i][n]; return v == null ? `<td class="c h0">–</td>` : `<td class="c h${mx[i] ? Math.min(4, Math.floor(4.999 * v / mx[i])) : 0} hit" data-tip="${esc(`<b>${esc(countryName(x))}</b><br>${k[0]}: ${v.toFixed(1)}<br>${k[2]}`)}">${v.toFixed(v < 10 ? 1 : 0)}</td>`; }).join("") + "</tr>").join("");
+  const box = $("eb-risk-grid"); box.innerHTML = "";
+  const isNi = ni(c) >= 1, g = ebGrowth(c, isNi ? EB_NI : EB_CHAIN).yr.filter(p => p.y >= 2013).map(p => [p.y, p.pp]);
+  const a = smBox(box, `${esc(countryName(c))}: effect of ${isNi ? "nickel" : "the new chain"} on export growth`, `Points of total goods export growth a year from ${isNi ? "all nickel products" : "battery nickel, batteries and electric cars"}`), b = smBox(box, "Nickel price", "Real price, 2015 = 100 (World Bank Pink Sheet)"), m = Math.max(0.5, ...g.map(p => Math.abs(p[1]))) * 1.1;
+  smLines(a, [{ lab: "Points of export growth", col: "--ga-1", pts: g }], { lo: -m, hi: m, unit: "", d: 2, zero: true });
+  const pr = (S.te.cyc.get("nickel|WLD") || []).filter(p => p.y >= 2007), b0 = pr.find(p => p.y === 2015);
+  if (b0) smLines(b, [{ lab: "Real nickel price", col: "--ga-4", pts: pr.map(p => [p.y, 100 * Math.exp(p.log - b0.log)]) }], { unit: "", d: 0 });
+}
+function drawEbPolicy() {
+  const P = S.evb.pol; if (!P) { $("eb-policy").hidden = true; return; }
+  const LK = { ni: "Nickel exports", in: "Inputs and technology from China", us: "Sales to the United States", eu: "Sales to the EU", home: "The home car market" };
+  $("eb-policy-note").innerHTML = `${ebHand(P)} These rules change often, so check the source before relying on a row.`;
+  $("eb-policy-tab").innerHTML = `<tr><th>Date</th><th>By</th><th>Measure</th><th>Status</th><th>Economies named</th><th>Works through</th></tr>` + P.measures.map(m => `<tr><td style="white-space:nowrap">${ebDay(m.date)}</td><td>${esc(m.by)}</td><td style="min-width:300px"><b>${esc(m.type)}.</b> ${esc(m.what)} <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)}</a></td><td>${esc(m.status)}</td><td>${m.economies.length ? m.economies.map(c => esc(countryName(c))).join(", ") : "None by name"}</td><td>${LK[m.link]}</td></tr>`).join("");
+}
+const SG_EV = { pre: "eb", head: "eb-q5", chain: "evb", F: () => S.evb.F, econ: () => EB_ECON,
+  rows: [["Sells nickel ore to", [0], "x"], ["Sells ferronickel and pig iron to", [1], "x"], ["Sells battery nickel and chemicals to", [2], "x"], ["Buys batteries from", [3], "m"], ["Sells batteries to", [3], "x"], ["Buys electric cars from", [4], "m"], ["Sells electric cars to", [4], "x"], ["Sells combustion vehicles to", [5], "x"]],
+  inputs: { st: [2, 3], dir: "m", name: "battery nickel, battery chemicals and batteries bought abroad" },
+  markets: { st: [0, 1, 2, 3, 4], dir: "x", name: "exports of nickel, batteries and electric cars" },
+  levers: y => [
+    ["China as the nickel buyer: nickel sold to China and Hong Kong, % of all goods exports", `Nickel ore, ferronickel, intermediates and battery chemicals in goods exports × share sold to China and Hong Kong, ${y}`, x => { const f = ebFlow(x, y, [0, 1, 2], "x"), s = ["ni_ore", "ni_fe", "ni_int", "bchem"].reduce((a, k) => a + (ebNow(x, k, "xs") || 0), 0); return f ? ebChn(f) * s / 100 : null; }, "to China as a nickel buyer"],
+    ["China's battery controls: batteries from China and Hong Kong, % of battery imports", `Share of battery imports, ${y}`, x => ebChn(ebFlow(x, y, [3], "m")), "to Chinese controls on batteries"],
+    ["China's car exports: electric cars from China and Hong Kong, % of electric-car imports", `Share of electric-car imports, ${y}`, x => ebChn(ebFlow(x, y, [4], "m")), "to electric cars from China"],
+    ["US tariffs and tax-credit rules: batteries sold to the US, % of battery exports", `Share of battery exports, ${y}`, x => { const f = ebFlow(x, y, [3], "x"); return f ? f.sh.USA || 0 : null; }, "to US rules on batteries"],
+    ["EU rules: batteries and electric cars sold to the EU, % of their exports", `Share of battery and electric-car exports, ${y}`, x => { const f = ebFlow(x, y, [3, 4], "x"); return f ? f.sh.EU || 0 : null; }, "to EU rules on batteries and cars"]],
+  controls: () => S.evb.pol ? S.evb.pol.measures : [], caveat: "Batteries include those for phones, laptops and tools, not only cars. Thailand sells little along this chain, so its market shares can swing with a few shipments.",
+  polLink: `under <a href="#evs-batteries/eb-policy">Tariffs, export controls and import rules to watch</a>`, pol: () => S.evb.ind };
 function fxTs(box, { series, x0, x1, lo, hi, H = 280, yLabel = "", vlines = [], bands = [], strip = null, zero = false, tip, log = false, xStep }) {
   const W = Math.max(320, box.clientWidth || 640), m = { t: strip ? 40 : 18, r: 16, b: 26, l: 46 };
   const tr = v => log ? Math.log(v) : v;
