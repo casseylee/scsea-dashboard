@@ -155,11 +155,14 @@
    "labour_share_source": "PWT labsh",
    "target": {
     "branches": [
-     "hc"
+     "hc",
+     "app"
     ],
     "basis": "FDI-led fast growers",
     "levers": [
      "dlfp",
+     "ds",
+     "dtfp",
      "hmul"
     ]
    }
