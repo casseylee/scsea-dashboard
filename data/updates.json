@@ -4,6 +4,12 @@
     {
       "date": "2026-12-22",
       "kind": "New",
+      "text": "Artificial intelligence: a new sector page on who makes AI hardware, who hosts the data centres and who uses AI, the electricity it needs, the jobs it touches, and exposure to the US limits on AI chips",
+      "link": "#ai"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "New",
       "text": "EVs & batteries: Thailand and Vietnam compared, two routes to electric cars, how far each has gone, what is at stake and what the change needs",
       "link": "#evs-batteries/eb-case"
     },
