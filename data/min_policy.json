@@ -1,0 +1,254 @@
+{
+ "note": "Export controls, ore bans, trade agreements and other rules that bear on critical minerals in Southeast Asia, for the Critical minerals page. Coded by hand by Claude from the linked sources; not yet reviewed by the SEASC team. Rules change often: check the source before relying on a row, and update asof when the table is re-checked. link: what the measure works through (mine = digging and exporting ore, cn = Chinese supplies and technology, us = access to the US market). read: how much of the official text was checked (full = all operative clauses read; part = the relevant clauses only, or through a text extraction or translation; sum = the row rests on a summary by others). China's suspended ban on gallium, germanium and antimony exports to the US is in data/semi_policy.json, and Indonesia's nickel rules are in data/ev_policy.json.",
+ "asof": "2026-12-22",
+ "review": "awaiting",
+ "measures": [
+  {
+   "date": "2026-11-30",
+   "by": "Thailand",
+   "type": "Export control",
+   "status": "In force",
+   "economies": [
+    "THA",
+    "MMR"
+   ],
+   "link": "mine",
+   "what": "Controls on moving four chemicals used to leach rare earths (ammonium sulphate, ammonium nitrate, oxalic acid and sulphuric acid) through 15 border districts next to Myanmar, by Defence Ministry notice. From 31 January 2027, minerals entering Thailand are also due to need a certificate of origin. Reports differ on whether the chemical rule has an end date.",
+   "source": "The Star, December 2026",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/01/thailand-curbs-four-mining-chemicals-plans-myanmar-ore-checks",
+   "read": "sum",
+   "also": [
+    [
+     "Mongabay, December 2026",
+     "https://news.mongabay.com/2026/12/myanmar-mining-pollution-sparks-protests-and-policy-shifts-in-thailand/"
+    ]
+   ]
+  },
+  {
+   "date": "2026-11-09",
+   "by": "China",
+   "type": "Export control",
+   "status": "Suspended to 10 Jan 2027",
+   "economies": [],
+   "link": "cn",
+   "what": "The rare earth rules of October 2025 stay suspended until 10 January 2027 (Announcement 58 of 2026). They would add five more elements, and require a licence for goods made abroad with 0.1% or more of Chinese rare earths by value, and for separation and magnet technology. That last part bears on new plants in Malaysia and Vietnam.",
+   "source": "Sohu, November 2026, quoting the announcement",
+   "url": "https://www.sohu.com/a/1099430131_121149297",
+   "read": "sum",
+   "also": [
+    [
+     "Commodity Origins register",
+     "https://commodityorigins.com/patterns/export-controls/"
+    ]
+   ]
+  },
+  {
+   "date": "2026-10-08",
+   "by": "Laos",
+   "type": "Export ban",
+   "status": "Announced; order still being drafted",
+   "economies": [
+    "LAO"
+   ],
+   "link": "mine",
+   "what": "No new rare earth projects are being approved. Raw exports of antimony, cobalt, tungsten, nickel and other minerals are to end by 2030, and new mines must build processing plants. A revised Minerals Law is due in early 2027.",
+   "source": "Asia News Network, October 2026",
+   "url": "https://asianews.network/lao-government-moves-to-end-raw-mineral-exports-pushes-processing/",
+   "read": "sum"
+  },
+  {
+   "date": "2026-04-01",
+   "by": "Indonesia",
+   "type": "Export ban",
+   "status": "In force; to be revised",
+   "economies": [
+    "IDN"
+   ],
+   "link": "mine",
+   "what": "Trade Ministry Regulation 6 of 2026 bans exports of rare earth metals below 99% purity. It also covers tin ore, nickel ore, aluminium ore, tin alloys and tin bars below 99.9% purity, and sets minimum grades for processed nickel. Nickel and alumina shipments were held up in July. On 3 August the government said traces of rare earths in other products are not covered, and a revision is being drafted.",
+   "source": "Regulation text, Indonesian legal database",
+   "url": "https://peraturan.bpk.go.id/Download/410697/Peraturan%20Menteri%20Perdagangan%20Nomor%206%20Tahun%202026.pdf",
+   "read": "part",
+   "also": [
+    [
+     "Sirkularium on the clarification",
+     "https://sirkularium.com/en/insight/rare-earth-byproduct-thresholds-mineral-export-value"
+    ]
+   ]
+  },
+  {
+   "date": "2026-02-26",
+   "by": "United States",
+   "type": "Trade agreement",
+   "status": "Comments closed March 2026; no agreement found",
+   "economies": [],
+   "link": "us",
+   "what": "The US trade office asked for views on a binding agreement among like-minded partners to trade critical minerals at minimum prices, backed by border measures.",
+   "source": "Federal Register, 91 FR 9686",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-02-26/html/2026-03868.htm",
+   "read": "part"
+  },
+  {
+   "date": "2026-02-19",
+   "by": "United States",
+   "type": "Trade agreement",
+   "status": "Signed; needs both sides' legal steps",
+   "economies": [
+    "IDN"
+   ],
+   "link": "us",
+   "what": "US–Indonesia Agreement on Reciprocal Trade, Annex III, Article 6.1: Indonesia is to remove restrictions on exports of critical minerals to the United States and to limit excess output of foreign-owned processing plants. The government says raw ore is not included. It takes effect 90 days after both sides confirm that their legal procedures are complete.",
+   "source": "Agreement text, US Trade Representative",
+   "url": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/02.19.26%20US-IDN%20ART%20Full%20Agreement%20-%20US%20Final%20for%20Website%20sanitized.pdf",
+   "read": "part",
+   "also": [
+    [
+     "Heinrich Böll Foundation, May 2026",
+     "https://th.boell.org/en/2026/05/29/us-resource-partnerships-southeast-asia-what-stake-critical-minerals"
+    ]
+   ]
+  },
+  {
+   "date": "2026-02-04",
+   "by": "United States",
+   "type": "Cooperation agreement",
+   "status": "Signed; not binding",
+   "economies": [
+    "PHL"
+   ],
+   "link": "us",
+   "what": "Memorandum with the Philippines on critical minerals and rare earths. It favours processing in the Philippines over exporting ore.",
+   "source": "Heinrich Böll Foundation, May 2026",
+   "url": "https://th.boell.org/en/2026/05/29/us-resource-partnerships-southeast-asia-what-stake-critical-minerals",
+   "read": "sum",
+   "also": [
+    [
+     "Manila Times, February 2026",
+     "https://www.manilatimes.net/2026/02/07/business/top-business/ph-us-ink-critical-minerals-agreement/2273364"
+    ]
+   ]
+  },
+  {
+   "date": "2026-01-14",
+   "by": "United States",
+   "type": "Tariff",
+   "status": "No tariff so far; talks ordered",
+   "economies": [],
+   "link": "us",
+   "what": "Proclamation 11001 (Section 232) finds that imports of processed critical minerals, and goods made from them such as rare earth magnets, threaten national security. It imposes no tariff. It orders talks with trading partners, asks negotiators to consider price floors, and leaves room for minimum import prices or other measures if talks fail.",
+   "source": "Federal Register, 91 FR 2439",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-20/html/2026-01045.htm",
+   "read": "full"
+  },
+  {
+   "date": "2026-01-01",
+   "by": "Vietnam",
+   "type": "Export ban",
+   "status": "In force",
+   "economies": [
+    "VNM"
+   ],
+   "link": "mine",
+   "what": "Article 85a of the minerals law (Law 147 of 2025) says raw rare earth minerals may not be exported. Only firms named or permitted by the state may explore for, mine or process them.",
+   "source": "Law text, Thu Vien Phap Luat (in Vietnamese)",
+   "url": "https://thuvienphapluat.vn/van-ban/Tai-nguyen-Moi-truong/Luat-Dia-chat-va-khoang-san-sua-doi-2025-so-147-2025-QH15-675265.aspx",
+   "read": "part"
+  },
+  {
+   "date": "2025-10-26",
+   "by": "United States",
+   "type": "Trade agreement",
+   "status": "In doubt",
+   "economies": [
+    "MYS"
+   ],
+   "link": "us",
+   "what": "In the joint statement on their trade agreement, Malaysia commits not to ban or cap exports of critical minerals to the United States. In March 2026 its trade minister called the agreement “null and void” after a US court ruling on tariffs, though an official then said the US had not been told of a withdrawal. Malaysia's ban on raw rare earth exports has stayed in place throughout.",
+   "source": "Joint statement, American Presidency Project",
+   "url": "https://www.presidency.ucsb.edu/documents/joint-statement-united-states-malaysia-agreement-reciprocal-trade",
+   "read": "part",
+   "also": [
+    [
+     "AOL, March 2026",
+     "https://www.aol.com/articles/malaysia-becomes-first-country-declare-154407941.html"
+    ],
+    [
+     "The Diplomat, March 2026",
+     "https://thediplomat.com/2026/03/malaysia-has-not-informed-us-of-withdrawal-from-trade-deal-official/"
+    ]
+   ]
+  },
+  {
+   "date": "2025-10-26",
+   "by": "United States",
+   "type": "Cooperation agreement",
+   "status": "Signed; not binding",
+   "economies": [
+    "THA"
+   ],
+   "link": "us",
+   "what": "Memorandum with Thailand on critical minerals. Each side expects a first opportunity to invest in assets put up for sale, projects should favour processing in Thailand, and the two aim for markets with price floors or similar measures. The text says that it is not legally binding.",
+   "source": "Text, US Government Publishing Office",
+   "url": "https://www.govinfo.gov/content/pkg/DCPD-202501057/html/DCPD-202501057.htm",
+   "read": "full"
+  },
+  {
+   "date": "2025-04-04",
+   "by": "China",
+   "type": "Export control",
+   "status": "In force",
+   "economies": [],
+   "link": "cn",
+   "what": "Licences are needed to export samarium, gadolinium, terbium, dysprosium, lutetium, scandium and yttrium, as metals, alloys, oxides and compounds, and magnets containing samarium, terbium or dysprosium (Announcement 18 of 2025). These controls were not part of the suspension.",
+   "source": "Announcement text, China's Ministry of Commerce",
+   "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html",
+   "read": "part"
+  },
+  {
+   "date": "2025-02-04",
+   "by": "China",
+   "type": "Export control",
+   "status": "In force",
+   "economies": [],
+   "link": "cn",
+   "what": "Licences are needed to export tungsten, tellurium, bismuth, molybdenum and indium items (Announcement 10 of 2025). This raises the value of supplies from outside China, such as Vietnam's tungsten.",
+   "source": "Commodity Origins register",
+   "url": "https://commodityorigins.com/patterns/export-controls/",
+   "read": "sum"
+  },
+  {
+   "date": "2024-01-01",
+   "by": "Malaysia",
+   "type": "Export ban",
+   "status": "In force; exceptions allowed",
+   "economies": [
+    "MYS"
+   ],
+   "link": "mine",
+   "what": "Ban on exporting unprocessed rare earths, described by the government as a moratorium. In October 2026 the ministry said raw exports for research and processing are allowed under conditions. One pilot project in Perak has had permission to export since 2024. No legal instrument was found, so the exact scope is unclear.",
+   "source": "The Star, October 2026",
+   "url": "https://www.thestar.com.my/news/nation/2026/10/07/raw-rare-earths-may-be-exported-for-rd-processing-dewan-rakyat-told",
+   "read": "sum",
+   "also": [
+    [
+     "US Department of Commerce",
+     "https://www.trade.gov/market-intelligence/malaysia-critical-minerals-cooperation"
+    ]
+   ]
+  },
+  {
+   "date": "2023-08-01",
+   "by": "Myanmar (Wa authorities)",
+   "type": "Mining halt",
+   "status": "Easing since late 2025",
+   "economies": [
+    "MMR"
+   ],
+   "link": "mine",
+   "what": "The Wa authorities stopped mining at Man Maw, the source of most of Myanmar's tin, from August 2023. Shipments to China fell by 58% in 2024 and 54% in 2025, then recovered in 2026.",
+   "source": "Fastmarkets, 2026",
+   "url": "https://www.fastmarkets.com/insights/from-burmese-mines-to-chinese-smelters-how-myanmar-rejoined-chinas-critical-minerals-supply-chain/",
+   "read": "sum"
+  }
+ ]
+}

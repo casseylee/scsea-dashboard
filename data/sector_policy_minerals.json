@@ -1,0 +1,119 @@
+{
+ "note": "Industrial policy for critical minerals, for the geoeconomics part of the Critical minerals page. Coded by hand by Claude from the linked sources; not yet reviewed by the SEASC team. Amounts are announced targets or allocations in the source's own terms and are not comparable across rows. Export controls and bans are in data/min_policy.json.",
+ "asof": "2026-12-22",
+ "review": "awaiting",
+ "groupings": [
+  {
+   "name": "Critical minerals commitments with the United States (Malaysia and Thailand, October 2025; Philippines and Indonesia, February 2026; mostly non-binding)",
+   "short": "US minerals arrangement",
+   "members": [
+    "IDN",
+    "MYS",
+    "PHL",
+    "THA"
+   ],
+   "asof": "May 2026",
+   "source": "Heinrich Böll Foundation",
+   "url": "https://th.boell.org/en/2026/05/29/us-resource-partnerships-southeast-asia-what-stake-critical-minerals"
+  },
+  {
+   "name": "Pax Silica (US-led supply-chain group, December 2025)",
+   "short": "Pax Silica",
+   "members": [
+    "SGP",
+    "PHL"
+   ],
+   "asof": "June 2026",
+   "source": "Asia Society",
+   "url": "https://asiapolicy.asiasociety.org/p/asean-hedges-with-pax-silica"
+  }
+ ],
+ "economies": [
+  {
+   "c": "IDN",
+   "status": "Early stage",
+   "what": "State firms PT Timah and Perminas signed a framework agreement in May 2026 to recover rare earths from tin slag. The energy ministry has also studied a halt to tin exports to push processing at home.",
+   "source": "PT Timah, May 2026",
+   "url": "https://timah.com/news/post/critical-mineral-downstreaming-accelerated-pt-timah-and-pt-perusahaan-mineral-nasional-strengthen-strategic-synergy.html"
+  },
+  {
+   "c": "LAO",
+   "status": "Being drafted",
+   "what": "New mines must build processing plants, and raw exports of several minerals are to end by 2030.",
+   "source": "Asia News Network, October 2026",
+   "url": "https://asianews.network/lao-government-moves-to-end-raw-mineral-exports-pushes-processing/"
+  },
+  {
+   "c": "MYS",
+   "status": "In force",
+   "what": "Keeps unprocessed rare earths at home to draw in separation and magnet plants, with limited exports allowed for research and processing. Lynas, JS Link and Carester are expanding or planning plants.",
+   "source": "The Star, October 2026",
+   "url": "https://www.thestar.com.my/news/nation/2026/10/07/raw-rare-earths-may-be-exported-for-rd-processing-dewan-rakyat-told"
+  },
+  {
+   "c": "PHL",
+   "status": "Signed August 2026",
+   "what": "Executive Order 122: a national exploration programme, faster permits, tax incentives for refining, and first call on ore for local plants at market prices. It contains no ban on ore exports.",
+   "source": "GMA News, August 2026",
+   "url": "https://www.gmanetwork.com/news/money/economy/999497/marcos-eo-seeks-development-of-ph-critical-minerals-industry/story/"
+  },
+  {
+   "c": "THA",
+   "status": "Signed October 2025",
+   "what": "Memorandum with the United States that puts processing in Thailand ahead of exporting raw materials. No domestic support scheme for rare earths was found.",
+   "source": "Text, US Government Publishing Office",
+   "url": "https://www.govinfo.gov/content/pkg/DCPD-202501057/html/DCPD-202501057.htm"
+  },
+  {
+   "c": "VNM",
+   "status": "In force since January 2026",
+   "what": "Rare earths are a “special strategic” mineral under the amended minerals law. A national strategy, state-approved firms and stockpiles are to steer processing at home.",
+   "source": "VnExpress, December 2025",
+   "url": "https://e.vnexpress.net/news/news/environment/vietnam-bans-raw-rare-earth-export-in-new-mineral-law-4992790.html"
+  }
+ ],
+ "powers": [
+  {
+   "by": "China",
+   "status": "In force since August 2025",
+   "what": "Caps on the total amount of rare earths mined and separated, which now also count imported ore, such as that from Myanmar and Laos.",
+   "source": "Malay Mail, August 2025",
+   "url": "https://www.malaymail.com/news/money/2025/08/22/rare-earth-squeeze-china-adds-imported-ore-to-quota-system-tightening-supply-control/188595"
+  },
+  {
+   "by": "United States",
+   "status": "Proposed February 2026",
+   "what": "Project Vault, a reserve of critical minerals with US$10 billion in financing from the Export-Import Bank.",
+   "source": "CSEP, 2026",
+   "url": "https://csep.org/blog/critical-mineral-stockpiling-global-approaches-and-indias-strategy/"
+  },
+  {
+   "by": "Japan",
+   "status": "Agreed March 2026",
+   "what": "Long-term supply deal with Lynas, which refines in Malaysia: 5,000 tonnes a year of neodymium and praseodymium at a floor price of US$110 a kilogram, and up to 75% of its heavy rare earth oxides.",
+   "source": "RUSI, June 2026",
+   "url": "https://static.rusi.org/china-and-rare-earths-supply-chain-june-2026.pdf"
+  },
+  {
+   "by": "Korea",
+   "status": "Target for 2031",
+   "what": "Raise stocks of rare metals from about 57 to 100 days of use.",
+   "source": "CSEP, 2026",
+   "url": "https://csep.org/blog/critical-mineral-stockpiling-global-approaches-and-indias-strategy/"
+  },
+  {
+   "by": "EU",
+   "status": "Presented December 2025",
+   "what": "RESourceEU plan: about €3 billion for critical raw material projects.",
+   "source": "Fastmarkets, December 2025",
+   "url": "https://www.fastmarkets.com/insights/eus-critical-minerals-strategy-e3-billion-boost-amid-industry-risks/"
+  },
+  {
+   "by": "India",
+   "status": "Approved November 2025",
+   "what": "Scheme of 7,280 crore rupees for making rare earth magnets. Four firms were picked in November 2026.",
+   "source": "Business Today, November 2026",
+   "url": "https://www.businesstoday.in/india/story/govt-moves-to-curb-dependence-on-china-for-rare-earth-magnets-picks-four-firms-to-unearth-domestic-potential-568721-2026-11-20"
+  }
+ ]
+}

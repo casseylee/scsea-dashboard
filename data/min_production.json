@@ -1,0 +1,285 @@
+{
+ "note": "Mine production and reserves, for the Critical minerals page. Copied by hand by Claude from the U.S. Geological Survey, Mineral Commodity Summaries (public domain), read through a text extraction of the PDF chapters in which footnote numbers run into the figures; not yet reviewed by the SEASC team. 2025 figures are USGS estimates. An economy missing from a row is not listed separately by the USGS. That does not mean zero.",
+ "asof": "2026-12-22",
+ "review": "awaiting",
+ "source": "U.S. Geological Survey, Mineral Commodity Summaries 2026",
+ "minerals": [
+  {
+   "k": "rare",
+   "label": "Rare earths",
+   "unit": "tonnes of rare earth oxide",
+   "world": [
+    380000,
+    390000
+   ],
+   "reserves": 85000000,
+   "min": true,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf",
+   "rows": {
+    "MMR": [
+     27000,
+     22000,
+     null
+    ],
+    "MYS": [
+     140,
+     110,
+     710000
+    ],
+    "THA": [
+     2100,
+     4800,
+     null
+    ],
+    "VNM": [
+     300,
+     150,
+     3500000
+    ]
+   }
+  },
+  {
+   "k": "tin",
+   "label": "Tin",
+   "unit": "tonnes of tin",
+   "world": [
+    294000,
+    290000
+   ],
+   "reserves": 6000000,
+   "min": true,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tin.pdf",
+   "rows": {
+    "IDN": [
+     55000,
+     61000,
+     1400000
+    ],
+    "LAO": [
+     1860,
+     1800,
+     null
+    ],
+    "MMR": [
+     20000,
+     12000,
+     700000
+    ],
+    "MYS": [
+     5460,
+     5000,
+     null
+    ],
+    "VNM": [
+     11000,
+     11000,
+     23000
+    ]
+   }
+  },
+  {
+   "k": "nickel",
+   "label": "Nickel",
+   "unit": "tonnes of nickel",
+   "world": [
+    3710000,
+    3900000
+   ],
+   "reserves": 140000000,
+   "min": true,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-nickel.pdf",
+   "rows": {
+    "IDN": [
+     2310000,
+     2600000,
+     62000000
+    ],
+    "PHL": [
+     354000,
+     270000,
+     4800000
+    ]
+   }
+  },
+  {
+   "k": "cobalt",
+   "label": "Cobalt",
+   "unit": "tonnes of cobalt",
+   "world": [
+    302000,
+    310000
+   ],
+   "reserves": 12000000,
+   "min": false,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf",
+   "rows": {
+    "IDN": [
+     35000,
+     44000,
+     760000
+    ],
+    "PHL": [
+     3100,
+     3700,
+     260000
+    ]
+   }
+  },
+  {
+   "k": "tungsten",
+   "label": "Tungsten",
+   "unit": "tonnes of tungsten",
+   "world": [
+    82000,
+    85000
+   ],
+   "reserves": 4700000,
+   "min": true,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tungsten.pdf",
+   "rows": {
+    "VNM": [
+     3400,
+     3000,
+     170000
+    ]
+   }
+  },
+  {
+   "k": "antimony",
+   "label": "Antimony",
+   "unit": "tonnes of antimony",
+   "world": [
+    119000,
+    110000
+   ],
+   "reserves": 2000000,
+   "min": true,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-antimony.pdf",
+   "rows": {
+    "LAO": [
+     200,
+     200,
+     null
+    ],
+    "MMR": [
+     4500,
+     4500,
+     140000
+    ],
+    "VNM": [
+     220,
+     220,
+     54000
+    ]
+   }
+  },
+  {
+   "k": "bauxite",
+   "label": "Bauxite",
+   "unit": "thousand tonnes",
+   "world": [
+    428000,
+    440000
+   ],
+   "reserves": 29000000,
+   "min": false,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-bauxite-alumina.pdf",
+   "rows": {
+    "IDN": [
+     9900,
+     10000,
+     2900000
+    ],
+    "VNM": [
+     3710,
+     3800,
+     3100000
+    ]
+   }
+  },
+  {
+   "k": "alumina",
+   "label": "Alumina (refined from bauxite)",
+   "unit": "thousand tonnes",
+   "world": [
+    142000,
+    150000
+   ],
+   "reserves": null,
+   "min": false,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-bauxite-alumina.pdf",
+   "rows": {
+    "IDN": [
+     1200,
+     1500,
+     null
+    ],
+    "VNM": [
+     1410,
+     1500,
+     null
+    ]
+   }
+  }
+ ],
+ "rare_history": {
+  "note": "Each year from the edition in which it was last revised: 2022 from the 2024 edition, 2023 from the 2025 edition, 2024 and 2025 from the 2026 edition. The USGS revises these figures heavily, and from the 2025 edition the Southeast Asian ones are estimated from China's import records.",
+  "years": [
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "world": [
+   300000,
+   376000,
+   380000,
+   390000
+  ],
+  "rows": {
+   "MMR": [
+    12000,
+    43000,
+    27000,
+    22000
+   ],
+   "THA": [
+    7100,
+    3600,
+    2100,
+    4800
+   ],
+   "VNM": [
+    1200,
+    300,
+    300,
+    150
+   ],
+   "MYS": [
+    80,
+    310,
+    140,
+    110
+   ]
+  },
+  "sources": [
+   [
+    "2024 edition",
+    "https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf"
+   ],
+   [
+    "2025 edition",
+    "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rare-earths.pdf"
+   ],
+   [
+    "2026 edition",
+    "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf"
+   ]
+  ]
+ },
+ "china_imports": {
+  "text": "In the first ten months of 2025, Myanmar supplied 52% of China's imports of rare earth raw materials and Laos 24%.",
+  "source": "RUSI, June 2026",
+  "url": "https://static.rusi.org/china-and-rare-earths-supply-chain-june-2026.pdf"
+ }
+}

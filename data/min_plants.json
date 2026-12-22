@@ -1,0 +1,178 @@
+{
+ "note": "Mines, smelters, separation and magnet plants for critical minerals in Southeast Asia, for the Critical minerals page. Coded by hand by Claude from the linked sources; not yet reviewed by the SEASC team. Not a complete list. Capacity is what the firm or press announced, not output, unless stated. Nickel and battery plants are in data/ev_plants.json.",
+ "asof": "2026-12-22",
+ "review": "awaiting",
+ "plants": [
+  {
+   "c": "MYS",
+   "mineral": "Rare earths",
+   "step": "Separation",
+   "firm": "Lynas",
+   "from": [
+    "AUS"
+   ],
+   "place": "Kuantan, Pahang",
+   "capacity": "Output in the June 2026 quarter: 3,481 tonnes of rare earth oxide, of which 19 tonnes of dysprosium and terbium",
+   "status": "Operating; first samarium oxide March 2026; larger heavy rare earth plant being added in stages",
+   "source": "Lynas quarterly report, July 2026",
+   "url": "https://announcements.asx.com.au/asxpdf/20260722/pdf/071y3m2j4fp9px.pdf"
+  },
+  {
+   "c": "MYS",
+   "mineral": "Rare earths",
+   "step": "Magnets",
+   "firm": "JS Link, supplied by Lynas",
+   "from": [
+    "KOR",
+    "AUS"
+   ],
+   "place": "Kuantan, Pahang",
+   "capacity": "About 3,000 tonnes of magnets a year",
+   "status": "Agreement July 2026; no opening date given",
+   "source": "The Sun, July 2026",
+   "url": "https://thesun.my/business/lynas-js-link-to-build-magnet-plant-in-malaysia/"
+  },
+  {
+   "c": "MYS",
+   "mineral": "Rare earths",
+   "step": "Separation",
+   "firm": "Carester, with Malaco Mining",
+   "from": [
+    "EU",
+    "MYS"
+   ],
+   "place": "Perak",
+   "capacity": "13,000 tonnes of feedstock a year",
+   "status": "Planned; environmental assessments under way",
+   "source": "The Edge Malaysia, 2026",
+   "url": "https://theedgemalaysia.com/node/810834"
+  },
+  {
+   "c": "VNM",
+   "mineral": "Rare earths",
+   "step": "Separation",
+   "firm": "Khanh An Industry",
+   "from": [
+    "VNM"
+   ],
+   "place": "Hai Phong",
+   "capacity": "10,000 tonnes of oxides a year",
+   "status": "Ground broken November 2026; opening expected late 2028",
+   "source": "Geopolitical Mining, November 2026",
+   "url": "https://geopoliticalmining.com/vietnam-rare-earth-processing-hai-phong-november-24-2026/"
+  },
+  {
+   "c": "VNM",
+   "mineral": "Rare earths",
+   "step": "Metals",
+   "firm": "LS Eco Energy",
+   "from": [
+    "KOR"
+   ],
+   "place": "Ho Chi Minh City",
+   "capacity": "240 tonnes of samarium metal a year",
+   "status": "Trial production planned for December 2026",
+   "source": "UPI, September 2026",
+   "url": "https://www.upi.com/Top_News/World-News/2026/09/30/ls-eco-energy-vietnam-samarium-rare-earths/1321790814121/"
+  },
+  {
+   "c": "VNM",
+   "mineral": "Rare earths",
+   "step": "Magnets",
+   "firm": "Shin-Etsu Chemical",
+   "from": [
+    "JPN"
+   ],
+   "place": "Hai Phong",
+   "capacity": "Not stated",
+   "status": "Investment announced 2014; the source does not give the current status",
+   "source": "RUSI, June 2026",
+   "url": "https://static.rusi.org/china-and-rare-earths-supply-chain-june-2026.pdf"
+  },
+  {
+   "c": "THA",
+   "mineral": "Rare earths",
+   "step": "Magnet powder",
+   "firm": "Neo Performance Materials (Magnequench)",
+   "from": [
+    "CAN"
+   ],
+   "place": "Korat",
+   "capacity": "1,800 tonnes of magnet powder a year",
+   "status": "Operating",
+   "source": "Rare Earth Exchanges, citing Neo's filings",
+   "url": "https://rareearthexchanges.com/facilities/neo-magnequench-korat-magnetic-powder-plant/"
+  },
+  {
+   "c": "IDN",
+   "mineral": "Rare earths and tin",
+   "step": "Recovery from tin slag",
+   "firm": "PT Timah and Perminas (both state-owned)",
+   "from": [
+    "IDN"
+   ],
+   "place": "Bangka Belitung",
+   "capacity": "Not stated",
+   "status": "Framework agreement May 2026; technology still being tested",
+   "source": "PT Timah, May 2026",
+   "url": "https://timah.com/news/post/critical-mineral-downstreaming-accelerated-pt-timah-and-pt-perusahaan-mineral-nasional-strengthen-strategic-synergy.html"
+  },
+  {
+   "c": "LAO",
+   "mineral": "Rare earths",
+   "step": "Mining",
+   "firm": "Laos-China Northern Rare Earth Development 2",
+   "from": [
+    "CHN",
+    "LAO"
+   ],
+   "place": "Houaphanh",
+   "capacity": "Not stated",
+   "status": "Suspended 13 November 2026 after two ponds breached",
+   "source": "Laotian Times, November 2026",
+   "url": "https://laotiantimes.com/2026/11/17/houaphanh-suspends-rare-earth-mine-after-two-ponds-breach/"
+  },
+  {
+   "c": "MYS",
+   "mineral": "Tin",
+   "step": "Smelting",
+   "firm": "Malaysia Smelting Corporation",
+   "from": [
+    "MYS"
+   ],
+   "place": "Pulau Indah, Selangor",
+   "capacity": "Output in 2025: 14,224 tonnes of refined tin, about half of capacity",
+   "status": "Operating; the older Butterworth smelter is being closed",
+   "source": "Annual Report 2025",
+   "url": "https://links.sgx.com/FileOpen/MSC%20AR2025_Bursa_Part%201.ashx?App=Announcement&FileID=886978"
+  },
+  {
+   "c": "MMR",
+   "mineral": "Tin",
+   "step": "Mining",
+   "firm": "Man Maw mines, under the Wa authorities",
+   "from": [
+    "MMR"
+   ],
+   "place": "Wa State",
+   "capacity": "China imported 44,069 tonnes of tin ore from Myanmar in the first half of 2026, against 35,142 in all of 2025",
+   "status": "Halted August 2023; shipments recovering since late 2025",
+   "source": "Fastmarkets, 2026",
+   "url": "https://www.fastmarkets.com/insights/from-burmese-mines-to-chinese-smelters-how-myanmar-rejoined-chinas-critical-minerals-supply-chain/"
+  },
+  {
+   "c": "VNM",
+   "mineral": "Tungsten",
+   "step": "Mining and processing",
+   "firm": "Masan High-Tech Materials",
+   "from": [
+    "VNM"
+   ],
+   "place": "Nui Phao, Thai Nguyen",
+   "capacity": "About 2,000 tonnes a year, planned to reach 5,000 to 6,000 within three years",
+   "status": "Operating",
+   "source": "The Investor, 2026",
+   "url": "https://theinvestor.vn/masan-high-tech-materials-bets-on-tungsten-rally-to-deliver-up-to-95-mln-profit-in-2026-d18864.html"
+  }
+ ]
+}
