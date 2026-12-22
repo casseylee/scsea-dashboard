@@ -4,6 +4,12 @@
     {
       "date": "2026-12-22",
       "kind": "New",
+      "text": "EVs & batteries: a new sector page covering each economy's place in the chain from nickel ore to electric cars, whether nickel goes into batteries or steel, who builds the plants, what electric cars mean for the older car industry, and ties to the major powers",
+      "link": "#evs-batteries"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "New",
       "text": "Technology & strategic sectors: a new section with the Technology overview and a Semiconductors page, covering each economy's place in the chip chain, who it depends on, what chips add to the economy, and exposure to tariffs and export controls",
       "link": "#semiconductors"
     },
