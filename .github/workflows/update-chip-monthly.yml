@@ -1,0 +1,40 @@
+# Monthly dynamics of the chip chain (UN Comtrade monthly data): lead-lag and
+# volatility along the chain. Needs the repository secret COMTRADE_API_KEY.
+name: Update chip dynamics (Comtrade monthly)
+
+on:
+  schedule:
+    - cron: "0 9 14 * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/chip_monthly.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trade-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Fetch monthly trade and compute dynamics
+        run: python scripts/chip_monthly.py
+        env:
+          COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/chip_monthly.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Update chip dynamics" && git pull --rebase && git push)
