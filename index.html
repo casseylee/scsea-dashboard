@@ -1696,6 +1696,13 @@
       <div class="scroll"><table class="sct" id="sm-up-tab"></table></div>
     </div>
 
+    <div class="panel" id="sm-own">
+      <h2 style="margin-top:0">Who captures the value and owns the technology</h2>
+      <p class="meta">Export shares can rise while most of the value stays elsewhere. Left: how the industry's global value added is split by segment. Southeast Asia is strongest in assembly, test and packaging, the smallest slice. Right: semiconductor patents filed in the United States, and the share filed by foreign-owned firms. Of the Southeast Asian economies, the source covers only Malaysia and Thailand.</p>
+      <div class="cr-charts" id="sm-own-grid"></div>
+      <p class="meta" id="sm-own-src"></p>
+    </div>
+
     <h2 class="sm-q" id="sm-q2">2. Who does it depend on for inputs, markets and investment?</h2>
     <div class="panel" id="sm-dep">
       <h2 style="margin-top:0">Suppliers and buyers</h2>
@@ -2521,8 +2528,11 @@
       <li><b>Contribution to export growth.</b> The change in chip exports divided by the change in total goods exports over ten years, in current US dollars. Totals are recovered from the chip export value index and chips' share of exports. Not shown if total exports grew by less than 10%.</li>
       <li><b>Domestic value added.</b> Exports of electrical and optical equipment (ADB MRIO sector c14) times one minus their foreign value-added share, as % of GDP in the same table. The sector is much wider than chips. For the Philippines and Thailand the ADB tables show far smaller electronics exports than UN Comtrade, so their figures are probably understated.</li>
       <li><b>Exposure.</b> Shares are of chip exports or imports in 2023. The worst year is the largest annual fall in chip exports since 2013, and its effect is the fall as a share of the previous year's total goods exports. Years before 2013 are left out because code changes and reporting gaps distort growth rates (Malaysia in 2008–09, the Philippines in 2010–12). Exposure is not a predicted loss.</li>
+      <li><b>Value capture and patents.</b> Published figures from Lee and Hutchinson (2026), who take them from Altman Solon (2022, cited in Said and Tan 2024) and Rasiah et al. (2024), stored in <code>data/semi_reference.json</code>. They are typed in and do not update.</li>
+      <li><b>Related work.</b> The questions and the niche and value-capture views follow the semiconductor section of MyEcons (myecons.com), which studies Malaysia in more depth.</li>
       <li><b>Policy measures.</b> <code>data/semi_policy.json</code> is coded by hand from government notices, law-firm notes and trade press, linked in each row, with the date of the last check. It is not a complete list.</li>
     </ul>
+    <p class="meta">Reference: Lee, Cassey and Francis E. Hutchinson (2026), <i>Malaysia's Semiconductor Industry: Performance, Pitfalls and Potential</i>, Trends in Southeast Asia TRS16/26, Singapore: ISEAS – Yusof Ishak Institute.</p>
 
     <h2 id="m-fx">Exchange rates, monetary policy and the balance of payments</h2>
     <p>The Exchange rates page is produced by <code>scripts/fx.py</code>, run monthly by the "Update exchange rates" workflow (<code>data/fx.json</code>, <code>data/fx_monthly.csv</code>). Short-run questions (shocks, pass-through, the Fed) use monthly or quarterly data; long-run questions (trends and the equilibrium exchange rate) use annual data.</p>
@@ -2653,6 +2663,7 @@ async function load() {
   S.rpd = await fetch("data/risk_dynamics.json").then(r => r.ok ? r.json() : null).catch(() => null);
   const [teT, teC, teJ, teM] = await Promise.all([fetch("data/tech_trade.csv").then(r => r.ok ? r.text() : "").catch(() => ""), fetch("data/tech_cycles.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
     fetch("data/tech_cycles.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/tech_meta.json").then(r => r.ok ? r.json() : null).catch(() => null)]);
+  S.smRef = await fetch("data/semi_reference.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.smPol = await fetch("data/semi_policy.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.te = { trade: new Map(), cyc: new Map(), J: teJ, M: teM, F: await fetch("data/tech_flows.json").then(r => r.ok ? r.json() : null).catch(() => null) };
   const tn = v => v === "" || v == null ? null : +v;
@@ -7414,7 +7425,7 @@ function smDva(c) {   // domestic value added in c14 exports, % of GDP
 function drawSemi() {
   if (!S.te || !smReady || $("view-semi").hidden) return;
   const c = $("sm-country").value;
-  drawSmFind(c); drawSmMap(c); drawTeChain2(c); drawTeChips(c); drawSmUp(c); drawSmDep(c); drawSmPot(c); drawSmRisk(c); drawSmPolicy();
+  drawSmFind(c); drawSmMap(c); drawTeChain2(c); drawTeChips(c); drawSmUp(c); drawSmDep(c); drawSmPot(c); drawSmRisk(c); drawSmOwn(); drawSmPolicy();
   const M = S.te.M;
   $("sm-note").innerHTML = `Sources: UN Comtrade, HS 6-digit (derived shares, ratios and indices only; no trade values are published); OECD product lists (2024, 2025); IMF Direct Investment Positions; ADB Multiregional Input-Output tables (ADB does not endorse this analysis). Method and caveats: <a href="#methods/m-semi">Methods &amp; sources</a>. Downloads: <a href="data/tech_trade.csv" download>trade indicators (CSV)</a> · <a href="data/tech_flows.json" download>partner flows (JSON)</a> · <a href="data/semi_policy.json" download>policy measures (JSON)</a>.${M.updated ? ` Trade data updated ${esc(M.updated)}.` : ""}`;
   bindTips($("view-semi"));
@@ -7424,6 +7435,8 @@ const smRow = (x, c) => x === c ? ' style="font-weight:600"' : "";
 function drawSmFind(c) {
   const nm = (c === "PHL" ? "The " : "") + esc(countryName(c)), li = [], R = smUp(c), G = smGrowth(c), ys = smYears(), y = ys[ys.length - 1];
   if (R) li.push(`<b>Position.</b> ${nm} makes up ${smPct(R.ch[1])} of world chip exports (${R.L - 2}–${R.L})${R.ch[0] != null ? `, against ${smPct(R.ch[0])} ten years earlier` : ""}. Its role is ${esc(smRole(c).toLowerCase())}, and the reading is “${esc(R.read.toLowerCase())}”.`);
+  const nk = [...SM_SEG.map(q => q[0]).filter(k => !["chips", "sc_equip", "sc_raw"].includes(k)), "sc_gage", "sc_front", "sc_back", "sc_test", "chip_part"].map(k => [k, smNow(c, k, "xw")]).filter(p => p[1] >= 1).sort((p, q) => q[1] - p[1]).slice(0, 3);
+  if (nk.length) li.push(`<b>Niche.</b> Its largest shares of world exports are in ${nk.map(([k, v]) => { const l = teLab(k); return `${esc(l[0].toLowerCase() + l.slice(1))} (${smPct(v)})`; }).join(", ")}.`);
   const m = y && smFlow(c, y, 2, "m"), x = y && smFlow(c, y, 2, "x"), two = f => f.top.slice(0, 2).map(([k, v]) => `${esc(teFlowName(k))} (${v.toFixed(0)}%)`).join(" and ");
   if (m || x) li.push(`<b>Dependence (${y}).</b>${m ? ` Its largest chip suppliers are ${two(m)}.` : ""}${x ? ` Its largest buyers are ${two(x)}.` : ""}`);
   const xs = smNow(c, "chips", "xs"), D = smDva(c), d = D[D.length - 1];
@@ -7499,6 +7512,14 @@ function drawSmRisk(c) {
   fxTs(box, { series: [{ pts: g.map(p => [p.y, p.g]), col: "--ga-1", w: 2.2, gap: 1.5 }, { pts: g.map(p => [p.y, p.pp]), col: "--ga-2", w: 2, dash: "5 4", gap: 1.5 }], x0: g[0].y, x1: g[g.length - 1].y, lo: -m, hi: m, H: 220, zero: true, yLabel: "% a year, US dollars",
     tip: t => { const p = g.find(q => q.y === Math.round(t)); return p ? `<b>${p.y}</b><br>Chip exports: ${fxS(p.g, 0)}%<br>Effect on total export growth: ${fxS(p.pp, 1)} points` : ""; } });
   $("sm-cyc-leg").innerHTML = fxLeg([["Chip exports, % change", "--ga-1", "line"], ["Effect on total goods export growth, points", { c: "--ga-2", dash: 1 }, "line"]]) + (g.some(p => Math.abs(p.g) > m) ? ` <span class="meta">Changes above 100% are cut off; hover for values.</span>` : "");
+}
+function drawSmOwn() {
+  const R = S.smRef; if (!R) { $("sm-own").hidden = true; return; }
+  const box = $("sm-own-grid"); box.innerHTML = "";
+  const a = smBox(box, "Where the value goes", "% of the industry's global value added"), b = smBox(box, "Patents and who files them", "Semiconductor patents filed in the United States, by economy of origin");
+  a.innerHTML = `<table class="sct" style="min-width:0">` + R.value_capture.segments.map(([l, v]) => `<tr><td>${esc(l)}</td><td style="width:45%"><span style="display:inline-block;height:12px;width:${v * 1.3}%;background:var(${/^Not/.test(l) ? "--grid" : "--ga-1"});border-radius:2px;margin-right:6px;vertical-align:-1px"></span>${v}</td></tr>`).join("") + `</table>`;
+  b.innerHTML = `<table class="sct" style="min-width:0"><tr><th>Economy</th>${R.patents.periods.map(p => `<th class="num">${p}</th>`).join("")}<th class="num">Foreign-owned firms, ${R.patents.periods[1]}</th></tr>` + R.patents.rows.map(([n, p, q]) => `<tr><td>${esc(n)}</td><td class="num">${(p[0] + p[1]).toLocaleString()}</td><td class="num">${(q[0] + q[1]).toLocaleString()}</td><td class="num">${(100 * q[1] / (q[0] + q[1])).toFixed(0)}%</td></tr>`).join("") + `</table>`;
+  $("sm-own-src").textContent = `Sources: value added, ${R.value_capture.source}; patents, ${R.patents.source}.`;
 }
 function drawSmPolicy() {
   const P = S.smPol; if (!P) { $("sm-policy").hidden = true; return; }
