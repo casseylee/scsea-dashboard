@@ -60,6 +60,7 @@
   #view-semi .scroll { overflow-x: auto; } #view-semi table.sct { min-width: 720px; }
   #view-evb .scroll { overflow-x: auto; } #view-evb table.sct { min-width: 720px; }
   #view-ai .scroll { overflow-x: auto; } #view-ai table.sct { min-width: 720px; }
+  #gb-panel .scroll { overflow-x: auto; } #gb-panel table.sct { min-width: 720px; }
   #view-min .scroll { overflow-x: auto; } #view-min table.sct { min-width: 720px; }
   h2.sm-q { font-size: 18px; margin: 30px 0 10px; }
   h3.sub { font-size: 13px; margin: 8px 0 4px; color: var(--text-secondary); font-weight: 600; }
@@ -1188,6 +1189,26 @@
       <p class="meta">Latest values of the internal conditions that the tests above link to bigger or longer-lasting damage. "High" (bold) means at least half a standard deviation worse than the 1980–2025 ASEAN average. Grey values are more than five years old and are not scored.</p>
       <div class="scroll"><table class="sct ep" id="sp-exp"></table></div>
       <p><button class="dl" id="dl-sp">Download speed table (CSV)</button> <button class="dl" id="dl-spc">Download speed by economy (CSV)</button> <button class="dl" id="dl-tp">Download turning points (CSV)</button></p>
+    </div>
+    <div class="panel" id="gb-panel" hidden>
+      <h2 style="margin-top:0">How long growth breaks last, and what goes with them</h2>
+      <p class="meta">A break here is a lasting shift in <b>average</b> real GDP growth, and its duration runs to the next break or to the latest year. These dates differ from the test results below, which let each period have its own trend, and from the turning points above, which compare 7-year averages. <b>Exploratory: associations, not causes, and many of the breaks are statistically weak.</b> Details on <a href="#" data-goto="methods" data-anchor="m-growthbreaks">Methods &amp; sources</a>.</p>
+      <h3 class="sub">1. Growth periods in each economy (average growth, % a year)</h3>
+      <svg id="gb-tl" role="img" aria-label="Growth periods between breaks, by economy"></svg>
+      <div class="legend" id="gb-tl-legend"></div>
+      <p id="gb-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <details style="margin-top:10px"><summary class="sub" style="cursor:pointer;font-weight:600;font-size:13px">Every break: size, duration and strength of evidence</summary>
+        <div class="scroll"><table class="sct" id="gb-tab"></table></div>
+        <p class="meta">Evidence is for the economy as a whole: the chance of seeing a shift this clear in a series with no break but the same year-to-year persistence. Clear: under 5%. Borderline: 5–10%. Weak: over 10%.</p>
+      </details>
+      <h3 class="sub" style="margin-top:18px">2. Which speeds of structural change go with upward and downward breaks?</h3>
+      <p class="meta" id="gb-dr-note"></p>
+      <div class="scroll"><table class="sct" id="gb-tiers"></table></div>
+      <p id="gb-dr-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <h3 class="sub" style="margin-top:18px">3. The variables that stand out</h3>
+      <p class="meta">Links with p under 0.05 that keep their sign and at least half their size when any one economy or the 1995–99 breaks are left out, and that do not have the opposite sign in the breaks of part 1 (last column; "too few" means under four of those breaks have data). Size is in standard deviations of the economy's own history. The false discovery rate is the share of links this strong expected to be chance, given how many were tested.</p>
+      <div class="scroll"><table class="sct" id="gb-vars"></table></div>
+      <p><a class="dl" href="data/growth_breaks.csv" download>Growth breaks (CSV)</a> <a class="dl" href="data/growth_breaks_drivers.csv" download>All variable tests (CSV)</a></p>
     </div>
     <div class="panel" id="hf-panel">
       <h2 style="margin-top:0">Quarterly breaks in fast-moving indicators</h2>
@@ -2343,7 +2364,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, quarterly and monthly fast indicators for the quarterly break tests (IMF, BIS) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-min">Critical minerals</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-growthbreaks">Growth breaks and duration</a> · <a href="#m-crisis">Crises</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-min">Critical minerals</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-home">Home page dashboard</h2>
     <p>The Home page summarises growth, potential and resilience for the 11 economies, how fast different features of an economy change, and current developments. It shows results only; the tests behind them are on the theme pages. Every number on it is recomputed from the site's data at each refresh, and a table under <i>About the numbers on this page</i> lists each precise claim with its data file, calculation and method note.</p>
@@ -2846,6 +2867,19 @@
       <li><b>Severe-shock estimates.</b> The same script also writes the shock losses used on the Economic potential tab (the <code>stress</code> block of <code>turning_points.json</code>): joint regressions with the conditions that hold at each horizon, applied to each economy's latest exposure. Details under <a href="#m-potential">Economic potential</a>.</li>
     </ul>
 
+    <h2 id="m-growthbreaks">How long growth breaks last, and what goes with them</h2>
+    <p>The panel on the Structural breaks tab is produced by <code>scripts/growth_breaks.py</code> (output <code>data/growth_breaks.json</code>), which runs after the speed and turning-point script in the monthly indicator update. It is exploratory: associations, not causal estimates.</p>
+    <ul>
+      <li><b>Breaks and duration.</b> Real GDP growth (WDI). Bai–Perron least-squares breaks in average growth, at least five years apart, with zero to five breaks chosen by BIC. The tests in <a href="#m-breaks">Structural breaks</a> instead let each period have its own trend, so a break there can be a change of slope with no lasting shift in the average. Duration is the number of years to the next break, or to the latest year if the period is still running. Those unfinished periods are cut off, not complete, so averages of duration are not reported.</li>
+      <li><b>Types.</b> Up: average growth rose. Slower: it fell but stayed at 1% or more. Collapse: it fell below 1%. The 1% line is a judgement.</li>
+      <li><b>Sensitivity to the minimum length.</b> No period can be shorter than five years. With a minimum of eight years most of the short collapses disappear, because a brief crash is then averaged into its neighbours. The slowdowns in Malaysia, Singapore and Thailand keep the same dates for minimums of four to eight years. The 2020 breaks rest on a few years that include COVID-19.</li>
+      <li><b>Strength of evidence.</b> The one-break supF statistic is compared with 1,000 simulated series that have no break but the same mean, variance and first-order autocorrelation. It tests whether the economy has any break, not each date.</li>
+      <li><b>Structural variables and breaks.</b> Every indicator with a speed tier is used, except growth itself, measures built from GDP growth or GDP levels (income and output per worker, manufacturing output, growth-accounting terms) and one duplicate debt series. Three timings around a break in year t: the average level in t−3 to t−1, after removing economy and year averages; the change from t−6 to t−1; and the change from t−1 to t+4. Each is standardised within the economy and averaged over the upward and the downward events.</li>
+      <li><b>Which events.</b> The main tests use the turning points from <a href="#m-turning">Speed and turning points</a>, because the breaks in average growth are too few. A variable needs data for at least eight events. The breaks in average growth serve only as a check on the sign, and are not independent evidence, since both sets are dated from the same growth series. Collapses and slowdowns are too few to test separately.</li>
+      <li><b>Significance.</b> Event years are moved at random 5,000 times. Events within a year of each other in different economies move together, because they are usually one shared shock (such as 1997–98), and events stay on their own side of 1990, when many series begin. All variables are moved together, so the joint test for each speed group allows for overlap between similar variables. False discovery rates (Benjamini–Hochberg) cover all the single-variable tests. Moving the 1990 line to 1985 or 1995, or dropping it, leaves the signal after upward breaks (medium and fast variables) and the lack of one for downward breaks unchanged; the weaker signals before upward breaks come and go.</li>
+      <li><b>Reading the results.</b> "After" changes are partly the break itself: investment and industry are parts of GDP, so they rise when growth does. "Before" changes partly reflect that upward breaks tend to follow bad years. Slow variables change little within five years, so this test can miss their longer-run influence, which is covered in <a href="#m-drivers">Which drivers matter, and when</a>. Many series start around 1990, so earlier breaks are missing from most tests.</li>
+    </ul>
+
     <h2 id="m-crisis">Crises: look back and vulnerability now</h2>
     <p>The Crises tab is produced by <code>scripts/crisis.py</code> after every indicator refresh (<code>data/crisis.json</code>; BIS inputs cached in <code>data/crisis_bis.csv</code>). The look back measures what happened; the vulnerability check flags pressure points and is <b>not a crisis forecast</b>. ASEAN has had one regional financial crisis, so there are too few episodes to estimate crisis odds or costs, and no model is fitted.</p>
     <ul>
@@ -3186,6 +3220,7 @@ async function load() {
   for (const l of teC.trim().split("\n").slice(1)) { if (!l) continue; const [sr, c, y, lg, sh, lo] = l.split(","); const key = sr + "|" + c; if (!S.te.cyc.has(key)) S.te.cyc.set(key, []); S.te.cyc.get(key).push({ y: +y, log: +lg, short: +sh, long: +lo }); }
   for (const a of S.te.cyc.values()) a.sort((p, q) => p.y - q.y);
   S.ds = await fetch("data/disasters.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  S.gb = await fetch("data/growth_breaks.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.hf = await fetch("data/hf_breaks.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.cr = await fetch("data/crisis.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.dg = await fetch("data/diagnostics.json").then(r => r.ok ? r.json() : null).catch(() => null);
@@ -3254,6 +3289,10 @@ function setup() {
     $("dl-sp").onclick = () => download("seasc-speed.csv", "id,name,layer,submodule,pace_years,persistence,tier\n" + S.tp.speed.map(r => [r.id, r.name, r.layer, r.sub, r.pace, r.persist, r.tier].map(q).join(",")).join("\n"));
     $("dl-tp").onclick = () => download("seasc-turning-points.csv", "country,year,type,shift,avg_growth_prev7,avg_growth_next7\n" + S.tp.turning.map(r => [r.country, r.year, r.type, r.shift, r.pre, r.post].join(",")).join("\n"));
   } else $("sp-panel").hidden = true;
+  if (S.gb) {
+    $("gb-panel").hidden = false; let gbW = 0;
+    new ResizeObserver(() => { const w = $("gb-panel").clientWidth; if (w && w !== gbW) { gbW = w; drawGrowthBreaks(); } }).observe($("gb-panel"));
+  }
   $("country-select").onchange = drawCountry;
   const gaCodes = new Set(S.ga.map(r => r.c));
   $("ga-country").innerHTML = S.cat.countries.filter(c => gaCodes.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("ga-country").value = "IDN";
@@ -3730,7 +3769,7 @@ function show(view, anchor, fromHash, noHash) {
   drawCrumbs(view);
   document.title = navPage(view)[1] + " · SEASC: Southeast Asia Structural Change Observatory";
   if (view === "home") drawHome();
-  if (view === "breaks") { drawCommon(); drawSpeedPanel(); drawHf(); }
+  if (view === "breaks") { drawCommon(); drawSpeedPanel(); drawGrowthBreaks(); drawHf(); }
   if (view === "growth") drawGrowth();
   if (view === "trade") drawTrade();
   if (view === "network") drawNetwork();
@@ -5044,6 +5083,59 @@ function drawSpeedPanel() {
   const code = $("sp-country").value;
   drawSpMap(); drawSpTimeline(code); drawSpInteract(); drawSpExposure(code);
   bindTips($("sp-panel"));
+}
+
+// ---- How long growth breaks last (data/growth_breaks.json, scripts/growth_breaks.py) ----
+const GB_KIND = { up: ["Growth stepped up", "var(--ga-1)", "#ffffff"], slower: ["Slower, still growing (1% or more)", "var(--ga-4)", "#0b0b0b"],
+  collapse: ["Collapse (average below 1%)", "var(--ga-5)", "#0b0b0b"], first: ["Before the first break", "var(--grid)", "var(--text-primary)"] };
+const GB_WHEN = { level: "Level, 3 years before", before: "Change over the 5 years before", after: "Change over the 5 years from the break" };
+const gbNum = v => (v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+const gbList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+const gbP = p => p < 0.001 ? "<0.001" : p.toFixed(3);
+function drawGrowthBreaks() {
+  if (!S.gb || $("view-breaks").hidden) return;
+  const D = S.gb, B = D.breaks, E = D.economies, dr = D.drivers, el = $("gb-tl"), W = spW(el);
+  const nm = c => esc(countryName(c)), bn = b => `${nm(b.country)} ${b.year}`;
+  // timeline
+  const last = c => E[c].regimes[E[c].regimes.length - 1], ord = { slower: 0, up: 1, collapse: 2, first: 3 };
+  const codes = Object.keys(E).sort((a, b) => ord[last(a).kind] - ord[last(b).kind] || last(a).first - last(b).first);
+  const all = codes.flatMap(c => E[c].regimes), y0 = Math.min(...all.map(r => r.first)), y1 = Math.max(...all.map(r => r.last));
+  const m = { t: 4, r: 8, b: 22, l: 88 }, rh = 26, H = m.t + codes.length * rh + m.b, x = v => m.l + (v - y0) / (y1 + 1 - y0) * (W - m.l - m.r);
+  let g = "";
+  for (let v = Math.ceil(y0 / 10) * 10; v <= y1; v += 10) g += `<line x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--grid)"/><text x="${x(v)}" y="${H - 6}" text-anchor="middle">${v}</text>`;
+  codes.forEach((c, i) => {
+    const yy = m.t + i * rh; g += `<text x="${m.l - 8}" y="${yy + 17}" text-anchor="end" style="fill:var(--text-primary)">${nm(c)}</text>`;
+    for (const r of E[c].regimes) {
+      const a = x(r.first), w = x(r.last + 1) - a - 2, k = GB_KIND[r.kind], lab = gbNum(r.mean);
+      const tip = `<b>${nm(c)}, ${r.first}–${r.last}</b><br>Average growth ${lab}% a year over ${r.last - r.first + 1} years${r.last === y1 ? " (still running)" : ""}<br>${k[0]}`;
+      g += `<rect x="${a}" y="${yy + 4}" width="${w}" height="${rh - 8}" rx="3" fill="${k[1]}"/>` + (w > lab.length * 6 + 2 ? `<text x="${a + w / 2}" y="${yy + 17}" text-anchor="middle" style="fill:${k[2]}">${lab}</text>` : "") +
+        `<rect class="hit" data-tip="${esc(tip)}" x="${a}" y="${yy}" width="${w + 2}" height="${rh}" fill="transparent"/>`;
+    }
+  });
+  el.outerHTML = `<svg id="gb-tl" role="img" aria-label="Growth periods between breaks, by economy" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  $("gb-tl-legend").innerHTML = ["up", "slower", "collapse", "first"].map(k => `<span><i style="background:${GB_KIND[k][1]}"></i>${GB_KIND[k][0]}</span>`).join("");
+  const rng = a => { const v = a.map(b => b.duration), lo = Math.min(...v), hi = Math.max(...v); return lo === hi ? `${lo}` : `${lo} to ${hi}`; };
+  const part = (k, lead) => { const a = B.filter(b => b.kind === k), done = a.filter(b => !b.ongoing), on = a.filter(b => b.ongoing); if (!a.length) return "";
+    return `<b>${lead}</b> ` + [done.length ? `${done.length} ended after ${rng(done)} years (${gbList(done.map(bn))})` : "", on.length ? `${on.length} still running after ${rng(on)} years (${gbList(on.map(bn))})` : ""].filter(Boolean).join("; ") + ". "; };
+  const strong = codes.filter(c => E[c].regimes.length > 1 && E[c].p_any < .05), mid = codes.filter(c => E[c].regimes.length > 1 && E[c].p_any >= .05 && E[c].p_any < .1);
+  $("gb-read").innerHTML = part("collapse", "Collapses:") + part("slower", "Slower but still growing:") + part("up", "Faster growth:") +
+    `<br><span class="meta">Periods of under ${D.min_years} years cannot show up, by construction. The evidence that growth shifted at all is clear for ${gbList(strong.map(nm)) || "no economy"}${mid.length ? ` and borderline for ${gbList(mid.map(nm))}` : ""}; elsewhere the shifts could be ordinary swings.</span>`;
+  $("gb-tab").innerHTML = `<thead><tr><th>Break</th><th>Type</th><th class="num">Growth before</th><th class="num">Growth after</th><th class="num">Shift, points</th><th class="num">Years</th><th>Status</th><th>Evidence</th></tr></thead><tbody>` +
+    B.slice().sort((a, b) => ord[a.kind] - ord[b.kind] || a.year - b.year).map(b => `<tr><td>${bn(b)}</td><td>${GB_KIND[b.kind][0]}</td><td class="num">${gbNum(b.before)}%</td><td class="num">${gbNum(b.after)}%</td><td class="num">${b.shift > 0 ? "+" : ""}${gbNum(b.shift)}</td><td class="num">${b.duration}</td><td>${b.ongoing ? "still running" : "ended"}</td><td>${b.p_any < .05 ? "clear" : b.p_any < .1 ? "borderline" : "weak"} (p ${gbP(b.p_any)})</td></tr>`).join("") + `</tbody>`;
+  // drivers
+  $("gb-dr-note").innerHTML = `${dr.n_vars} structural variables were compared with the ${dr.events.up} upward and ${dr.events.down} downward turning points above, because ${B.length} breaks are too few to test on their own. Each cell shows how many variables of that speed move unusually (p under 0.05), out of those with enough data, and a joint p-value for the whole group. Shaded cells have a joint p under 0.05. Growth itself and measures built from it are left out.`;
+  const T = (ty, w, s) => dr.tiers.find(r => r.type === ty && r.timing === w && r.tier === s), sp = ["slow", "medium", "fast"];
+  const cell = r => r ? `<td class="num"${r.p < .05 ? ` style="background:var(--accent-soft);font-weight:600"` : ""}>${r.n_sig} of ${r.n_vars} <span class="meta">(p ${gbP(r.p)})</span></td>` : `<td class="num">–</td>`;
+  $("gb-tiers").innerHTML = `<thead><tr><th>Break</th><th>Timing</th>${sp.map(s => `<th class="num">${s[0].toUpperCase() + s.slice(1)} variables</th>`).join("")}</tr></thead><tbody>` +
+    ["up", "down"].flatMap(ty => Object.keys(GB_WHEN).map(w => `<tr><td>${ty === "up" ? "▲ Upward" : "▼ Downward"}</td><td>${GB_WHEN[w]}</td>${sp.map(s => cell(T(ty, w, s))).join("")}</tr>`)).join("") + `</tbody>`;
+  const hit = ty => dr.tiers.filter(r => r.type === ty && r.p < .05).map(r => `${r.tier} variables ${r.timing === "after" ? "after the break" : r.timing === "before" ? "in the 5 years before" : "in their level beforehand"} (p ${gbP(r.p)})`);
+  const hu = hit("up"), hd = hit("down"), qmin = Math.min(...dr.rows.map(r => r.q));
+  $("gb-dr-read").innerHTML = `<b>Upward breaks:</b> ${hu.length ? `a group signal for ${gbList(hu)}` : "no speed group stands out"}. <b>Downward breaks:</b> ${hd.length ? `a group signal for ${gbList(hd)}` : "no speed group stands out"}. ` +
+    `Across all ${dr.n_tests} tests, ${dr.n_sig} have p under 0.05 against about ${Math.round(dr.expected)} expected by chance, and ${qmin < .05 ? "some pass" : "none passes"} a 5% false-discovery test. With ${dr.tiers.length} group tests, about one p under 0.05 is also expected by chance.`;
+  const V = dr.rows.filter(r => r.consistent);
+  $("gb-vars").innerHTML = `<thead><tr><th>Break</th><th>Timing</th><th>Variable</th><th>Speed</th><th class="num">Size, SD</th><th class="num">Breaks with data</th><th class="num">p</th><th class="num">False discovery rate</th><th>Same sign in part 1</th></tr></thead><tbody>` +
+    V.map(r => `<tr><td>${r.type === "up" ? "▲ Upward" : "▼ Downward"}</td><td>${GB_WHEN[r.timing]}</td><td><a href="#indicators/${esc(r.id)}">${esc(r.name)}</a></td><td>${r.tier}</td><td class="num">${spSigned(r.z)}</td><td class="num">${r.n}</td><td class="num">${gbP(r.p)}</td><td class="num">${Math.round(r.q * 100)}%</td><td>${r.check === "same" ? "yes" : "too few"}</td></tr>`).join("") + `</tbody>`;
+  bindTips($("gb-panel"));
 }
 
 function drawSpMap() {
