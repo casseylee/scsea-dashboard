@@ -221,7 +221,7 @@ def main():
     good = [c for c, e in res["economies"].items() if e.get("lead_lag")]
     if len(good) < 2 or not res["world"]["growth"]["chips"]:
         sys.exit("Too little monthly data; keeping the old file.")
-    out = {"updated": t.isoformat(), "lags": LAGS, "roll": ROLL, "world_reporters": list(WORLD), **res,
+    out = {"updated": t.isoformat(), "lags": LAGS, "roll": ROLL, "world_reporters": list(WORLD), "world_min": MIN_WORLD, **res,
            "note": "Year-on-year log growth (%) of 3-month sums. Lead-lag: correlation of the first flow with the second k months later (k > 0: the first moves first). "
                    "resid = after removing the fitted response to the world chip cycle (HS 8542 exports of the reporters listed, leaving out the economy itself). "
                    "crit = 5% critical value allowing for autocorrelation. relvol = standard deviation relative to world exports of computers and phones over the same months. Derived results only."}
