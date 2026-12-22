@@ -29,6 +29,8 @@ CODES = sorted({c for a, b in LAYERS.values() for c in a + b})
 LAGS = list(range(-6, 7))
 MIN_N = 60          # months of overlap needed for a correlation
 ROLL = 36
+MIN_WORLD = 4       # reporters needed in a month for the world series
+BAD = {"PHL": "201301"}   # chip codes before this month look like reporting gaps, so they are dropped
 
 
 def http(url, headers=None, timeout=180):
@@ -67,7 +69,7 @@ def fetch(months):
         print(f"  {block[0]}-{block[-1]}: {len(rows)} rows")
         for r in rows:
             c, v = ISO.get(r.get("reporterCode")), r.get("primaryValue")
-            if c and v and r.get("flowCode") in ("M", "X") and str(r.get("period")) in pos:
+            if c and v and r.get("flowCode") in ("M", "X") and str(r.get("period")) in pos and str(r["period"]) >= BAD.get(c, "0"):
                 out[(c, r["flowCode"], str(r["cmdCode"]))][pos[str(r["period"])]] = float(v)
     return out
 
@@ -83,10 +85,15 @@ def layer(raw, c, flow, name, T):
     return a
 
 
-def growth(a):
-    """year-on-year log growth (%) of 3-month sums"""
+def sum3(a):
     s = np.full(len(a), np.nan)
     s[2:] = a[2:] + a[1:-1] + a[:-2]
+    return s
+
+
+def growth(a):
+    """year-on-year log growth (%) of 3-month sums"""
+    s = sum3(a)
     g = np.full(len(a), np.nan)
     with np.errstate(divide="ignore", invalid="ignore"):
         g[12:] = 100 * (np.log(s[12:]) - np.log(s[:-12]))
@@ -136,20 +143,30 @@ def profile(x, y):
     return {"r": [round(v, 3) for v in r], "peak": LAGS[i], "max": round(r[i], 3), "crit": round(R[i][1], 3), "n": R[LAGS.index(0)][2]}
 
 
-def total(raw, econ, flow, name, T):
-    """sum over reporters, only for months that all of them reported"""
-    return np.sum([layer(raw, c, flow, name, T) for c in econ], axis=0)
+def world_growth(raw, econ, name, T):
+    """growth of the summed exports of a group of reporters. Each month compares the same
+    reporters with themselves a year earlier, so a late or missing reporter does not
+    create a jump; months with fewer than MIN_WORLD of them are left out."""
+    S = np.array([sum3(layer(raw, c, "X", name, T)) for c in econ])
+    g = np.full(T, np.nan)
+    for t in range(12, T):
+        ok = ~np.isnan(S[:, t]) & ~np.isnan(S[:, t - 12])
+        if ok.sum() >= MIN_WORLD:
+            g[t] = 100 * np.log(S[ok, t].sum() / S[ok, t - 12].sum())
+    return g
 
 
 def analyse(raw, months):
     T, W = len(months), list(WORLD)
     lab = [m[:4] + "-" + m[4:] for m in months]
     pts = lambda g: [[lab[t], round(float(g[t]), 1)] for t in range(T) if not np.isnan(g[t])]
-    wfin = growth(total(raw, W, "X", "final", T))
+    wfin = world_growth(raw, W, "final", T)
     out = {"economies": {}, "world": {}}
-    cyc_all = growth(total(raw, W, "X", "chips", T))
+    for c in W:
+        v = layer(raw, c, "X", "chips", T); miss = [lab[t] for t in range(T) if np.isnan(v[t])]
+        print(f"  {c}: chip exports missing in {len(miss)} of {T} months", miss[:4], "...", miss[-8:])
+    cyc_all = world_growth(raw, W, "chips", T)
     out["world"] = {"growth": {"chips": pts(cyc_all), "final": pts(wfin)}, "position": []}
-    ref_sd = lambda g, ok: float(np.nanstd(wfin[ok]))
 
     def place(g, ref):
         ok = ~np.isnan(g) & ~np.isnan(ref)
@@ -160,10 +177,10 @@ def analyse(raw, months):
                 **({"lead": p["peak"], "corr": p["max"], "crit": p["crit"]} if p else {})}
 
     for name in LAYERS:
-        p = place(growth(total(raw, W, "X", name, T)), wfin)
+        p = place(world_growth(raw, W, name, T), wfin)
         if p: out["world"]["position"].append({"k": name, **p})
     for c in SEA:
-        cyc = growth(total(raw, [w for w in W if w != c], "X", "chips", T))      # the cycle leaves out the economy itself
+        cyc = world_growth(raw, [w for w in W if w != c], "chips", T)      # the cycle leaves out the economy itself
         G = {(f, n): growth(layer(raw, c, f, n, T)) for f, n in [("M", "equip"), ("M", "chips"), ("X", "chips"), ("X", "comp"), ("X", "final")]}
         x = G[("X", "chips")]
         have = [lab[t] for t in range(T) if not np.isnan(x[t])]
