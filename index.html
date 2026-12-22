@@ -1835,7 +1835,7 @@
     </div>
     <div class="panel" id="eb-nickel">
       <h2 style="margin-top:0">Is nickel going into batteries or into steel?</h2>
-      <p class="meta">Nickel leaves the mine on two roads. One goes through ferronickel and nickel pig iron to stainless steel. The other goes through matte and mixed hydroxide to nickel metal and battery chemicals. Lines show each group's share of the economy's goods exports. Some matte and nickel metal is also used in steel and alloys, so the battery road is an upper limit.</p>
+      <p class="meta">Nickel leaves the mine on two roads. One goes through ferronickel and nickel pig iron to stainless steel. The other goes through matte and mixed hydroxide to nickel metal and battery chemicals. Lines show each group's share of the economy's goods exports. The split is approximate: some matte and metal ends up in steel and alloys, and some pig iron is turned into matte.</p>
       <div class="cr-charts" id="eb-nickel-grid"></div>
       <p id="eb-nickel-read" style="margin:10px 0 0;max-width:90ch"></p>
     </div>
@@ -2730,7 +2730,7 @@
       <li><b>Steel road and battery road.</b> Steel: ferronickel, nickel pig iron and stainless steel. Battery: intermediates, nickel metal and battery chemicals. The split is approximate. Some matte and nickel metal goes into steel and alloys, and some nickel pig iron is converted to matte.</li>
       <li><b>Partner shares.</b> Built as for the supply-chain linkages under <a href="#m-tech">Technology</a>, for 2017, 2020, 2023 and 2025, with Australia added as a partner. "Nickel" is ore, ferronickel, intermediates and battery chemicals; it leaves out metal and stainless steel. Flows below 0.1% of world electric-car trade in the year are not split.</li>
       <li><b>Contribution to export growth.</b> The change in exports of the new chain divided by the change in total goods exports over five years, in current US dollars. All items of an economy are indexed to its own average total exports in 2015–2017, so they can be added without publishing values. Not shown if total exports grew by less than 10%.</li>
-      <li><b>Domestic value added.</b> Exports of metals (ADB MRIO sector c12) and transport equipment (c15) times one minus their foreign value-added share, as % of GDP. Both sectors are much wider than this chain. Batteries fall in electrical equipment and are not included.</li>
+      <li><b>Domestic value added.</b> Exports of metals (ADB MRIO sector c12) and transport equipment (c15) times one minus their foreign value-added share, as % of GDP. Both sectors are much wider than this chain. Batteries fall in electrical equipment and are not included. Thailand's metals exports in these tables drop by about 70% between 2018 and 2019, which looks like a break in the data.</li>
       <li><b>Electric cars in car imports.</b> Imports of electric and plug-in hybrid cars divided by imports of all passenger cars, by value. It is a proxy for how fast buyers are switching. It falls when firms move from importing cars to making them locally, and electric cars may cost more or less than others.</li>
       <li><b>Nickel price.</b> World Bank Pink Sheet, constant 2010 US dollars, rebased to 2015 (CC BY 4.0).</li>
       <li><b>Geoeconomics.</b> The common design described under <a href="#m-sector-geo">Geoeconomics of a sector</a>. Inputs are battery nickel, battery chemicals and batteries bought abroad; markets are exports of nickel, batteries and electric cars.</li>
@@ -7937,7 +7937,7 @@ const SG_SEMI = { pre: "sm", head: "sm-q5", chain: "elec", econ: () => smEcon(),
   polLink: `under <a href="#semiconductors/sm-policy">Tariffs and export controls to watch</a>`, pol: () => S.smInd };
 // ---- EVs & batteries page: nickel ore to electric cars (data/ev_*.json|csv from scripts/ev_chain.py) ----
 let ebReady = false;
-const EB_STEP = [["ni_ore", "Nickel ore"], ["ni_fe", "Ferro-nickel, pig iron"], ["steel", "Stainless steel"], ["ni_int", "Matte and mixed hydroxide"], ["ni_ref", "Nickel metal"], ["bchem", "Battery chemicals"], ["bmat", "Electrode materials"], ["cell", "Lithium-ion batteries"], ["harness", "Wiring harnesses"], ["ev", "Electric cars"], ["ice", "Combustion vehicles"]];
+const EB_STEP = [["ni_ore", "Nickel ore"], ["ni_fe", "Ferronickel and pig iron"], ["steel", "Stainless steel"], ["ni_int", "Matte and mixed hydroxide"], ["ni_ref", "Nickel metal"], ["bchem", "Battery chemicals"], ["bmat", "Electrode materials"], ["cell", "Lithium-ion batteries"], ["harness", "Wiring harnesses"], ["ev", "Electric cars"], ["ice", "Combustion vehicles"]];
 const EB_ECON = ["IDN", "MYS", "PHL", "SGP", "THA", "VNM"];
 const ebSer = (c, k) => S.evb.trade.get(c + "|" + k) || [];
 const ebNow = (c, k, f) => { const s = ebSer(c, k), y = teLast(s); return y ? teAvg(s, f, y) : null; };
@@ -7984,7 +7984,8 @@ function ebFlow(c, year, st, dir) {
   return { t, sh, top: Object.entries(own).filter(p => p[0] !== "ROW").map(([k, v]) => [k, 100 * v / t]).sort((p, q) => q[1] - p[1]) };
 }
 const ebChn = f => f ? (f.sh.CHN || 0) + (f.sh.HKG || 0) : null;
-const ebName = k => k === "AUS" ? "Australia" : teFlowName(k);
+const ebName = k => k === "AUS" ? "Australia" : k === "EU" ? "EU-27" : teFlowName(k);
+const ebNameIn = k => ({ USA: "the United States", EU: "the EU", PHL: "the Philippines" })[k] || ebName(k);   // inside a sentence
 // yearly growth of the new chain and its effect on total goods exports; xidx puts all items of an economy on one scale
 function ebGrowth(c, ks) {
   const val = new Map(), tot = new Map();
@@ -8011,9 +8012,9 @@ function drawEvb() {
   bindTips($("view-evb"));
 }
 function drawEbFind(c) {
-  const nm = ebCap(ebThe(c)), li = [], U = ebUp(c), ys = ebYears(), y = ys[ys.length - 1], two = f => f.top.slice(0, 2).map(([k, v]) => `${esc(ebName(k))} (${v.toFixed(0)}%)`).join(" and ");
+  const nm = ebCap(ebThe(c)), li = [], U = ebUp(c), ys = ebYears(), y = ys[ys.length - 1], two = f => f.top.slice(0, 2).map(([k, v]) => `${esc(ebNameIn(k))} (${v.toFixed(0)}%)`).join(" and ");
   const best = EB_STEP.map(([k, l]) => [l, ebNow(c, k, "xw")]).filter(p => p[1] != null).sort((a, b) => b[1] - a[1]).slice(0, 2);
-  li.push(`<b>Position.</b> ${nm}'s largest shares of world exports in this chain are ${best.map(([l, v]) => `${esc(l.toLowerCase())} (${smPct(v)})`).join(" and ")}, ${U.L - 2}–${U.L}. Reading over five years: ${esc(U.read[0].toLowerCase() + U.read.slice(1))}.`);
+  li.push(`<b>Position.</b> ${nm}${c === "PHL" ? "'" : "'s"} largest shares of world exports in this chain are ${best.map(([l, v]) => `${esc(l.toLowerCase())} (${smPct(v)})`).join(" and ")}, ${U.L - 2}–${U.L}. Reading over five years: ${esc(U.read[0].toLowerCase() + U.read.slice(1))}.`);
   const st = ebSum(c, EB_STEEL), ba = ebSum(c, EB_BATT), L = st.length ? st[st.length - 1][0] : null, sA = ebAvg(st, L), bA = ebAvg(ba, L);
   if (sA + bA >= 1) li.push(`<b>Nickel.</b> The steel road (ferronickel and stainless steel) makes up ${smPct(sA)} of its goods exports, the battery road ${smPct(bA)}.`);
   const m = y && ebFlow(c, y, [3], "m"), e = y && ebFlow(c, y, [4], "m"), x = y && ebFlow(c, y, [0, 1, 2], "x"), z = y && ebFlow(c, y, [3], "x");
@@ -8033,8 +8034,8 @@ function drawEbMap(c) {
 function drawEbNickel() {
   const box = $("eb-nickel-grid"); box.innerHTML = "";
   const R = x => [["Ore", ["ni_ore"], "--ga-4"], ["Steel road", EB_STEEL, "--ga-2"], ["Battery road", EB_BATT, "--ga-1"]].map(([lab, ks, col]) => ({ lab, col, pts: ebSum(x, ks) }));
-  const rd = [];
-  for (const x of ["IDN", "PHL"]) { const r = R(x), b = smBox(box, esc(countryName(x)), "% of goods exports"); smLines(b, r, { d: 2 });
+  const rd = [], bx = ["IDN", "PHL"].map(x => [x, smBox(box, esc(countryName(x)), "% of goods exports")]);   // both boxes first, so each chart measures its final width
+  for (const [x, b] of bx) { const r = R(x); smLines(b, r, { d: 2 });
     const L = r[1].pts[r[1].pts.length - 1][0], f = i => ebAvg(r[i].pts, L), g = i => ebAvg(r[i].pts, L - 5);
     rd.push(x === "IDN" ? `<b>Indonesia</b> has left the ore trade. The battery road rose from ${g(2).toFixed(1)}% to ${f(2).toFixed(1)}% of its exports in five years, but the steel road is still ${(f(1) / f(2)).toFixed(1)} times as large (${f(1).toFixed(1)}%).` : `<b>The Philippines</b> still sells mostly ore: ${f(0).toFixed(1)}% of its exports, against ${f(2).toFixed(1)}% for the battery road.`); }
   $("eb-nickel-read").innerHTML = rd.join(" ");
@@ -8043,8 +8044,9 @@ function drawEbUp(c) {
   const box = $("eb-up-grid"); box.innerHTML = "";
   const it = f => [["ni_int", "Nickel intermediates", "--ga-4"], ["cell", "Batteries", "--ga-1"], ["ev", "Electric cars", "--ga-2"]].map(([k, lab, col]) => ({ lab, col, pts: ebPts(c, k, f) }));
   const sm = it("xw").slice(1);
-  smLines(smBox(box, "Batteries and electric cars", "Share of world exports, %"), sm, { d: 2, x0: 2012 });
-  smLines(smBox(box, "Net trade ratio", "−1 only imports, +1 only exports"), it("ntr"), { lo: -1, hi: 1, unit: "", d: 2, x0: 2012, zero: true });
+  const a = smBox(box, "Batteries and electric cars", "Share of world exports, %"), b = smBox(box, "Net trade ratio", "−1 only imports, +1 only exports");
+  smLines(a, sm, { d: 2, x0: 2012 });
+  smLines(b, it("ntr"), { lo: -1, hi: 1, unit: "", d: 2, x0: 2012, zero: true });
   const ar = p => `${smPct(p[0])} → ${smPct(p[1])}`;
   $("eb-up-tab").innerHTML = `<tr><th>Economy</th>${["Nickel intermediates", "Nickel metal", "Battery chemicals", "Batteries", "Electric cars"].map(l => `<th>${l}</th>`).join("")}<th>Reading</th></tr>` + EB_ECON.map(x => { const r = ebUp(x); return `<tr${smRow(x, c)}><td>${esc(countryName(x))} <span class="meta">(${r.L - 5}–${r.L})</span></td>${EB_UP.map(([k]) => `<td>${ar(r.g[k])}</td>`).join("")}<td>${esc(r.read)}</td></tr>`; }).join("");
 }
@@ -8075,18 +8077,20 @@ function drawEbPlants(c) {
 }
 function drawEbPot(c) {
   const box = $("eb-pot-grid"); box.innerHTML = "";
-  smLines(smBox(box, "Old and new industries in goods exports", "% of the economy's goods exports"), [{ lab: "New chain (battery nickel to electric cars)", col: "--ga-1", w: 2.4, pts: ebSum(c, EB_CHAIN) }, { lab: "Ore and the steel road", col: "--ga-4", pts: ebSum(c, ["ni_ore", ...EB_STEEL]) }, { lab: "Combustion vehicles, engines and parts", col: "--ga-2", pts: ebPts(c, "auto", "xs") }], { d: 2 });
-  const b = smBox(box, "Domestic value added in exports", "% of GDP"), D = [["c12", "Metals", "--ga-4"], ["c15", "Transport equipment", "--ga-2"]].map(([k, lab, col]) => ({ lab, col, pts: ebDva(c, k).filter(r => r.y >= 2007).map(r => [r.y, r.d]) }));
+  const a = smBox(box, "Old and new industries in goods exports", "% of the economy's goods exports"), b = smBox(box, "Domestic value added in exports", "% of GDP");
+  smLines(a, [{ lab: "New chain (battery nickel to electric cars)", col: "--ga-1", w: 2.4, pts: ebSum(c, EB_CHAIN) }, { lab: "Ore and the steel road", col: "--ga-4", pts: ebSum(c, ["ni_ore", ...EB_STEEL]) }, { lab: "Combustion vehicles, engines and parts", col: "--ga-2", pts: ebPts(c, "auto", "xs") }], { d: 2 });
+  const D = [["c12", "Metals", "--ga-4"], ["c15", "Transport equipment", "--ga-2"]].map(([k, lab, col]) => ({ lab, col, pts: ebDva(c, k).filter(r => r.y >= 2007).map(r => [r.y, r.d]) }));
   smLines(b, D, { d: 2 });
   const rng = (x, k) => { const d = ebDva(x, k), a = d.find(r => r.y >= 2017), z = d[d.length - 1]; return z ? `${a.d.toFixed(2)} → ${z.d.toFixed(2)} <span class="meta">(${a.y}–${z.y})</span>` : "–"; };
   $("eb-pot-tab").innerHTML = `<tr><th>Economy</th><th>New chain, % of goods exports, five years earlier → latest</th><th class="num">Share of five-year export growth from the new chain</th><th>Domestic value added in metals exports, % of GDP</th><th>Domestic value added in transport equipment exports, % of GDP</th></tr>` + EB_ECON.map(x => { const p = ebSum(x, EB_CHAIN), L = p[p.length - 1][0], G = ebGrowth(x, EB_CHAIN);
-    return `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td><td>${smPct(ebAvg(p, L - 5))} → ${smPct(ebAvg(p, L))}</td><td class="num">${G.contrib == null ? "–" : (Math.abs(G.contrib) < 0.05 ? 0 : G.contrib).toFixed(1) + "%"}</td><td>${rng(x, "c12")}</td><td>${rng(x, "c15")}</td></tr>`; }).join("");
+    return `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td><td>${smPct(ebAvg(p, L - 5))} → ${smPct(ebAvg(p, L))}</td><td class="num">${G.contrib == null ? "–" : (Math.abs(G.contrib) < 0.05 ? 0 : G.contrib).toFixed(1) + "%"}</td><td>${rng(x, "c12")}${x === "THA" ? " *" : ""}</td><td>${rng(x, "c15")}</td></tr>`; }).join("") + `<tr><td colspan="5" class="meta">* In the ADB tables Thailand's metals exports drop by about 70% between 2018 and 2019. That looks like a break in the data, possibly in gold trade, not a real fall.</td></tr>`;
 }
 const EB_COL = { IDN: "--ga-1", MYS: "--ga-2", PHL: "--ga-3", SGP: "--ga-4", THA: "--ga-5", VNM: "--ga-6" };
 function drawEbOld(c) {
   const box = $("eb-old-grid"); box.innerHTML = "";
-  smLines(smBox(box, `${esc(countryName(c))}: vehicle exports`, "% of goods exports"), [["ice", "Combustion vehicles", "--ga-2"], ["engine", "Engines and engine parts", "--ga-mark"], ["apart", "Other vehicle parts", "--ga-6"], ["ev", "Electric cars", "--ga-1"]].map(([k, lab, col]) => ({ lab, col, pts: ebPts(c, k, "xs") })), { d: 2 });
-  smLines(smBox(box, "Electric cars in car imports", "% of the value of all cars imported"), EB_ECON.map(x => ({ lab: countryName(x), col: EB_COL[x], w: x === c ? 3 : 1.5, pts: ebEvImp(x) })), { d: 0 });
+  const a = smBox(box, `${esc(countryName(c))}: vehicle exports`, "% of goods exports"), b = smBox(box, "Electric cars in car imports", "% of the value of all cars imported");
+  smLines(a, [["ice", "Combustion vehicles", "--ga-2"], ["engine", "Engines and engine parts", "--ga-mark"], ["apart", "Other vehicle parts", "--ga-6"], ["ev", "Electric cars", "--ga-1"]].map(([k, lab, col]) => ({ lab, col, pts: ebPts(c, k, "xs") })), { d: 2 });
+  smLines(b, EB_ECON.map(x => ({ lab: countryName(x), col: EB_COL[x], w: x === c ? 3 : 1.5, pts: ebEvImp(x) })), { d: 0 });
   $("eb-old-tab").innerHTML = `<tr><th>Economy</th><th>Combustion vehicles, % of goods exports</th><th>Engines, % of goods exports</th><th class="num">Electric cars, % of goods exports</th><th>Electric cars, % of car imports</th></tr>` + EB_ECON.map(x => { const im = ebEvImp(x), L = im.length ? im[im.length - 1] : null, a = im.find(p => p[0] === (L ? L[0] - 5 : 0));
     return `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td><td>${smPct(ebThen(x, "ice", "xs"))} → ${smPct(ebNow(x, "ice", "xs"))}</td><td>${smPct(ebThen(x, "engine", "xs"))} → ${smPct(ebNow(x, "engine", "xs"))}</td><td class="num">${smPct(ebNow(x, "ev", "xs"))}</td><td>${L ? `${a ? a[1].toFixed(0) + "% → " : ""}${L[1].toFixed(0)}% <span class="meta">(${a ? a[0] + "–" : ""}${L[0]})</span>` : "–"}</td></tr>`; }).join("");
 }
@@ -8102,10 +8106,10 @@ function drawEbRisk(c) {
   $("eb-risk-tab").innerHTML = `<tr><th>Economy</th>${col.map(k => `<th class="c" style="white-space:normal;min-width:92px">${k[0]}</th>`).join("")}</tr>` + EB_ECON.map((x, n) => `<tr${smRow(x, c)}><td>${esc(countryName(x))}</td>` + col.map((k, i) => { const v = V[i][n]; return v == null ? `<td class="c h0">–</td>` : `<td class="c h${mx[i] ? Math.min(4, Math.floor(4.999 * v / mx[i])) : 0} hit" data-tip="${esc(`<b>${esc(countryName(x))}</b><br>${k[0]}: ${v.toFixed(1)}<br>${k[2]}`)}">${v.toFixed(v < 10 ? 1 : 0)}</td>`; }).join("") + "</tr>").join("");
   const box = $("eb-risk-grid"); box.innerHTML = "";
   const isNi = ni(c) >= 1, g = ebGrowth(c, isNi ? EB_NI : EB_CHAIN).yr.filter(p => p.y >= 2013).map(p => [p.y, p.pp]);
-  const a = smBox(box, `${esc(countryName(c))}: effect of ${isNi ? "nickel" : "the new chain"} on export growth`, `Points of total goods export growth a year from ${isNi ? "all nickel products" : "battery nickel, batteries and electric cars"}`), m = Math.max(0.5, ...g.map(p => Math.abs(p[1]))) * 1.1;
+  const a = smBox(box, `${esc(countryName(c))}: effect of ${isNi ? "nickel" : "the new chain"} on export growth`, `Points of total goods export growth a year from ${isNi ? "all nickel products" : "battery nickel, batteries and electric cars"}`), b = smBox(box, "Nickel price", "Real price, 2015 = 100 (World Bank Pink Sheet)"), m = Math.max(0.5, ...g.map(p => Math.abs(p[1]))) * 1.1;
   smLines(a, [{ lab: "Points of export growth", col: "--ga-1", pts: g }], { lo: -m, hi: m, unit: "", d: 2, zero: true });
-  const pr = (S.te.cyc.get("nickel|WLD") || []).filter(p => p.y >= 2000), b0 = pr.find(p => p.y === 2015);
-  if (b0) smLines(smBox(box, "Nickel price", "Real price, 2015 = 100 (World Bank Pink Sheet)"), [{ lab: "Real nickel price", col: "--ga-4", pts: pr.map(p => [p.y, 100 * Math.exp(p.log - b0.log)]) }], { unit: "", d: 0 });
+  const pr = (S.te.cyc.get("nickel|WLD") || []).filter(p => p.y >= 2007), b0 = pr.find(p => p.y === 2015);
+  if (b0) smLines(b, [{ lab: "Real nickel price", col: "--ga-4", pts: pr.map(p => [p.y, 100 * Math.exp(p.log - b0.log)]) }], { unit: "", d: 0 });
 }
 function drawEbPolicy() {
   const P = S.evb.pol; if (!P) { $("eb-policy").hidden = true; return; }
@@ -8123,7 +8127,7 @@ const SG_EV = { pre: "eb", head: "eb-q5", chain: "evb", F: () => S.evb.F, econ: 
     ["China's car exports: electric cars from China and Hong Kong, % of electric-car imports", `Share of electric-car imports, ${y}`, x => ebChn(ebFlow(x, y, [4], "m")), "to electric cars from China"],
     ["US tariffs and tax-credit rules: batteries sold to the US, % of battery exports", `Share of battery exports, ${y}`, x => { const f = ebFlow(x, y, [3], "x"); return f ? f.sh.USA || 0 : null; }, "to US rules on batteries"],
     ["EU rules: batteries and electric cars sold to the EU, % of their exports", `Share of battery and electric-car exports, ${y}`, x => { const f = ebFlow(x, y, [3, 4], "x"); return f ? f.sh.EU || 0 : null; }, "to EU rules on batteries and cars"]],
-  controls: () => S.evb.pol ? S.evb.pol.measures : [], caveat: "Batteries include those for phones, laptops and tools, not only cars.",
+  controls: () => S.evb.pol ? S.evb.pol.measures : [], caveat: "Batteries include those for phones, laptops and tools, not only cars. Thailand sells little along this chain, so its market shares can swing with a few shipments.",
   polLink: `under <a href="#evs-batteries/eb-policy">Tariffs, export controls and import rules to watch</a>`, pol: () => S.evb.ind };
 function fxTs(box, { series, x0, x1, lo, hi, H = 280, yLabel = "", vlines = [], bands = [], strip = null, zero = false, tip, log = false, xStep }) {
   const W = Math.max(320, box.clientWidth || 640), m = { t: strip ? 40 : 18, r: 16, b: 26, l: 46 };
