@@ -83,10 +83,14 @@
     "THA"
    ],
    "link": "ai",
-   "what": "A licence is needed to send advanced AI chips, and servers containing them, to or within Indonesia, Malaysia, Singapore and Thailand (and Brazil), decided case by case. Users with a US headquarters are exempt if monthly reports are filed. Cambodia, Laos, Myanmar and Vietnam need licences under a separate country list. Data centres anywhere that give Chinese-owned firms more than a set amount of computing power also need one, by 17 February 2027 if they already do so. Advanced chips designed by firms in any of these eight economies are presumed controlled unless the US has approved the designer, which also affects the foundries and packagers that handle them. Interim final rule; comments close 19 January 2027.",
+   "what": "A licence is needed to send advanced AI chips, and servers containing them, to or within Indonesia, Malaysia, Singapore and Thailand (and Brazil), decided case by case. Users with a US headquarters are exempt if monthly reports are filed, and an exception for manufacturing is kept for items whose final users are not in China or other embargoed countries. Cambodia, Laos, Myanmar and Vietnam need licences under a separate country list. Data centres anywhere that give Chinese-owned firms more than a set amount of computing power also need one, by 17 February 2027 if they already do so. Advanced chips designed by firms in any of these eight economies are presumed controlled unless the US has approved the designer, which also affects the foundries and packagers that handle them. Interim final rule; comments close 19 January 2027.",
    "source": "US Commerce Department rule, 91 FR 74970",
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm",
    "also": [
+    [
+     "Rajah & Tann Singapore, December 2026",
+     "https://sg.rajahtannasia.com/viewpoints/new-us-controls-on-advanced-ai-chips-and-remote-access-to-computing-power/"
+    ],
     [
      "Arnold & Porter, December 2026",
      "https://www.arnoldporter.com/en/perspectives/advisories/2026/12/bis-interim-final-rule-restricts-remote-access-to-advanced-semiconductors"
