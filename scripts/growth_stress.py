@@ -19,8 +19,14 @@ CHECKS - auc: chance that a pre-break year scores above a calm year (0.5 = coin 
          growth" passes for a warning signal even there, which is why it is not part of the score.
          turning: the same score against the wider set of downward turning points.
 No break probabilities are published: there are too few breaks to estimate them.
+
+FROZEN - this formula is version 1, frozen on 22 December 2026 (data/growth_stress_protocol.md). Any
+         change to the score, alarm line or event needs a new VERSION, which starts its own rows in the log.
+RECORD - data/growth_stress_log.csv: the reading for year Y is added once, at the first run from
+         1 December of Y+1, and is never revised. The outcome (a break starting in Y+1..Y+3) can be
+         dated once growth data for Y+7 are in; it is worked out for the JSON, not written to the log.
 """
-import json, warnings
+import csv, json, os, warnings
 from datetime import date
 from multiprocessing import Pool
 
@@ -35,6 +41,7 @@ warnings.filterwarnings("ignore")
 D = "data/"
 START, H, PCT, NEED, CARRY, SEVERE = 1975, 3, 80, 3, 2, 1.0
 NDATES, NPLACEBO = 2000, 400
+VERSION, FROZEN, LOG = 1, "22 December 2026", D + "growth_stress_log.csv"
 GROWTH = "NY.GDP.MKTP.KD.ZG"
 PARTS = [("credit", "Credit boom", "3-year rise in credit/GDP", "pp"),
          ("invest", "Investment boom", "Investment above its previous 10-year average", "pp of GDP"),
@@ -148,6 +155,25 @@ def placebo_run(a):
     return out
 
 
+def record(now, line, last, breaks):
+    """Add this year's reading to the public log if it is due and not there yet; return a summary."""
+    head = ["version", "reading_year", "recorded_on", "country", "score", "alarm_line", "alarm", "measures_used"]
+    old = pd.read_csv(LOG) if os.path.exists(LOG) else pd.DataFrame(columns=head)
+    if date.today() >= date(last + 1, 12, 1) and not ((old.version == VERSION) & (old.reading_year == last)).any():
+        with open(LOG, "a", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            if old.empty: w.writerow(head)
+            for c, v in now.items():
+                w.writerow([VERSION, last, date.today().isoformat(), c, "" if v["score"] is None else v["score"], line, "" if v["score"] is None else int(v["alarm"]), len(v["parts"])])
+        old = pd.read_csv(LOG)
+    out = []
+    for y, r in old[old.version == VERSION].groupby("reading_year"):
+        y = int(y); done = last >= y + H + gb.H - 1
+        out.append(dict(year=y, recorded=str(r.recorded_on.iloc[0]), alarms=list(r.country[r.alarm == 1]), due=y + H + gb.H, settled=done,
+                        breaks=[c for c, b in breaks if y < b <= y + H] if done else []))
+    return dict(version=VERSION, frozen=FROZEN, readings=out)
+
+
 def main():
     g, X, SH = load(); C, yrs, last = list(g.columns), g.index.values, int(g.index[-1])
     rng = np.random.default_rng(1); num = lambda v, k=2: None if v is None or v != v else round(float(v), k)
@@ -198,7 +224,8 @@ def main():
                settings=dict(horizon=H, percentile=PCT, need=NEED, carry=CARRY, severe=SEVERE, start=START), parts=[dict(id=a, label=b, measure=c, unit=d) for a, b, c, d in PARTS],
                line=[[int(t), num(v, 3)] for t, v in line.dropna().items()], now=now,
                history={c: [[int(t), num(v, 3)] for t, v in V[c].loc[START:last].dropna().items()] for c in C},
-               breaks=[dict(country=c, year=y) for c, y in ev["breaks"]], track=track)
+               breaks=[dict(country=c, year=y) for c, y in ev["breaks"]], track=track,
+               record=record(now, num(line[last], 3), last, ev["breaks"]))
     json.dump(out, open(D + "growth_stress.json", "w"), indent=1, allow_nan=False)
     t = pd.DataFrame({"score": V.stack()} | {k + "_z": z.stack() for k, z in Z.items()}); t.index.names = ["year", "country"]
     t = t.loc[START:last].dropna(subset=["score"]).reset_index(); t.insert(3, "alarm_line", t.year.map(line)); t.insert(4, "alarm", (t.score >= t.alarm_line).astype(int))

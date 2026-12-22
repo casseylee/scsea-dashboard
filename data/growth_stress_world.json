@@ -1,0 +1,96 @@
+{
+ "run": "2026-12-22",
+ "protocol": "data/growth_stress_protocol.md",
+ "economies": 119,
+ "scored": 117,
+ "high_income": 39,
+ "verdict": "fail",
+ "pass_mark": 0.7,
+ "auc": 0.585,
+ "ci": [
+  0.499,
+  0.668
+ ],
+ "simulated": 0.49,
+ "simulated_95": 0.569,
+ "p_simulated": 0.015,
+ "within_economy": 0.596,
+ "alarm": {
+  "breaks": 55,
+  "years": 562
+ },
+ "no_alarm": {
+  "breaks": 107,
+  "years": 3703
+ },
+ "all": {
+  "breaks": 162,
+  "years": 4265
+ },
+ "breaks": 56,
+ "caught": 24,
+ "breaks_unscored": 17,
+ "calm_windows": 0.178,
+ "checks": [
+  {
+   "label": "Downward turning points as the event",
+   "auc": 0.541,
+   "ci": [
+    0.499,
+    0.581
+   ],
+   "pre_break_years": 590,
+   "years": 3608
+  },
+  {
+   "label": "Re-standardised on the outside economies",
+   "auc": 0.569,
+   "ci": [
+    0.484,
+    0.656
+   ],
+   "pre_break_years": 162,
+   "years": 4265
+  },
+  {
+   "label": "High-income economies",
+   "auc": 0.545,
+   "ci": [
+    0.361,
+    0.741
+   ],
+   "pre_break_years": 49,
+   "years": 1325
+  },
+  {
+   "label": "Low- and middle-income economies",
+   "auc": 0.598,
+   "ci": [
+    0.504,
+    0.687
+   ],
+   "pre_break_years": 113,
+   "years": 2940
+  },
+  {
+   "label": "Without breaks in 2008-2010 and from 2020",
+   "auc": 0.58,
+   "ci": [
+    0.487,
+    0.669
+   ],
+   "pre_break_years": 132,
+   "years": 4235
+  },
+  {
+   "label": "Scores one year older",
+   "auc": 0.592,
+   "ci": [
+    0.509,
+    0.672
+   ],
+   "pre_break_years": 153,
+   "years": 4157
+  }
+ ]
+}

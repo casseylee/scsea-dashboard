@@ -2908,5 +2908,21 @@
     "p_placebo": 0.795
    }
   }
+ },
+ "record": {
+  "version": 1,
+  "frozen": "22 December 2026",
+  "readings": [
+   {
+    "year": 2025,
+    "recorded": "2026-12-22",
+    "alarms": [
+     "LAO"
+    ],
+    "due": 2033,
+    "settled": false,
+    "breaks": []
+   }
+  ]
  }
 }
