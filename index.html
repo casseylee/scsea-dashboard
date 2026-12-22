@@ -2026,6 +2026,13 @@
       <p class="meta" id="ai-policy-note"></p>
       <div class="scroll"><table class="sct" id="ai-policy-tab"></table></div>
     </div>
+    <div class="panel" id="ai-remote" hidden>
+      <h2 style="margin-top:0" id="ai-remote-title"></h2>
+      <p class="meta" id="ai-remote-note"></p>
+      <div class="scroll"><table class="sct" id="ai-remote-tab"></table></div>
+      <p id="ai-remote-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <p class="meta" id="ai-remote-src" style="margin:8px 0 0"></p>
+    </div>
     <h2 class="sm-q" id="ai-q5">5. In whose orbit? AI between the major powers</h2>
     <div class="panel" id="ai-wait" hidden><p style="margin:0">Who buys from and sells to each power in AI hardware will appear here once the partner data have been fetched from UN Comtrade.</p></div>
     <div class="panel" id="ai-geo">
@@ -2855,7 +2862,7 @@
       <li><b>Leverage.</b> Each column pairs a type of policy with the trade it would act on. For chips sold to the US or China, the partner's share of chip exports is multiplied by chips' share of all goods exports (latest three-year average), to show what is at stake for the whole economy. The other columns are shares of the flow itself. The columns are not added up, since they are in different units and the weights would be arbitrary.</li>
       <li><b>Industrial policy.</b> <code>data/sector_policy_semi.json</code> holds one main measure per economy, coded by hand from government documents, law-firm notes and the press, linked in each row, with the date of the last check. It is not a complete list, and announced amounts are on different definitions.</li>
       <li><b>Related work.</b> The questions and the niche and value-capture views follow the semiconductor section of MyEcons (myecons.com), which studies Malaysia in more depth.</li>
-      <li><b>Policy measures.</b> <code>data/semi_policy.json</code> is coded by hand from government notices, law-firm notes and trade press, linked in each row, with the date of the last check. Bills are read from the official text and marked as not yet law until signed. Counts of listed firms follow the government notice. The summary points above the table are SEASC's reading of what the measures mean for the region. It is not a complete list.</li>
+      <li><b>Policy measures.</b> <code>data/semi_policy.json</code> is coded by hand from government notices, law-firm notes and trade press, linked in each row, with the date of the last check. The November 2026 rule on AI chips, the Entity List notices of November and December 2026 and S. 6088 were read in full from the official texts; bills are marked as not yet law until signed. Counts of listed firms follow the government notice. The summary points above the table are SEASC's reading of what the measures mean for the region. It is not a complete list.</li>
     </ul>
     <p class="meta">References: Bartlett, M. S. (1946), "On the theoretical specification and sampling properties of autocorrelated time-series", <i>Supplement to the Journal of the Royal Statistical Society</i> 8(1). Lee, Cassey and Francis E. Hutchinson (2026), <i>Malaysia's Semiconductor Industry: Performance, Pitfalls and Potential</i>, Trends in Southeast Asia TRS16/26, Singapore: ISEAS – Yusof Ishak Institute. Blondel, V. et al. (2008), "Fast unfolding of communities in large networks", <i>Journal of Statistical Mechanics</i> P10008. Brin, S. and Page, L. (1998), "The anatomy of a large-scale hypertextual web search engine", <i>Computer Networks</i> 30. Santos Silva, J. and Tenreyro, S. (2006), "The log of gravity", <i>Review of Economics and Statistics</i> 88(4). Serrano, M., Boguñá, M. and Vespignani, A. (2009), "Extracting the multiscale backbone of complex weighted networks", <i>PNAS</i> 106(16).</p>
 
@@ -2892,7 +2899,7 @@
       <li><b>Use of AI.</b> Microsoft's estimate of the share of people aged 15–64 who used a generative AI product, from its own anonymised usage data adjusted for device and internet use. It leans towards desktop computers and Microsoft's products, and Microsoft sells AI services. The report says that the next edition will add more AI tools, so later figures may not be comparable.</li>
       <li><b>Readiness.</b> IMF AI Preparedness Index for 2023, from World Bank Data360: the sum of four parts, each up to 0.25. It predates most recent AI strategies.</li>
       <li><b>Jobs.</b> ILO (2026), share of employment in occupations with more than minimal exposure to generative AI, from national labour force surveys (CC BY 4.0). It shows which jobs could change, not how many will be lost. The brief gives no figure for Malaysia, Cambodia, Laos, Myanmar or Timor-Leste.</li>
-      <li><b>Policy tables.</b> US and Malaysian controls on AI chips come from <code>data/semi_policy.json</code>, shared with the Semiconductors page. Data-centre rules (<code>data/ai_policy.json</code>) and AI strategies (<code>data/sector_policy_ai.json</code>) are coded by hand from government, law-firm and press sources linked in each row, and await review. None is a complete list.</li>
+      <li><b>Policy tables.</b> US and Malaysian controls on AI chips come from <code>data/semi_policy.json</code>, shared with the Semiconductors page. The table on renting computing power compares 15 CFR 744.23 and 744.24 (91 FR 74970) with section 2 of S. 6088, both read in full. The rule's limit of 12 million is a sum of total processing performance (2 × trillions of multiply-accumulate operations a second × bit length). SEASC converts it at 15,824 for one Nvidia H100, from the maker's 16-bit rating of 989 trillion operations a second, which gives about 760 chips. Data-centre rules (<code>data/ai_policy.json</code>) and AI strategies (<code>data/sector_policy_ai.json</code>) are coded by hand from government, law-firm and press sources linked in each row, and await review. None is a complete list.</li>
       <li><b>Geoeconomics.</b> The common design described under <a href="#m-sector-geo">Geoeconomics of a sector</a>. Inputs are processors, memory chips, boards and servers bought abroad; markets are exports of boards, servers and network equipment.</li>
     </ul>
     <p class="meta">References: Ember (2025), <i>From AI to emissions: Aligning ASEAN's digital growth with energy transition goals</i>. International Labour Organization (2026), <i>Generative AI and labour markets in ASEAN</i>, doi:10.54394/00034834. Microsoft AI Economy Institute (2026), <i>Global AI Diffusion: Q2 2026 Trends and Insights</i>. Chai, James (2026), <i>Behind Malaysia's Data Centre Boom</i>, Trends in Southeast Asia 22/2026, Singapore: ISEAS – Yusof Ishak Institute.</p>
@@ -8384,7 +8391,7 @@ function aiSetup() {
 function drawAi() {
   if (!aiReady || $("view-ai").hidden) return;
   const c = $("ai-country").value;
-  drawAiFind(c); drawAiMap(c); drawAiBoom(c); drawAiMys(); drawAiDep(c); drawAiDc(c); drawAiPot(c); drawAiPower(c); drawAiUse(c); drawAiRisk(c); drawAiPolicy(); $("ai-wait").hidden = !!aiYears().length; drawSectorGeo(SG_AI, c);
+  drawAiFind(c); drawAiMap(c); drawAiBoom(c); drawAiMys(); drawAiDep(c); drawAiDc(c); drawAiPot(c); drawAiPower(c); drawAiUse(c); drawAiRisk(c); drawAiPolicy(); drawAiRemote(); $("ai-wait").hidden = !!aiYears().length; drawSectorGeo(SG_AI, c);
   const st = S.ai.strat; if (st && st.groupings) $("ai-indpol-read").innerHTML = `<b>Groups.</b> ${st.groupings.map(g => `${aiA(g.url, g.name)}: ${g.members.map(x => esc(countryName(x))).join(", ")}`).join(". ")}.`;
   $("ai-note").innerHTML = `Sources: UN Comtrade, HS 6-digit (derived shares, ratios and indices only; no trade values are published); MyEcons (myecons.com); Microsoft AI Economy Institute; IMF AI Preparedness Index, via World Bank Data360; ILO (CC BY 4.0); Ember (CC BY 4.0); ADB Multiregional Input-Output tables (ADB does not endorse this analysis); company, government and press sources linked in the tables. Method and caveats: <a href="#methods/m-ai">Methods &amp; sources</a>. Downloads: <a href="data/tech_trade.csv" download>trade indicators (CSV)</a>${S.ai.F ? ` · <a href="data/ai_flows.json" download>partner flows (JSON)</a>` : ""} · <a href="data/ai_malaysia.json" download>Malaysia, monthly (JSON)</a> · <a href="data/ai_dc.json" download>data centres (JSON)</a> · <a href="data/ai_indicators.json" download>use, readiness and jobs (JSON)</a> · <a href="data/semi_policy.json" download>chip controls (JSON)</a> · <a href="data/ai_policy.json" download>data-centre rules (JSON)</a> · <a href="data/sector_policy_ai.json" download>AI strategies (JSON)</a>.`;
   bindTips($("view-ai"));
@@ -8510,6 +8517,15 @@ function drawAiPolicy() {
   if (!R.length) { $("ai-policy").hidden = true; return; }
   $("ai-policy-note").innerHTML = `${ebHand(S.smPol || S.ai.pol)} The rows on AI chips are the same as on the <a href="#semiconductors/sm-policy">Semiconductors</a> page. These rules change often, so check the source before relying on a row.`;
   $("ai-policy-tab").innerHTML = `<tr><th>Date</th><th>By</th><th>Measure</th><th>Status</th><th>Economies named</th><th>Works through</th></tr>` + R.map(m => `<tr><td style="white-space:nowrap">${ebDay(m.date)}</td><td>${esc(m.by)}</td><td style="min-width:300px"><b>${esc(m.type)}.</b> ${esc(m.what)} ${[[m.source, m.url], ...(m.also || [])].map(([t, u]) => aiA(u, t)).join("; ")}</td><td>${esc(m.status)}</td><td>${m.economies.length ? m.economies.map(x => esc(countryName(x))).join(", ") : "None by name"}</td><td>${LK[m.link]}</td></tr>`).join("");
+}
+function drawAiRemote() {
+  const P = S.smPol, R = P && P.remote;
+  $("ai-remote").hidden = !R; if (!R) return;
+  $("ai-remote-title").textContent = R.title;
+  $("ai-remote-note").innerHTML = `${ebHand(P)} ${esc(R.note)}`;
+  $("ai-remote-tab").innerHTML = `<tr><th>Question</th>${R.cols.map(t => `<th style="white-space:normal;min-width:260px">${esc(t)}</th>`).join("")}</tr>` + R.rows.map(r => `<tr><td style="min-width:120px"><b>${esc(r[0])}</b></td>${r.slice(1).map(t => `<td>${esc(t)}</td>`).join("")}</tr>`).join("");
+  $("ai-remote-read").innerHTML = R.after;
+  $("ai-remote-src").innerHTML = `${esc(R.other[0])} Sources: ${R.src.map(([t, u]) => aiA(u, t)).join("; ")}. This is a plain-language summary, not legal advice.`;
 }
 const SG_AI = { pre: "ai", head: "ai-q5", own: true, chain: "ai", F: () => S.ai.F, econ: () => AI_ECON,
   rows: [["Buys processors and memory from", [0], "m"], ["Buys boards from", [1], "m"], ["Buys servers from", [2], "m"], ["Sells processors and memory to", [0], "x"], ["Sells boards to", [1], "x"], ["Sells servers to", [2], "x"], ["Sells network equipment to", [3], "x"]],
