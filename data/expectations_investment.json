@@ -1,0 +1,238 @@
+{
+ "generated": "2026-12-23",
+ "crisis_editions": [
+  1997,
+  1998,
+  1999,
+  2008,
+  2009,
+  2020,
+  2021
+ ],
+ "upgrades": [
+  {
+   "outcome": "domestic",
+   "sample": "main",
+   "effect": 2.314,
+   "lo": 0.0078,
+   "hi": 4.6202,
+   "p": 0.0105,
+   "n": 230,
+   "economies": 8,
+   "first": 1991,
+   "last": 2022
+  },
+  {
+   "outcome": "domestic",
+   "sample": "no_asian",
+   "effect": 1.5015,
+   "lo": -0.0877,
+   "hi": 3.0907,
+   "p": 0.119,
+   "n": 216,
+   "economies": 8,
+   "first": 1991,
+   "last": 2022
+  },
+  {
+   "outcome": "domestic",
+   "sample": "calm",
+   "effect": 0.6525,
+   "lo": -1.2649,
+   "hi": 2.5699,
+   "p": 0.4345,
+   "n": 179,
+   "economies": 8,
+   "first": 1991,
+   "last": 2022
+  },
+  {
+   "outcome": "domestic",
+   "sample": "since2000",
+   "effect": 1.0219,
+   "lo": -0.8048,
+   "hi": 2.8486,
+   "p": 0.252,
+   "n": 176,
+   "economies": 8,
+   "first": 2000,
+   "last": 2022
+  },
+  {
+   "outcome": "domestic",
+   "sample": "same_year",
+   "effect": 0.2724,
+   "lo": -1.1877,
+   "hi": 1.7324,
+   "p": 0.654,
+   "n": 230,
+   "economies": 8,
+   "first": 1991,
+   "last": 2022
+  },
+  {
+   "outcome": "domestic",
+   "sample": "with_oil",
+   "effect": -0.7672,
+   "lo": -4.5011,
+   "hi": 2.9666,
+   "p": 0.662,
+   "n": 269,
+   "economies": 10,
+   "first": 1991,
+   "last": 2022
+  },
+  {
+   "outcome": "fdi",
+   "sample": "main",
+   "effect": 0.0507,
+   "lo": -0.5422,
+   "hi": 0.6436,
+   "p": 0.867,
+   "n": 283,
+   "economies": 9,
+   "first": 1991,
+   "last": 2022
+  },
+  {
+   "outcome": "fdi",
+   "sample": "no_asian",
+   "effect": -0.0211,
+   "lo": -0.904,
+   "hi": 0.8618,
+   "p": 0.9625,
+   "n": 265,
+   "economies": 9,
+   "first": 1991,
+   "last": 2022
+  },
+  {
+   "outcome": "fdi",
+   "sample": "calm",
+   "effect": -0.1777,
+   "lo": -1.2274,
+   "hi": 0.872,
+   "p": 0.8265,
+   "n": 220,
+   "economies": 9,
+   "first": 1991,
+   "last": 2022
+  },
+  {
+   "outcome": "fdi",
+   "sample": "since2000",
+   "effect": -0.1527,
+   "lo": -1.1129,
+   "hi": 0.8074,
+   "p": 0.8095,
+   "n": 207,
+   "economies": 9,
+   "first": 2000,
+   "last": 2022
+  },
+  {
+   "outcome": "fdi",
+   "sample": "same_year",
+   "effect": -0.149,
+   "lo": -0.6412,
+   "hi": 0.3433,
+   "p": 0.647,
+   "n": 283,
+   "economies": 9,
+   "first": 1991,
+   "last": 2022
+  },
+  {
+   "outcome": "fdi",
+   "sample": "with_oil",
+   "effect": -0.0905,
+   "lo": -0.5707,
+   "hi": 0.3896,
+   "p": 0.7075,
+   "n": 321,
+   "economies": 11,
+   "first": 1991,
+   "last": 2022
+  },
+  {
+   "outcome": "fdi",
+   "sample": "no_sgp",
+   "effect": 0.2763,
+   "lo": -0.0371,
+   "hi": 0.5898,
+   "p": 0.0725,
+   "n": 251,
+   "economies": 8,
+   "first": 1991,
+   "last": 2022
+  }
+ ],
+ "two_years": {
+  "effect": 1.0466,
+  "lo": -3.1214,
+  "hi": 5.2146,
+  "p": 0.6975,
+  "n": 229,
+  "economies": 8,
+  "first": 1991,
+  "last": 2022
+ },
+ "overestimates": [
+  {
+   "outcome": "domestic",
+   "sample": "main",
+   "effect": -1.1918,
+   "p": 0.0005,
+   "n": 219,
+   "economies": 8,
+   "first": 1990,
+   "last": 2020
+  },
+  {
+   "outcome": "domestic",
+   "sample": "no_boom",
+   "effect": -0.6824,
+   "p": 0.01,
+   "n": 183,
+   "economies": 8,
+   "first": 1990,
+   "last": 2020
+  },
+  {
+   "outcome": "fdi",
+   "sample": "main",
+   "effect": -0.1825,
+   "p": 0.034,
+   "n": 274,
+   "economies": 9,
+   "first": 1990,
+   "last": 2020
+  },
+  {
+   "outcome": "fdi",
+   "sample": "no_boom",
+   "effect": -0.0752,
+   "p": 0.4045,
+   "n": 223,
+   "economies": 9,
+   "first": 1990,
+   "last": 2020
+  }
+ ],
+ "thailand": {
+  "forecast": [
+   7.46,
+   7.7518
+  ],
+  "past": [
+   8.5802,
+   9.6041
+  ],
+  "actual": [
+   0.1098,
+   2.7574
+  ],
+  "inv_1996": 41.6549,
+  "inv_1999": 20.41
+ }
+}
