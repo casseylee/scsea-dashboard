@@ -13,7 +13,7 @@ import numpy as np
 
 import chip_monthly as cm
 
-PART = {"CHN": [156, 344], "TWN": [490], "KOR": [410], "JPN": [392], "USA": [842], "SGP": [702], "MYS": [458]}   # China includes Hong Kong
+PART = {"CHN": [156], "HKG": [344], "TWN": [490], "KOR": [410], "JPN": [392], "USA": [842], "SGP": [702], "MYS": [458]}
 OF = {c: p for p, cs in PART.items() for c in cs}
 IN, OUT = {"chips": ["chips"], "parts": ["chips", "comp"]}, {"chips": ["chips"], "parts": ["chips", "comp", "final"]}
 PAIRS = {"chips": "Chips in, chips out", "parts": "Chips and components in, all electronics out"}
@@ -61,6 +61,26 @@ def growth(a):
     return g
 
 
+def bridge(g, most=3):
+    """fill gaps of up to three months in the world cycle, each of which would otherwise cost seven months of results"""
+    ok = np.flatnonzero(~np.isnan(g)); out = g.copy()
+    for a, b in zip(ok[:-1], ok[1:]):
+        if 1 < b - a <= most + 1:
+            out[a + 1:b] = np.interp(np.arange(a + 1, b), [a, b], [g[a], g[b]])
+    return out
+
+
+def rolling(x, y, k, lab):
+    """three-year correlation of x with y, k months later; only up to the last month with data"""
+    T, out = len(y), []
+    x = np.r_[np.full(k, np.nan), x[:T - k]]
+    for t in range(ROLL - 1, T):
+        s = slice(t - ROLL + 1, t + 1); ok = ~np.isnan(x[s]) & ~np.isnan(y[s])
+        if ok[-1] and ok.sum() >= 30:
+            out.append([lab[t], round(float(np.corrcoef(x[s][ok], y[s][ok])[0, 1]), 2)])
+    return out
+
+
 def best(x, y):
     R = [(k, *cm.corr(x, y, k)) for k in range(MAXLAG + 1)]
     if any(r[1] is None or r[3] < MIN_N for r in R):
@@ -74,7 +94,7 @@ def analyse(P, W, months):
     T, lab = len(months), [m[:4] + "-" + m[4:] for m in months]
     out = {}
     for c in cm.SEA:
-        cyc = cm.world_growth(W, [w for w in cm.WORLD if w != c], "chips", T)
+        cyc = bridge(cm.world_growth(W, [w for w in cm.WORLD if w != c], "chips", T))
         E = {}
         for q in PAIRS:
             res = {}
@@ -87,15 +107,14 @@ def analyse(P, W, months):
                         res[(f, p)] = cm.residual(growth(a), cyc)
             cells = {f"{a}>{b}": h for (f, a), x in res.items() if f == "M" for (g, b), y in res.items() if g == "X" if (h := best(x, y))}
             if not cells: continue
-            roll = []
+            roll, wide = [], None
             if "CHN>USA" in cells:
-                k = cells["CHN>USA"]["lag"]; x, y = res[("M", "CHN")], res[("X", "USA")]
-                x = np.r_[np.full(k, np.nan), x[:T - k]]
-                for t in range(ROLL - 1, T):
-                    s = slice(t - ROLL + 1, t + 1); ok = ~np.isnan(x[s]) & ~np.isnan(y[s])
-                    if ok[-1] and ok.sum() >= 30:      # only up to the last month with data
-                        roll.append([lab[t], round(float(np.corrcoef(x[s][ok], y[s][ok])[0, 1]), 2)])
-            E[q] = {"cells": cells, "roll": roll}
+                roll = rolling(res[("M", "CHN")], res[("X", "USA")], cells["CHN>USA"]["lag"], lab)
+                both = sum(flow(P, W, c, "M", p, IN[q], T) for p in ("CHN", "HKG"))      # check: Hong Kong counted with China
+                x = cm.residual(growth(both), cyc)
+                if (h := best(x, res[("X", "USA")])):
+                    wide = {**h, "roll": rolling(x, res[("X", "USA")], h["lag"], lab)}
+            E[q] = {"cells": cells, "roll": roll, "with_hk": wide}
         if E:
             out[c] = E
         print(f"  {c}:", {q: len(v["cells"]) for q, v in E.items()})
@@ -114,7 +133,7 @@ def main():
         sys.exit("Too little monthly data; keeping the old file.")
     json.dump({"updated": t.isoformat(), "pairs": PAIRS, "partners": list(PART), "roll": ROLL, "economies": res,
                "note": "Correlation of year-on-year growth (3-month sums) of imports from one partner with exports to another, 0 to 3 months later, after removing the world chip cycle; "
-                       "sig = above the 5% critical value for the best of four lags, allowing for autocorrelation. China includes Hong Kong. Method after MyEcons (myecons.com). Derived results only."},
+                       "sig = above the 5% critical value for the best of four lags, allowing for autocorrelation. with_hk = China to US with Hong Kong counted as China. Gaps of up to three months in the world cycle are interpolated. Method after MyEcons (myecons.com). Derived results only."},
               open(cm.D + "chip_links.json", "w"), separators=(",", ":"))
     print("written; economies:", ", ".join(res))
 
