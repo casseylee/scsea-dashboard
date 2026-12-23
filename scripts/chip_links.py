@@ -70,10 +70,10 @@ def bridge(g, most=3):
     return out
 
 
-def rolling(x, y, k, lab):
-    """three-year correlation of x with y, k months later; only up to the last month with data"""
+def rolling(x, y, lab):
+    """three-year correlation in the same month (a lag picked on the whole period is arbitrary when
+    the link is weak, and can turn the line around); only up to the last month with data"""
     T, out = len(y), []
-    x = np.r_[np.full(k, np.nan), x[:T - k]]
     for t in range(ROLL - 1, T):
         s = slice(t - ROLL + 1, t + 1); ok = ~np.isnan(x[s]) & ~np.isnan(y[s])
         if ok[-1] and ok.sum() >= 30:
@@ -109,11 +109,11 @@ def analyse(P, W, months):
             if not cells: continue
             roll, wide = [], None
             if "CHN>USA" in cells:
-                roll = rolling(res[("M", "CHN")], res[("X", "USA")], cells["CHN>USA"]["lag"], lab)
+                roll = rolling(res[("M", "CHN")], res[("X", "USA")], lab)
                 both = sum(flow(P, W, c, "M", p, IN[q], T) for p in ("CHN", "HKG"))      # check: Hong Kong counted with China
                 x = cm.residual(growth(both), cyc)
                 if (h := best(x, res[("X", "USA")])):
-                    wide = {**h, "roll": rolling(x, res[("X", "USA")], h["lag"], lab)}
+                    wide = {**h, "roll": rolling(x, res[("X", "USA")], lab)}
             E[q] = {"cells": cells, "roll": roll, "with_hk": wide}
         if E:
             out[c] = E
