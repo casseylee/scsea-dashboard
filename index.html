@@ -26,7 +26,7 @@
     ai_indicators.json ai_dc.json ai_policy.json sector_policy_ai.json ai_malaysia.json min_trade.csv
     min_flows.json min_meta.json min_china.json min_production.json min_plants.json min_policy.json
     sector_policy_minerals.json tech_flows.json disasters.json growth_breaks.json hf_breaks.json crisis.json
-    growth_stress.json growth_stress_world.json diagnostics.json policy_horizons.json
+    growth_stress.json growth_stress_world.json expectations.json diagnostics.json policy_horizons.json
     policy_horizons_panel.csv
   `.trim().split(/\s+/).map(f => { const u = "data/" + f, p = fetch(u); p.catch(() => {}); return [u, p]; }));
 </script>
@@ -83,6 +83,7 @@
   #view-semi .scroll { overflow-x: auto; } #view-semi table.sct { min-width: 720px; }
   #view-evb .scroll { overflow-x: auto; } #view-evb table.sct { min-width: 720px; }
   #view-ai .scroll { overflow-x: auto; } #view-ai table.sct { min-width: 720px; }
+  #fcx-panel .scroll { overflow-x: auto; } #fcx-panel table.sct { min-width: 720px; } #fcx-brk td:first-child { white-space: nowrap; }
   #gb-panel .scroll { overflow-x: auto; } #gb-panel table.sct { min-width: 720px; }
   #gst-panel .scroll { overflow-x: auto; } #gst-panel table.sct { min-width: 640px; } #gst-panel #gst-out-tab { min-width: 0; }
   #view-min .scroll { overflow-x: auto; } #view-min table.sct { min-width: 720px; }
@@ -1234,6 +1235,24 @@
       <p class="meta">Links with p under 0.05 that keep their sign and at least half their size when any one economy or the 1995–99 breaks are left out, and that do not have the opposite sign in the breaks of part 1 (last column; "too few" means under four of those breaks have data). Size is in standard deviations of the economy's own history. The false discovery rate is the share of links this strong expected to be chance, given how many were tested.</p>
       <div class="scroll"><table class="sct" id="gb-vars"></table></div>
       <p><a class="dl" href="data/growth_breaks.csv" download>Growth breaks (CSV)</a> <a class="dl" href="data/growth_breaks_drivers.csv" download>All variable tests (CSV)</a></p>
+    </div>
+    <div class="panel" id="fcx-panel" hidden>
+      <h2 style="margin-top:0">Did forecasters see it coming?</h2>
+      <p class="meta">What the IMF expected at the time, from past autumn editions of its <i>World Economic Outlook</i>, set against what happened. Growth is the figure reported one year later, not today's revised number. <b>The breaks were dated with hindsight, so this describes the misses. It is not a test of forecasting skill.</b> Details on <a href="#" data-goto="methods" data-anchor="m-expect">Methods &amp; sources</a>.</p>
+      <h3 class="sub">1. Growth against the forecast made five years earlier (% a year)</h3>
+      <div class="controls"><label>Economy <select id="fcx-country"></select></label></div>
+      <svg id="fcx-ch" role="img" aria-label="Real GDP growth and the IMF forecast made five years earlier"></svg>
+      <div class="legend"><span><i style="background:var(--ga-6)"></i>Growth, as reported a year later</span><span><i style="background:var(--series-1)"></i>IMF forecast made five years earlier</span><span>Dashed line: growth break</span></div>
+      <p id="fcx-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <h3 class="sub" style="margin-top:18px">2. Who is persistently over- or under-predicted?</h3>
+      <p class="meta">Five-year-ahead growth forecasts. A negative miss means growth came in below the forecast. Calm years leave out <span id="fcx-crisis"></span>. Evidence is "clear" when the miss is unlikely to be chance (under 5% after allowing for the number of economies tested) both with and without those years.</p>
+      <div class="scroll"><table class="sct" id="fcx-bias"></table></div>
+      <p id="fcx-bias-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <h3 class="sub" style="margin-top:18px">3. What was expected just before each break, and how fast long-term forecasts moved</h3>
+      <p class="meta">Left: average growth over the five years from the break, as forecast the autumn before and as it turned out. Right: the forecast for growth five years ahead, before the break and later, against the growth the economy settled at (average of years 2 to 11 after the break, or as many as exist).</p>
+      <div class="scroll"><table class="sct" id="fcx-brk"></table></div>
+      <p id="fcx-brk-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <p><a class="dl" href="data/weo_vintages.csv" download>All past IMF forecasts: growth, inflation, current account (CSV)</a> <button class="dl" id="dl-fcx">Download forecast errors (CSV)</button></p>
     </div>
     <div class="panel" id="hf-panel">
       <h2 style="margin-top:0">Quarterly breaks in fast-moving indicators</h2>
@@ -2474,7 +2493,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, quarterly and monthly fast indicators for the quarterly break tests (IMF, BIS) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-growthbreaks">Growth breaks and duration</a> · <a href="#m-crisis">Crises</a> · <a href="#m-stress">Growth stress gauge</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-min">Critical minerals</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-growthbreaks">Growth breaks and duration</a> · <a href="#m-expect">Past IMF forecasts</a> · <a href="#m-crisis">Crises</a> · <a href="#m-stress">Growth stress gauge</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-min">Critical minerals</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-home">Home page dashboard</h2>
     <p>The Home page summarises growth, potential and resilience for the 11 economies, how fast different features of an economy change, and current developments. It shows results only; the tests behind them are on the theme pages. Every number on it is recomputed from the site's data at each refresh, and a table under <i>About the numbers on this page</i> lists each precise claim with its data file, calculation and method note.</p>
@@ -2663,7 +2682,7 @@
       <li><b>ISEAS – Yusof Ishak Institute, <i>The State of Southeast Asia</i> survey reports</b> (ASEAN Studies Centre), 2019–2026 editions, <a href="https://www.iseas.edu.sg/centres/asean-studies-centre/state-of-southeast-asia-survey/">iseas.edu.sg</a>. Survey shares on the most influential economic power and the forced choice between China and the US, transcribed from the published reports and cited by edition and page. © ISEAS – Yusof Ishak Institute. Used on Geoeconomics.</li>
       <li><b>United Nations General Assembly Voting Data</b> (Erik Voeten, Anton Strezhnev and Michael Bailey), Harvard Dataverse, <a href="https://doi.org/10.7910/DVN/LEJUQZ">doi:10.7910/DVN/LEJUQZ</a>, CC0 1.0. Dyadic agreement scores; only scores for Southeast Asian economies with the major powers are published. Used on Geoeconomics.</li>
       <li><b>Asian Development Bank, Multiregional Input–Output Tables</b> (62 economies, current prices, industry by industry), ADB Key Indicators Database, <a href="https://kidb.adb.org/globalization">kidb.adb.org/globalization</a>. Contains information from the ADB Multiregional Input–Output Database, © ADB, which is made available under a CC BY 3.0 IGO license. ADB does not endorse this analysis. Used for Global value chains and Production networks. Only derived indicators are published.</li>
-      <li><b>International Monetary Fund</b>: <i>World Economic Outlook</i> (WEO), <i>Direct Investment Positions by Counterpart Economy</i> (formerly CDIS) and <i>Primary Commodity Price System</i> (PCPS), via the IMF data API (data.imf.org). Reused under the IMF's terms for statistical data, which allow republication with attribution. Source: International Monetary Fund. FDI shares by source are SEASC calculations from the IMF positions. WEO general government gross debt for the Southeast Asian economies (actual years only) feeds the resilience index and the Indicators tab.</li>
+      <li><b>International Monetary Fund</b>: <i>World Economic Outlook</i> (WEO; past editions since 1990 on Structural breaks), <i>Direct Investment Positions by Counterpart Economy</i> (formerly CDIS) and <i>Primary Commodity Price System</i> (PCPS), via the IMF data API (data.imf.org). Reused under the IMF's terms for statistical data, which allow republication with attribution. Source: International Monetary Fund. FDI shares by source are SEASC calculations from the IMF positions. WEO general government gross debt for the Southeast Asian economies (actual years only) feeds the resilience index and the Indicators tab.</li>
       <li><b>Board of Governors of the Federal Reserve System</b>, H.15 Selected Interest Rates (10-year Treasury nominal and inflation-indexed yields), from the Board's Data Download Program. Public domain. Taken from the Board directly rather than from FRED, whose terms do not allow storing and republishing its data.</li>
       <li><b>IMF</b> Quarterly National Accounts (real GDP), International Trade in Goods (world totals, monthly), Consumer Price Index and Exchange Rates, via the IMF SDMX API, reused with attribution under the IMF's terms. Used for the quarterly break tests and the quarterly disaster estimates.</li>
       <li><b>Bank for International Settlements</b>: central bank policy rates, effective exchange rates, global liquidity indicators, credit-to-GDP gaps, total credit to the private non-financial sector (quarterly break tests) and residential property prices. Source: BIS. The BIS allows unrestricted use with citation and does not endorse this site.</li>
@@ -2988,6 +3007,22 @@
       <li><b>Which events.</b> The main tests use the turning points from <a href="#m-turning">Speed and turning points</a>, because the breaks in average growth are too few. A variable needs data for at least eight events. The breaks in average growth serve only as a check on the sign, and are not independent evidence, since both sets are dated from the same growth series. Collapses and slowdowns are too few to test separately.</li>
       <li><b>Significance.</b> Event years are moved at random 5,000 times. Events within a year of each other in different economies move together, because they are usually one shared shock (such as 1997–98), and events stay on their own side of 1990, when many series begin. All variables are moved together, so the joint test for each speed group allows for overlap between similar variables. False discovery rates (Benjamini–Hochberg) cover all the single-variable tests. Moving the 1990 line to 1985 or 1995, or dropping it, leaves the signal after upward breaks (medium and fast variables) and the lack of one for downward breaks unchanged; the weaker signals before upward breaks come and go.</li>
       <li><b>Reading the results.</b> "After" changes are partly the break itself: investment and industry are parts of GDP, so they rise when growth does. "Before" changes partly reflect that upward breaks tend to follow bad years. Slow variables change little within five years, so this test can miss their longer-run influence, which is covered in <a href="#m-drivers">Which drivers matter, and when</a>. Many series start around 1990, so earlier breaks are missing from most tests.</li>
+    </ul>
+
+    <h2 id="m-expect">Did forecasters see it coming? Past IMF forecasts</h2>
+    <p>The panel on the Structural breaks tab is produced by <code>scripts/expectations.py</code> (output <code>data/expectations.json</code>), which runs after the growth-break script in the monthly indicator update and adds each new edition of the IMF's <i>World Economic Outlook</i> (WEO) when it appears. Past editions are never changed.</p>
+    <ul>
+      <li><b>Sources.</b> Spring 1990 to autumn 2022: the IMF's Historical WEO Forecasts Database. Spring 2023 to autumn 2024: the statistical appendix tables of the published reports. From spring 2025: the IMF data API. The download holds real GDP growth, consumer price inflation and the current account (% of GDP) for all 11 economies.</li>
+      <li><b>Gaps.</b> The 2023 and 2024 editions give only the current year, the next year and five years ahead, to one decimal. The spring 2020 edition stops at 2021. Brunei starts in 1999 and has no 2002 editions; Timor-Leste starts in 2004.</li>
+      <li><b>Numbers removed.</b> Cambodia before 1995 and Myanmar's inflation before 1994, where the IMF file holds zeros, carried-forward numbers or index levels instead of forecasts.</li>
+      <li><b>Unchanged forecasts.</b> For Myanmar, Laos, Vietnam and Cambodia many editions in the 1990s and early 2000s repeat the previous one exactly. They are kept, flagged in the download (column <code>stale</code>) and marked with an asterisk in the break table.</li>
+      <li><b>Actual growth.</b> The figure for a year as reported in the next autumn's edition. Later revisions can be large: the autumn 2026 edition shows Laos growing 13.5% in 2024, against 4.3% in earlier editions. Myanmar's IMF figures are well below the official ones used for the break dates in some years.</li>
+      <li><b>Autumn editions only</b>, so that each year has one forecast made at the same point. Using spring editions, or the latest revised growth figures, leaves the same three economies with the largest shortfalls apart from Timor-Leste, whose figures are very volatile.</li>
+      <li><b>Persistent misses.</b> The average of actual minus forecast growth. Five-year-ahead errors overlap, so p-values come from a circular block bootstrap (blocks of seven years) and are adjusted for the number of economies (Benjamini–Hochberg). With about 30 overlapping years per economy, smaller biases would not be detected.</li>
+      <li><b>Comparison forecast.</b> The average growth of the previous five years, as known at the time. The typical error is the average size of the miss, whatever its sign.</li>
+      <li><b>Breaks.</b> Dates come from <a href="#m-growthbreaks">Growth breaks and duration</a>, for breaks from 1992. They were chosen because growth changed, so forecasts are bound to look poor around them. Forecasts for the years after 1997 made in autumn 1997 already reflect the first months of the Asian crisis.</li>
+      <li><b>Speed of revision.</b> The yearly change in the five-year-ahead forecast is regressed on this year's growth surprise (the current-year estimate minus the previous autumn's forecast) and those of the four years before, within economies. Coefficients are added up; ranges come from resampling years. Changes of 5 points or more (Brunei's planned gas projects) are left out. The estimate says how far forecasts move, not whether they move too little: tests of that were inconclusive.</li>
+      <li><b>Not covered.</b> These are one institution's forecasts, not those of households, firms or markets.</li>
     </ul>
 
     <h2 id="m-crisis">Crises: look back and vulnerability now</h2>
@@ -3365,6 +3400,7 @@ async function load() {
   for (const a of S.te.cyc.values()) a.sort((p, q) => p.y - q.y);
   S.ds = await fetch("data/disasters.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.gb = await fetch("data/growth_breaks.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  S.fcx = await fetch("data/expectations.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.hf = await fetch("data/hf_breaks.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.cr = await fetch("data/crisis.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.gst = await fetch("data/growth_stress.json").then(r => r.ok ? r.json() : null).catch(() => null);
@@ -3439,6 +3475,12 @@ function setup() {
   if (S.gb) {
     $("gb-panel").hidden = false; let gbW = 0;
     new ResizeObserver(() => { const w = $("gb-panel").clientWidth; if (w && w !== gbW) { gbW = w; drawGrowthBreaks(); } }).observe($("gb-panel"));
+  }
+  if (S.fcx) {
+    $("fcx-panel").hidden = false; let exW = 0;
+    $("fcx-country").innerHTML = S.cat.countries.filter(c => S.fcx.series[c.code]).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("fcx-country").value = "IDN"; $("fcx-country").onchange = drawExpect;
+    $("dl-fcx").onclick = () => { const k = Object.keys(S.fcx.bias[0]); download("seasc-forecast-errors.csv", k.join(",") + "\n" + S.fcx.bias.map(r => k.map(q => r[q] ?? "").join(",")).join("\n")); };
+    new ResizeObserver(() => { const w = $("fcx-panel").clientWidth; if (w && w !== exW) { exW = w; drawExpect(); } }).observe($("fcx-panel"));
   }
   $("country-select").onchange = drawCountry;
   const gaCodes = new Set(S.ga.map(r => r.c));
@@ -5230,6 +5272,46 @@ function drawSpeedPanel() {
   const code = $("sp-country").value;
   drawSpMap(); drawSpTimeline(code); drawSpInteract(); drawSpExposure(code);
   bindTips($("sp-panel"));
+}
+
+// ---- Did forecasters see it coming? (data/expectations.json, scripts/expectations.py) ----
+function drawExpect() {
+  if (!S.fcx || $("view-breaks").hidden) return;
+  const D = S.fcx, c = $("fcx-country").value, nm = k => esc(countryName(k)), sg = v => v == null ? "–" : (Math.abs(v) < .05 ? "" : v > 0 ? "+" : "−") + Math.abs(v).toFixed(1), n1 = v => v == null ? "–" : gbNum(v);
+  // chart
+  const act = D.series[c].actual, five = D.series[c].five, el = $("fcx-ch"), W = spW(el), H = 280, m = { t: 14, r: 12, b: 24, l: 36 };
+  const ys = [...act.map(r => r[1]), ...five.map(r => r[2]), 0], lo = Math.floor(Math.min(...ys) / 5) * 5, hi = Math.ceil(Math.max(...ys) / 5) * 5;
+  const x0 = Math.min(act[0][0], five[0][1]), x1 = five[five.length - 1][1], x = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  let g = "";
+  for (let v = lo; v <= hi; v += 5) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? "var(--text-secondary)" : "var(--grid)"}"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${gbNum(v).replace(".0", "")}</text>`;
+  for (let v = Math.ceil(x0 / 5) * 5; v <= x1; v += W < 500 ? 10 : 5) g += `<text x="${x(v)}" y="${H - 6}" text-anchor="middle">${v}</text>`;
+  for (const b of S.gb ? S.gb.breaks.filter(b => b.country === c && b.year >= x0) : []) g += `<line x1="${x(b.year)}" x2="${x(b.year)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--text-secondary)" stroke-dasharray="4 3"/><text x="${x(b.year) + 4}" y="${m.t + 9}">${b.year}</text>`;
+  // a missing year breaks the line instead of being bridged
+  const path = a => a.map((p, i) => (i && p[0] - a[i - 1][0] === 1 ? "L" : "M") + x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1)).join("");
+  g += `<path d="${path(act)}" fill="none" stroke="var(--ga-6)" stroke-width="2"/><path d="${path(five.map(r => [r[1], r[2]]))}" fill="none" stroke="var(--series-1)" stroke-width="2"/>`;
+  const A = new Map(act), F = new Map(five.map(r => [r[1], r])), cw = (W - m.l - m.r) / (x1 - x0);
+  for (let v = x0; v <= x1; v++) { const a = A.get(v), f = F.get(v); if (a == null && !f) continue;
+    const tip = `<b>${nm(c)}, ${v}</b>` + (f ? `<br>Forecast in ${f[0]}: ${gbNum(f[2])}%` : "") + (a != null ? `<br>Growth: ${gbNum(a)}%` : "") + (f && a != null ? `<br>Miss: ${sg(a - f[2])} points` : "");
+    g += `<rect class="hit col" data-tip="${esc(tip)}" x="${x(v) - cw / 2}" y="${m.t}" width="${cw}" height="${H - m.t - m.b}" fill="transparent"/>`; }
+  el.outerHTML = `<svg id="fcx-ch" role="img" aria-label="Real GDP growth in ${nm(c)} and the IMF forecast made five years earlier" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  const Bi = D.bias.filter(r => r.indicator === "growth" && r.horizon === 5).sort((a, b) => a.mean_error - b.mean_error), me = Bi.find(r => r.country === c), lastF = five[five.length - 1];
+  $("fcx-read").innerHTML = (me ? `<b>${nm(c)}:</b> growth came in below the forecast made five years earlier in ${Math.round(me.share_below * me.n)} of ${me.n} years, with an average miss of ${sg(me.mean_error)} points. ` : "") + `The latest autumn edition (${lastF[0]}) expects growth of ${gbNum(lastF[2])}% in ${lastF[1]}.`;
+  // bias
+  const clear = r => r.q < .05 && r.q_calm < .05, ev = r => clear(r) ? "clear" : r.q < .05 ? "only with crisis years" : r.q_calm < .05 ? "only in calm years" : "could be chance";
+  $("fcx-crisis").textContent = gbList(D.crisis_years.map(String));
+  $("fcx-bias").innerHTML = `<thead><tr><th>Economy</th><th class="num">Average miss, points</th><th class="num">Calm years only</th><th class="num">Years below forecast</th><th>Evidence of a persistent miss</th><th class="num">Typical error, IMF</th><th class="num">Typical error, last five years' average</th></tr></thead><tbody>` +
+    Bi.map(r => `<tr><td>${nm(r.country)}</td><td class="num">${sg(r.mean_error)}</td><td class="num">${sg(r.mean_calm)}</td><td class="num">${Math.round(r.share_below * r.n)} of ${r.n}</td><td${clear(r) ? ' style="background:var(--accent-soft);font-weight:600"' : ""}>${ev(r)}</td><td class="num">${n1(r.mae)}</td><td class="num">${n1(r.mae_naive)}</td></tr>`).join("") + `</tbody>`;
+  const ov = Bi.filter(r => clear(r) && r.mean_error < 0), un = Bi.filter(r => clear(r) && r.mean_error > 0), nv = Bi.filter(r => r.mae_naive < .9 * r.mae);
+  $("fcx-bias-read").innerHTML = `<b>Over-predicted:</b> ${gbList(ov.map(r => nm(r.country))) || "no economy with clear evidence"}. <b>Under-predicted:</b> ${gbList(un.map(r => nm(r.country))) || "no economy with clear evidence"}.` + (nv.length ? ` In ${gbList(nv.map(r => nm(r.country)))}, simply assuming the average growth of the previous five years would have had a typical error at least a tenth smaller than the IMF forecast's.` : "");
+  // breaks
+  const K = D.breaks.slice().sort((a, b) => a.year - b.year || (a.country < b.country ? -1 : 1));
+  $("fcx-brk").innerHTML = `<thead><tr><th>Break</th><th class="num">Growth, 5 years before</th><th class="num">Forecast, next 5 years</th><th class="num">Actual, next 5 years</th><th class="num">5 years ahead: before the break</th><th class="num">2 years after</th><th class="num">5 years after</th><th class="num">10 years after</th><th class="num">Growth settled at</th></tr></thead><tbody>` +
+    K.map(r => `<tr><td>${r.kind === "up" ? "▲" : "▼"} ${nm(r.country)} ${r.year}${r.stale ? " *" : ""}</td>${[r.before, r.forecast, r.actual, r.lt_before, r.lt_2, r.lt_5, r.lt_10, r.settled].map(v => `<td class="num">${n1(v)}</td>`).join("")}</tr>`).join("") + `</tbody>`;
+  const dn = K.filter(r => r.kind !== "up" && r.foreseen != null), miss = dn.filter(r => r.foreseen < .25), part = dn.filter(r => r.foreseen >= .25), lab = a => gbList(a.map(r => `${nm(r.country)} ${r.year}`));
+  const rv = D.revision.filter(r => r.sample === "all"), r0 = rv[0], r4 = rv[rv.length - 1];
+  $("fcx-brk-read").innerHTML = `<b>Downward breaks:</b> in ${miss.length} of ${dn.length}, the forecast made the autumn before contained less than a quarter of the slowdown that followed${part.length ? `. More was foreseen for ${lab(part)}` : ""}. <b>Speed of revision:</b> across all economies and years, growth 1 point above or below the forecast moves the five-year-ahead forecast by about ${r0.pass_through.toFixed(1)} points in the same year and ${r4.pass_through.toFixed(1)} after ${r4.years_after} years (95% range ${r4.lo.toFixed(1)} to ${r4.hi.toFixed(1)}).` +
+    (K.some(r => r.stale) ? `<br><span class="meta">* The IMF had not updated its forecast since the previous edition.</span>` : "");
+  bindTips($("fcx-panel"));
 }
 
 // ---- How long growth breaks last (data/growth_breaks.json, scripts/growth_breaks.py) ----
