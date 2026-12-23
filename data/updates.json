@@ -2,6 +2,12 @@
   "note": "What's new on the Home page, newest first. Add a line when a page or panel is added; data refreshes are added automatically from data/meta.json.",
   "updates": [
     {
+      "date": "2026-12-23",
+      "kind": "New",
+      "text": "Artificial intelligence: who supplies and who buys AI hardware in Southeast Asia, the tilt between China and the United States, and how US, Chinese and Taiwanese policy or supply could reach each economy",
+      "link": "#ai/ai-dep"
+    },
+    {
       "date": "2026-12-22",
       "kind": "New",
       "text": "Semiconductors: how much of each stage comes from Taiwan, how well electronics is wired into the home economy, and chip specialists against hubs for all parts",
