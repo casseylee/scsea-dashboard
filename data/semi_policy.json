@@ -7,7 +7,7 @@
    "date": "2026-12-21",
    "by": "United States",
    "type": "Export control",
-   "status": "Passed by Congress; not yet signed (22 December 2026)",
+   "status": "Passed by Congress; with the President, who had not decided whether to sign on 22 December 2026",
    "economies": [],
    "link": "ai",
    "what": "Export Controls Modernization Act (S. 6088). Names no Southeast Asian economy. Section 2: Chinese-owned firms outside China would normally be refused advanced AI chips, and Commerce would have 60 days to require licences for using such chips remotely, including through the cloud. Section 3: the US and allies that make key chip-making tools would restrict their sale to China, Russia, Iran and North Korea, with US rules extended to allies that have not matched them within 150 days (240 with a waiver). Section 4: within a year, AI chips for data centres sent to any country would need a way to show they have not been diverted, such as site audits, statements by US-based owners or location checks by software. Section 5: the maximum civil fine would rise from US$300,000 to US$1.2 million, or four times the value of the deal.",
@@ -132,7 +132,7 @@
   "items": [
    "<b>Already in force.</b> Since 19 November 2026, Indonesia, Malaysia, Singapore and Thailand need US licences for advanced AI chips, unless the user has a US headquarters. Cambodia, Laos, Myanmar and Vietnam need them under a separate list. Firms in the first four are now on the US Entity List.",
    "<b>Renting counts too.</b> Data centres anywhere, including in Southeast Asia, now need a US licence to give Chinese-owned firms large amounts of computing power, even through the cloud. <a href=\"#ai/ai-remote\">Who is covered and what they must do</a>.",
-   "<b>Coming, if signed.</b> Congress passed the Export Controls Modernization Act on 21 December 2026. It would put into law limits that until now have rested on Commerce Department rules, and extend them to remote use of the chips themselves and to chip-making tools.",
+   "<b>Coming, if signed.</b> Congress passed the Export Controls Modernization Act on 21 December 2026. The President received it the next day and <a href=\"https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170\">did not say whether he would sign</a>. It would put into law limits that until now have rested on Commerce Department rules, and extend them to remote use of the chips themselves and to chip-making tools.",
    "<b>What it means here.</b> The pressure falls on data centres, server assembly and re-exports of AI chips, especially where the owner or customer is Chinese. Ordinary chip assembly and testing is not the main target, but makers of advanced chip-packaging tools in the region could be drawn in by the limits on tools. This is SEASC's reading, not a finding from the data."
   ]
  },

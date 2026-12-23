@@ -6,6 +6,12 @@ on:
   schedule:
     - cron: "0 9 24 * *"
   workflow_dispatch:
+    inputs:
+      part:
+        description: Which part to run
+        type: choice
+        options: [all, fragmentation, links]
+        default: all
 
 permissions:
   contents: write
@@ -25,12 +31,13 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy pandas pyfixest==0.70.1
       - name: Bloc tests and gravity benchmark
+        if: ${{ inputs.part != 'links' }}
         run: python scripts/chip_panel.py
         env:
           COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
           PYTHONUNBUFFERED: "1"
       - name: Monthly links between partners
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && inputs.part != 'fragmentation' }}
         run: python scripts/chip_links.py
         env:
           COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
