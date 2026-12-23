@@ -2,12 +2,6 @@
   "note": "What's new on the Home page, newest first. Add a line when a page or panel is added; data refreshes are added automatically from data/meta.json.",
   "updates": [
     {
-      "date": "2026-12-23",
-      "kind": "New",
-      "text": "Semiconductors: is the chip trade splitting into two sides, is Southeast Asia the go-between, which links beat size and distance, and which imports feed which exports",
-      "link": "#semiconductors/sm-frag"
-    },
-    {
       "date": "2026-12-22",
       "kind": "New",
       "text": "Semiconductors: how much of each stage comes from Taiwan, how well electronics is wired into the home economy, and chip specialists against hubs for all parts",
@@ -30,6 +24,12 @@
       "kind": "New",
       "text": "Critical minerals: a new sector page on rare earths, tin, nickel and other minerals, who digs and who refines them, what trade records miss (Myanmar above all), new plants, export bans and controls, and ties to the major powers",
       "link": "#critical-minerals"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "New",
+      "text": "Semiconductors: is the chip trade splitting into two sides, is Southeast Asia the go-between, which links beat size and distance, and which imports feed which exports",
+      "link": "#semiconductors/sm-frag"
     },
     {
       "date": "2026-12-22",
