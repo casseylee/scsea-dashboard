@@ -93,7 +93,7 @@ def analyse(P, W, months):
                 x = np.r_[np.full(k, np.nan), x[:T - k]]
                 for t in range(ROLL - 1, T):
                     s = slice(t - ROLL + 1, t + 1); ok = ~np.isnan(x[s]) & ~np.isnan(y[s])
-                    if ok.sum() >= 30:
+                    if ok[-1] and ok.sum() >= 30:      # only up to the last month with data
                         roll.append([lab[t], round(float(np.corrcoef(x[s][ok], y[s][ok])[0, 1]), 2)])
             E[q] = {"cells": cells, "roll": roll}
         if E:
