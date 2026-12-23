@@ -68,6 +68,8 @@ jobs:
         run: python scripts/turning_points.py || echo "turning_points.py failed; keeping previous turning_points.json"
       - name: How long growth breaks last and what goes with them
         run: python scripts/growth_breaks.py || echo "growth_breaks.py failed; keeping previous growth_breaks.json"
+      - name: Past IMF forecasts against outcomes (adds a new WEO edition when there is one; uses growth breaks)
+        run: python scripts/expectations.py || echo "expectations.py failed; keeping previous expectations.json"
       - name: Which drivers matter at which horizon (importance by speed, persistence, levers)
         run: python scripts/driver_importance.py || echo "driver_importance.py failed; keeping previous driver_importance.json"
       - name: Growth accounting by driver speed
@@ -84,5 +86,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/series.csv data/meta.json data/wgi_series.csv data/wgi_meta.json data/cpi_series.csv data/cpi_meta.json data/imf_series.csv data/imf_meta.json data/breaks.json data/breaks.csv data/demand_contrib.csv data/potential.csv data/potential_meta.json data/potential_backtest.csv data/turning_points.json data/growth_breaks.json data/growth_breaks.csv data/growth_breaks_drivers.csv data/growth_stress.json data/growth_stress.csv data/growth_stress_log.csv data/driver_importance.json data/scenarios.json data/ga_speed.json data/ga_speed.csv data/tp_external.csv data/crisis.json data/crisis_bis.csv data/diagnostics.json data/disasters.json
+          git add data/series.csv data/meta.json data/wgi_series.csv data/wgi_meta.json data/cpi_series.csv data/cpi_meta.json data/imf_series.csv data/imf_meta.json data/breaks.json data/breaks.csv data/demand_contrib.csv data/potential.csv data/potential_meta.json data/potential_backtest.csv data/turning_points.json data/growth_breaks.json data/growth_breaks.csv data/growth_breaks_drivers.csv data/expectations.json data/weo_vintages.csv data/growth_stress.json data/growth_stress.csv data/growth_stress_log.csv data/driver_importance.json data/scenarios.json data/ga_speed.json data/ga_speed.csv data/tp_external.csv data/crisis.json data/crisis_bis.csv data/diagnostics.json data/disasters.json
           git diff --cached --quiet || (git commit -m "Update indicators and break tests" && git pull --rebase && git push)
