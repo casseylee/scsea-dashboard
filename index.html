@@ -8,6 +8,28 @@
 <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>
+  // Request every data file load() needs at once, before the rest of the page arrives; load() picks them up below.
+  // When load() reads a new file, add it here too. A file left out still works, but slows every visit.
+  const EARLY = new Map(`
+    indicators.json series.csv events.json meta.json breaks.json breaks_review.csv breaks.csv
+    growth_accounting.csv growth_accounting_meta.json wpp_projections.csv wpp_meta.json demand_contrib.csv
+    trade_composition.csv trade_partners.csv trade_meta.json trade_bilateral.csv agreements.json geoecon.json
+    agreements_effects.json potential.csv potential_meta.json wpp_workingage.csv potential_backtest.csv
+    trade_top_partners.csv gvc.csv gvc_partners.csv gvc_sectors.csv gvc_meta.json net.csv net_sectors.csv
+    net_partners.csv net_shock.csv ext_partners.csv ext_fdi.csv ext_fin.csv ext_meta.json shock_watch.json
+    shock_energy.csv shock_energy_sectors.csv findings.json updates.json turning_points.json
+    driver_importance.json scenarios.json ga_speed.json fx.json risk_dynamics.json tech_trade.csv
+    tech_cycles.csv tech_cycles.json tech_meta.json chip_network.json semi_reference.json chip_frag.json
+    chip_links.json chip_monthly.json sector_policy_semi.json semi_policy.json ev_trade.csv ev_flows.json
+    ev_meta.json ev_plants.json ev_policy.json ev_cases.json sector_policy_ev.json ai_flows.json
+    ai_indicators.json ai_dc.json ai_policy.json sector_policy_ai.json ai_malaysia.json min_trade.csv
+    min_flows.json min_meta.json min_china.json min_production.json min_plants.json min_policy.json
+    sector_policy_minerals.json tech_flows.json disasters.json growth_breaks.json hf_breaks.json crisis.json
+    growth_stress.json growth_stress_world.json diagnostics.json policy_horizons.json
+    policy_horizons_panel.csv
+  `.trim().split(/\s+/).map(f => { const u = "data/" + f, p = fetch(u); p.catch(() => {}); return [u, p]; }));
+</script>
 <style>
   :root {
     color-scheme: light;
@@ -38,6 +60,7 @@
                border-bottom: 2px solid transparent; cursor: pointer; }
   nav button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--series-1); font-weight: 600; }
   main { max-width: 1240px; margin: 0 auto; padding: 20px 24px 48px; }
+  .loading { color: var(--text-secondary); padding: 64px 0; text-align: center; }
   .banner { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
   .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 16px; }
   label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-secondary); }
@@ -440,6 +463,7 @@
 
 <main>
   <div id="crumbs"></div>
+  <p id="loading" class="loading" role="status">Loading data…</p>
   <div id="banner" class="banner" hidden></div>
 
 
@@ -3229,6 +3253,11 @@ const countryName = code => code === "ALL" ? "Regional" : (S.cat.countries.find(
 const indById = id => S.cat.indicators.find(i => i.id === id);
 
 async function load() {
+  const fetch = u => {
+    const p = EARLY.get(u);
+    if (!p) { console.warn(`${u} is not in the EARLY list in <head>, so it loads late`); return window.fetch(u); }
+    EARLY.delete(u); return p;
+  };
   const [cat, csv, events, meta] = await Promise.all([
     fetch("data/indicators.json").then(r => r.json()),
     fetch("data/series.csv").then(r => r.text()),
@@ -3355,6 +3384,7 @@ async function load() {
   S.rows = csv.trim().split("\n").slice(1).map(l => { const [c, i, y, v] = l.split(","); return { c, i, y: +y, v: +v }; });
   for (const r of S.rows) { const k = r.c + "|" + r.i; if (!S.byKey.has(k)) S.byKey.set(k, []); S.byKey.get(k).push(r); }
   for (const a of S.byKey.values()) a.sort((p, q) => p.y - q.y);
+  $("loading").remove();
   if (meta.sample) { $("banner").hidden = false; $("banner").textContent = "Sample data, not real figures. " + (meta.note || ""); }
   setup();
 }
