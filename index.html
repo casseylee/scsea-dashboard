@@ -8467,7 +8467,7 @@ function drawSmDyn(c) {
 // ---- Fragmentation, go-between, partner links and gravity benchmark (data/chip_frag.json, data/chip_links.json) ----
 const sfPct = b => 100 * (Math.exp(b) - 1);
 const sfStar = p => p < 0.01 ? "***" : p < 0.05 ? "**" : p < 0.1 ? "*" : "";
-const sfChg = q => !q ? "–" : `${fxS(sfPct(q.b), 0)}%${sfStar(q.p)}`;
+const sfChg = q => !q ? "–" : `${fxS(Math.round(sfPct(q.b)) || 0, 0)}%${sfStar(q.p)}`;
 const sfList = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0] || "";
 const SF_SIDE = { pax: "US-led group", waico: "China-led group", neither: "neither" };
 function sfSel(id, F, def = "chips") { const s = $(id); if (!s.options.length) { s.innerHTML = Object.entries(F.stages).map(([k, t]) => `<option value="${k}"${k === def ? " selected" : ""}>${esc(t)}</option>`).join(""); s.onchange = drawSemi; } return s.value; }
@@ -8545,7 +8545,7 @@ function drawSmLinks(c) {
 function drawSmBench(c) {
   const F = S.smFrag; $("sm-bench").hidden = !F; if (!F) return;
   const st = sfSel("sm-bench-st", F), G = F.gravity[st], R = G.ratio[c], Y = F.years, nm = esc(countryName(c)), y = F.gravity_years, P = k => k === "HKG" ? "Hong Kong" : teFlowName(k) === k ? (S.smNet && S.smNet.names[k]) || k : teFlowName(k);
-  $("sm-bench-note").innerHTML = `The benchmark is what trade would be if only each economy's size as a seller and buyer, distance, a shared border and a shared language mattered. 1 = as predicted, 2 = twice the prediction. Average of ${y[0]}–${y[y.length - 1]}; the twelve partners with the largest predicted trade.`;
+  $("sm-bench-note").innerHTML = `The benchmark is what trade would be if only each economy's size as a seller and buyer, distance, a shared border and a shared language mattered. 1 = as predicted, 2 = twice the prediction. Average of ${y[0]}–${y[y.length - 1]}; the twelve partners with the largest predicted trade.${F.mirrored.includes(c) ? ` ${nm}'s purchases come from its partners' export reports, so those from Taiwan are missing and those from Hong Kong include re-exports.` : ""}`;
   const g = $("sm-bench-grid"); g.innerHTML = "";
   const bars = (box, rows) => { if (!rows) { box.innerHTML = `<p class="meta">Trade too small to compare.</p>`; return; }
     box.innerHTML = rows.map(([o, v]) => `<div style="display:grid;grid-template-columns:100px 1fr 42px;gap:8px;align-items:center;padding:4px 0;font-size:13px"><span>${esc(P(o))}</span><span style="background:var(${v >= 1 ? "--ga-1" : "--ga-2"});height:10px;border-radius:2px;width:${Math.max(1, Math.min(100, 25 * v)).toFixed(0)}%"></span><span style="text-align:right">${v.toFixed(1)}×</span></div>`).join("") + `<p class="meta">Bars stop at 4×. Orange: below the prediction.</p>`; };
