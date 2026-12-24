@@ -26,7 +26,7 @@
     ai_indicators.json ai_dc.json ai_policy.json sector_policy_ai.json ai_malaysia.json min_trade.csv
     min_flows.json min_meta.json min_china.json min_production.json min_plants.json min_policy.json
     sector_policy_minerals.json tech_flows.json disasters.json growth_breaks.json hf_breaks.json crisis.json
-    growth_stress.json growth_stress_world.json expectations.json diagnostics.json policy_horizons.json
+    growth_stress.json growth_stress_world.json expectations.json expectations_investment.json diagnostics.json policy_horizons.json
     policy_horizons_panel.csv
   `.trim().split(/\s+/).map(f => { const u = "data/" + f, p = fetch(u); p.catch(() => {}); return [u, p]; }));
 </script>
@@ -84,6 +84,7 @@
   #view-evb .scroll { overflow-x: auto; } #view-evb table.sct { min-width: 720px; }
   #view-ai .scroll { overflow-x: auto; } #view-ai table.sct { min-width: 720px; }
   #fcx-panel .scroll { overflow-x: auto; } #fcx-panel table.sct { min-width: 720px; } #fcx-brk td:first-child { white-space: nowrap; }
+  #fci-panel .scroll { overflow-x: auto; } #fci-panel .fci-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 8px 28px; } #fci-panel h4 { margin: 10px 0 2px; font-size: .95rem; }
   #gb-panel .scroll { overflow-x: auto; } #gb-panel table.sct { min-width: 720px; }
   #gst-panel .scroll { overflow-x: auto; } #gst-panel table.sct { min-width: 640px; } #gst-panel #gst-out-tab { min-width: 0; }
   #view-min .scroll { overflow-x: auto; } #view-min table.sct { min-width: 720px; }
@@ -1253,6 +1254,20 @@
       <div class="scroll"><table class="sct" id="fcx-brk"></table></div>
       <p id="fcx-brk-read" style="margin:10px 0 0;max-width:90ch"></p>
       <p><a class="dl" href="data/weo_vintages.csv" download>All past IMF forecasts: growth, inflation, current account (CSV)</a> <button class="dl" id="dl-fcx">Download forecast errors (CSV)</button></p>
+    </div>
+    <div class="panel" id="fci-panel" hidden>
+      <h2 style="margin-top:0">Do growth expectations lead investment?</h2>
+      <p class="meta">Whether upgrades to the IMF's growth forecasts came before stronger domestic investment or foreign direct investment (FDI). <b>These are patterns, not proof of cause:</b> good news can raise forecasts and investment together, and IMF forecasts only stand in for what investors expect. Details on <a href="#" data-goto="methods" data-anchor="m-expinv">Methods &amp; sources</a>.</p>
+      <p id="fci-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <h3 class="sub" style="margin-top:18px">1. What followed a 1-point forecast upgrade</h3>
+      <p class="meta">Allowing for current growth and how far it surprised the IMF. Dots are estimates and lines are 95% ranges; a line that crosses zero means the link could be chance. The first row is the main estimate, and the others show how far it depends on the years and economies included.</p>
+      <div class="fci-two"><div><h4>Domestic: real fixed investment growth, next year (points)</h4><svg id="fci-dom" role="img"></svg></div><div><h4>Foreign: FDI inflows, next two years (% of GDP)</h4><svg id="fci-fdi" role="img"></svg></div></div>
+      <p class="meta" id="fci-note"></p>
+      <h3 class="sub" style="margin-top:18px">2. Did over-optimistic forecasts go with booms that reversed?</h3>
+      <p class="meta">Change over the next five years for each point by which the IMF over-predicted average growth in those years, given the starting level. The size of the miss is known only afterwards, and an investment slump itself lowers growth, so part of this link is automatic.</p>
+      <div class="scroll"><table class="sct" id="fci-tab"></table></div>
+      <p id="fci-thai" style="margin:10px 0 0;max-width:90ch"></p>
+      <p><button class="dl" id="dl-fci">Download estimates (CSV)</button></p>
     </div>
     <div class="panel" id="hf-panel">
       <h2 style="margin-top:0">Quarterly breaks in fast-moving indicators</h2>
@@ -2493,7 +2508,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, quarterly and monthly fast indicators for the quarterly break tests (IMF, BIS) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-growthbreaks">Growth breaks and duration</a> · <a href="#m-expect">Past IMF forecasts</a> · <a href="#m-crisis">Crises</a> · <a href="#m-stress">Growth stress gauge</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-min">Critical minerals</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-growthbreaks">Growth breaks and duration</a> · <a href="#m-expect">Past IMF forecasts</a> · <a href="#m-expinv">Expectations and investment</a> · <a href="#m-crisis">Crises</a> · <a href="#m-stress">Growth stress gauge</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-min">Critical minerals</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-home">Home page dashboard</h2>
     <p>The Home page summarises growth, potential and resilience for the 11 economies, how fast different features of an economy change, and current developments. It shows results only; the tests behind them are on the theme pages. Every number on it is recomputed from the site's data at each refresh, and a table under <i>About the numbers on this page</i> lists each precise claim with its data file, calculation and method note.</p>
@@ -3025,6 +3040,19 @@
       <li><b>Not covered.</b> These are one institution's forecasts, not those of households, firms or markets.</li>
     </ul>
 
+    <h2 id="m-expinv">Do growth expectations lead investment?</h2>
+    <p>The panel on the Structural breaks tab is produced by <code>scripts/expectations_investment.py</code> (output <code>data/expectations_investment.json</code>), which runs after the forecast script in the monthly indicator update. It describes patterns and does not identify cause.</p>
+    <ul>
+      <li><b>Sources.</b> Growth forecasts: autumn editions of the IMF's <i>World Economic Outlook</i>, as in <a href="#m-expect">Past IMF forecasts</a>. Fixed investment (constant prices and % of GDP), FDI net inflows (% of GDP) and growth: World Bank, <i>World Development Indicators</i>.</li>
+      <li><b>Upgrade.</b> The average change, from one autumn edition to the next, in forecast growth for the same four years ahead. The 2023 and 2024 editions lack some of those years, so upgrades made in 2023, 2024 and 2025 cannot be measured.</li>
+      <li><b>First test.</b> The outcome is regressed on the upgrade, the current-year growth estimate, how far that estimate differs from the previous autumn's forecast, and the outcome's own level before, within economies. The outcome is real fixed investment growth in the next year, or average FDI in the next two years minus the average of this year and last.</li>
+      <li><b>Ranges and chance.</b> Standard errors are clustered by economy and by year and the larger is used, with a t distribution suited to the small number of economies. The chance figures are p-values from a wild cluster bootstrap by economy and by year; the larger is shown. They are not adjusted for the number of checks displayed.</li>
+      <li><b>Economies.</b> Brunei and Timor-Leste are left out of the main estimates because single oil and gas projects move their investment by tens of per cent a year. Adding them removes the domestic link, so this choice matters. Myanmar has no investment data in the World Bank series. Laos has fixed investment for 2000–2016 only. The Philippines uses total investment, because its fixed series starts in 2000.</li>
+      <li><b>Region-wide swings.</b> The "within the same year" row adds year effects, which compare economies with one another in each year. It also removes any true effect of expectations that move across the whole region together.</li>
+      <li><b>Second test.</b> The five-year change in investment or FDI (% of GDP) is regressed on the over-prediction of growth over the same five years and the starting level, within economies. Chance is judged by shifting the forecast errors in time within each economy, which keeps their persistence. Causes run both ways here, because falling investment lowers growth.</li>
+      <li><b>Not covered.</b> What firms and foreign investors themselves expected. FDI is not split into investment that serves the local market and investment that exports, where expectations of local growth should matter differently.</li>
+    </ul>
+
     <h2 id="m-crisis">Crises: look back and vulnerability now</h2>
     <p>The Crises tab is produced by <code>scripts/crisis.py</code> after every indicator refresh (<code>data/crisis.json</code>; BIS inputs cached in <code>data/crisis_bis.csv</code>). The look back measures what happened; the vulnerability check flags pressure points and is <b>not a crisis forecast</b>. ASEAN has had one regional financial crisis, so there are too few episodes to estimate crisis odds or costs, and no model is fitted.</p>
     <ul>
@@ -3401,6 +3429,7 @@ async function load() {
   S.ds = await fetch("data/disasters.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.gb = await fetch("data/growth_breaks.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.fcx = await fetch("data/expectations.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  S.fci = await fetch("data/expectations_investment.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.hf = await fetch("data/hf_breaks.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.cr = await fetch("data/crisis.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.gst = await fetch("data/growth_stress.json").then(r => r.ok ? r.json() : null).catch(() => null);
@@ -3481,6 +3510,11 @@ function setup() {
     $("fcx-country").innerHTML = S.cat.countries.filter(c => S.fcx.series[c.code]).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("fcx-country").value = "IDN"; $("fcx-country").onchange = drawExpect;
     $("dl-fcx").onclick = () => { const k = Object.keys(S.fcx.bias[0]); download("seasc-forecast-errors.csv", k.join(",") + "\n" + S.fcx.bias.map(r => k.map(q => r[q] ?? "").join(",")).join("\n")); };
     new ResizeObserver(() => { const w = $("fcx-panel").clientWidth; if (w && w !== exW) { exW = w; drawExpect(); } }).observe($("fcx-panel"));
+  }
+  if (S.fci) {
+    $("fci-panel").hidden = false; let fiW = 0;
+    $("dl-fci").onclick = () => { const k = ["test", "outcome", "sample", "effect", "lo", "hi", "p", "n", "economies", "first", "last"]; download("seasc-expectations-investment.csv", k.join(",") + "\n" + [...S.fci.upgrades.map(r => ({ test: "upgrade", ...r })), ...S.fci.overestimates.map(r => ({ test: "over-prediction", ...r }))].map(r => k.map(q => r[q] ?? "").join(",")).join("\n")); };
+    new ResizeObserver(() => { const w = $("fci-panel").clientWidth; if (w && w !== fiW) { fiW = w; drawExpInvest(); } }).observe($("fci-panel"));
   }
   $("country-select").onchange = drawCountry;
   const gaCodes = new Set(S.ga.map(r => r.c));
@@ -5272,6 +5306,35 @@ function drawSpeedPanel() {
   const code = $("sp-country").value;
   drawSpMap(); drawSpTimeline(code); drawSpInteract(); drawSpExposure(code);
   bindTips($("sp-panel"));
+}
+
+// ---- Do growth expectations lead investment? (data/expectations_investment.json, scripts/expectations_investment.py) ----
+const FCI_ROWS = { main: "Main estimate", no_asian: "Without 1997–98 forecasts", calm: "Without all crisis years *", since2000: "Forecasts from 2000 on", same_year: "Within the same year †", with_oil: "Adding Brunei, Timor-Leste", no_sgp: "Without Singapore" };
+function drawExpInvest() {
+  if (!S.fci || $("view-breaks").hidden) return;
+  const D = S.fci, get = (o, k) => D.upgrades.find(r => r.outcome === o && r.sample === k), sg = (v, n) => (+Math.abs(v).toFixed(n) ? v > 0 ? "+" : "−" : "") + Math.abs(v).toFixed(n), pt = p => p < .01 ? "under 1%" : Math.round(100 * p) + "%";
+  const sure = r => r.p < .05 && r.lo * r.hi > 0;
+  for (const [o, id, step, n, unit] of [["domestic", "fci-dom", 2, 1, " points"], ["fdi", "fci-fdi", .5, 2, "% of GDP"]]) {
+    const el = $(id), R = D.upgrades.filter(r => r.outcome === o), W = Math.max(280, el.parentElement.clientWidth), lab = 178, rh = 38, H = R.length * rh + 26;
+    const lo = Math.floor(Math.min(0, ...R.map(r => r.lo)) / step) * step, hi = Math.ceil(Math.max(0, ...R.map(r => r.hi)) / step) * step, x = v => lab + 12 + (v - lo) / (hi - lo) * (W - lab - 30);
+    const sk = W < 420 ? 2 : 1; let g = "";
+    for (let i = Math.round(lo / step); i <= Math.round(hi / step); i++) { const v = i * step; g += `<line x1="${x(v)}" x2="${x(v)}" y1="0" y2="${H - 22}" stroke="${i === 0 ? "var(--text-secondary)" : "var(--grid)"}"/>` + (i % sk === 0 ? `<text x="${x(v)}" y="${H - 6}" text-anchor="middle">${(v < 0 ? "−" : "") + Math.abs(v)}</text>` : ""); }
+    R.forEach((r, i) => { const y = i * rh + 25, on = r.sample === "main", tip = `<b>${FCI_ROWS[r.sample]}</b><br>${sg(r.effect, n)}${unit}<br>95% range: ${sg(r.lo, n)} to ${sg(r.hi, n)}<br>Chance of a link this strong if there were none: ${pt(r.p)}<br>${r.n} observations, ${r.economies} economies, forecasts of ${r.first}–${r.last}`;
+      g += `<text x="0" y="${y + 4}" style="fill:var(--text-primary)${on ? ";font-weight:600" : ""}">${FCI_ROWS[r.sample]}</text><line x1="${x(r.lo)}" x2="${x(r.hi)}" y1="${y}" y2="${y}" stroke="var(--series-1)" stroke-width="2"/><circle cx="${x(r.effect)}" cy="${y}" r="5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><text x="${x(r.effect)}" y="${y - 9}" text-anchor="middle" style="fill:var(--text-primary)">${sg(r.effect, n)}</text><rect class="hit col" data-tip="${esc(tip)}" x="0" y="${y - 19}" width="${W}" height="${rh}" fill="transparent"/>`; });
+    el.outerHTML = `<svg id="${id}" role="img" aria-label="${esc((o === "fdi" ? "FDI" : "Domestic investment") + " after a 1-point forecast upgrade: " + R.map(r => `${FCI_ROWS[r.sample]} ${sg(r.effect, n)} (${sg(r.lo, n)} to ${sg(r.hi, n)})`).join("; "))}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  }
+  // headline: worded from the estimates, which change a little when the World Bank revises its data
+  const m = get("domestic", "main"), calm = get("domestic", "calm"), sy = get("domestic", "same_year"), oil = get("domestic", "with_oil"), f = get("fdi", "main"), weak = [[calm, "the crisis years are left out"], [sy, "economies are compared within the same year"], [oil, "Brunei and Timor-Leste are added"]].filter(q => !sure(q[0])).map(q => q[1]);
+  $("fci-read").innerHTML = (sure(m) ? `<b>Domestic investment: ${m.effect > 0 ? weak.length ? "a link, but a fragile one" : "a link" : "a negative link"}.</b> After a 1-point upgrade, investment grew about ${Math.abs(m.effect).toFixed(1)} points ${m.effect > 0 ? "faster" : "slower"} the next year.${sure(D.two_years) ? "" : " Over two years there is no clear effect."}${weak.length ? ` The link can no longer be told apart from zero when ${weak.length > 1 ? weak.slice(0, -1).join(", when ") + " or when " + weak[weak.length - 1] : weak[0]}.` : ""}`
+      : `<b>Domestic investment: no clear link.</b> The estimate is ${sg(m.effect, 1)} points, with a range of ${sg(m.lo, 1)} to ${sg(m.hi, 1)}.`) +
+    ` <b>FDI: ${sure(f) ? "a link" : "no clear link"}.</b> The estimate is ${sg(f.effect, 2)}% of GDP, with a range of ${sg(f.lo, 1)} to ${sg(f.hi, 1)}${sure(f) ? "" : ", so a modest effect in either direction cannot be ruled out"}.`;
+  $("fci-note").innerHTML = `<b>Economies:</b> the main domestic estimate covers ${m.economies}. Brunei and Timor-Leste are left out because single oil and gas projects dominate their investment, and Myanmar has no investment data (it is in the FDI estimate). Laos covers 2000–2016 only. Forecasts of ${m.first}–${m.last}; upgrades made in 2023–25 cannot be measured, because the 2023 and 2024 editions lack some forecast years.<br>* Without forecasts made in 1997–99, 2008–09 and 2020–21. † Removes swings shared by the whole region.`;
+  const T = [["domestic", "main", "Domestic investment, % of GDP", "All forecasts"], ["domestic", "no_boom", "", "Without 1992–97 forecasts"], ["fdi", "main", "FDI inflows, % of GDP", "All forecasts"], ["fdi", "no_boom", "", "Without 1992–97 forecasts"]].map(q => [D.overestimates.find(r => r.outcome === q[0] && r.sample === q[1]), q]);
+  $("fci-tab").innerHTML = `<thead><tr><th>Outcome</th><th>Forecasts included</th><th class="num">Change per point over-predicted</th><th class="num">Chance of a link this strong if there were none</th></tr></thead><tbody>` + T.map(([r, q]) => `<tr><td>${q[2]}</td><td>${q[3]}</td><td class="num">${sg(r.effect, 1)} points</td><td class="num">${pt(r.p)}</td></tr>`).join("") + `</tbody>`;
+  const t = D.thailand, rg = a => `${gbNum(a[0])}–${gbNum(a[1])}%`;
+  const o2 = (o, w) => { const [q, z] = ["main", "no_boom"].map(k => D.overestimates.find(r => r.outcome === o && r.sample === k)), ok = r => r.p < .05 && r.effect < 0; return `<b>${w}:</b> ` + (ok(q) && ok(z) ? "yes, with hindsight, and also without the forecasts made before the Asian crisis." : ok(q) ? "only when the forecasts made before the Asian crisis are included." : "no clear link."); };
+  $("fci-thai").innerHTML = `${o2("domestic", "Domestic investment")} ${o2("fdi", "FDI")}<br><b>Thailand before 1997 did not look over-optimistic at the time.</b> In 1993–96 the IMF expected growth of ${rg(t.forecast)} a year over the next five years, below the ${rg(t.past)} of the previous ten. Growth then averaged ${rg(t.actual)}, and fixed investment fell from ${Math.round(t.inv_1996)}% of GDP in 1996 to ${Math.round(t.inv_1999)}% in 1999.`;
+  bindTips($("fci-panel"));
 }
 
 // ---- Did forecasters see it coming? (data/expectations.json, scripts/expectations.py) ----
