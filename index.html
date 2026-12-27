@@ -19,7 +19,7 @@
     trade_top_partners.csv gvc.csv gvc_partners.csv gvc_sectors.csv gvc_meta.json net.csv net_sectors.csv
     net_partners.csv net_shock.csv ext_partners.csv ext_fdi.csv ext_fin.csv ext_meta.json shock_watch.json
     shock_energy.csv shock_energy_sectors.csv findings.json updates.json turning_points.json
-    driver_importance.json scenarios.json ga_speed.json fx.json risk_dynamics.json tech_trade.csv
+    driver_importance.json scenarios.json ga_speed.json sector_growth.json fx.json risk_dynamics.json tech_trade.csv
     tech_cycles.csv tech_cycles.json tech_meta.json chip_network.json semi_reference.json chip_frag.json
     chip_links.json chip_monthly.json sector_policy_semi.json semi_policy.json ev_trade.csv ev_flows.json
     ev_meta.json ev_plants.json ev_policy.json ev_cases.json sector_policy_ev.json ai_flows.json
@@ -115,6 +115,7 @@
   table.ep td, table.ep th { padding: 5px 8px; font-size: 12.5px; white-space: nowrap; } table.ep td.l { white-space: normal; min-width: 200px; }
   .di-lev { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; } .di-lev > div { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; } .di-lev h4 { margin: 0 0 2px; font-size: 14px; } .di-lev ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; } .di-lev li { margin: 4px 0; }
   .st-g { background: var(--st-g-bg); color: var(--st-g-ink); } .st-a { background: var(--st-a-bg); color: var(--st-a-ink); } .st-r { background: var(--st-r-bg); color: var(--st-r-ink); }
+  table.sg-t th { white-space: normal; vertical-align: bottom; } table.sg-t tr.on td { font-weight: 600; background: var(--band); }
   table.ep tr.sel td, table.ep th.sel, table.ep td.sel { outline: 2px solid var(--text-primary); outline-offset: -2px; }
   .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; } .two-col h3 { margin: 4px 0 6px; font-size: 14px; }
   .sct-list { margin: 8px 0 14px; padding-left: 20px; } .sct-list li { margin: 6px 0; line-height: 1.5; }
@@ -628,6 +629,35 @@
       <p class="meta" id="gs-dur-note"></p>
       <ul class="sct-list" id="gs-dur"></ul>
       <p><button class="dl" id="dl-gs">Download growth by driver speed (CSV)</button> <a class="dl" href="data/ga_speed.json" download>Results (JSON)</a></p>
+    </div>
+    <div class="panel" id="sg-panel" hidden>
+      <h2>Sources of growth by sector</h2>
+      <p class="meta">How many percentage points agriculture, manufacturing, other industry (mining, construction, utilities) and services add to real GDP growth, and how fast the economy is moving from one to the other (World Bank WDI). A sector's contribution is its share of GDP in the previous year times its real growth. This shows where growth took place, not what caused it. <a href="#" data-goto="methods" data-anchor="m-sectorgrowth">Method</a>.</p>
+      <ul class="sct-list" id="sg-sum"></ul>
+      <div class="controls" style="margin:8px 0 4px">
+        <label>Economy <select id="sg-country"></select></label>
+        <label>Show <select id="sg-mode"><option value="dec">Period averages</option><option value="year">Each year</option></select></label>
+      </div>
+      <div id="sg-chart"></div>
+      <div class="legend" id="sg-legend"></div>
+      <p class="meta" id="sg-note"></p>
+      <h3 style="margin-top:14px">Comparing economies: which sector leads growth</h3>
+      <div class="controls" style="margin:8px 0 4px"><label>Period <select id="sg-period"></select></label></div>
+      <div id="sg-compare"></div>
+      <div class="legend" id="sg-compare-legend"></div>
+      <div class="scroll-x"><table class="ep sg-t" id="sg-table"></table></div>
+      <p class="meta" id="sg-table-note"></p>
+      <h3 style="margin-top:14px">Speed of change: what is taking the place of farming</h3>
+      <p class="meta">How many percentage points of the economy each sector gains or loses per decade, from the trend in its share. Bars above zero are sectors gaining share, bars below are sectors losing it, and the two sides are equal.</p>
+      <div class="controls" style="margin:8px 0 4px">
+        <label>Period <select id="sg-window"></select></label>
+        <label>Share of <select id="sg-basis"><option value="va">Output</option><option value="jobs">Jobs</option></select></label>
+      </div>
+      <div id="sg-speed"></div>
+      <div class="legend" id="sg-speed-legend"></div>
+      <div class="scroll-x"><table class="ep sg-t" id="sg-speed-table"></table></div>
+      <p class="meta" id="sg-speed-note"></p>
+      <p><button class="dl" id="dl-sg">Download growth by sector (CSV)</button> <a class="dl" href="data/sector_growth.json" download>Results (JSON)</a></p>
     </div>
     <div class="panel">
       <h2>Demand-side sources of growth</h2>
@@ -2508,7 +2538,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, quarterly and monthly fast indicators for the quarterly break tests (IMF, BIS) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-growthbreaks">Growth breaks and duration</a> · <a href="#m-expect">Past IMF forecasts</a> · <a href="#m-expinv">Expectations and investment</a> · <a href="#m-crisis">Crises</a> · <a href="#m-stress">Growth stress gauge</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-min">Critical minerals</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-sectorgrowth">Sources of growth by sector</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-growthbreaks">Growth breaks and duration</a> · <a href="#m-expect">Past IMF forecasts</a> · <a href="#m-expinv">Expectations and investment</a> · <a href="#m-crisis">Crises</a> · <a href="#m-stress">Growth stress gauge</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-min">Critical minerals</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-home">Home page dashboard</h2>
     <p>The Home page summarises growth, potential and resilience for the 11 economies, how fast different features of an economy change, and current developments. It shows results only; the tests behind them are on the theme pages. Every number on it is recomputed from the site's data at each refresh, and a table under <i>About the numbers on this page</i> lists each precise claim with its data file, calculation and method note.</p>
@@ -2570,7 +2600,7 @@
     <p>The central question for the larger ASEAN economies is whether each can sustain the productivity growth needed to reach high income or will stall at middle income (Gill and Kharas 2007; Eichengreen, Park and Shin 2013; Lee and Narjoko 2015; Hutchinson and Basu Das 2016; World Bank 2024; Ma et al. 2026). A cross-cutting issue is whether politics allows the long-horizon investment that transformation needs or tilts policy toward short-term consumption (Bates 1981; Jacobs 2011); the <a href="#" data-goto="policy">Policy horizons</a> tab tracks this balance. The programme takes a diagnostic approach (Hausmann, Rodrik and Velasco 2005; Rodrik 2010): the binding constraint on the next stage of structural change differs across economies, so it is identified country by country rather than through a common reform template (a first indicator screen is on the <a href="#" data-goto="diag">Growth diagnostics</a> tab), and country material is disciplined by a common frame in the analytic-narratives tradition (Bates et al. 1998). The diagnostic tree is extended to treat <b>resilience</b> as equal to growth, covering production-network structure, fiscal space and external balance sheets, concentration of state reach and climate exposure, because for several economies the binding question now is the ability to absorb shocks, and structural change can run in reverse where state capacity erodes (Bates 2008). This is why the site has no single overall score: it shows which constraint binds where, and which tracked variables are the evidence. So far the site's resilience index (Economic potential tab) covers export and market concentration, commodity dependence, growth volatility, recovery time after past crises, the domestic-demand share of growth, reserves, bank non-performing loans and government debt. It also covers production-network structure: network concentration and dependence on the largest foreign supplier (Production networks tab). State reach is not measured yet, and climate exposure is shown separately on the External drivers tab.</p>
 
     <h3 class="sub">How the framework maps to the site</h3>
-    <p><b>Also on the site, beyond the supply-side framework above:</b> a crisis look back and vulnerability check (Crises tab), which applies the stability side of the framework to 1997–98, 2008–09 and COVID-19; demand-side sources of growth (GDP by expenditure and contributions to growth), bilateral and intra-ASEAN trade linkages, distribution (Gini index, top 10% income share), environment and transition (CO₂ per person, renewable energy), a backtest of the projection method, structural-break tests and dated event annotations.</p>
+    <p><b>Also on the site, beyond the supply-side framework above:</b> a crisis look back and vulnerability check (Crises tab), which applies the stability side of the framework to 1997–98, 2008–09 and COVID-19; demand-side sources of growth (GDP by expenditure and contributions to growth), sources of growth by sector and the speed at which output and jobs move between sectors, bilateral and intra-ASEAN trade linkages, distribution (Gini index, top 10% income share), environment and transition (CO₂ per person, renewable energy), a backtest of the projection method, structural-break tests and dated event annotations.</p>
     <p><b>In the framework but not yet measured:</b> firm-level and listed-corporate data (size distribution, concentration, state and family ownership), state–business linkages, economic complexity and product-space measures, partner trade-policy and geoeconomic measures (Global Trade Alert needs a paid licence), the technology frontier beyond trade (partner R&amp;D, patents, AI and semiconductor investment; trade-based measures are on the Technology and Semiconductors pages), skilled migration, informality and trend–cycle decomposition. These boxes are drawn with a dashed grey outline in the diagram.</p>
 
     <details class="method"><summary>References</summary>
@@ -2753,6 +2783,18 @@
       <li><b>Thailand</b> (and Brunei in one year): the World Bank has no constant-price series for total investment, so gross fixed capital formation (NE.GDI.FTOT) is used and changes in inventories fall into the residual. These years are flagged on hover and in the CSV.</li>
       <li>Because imports are subtracted in full rather than allocated to the demand components that use them, this method understates the role of exports in very open economies such as Singapore and Malaysia. An import-adjusted decomposition is a possible later addition.</li>
       <li>Coverage ends where the World Bank's constant-price expenditure data end (for example 2016 for Lao PDR); Myanmar has none.</li>
+    </ul>
+
+    <h2 id="m-sectorgrowth">Sources of growth by sector</h2>
+    <p>The panel "Sources of growth by sector" on the Growth accounting tab is produced by <code>scripts/sector_growth.py</code> (outputs <code>data/sector_growth.json</code> and <code>data/sector_growth.csv</code>) in the monthly indicator update. It uses the same method as the demand-side panel: a sector's contribution to real GDP growth in year t is its share of GDP in t−1 at current prices multiplied by its real growth in t. Shares are the WDI value-added series (NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.IND.MANF.ZS, NV.SRV.TOTL.ZS); real growth comes from the matching constant-price levels (*.KD). <b>It is a decomposition, not a causal estimate</b>: a sector can also raise growth elsewhere through its suppliers and customers, which is on the <a href="#" data-goto="network">Production networks</a> tab.</p>
+    <ul>
+      <li><b>Other industry</b> is industry minus manufacturing: mining (including oil and gas), construction and utilities. In Brunei, refining, petrochemicals and gas liquefaction may be classified as manufacturing, so its jump in manufacturing since 2020 is not a move away from oil and gas.</li>
+      <li>The <b>residual</b> is GDP growth minus agriculture, industry and services. It holds taxes less subsidies on products, chain-linking differences and statistical discrepancies.</li>
+      <li><b>Gaps in the data.</b> Each year is shown at the finest split WDI allows. Manufacturing cannot be separated from other industry in the Philippines before 2001, Viet Nam before 2006 and Myanmar before 2011; Thailand before 1994 has real growth only for agriculture and manufacturing. Where services are not reported (Malaysia before 1988, Laos before 2013, Myanmar before 2011) they are what is left of GDP growth, so they include the residual. Myanmar's official growth figures for the 2000s are widely thought to be too high.</li>
+      <li><b>Period averages</b> use the finest split available for at least 60% of the years in the period (and at least five years), and average GDP growth over the same years. A year in which the sectors miss GDP growth by more than 5 points is treated as a break in the source series and left out (Viet Nam in 2010, apparently where two versions of the national accounts are joined); it is marked in the CSV. Thailand in 1993 is left out by hand for the same reason: measured farm and factory output drop sharply while GDP grows 8%. So is Cambodia in 1994, where the series show GDP falling by a third. Malaysia's services growth in 1989–93 also looks too high in the source, which shows up as a negative residual. Timor-Leste is exempt because its oil output makes such gaps genuine, so its figures need particular care.</li>
+      <li><b>Speed of change</b> is the least-squares trend of each sector's share within the period, in percentage points per decade; a trend is used so that one unusual start or end year does not decide the result. Output shares are first rescaled to add up to 100% without product taxes, so gains and losses are equal. <b>Turnover</b> is half the sum of the absolute trends over the four sectors. <b>Years to halve</b> is ln 2 divided by the yearly fall in the logarithm of the farm share. A window is shown where at least 60% of its years have data, so some economies start later (Viet Nam 2005, Myanmar 2010); the years used are in the table.</li>
+      <li>Output shares are at current prices, so they reflect changes in relative prices as well as volumes, and rebasing of national accounts can shift them. Shares of jobs are ILO modelled estimates from 1991, with no split of manufacturing; for low-income economies they rest on few surveys. Turnover in jobs covers three sectors and is not comparable with turnover in output.</li>
+      <li>The slow, medium and fast labels are those of <a href="#m-turning">Speed and turning points</a>.</li>
     </ul>
 
     <h2 id="m-ga">Growth accounting</h2>
@@ -3400,6 +3442,7 @@ async function load() {
   S.di = await fetch("data/driver_importance.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.sc = await fetch("data/scenarios.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.gs = await fetch("data/ga_speed.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  S.sg = await fetch("data/sector_growth.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.fx = await fetch("data/fx.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.rpd = await fetch("data/risk_dynamics.json").then(r => r.ok ? r.json() : null).catch(() => null);
   const [teT, teC, teJ, teM] = await Promise.all([fetch("data/tech_trade.csv").then(r => r.ok ? r.text() : "").catch(() => ""), fetch("data/tech_cycles.csv").then(r => r.ok ? r.text() : "").catch(() => ""),
@@ -3522,7 +3565,7 @@ function setup() {
   $("ga-period").innerHTML = GA_PERIODS.map(p => `<option value="${p[0]}">${gaLabel(p)}</option>`).join("");
   $("ga-period").value = "2011";
   $("ga-country").onchange = drawGrowth; $("ga-period").onchange = drawGrowth;
-  gsInit();
+  gsInit(); sgInit();
   const dmCodes = new Set(S.dm.map(r => r.c));
   $("dm-country").innerHTML = S.cat.countries.filter(c => dmCodes.has(c.code)).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("dm-country").value = "IDN";
   $("dm-country").onchange = drawGrowth; $("dm-mode").onchange = drawGrowth;
@@ -3614,7 +3657,7 @@ const SLUG = { home: "home", overview: "indicators", country: "country", growth:
   trade: "trade", network: "networks", external: "external", geo: "geoeconomics", breaks: "breaks", crisis: "crises", shock: "shock-watch", disaster: "disasters", fx: "exchange-rates", tech: "technology", semi: "semiconductors", evb: "evs-batteries", ai: "ai", min: "critical-minerals", events: "timeline", methods: "methods", data: "data" };
 const VIEW_OF = Object.fromEntries(Object.entries(SLUG).map(([v, k]) => [k, v]));
 // Economy pickers kept in step: pick an economy once and every page opens on it (the event and break filters keep their own "All").
-const ECON_SEL = ["country-select", "ga-country", "gs-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "geo-country", "sp-country", "cr-country", "ds-country", "hf-country", "fx-country", "te-country", "sm-country", "eb-country", "ai-country", "cm-country"];
+const ECON_SEL = ["country-select", "ga-country", "gs-country", "sg-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "geo-country", "sp-country", "cr-country", "ds-country", "hf-country", "fx-country", "te-country", "sm-country", "eb-country", "ai-country", "cm-country"];
 function navGroupOf(view) { return NAV.find(g => g.id === view || (g.pages || []).some(p => p[0] === view)); }
 function navPage(view) { for (const g of NAV) { if (g.id === view) return [g.id, g.name, g.desc]; const p = (g.pages || []).find(p => p[0] === view); if (p) return p; } return [view, view, ""]; }
 function navSetup() {
@@ -7331,7 +7374,7 @@ function gaBars(el, items, h = 260, o = {}) {
   if (!items.length) { el.innerHTML = `<p class="meta">No data.</p>`; return; }
   const W = Math.max(320, el.parentElement.clientWidth - 32), m = { t: 24, r: 8, b: 26, l: 38 };
   let lo = 0, hi = 0;
-  for (const a of items) { let p = 0, n = 0; for (const [k] of parts) a[k] >= 0 ? p += a[k] : n += a[k]; if (a[mk] != null) { hi = Math.max(hi, p, a[mk]); lo = Math.min(lo, n, a[mk]); } else { hi = Math.max(hi, p); lo = Math.min(lo, n); } }
+  for (const a of items) { let p = 0, n = 0; for (const [k] of parts) { const v = a[k] || 0; v >= 0 ? p += v : n += v; } if (a[mk] != null) { hi = Math.max(hi, p, a[mk]); lo = Math.min(lo, n, a[mk]); } else { hi = Math.max(hi, p); lo = Math.min(lo, n); } }
   const step = (hi - lo) > 120 ? 40 : (hi - lo) > 60 ? 20 : (hi - lo) > 24 ? 10 : (hi - lo) > 12 ? 4 : (hi - lo) > 5 ? 2 : 1;
   hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step;
   const y = v => m.t + (hi - v) / (hi - lo) * (h - m.t - m.b);
@@ -7377,6 +7420,7 @@ function drawDemand() {
 }
 function drawGrowth() {
   if (!$("view-growth").hidden && S.dm && S.dm.length) drawDemand();
+  drawSectorGrowth();
   if (!S.ga || !S.ga.length) { $("ga-chart").innerHTML = `<p class="meta">Growth-accounting data not loaded yet.</p>`; return; }
   if ($("view-growth").hidden) return;
   drawGsp();
@@ -7393,6 +7437,93 @@ function drawGrowth() {
   const missing = S.cat.countries.filter(c => !S.ga.some(r => r.c === c.code)).map(c => c.name);
   const thin = S.cat.countries.filter(c => S.ga.some(r => r.c === c.code) && !comp.find(a => a.title === c.name)).map(c => c.name);
   $("ga-missing").textContent = (missing.length ? `Not covered by Penn World Table: ${missing.join(", ")}. ` : "") + (thin.length ? `No data for this period: ${thin.join(", ")}.` : "");
+}
+
+// ---- Growth by sector (data/sector_growth.json, scripts/sector_growth.py) ----
+// same sector colours as the sectoral composition chart on country pages
+const SG_PARTS = [["agr", "Agriculture", "--ga-1"], ["man", "Manufacturing", "--ga-3"], ["oth", "Other industry", "--ga-5"], ["ind", "Industry, not split", "--ga-2"], ["srv", "Services", "--ga-4"], ["rest", "Services and other industry, not split", "--border"], ["res", "Residual", "--ga-6"]];
+const SG_NAME = { agr: "agriculture", man: "manufacturing", oth: "other industry", ind: "industry", srv: "services", rest: "services and other industry" };
+const sgSwatch = c => `<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${c})"></i>`;
+const sgLabel = p => p[0] >= 2020 ? `${p[0]}–${String(p[1]).slice(2)}` : gaLabel(p);
+const sgList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+const sgShort = c => c.name.length > 11 || $("sg-panel").clientWidth < 700 ? c.code : c.name;
+function sgInit() {
+  const D = S.sg; if (!D || !D.economies) return;
+  $("sg-panel").hidden = false;
+  $("sg-country").innerHTML = S.cat.countries.filter(c => D.economies[c.code]).map(c => `<option value="${c.code}">${c.name}</option>`).join(""); $("sg-country").value = "IDN";
+  $("sg-period").innerHTML = D.periods.map(p => `<option value="${p[0]}">${sgLabel(p)}</option>`).join(""); $("sg-period").value = "2011";
+  $("sg-window").innerHTML = D.windows.filter(w => Object.values(D.economies).some(e => e.speed[w.join("-")])).map((w, i) => `<option value="${w.join("-")}">${i ? sgLabel(w) : `${w[0]}–${w[1]}`}</option>`).join("");
+  ["sg-country", "sg-mode", "sg-period", "sg-window", "sg-basis"].forEach(id => $(id).onchange = drawSectorGrowth);
+  $("dl-sg").onclick = () => fetch("data/sector_growth.csv").then(r => r.text()).then(t => download("seasc-growth-by-sector.csv", t));
+}
+const sgLegend = (parts, mark) => parts.map(p => `<span><i style="background:var(${p[2]})"></i>${p[1]}</span>`).join("") + (mark ? `<span><i style="background:none;border:0;border-top:2px solid var(--ga-mark);border-radius:0;height:0;vertical-align:3px"></i>GDP growth</span>` : "");
+const sgUsed = items => SG_PARTS.filter(p => items.some(a => a[p[0]] != null));
+function sgTip(name, a) {
+  return `<b>${esc(name)}, ${esc(a.when)}</b>${a.n > 1 ? ` <span class="sub">(average of ${a.n} years, ${a.first}–${a.last})</span>` : ""}<br>GDP growth <b>${a.g.toFixed(2)}%</b>` +
+    SG_PARTS.filter(p => a[p[0]] != null).map(([k, lab, col]) => `<br>${sgSwatch(col)} ${lab} ${gsS(a[k])} pp`).join("") +
+    (a.srv_rest ? `<br><span class="sub">Services are the remainder ${a.n > 1 ? `in ${a.srv_rest} of ${a.n} years` : "here"}, so they include the residual</span>` : "") +
+    (a.gap ? `<br><span class="sub">Break in the source series: left out of period averages</span>` : "");
+}
+function drawSectorGrowth() {
+  const D = S.sg; if (!D || !D.economies || $("view-growth").hidden) return;
+  const code = $("sg-country").value, E = D.economies[code], name = countryName(code), yr = $("sg-mode").value === "year";
+  if (!E) return;
+  const per = Object.fromEntries(D.periods.map(p => [p[0], sgLabel(p)]));
+  const items = yr ? E.years.map(r => ({ ...r, label: String(r.year), when: String(r.year), n: 1 })) : Object.entries(E.periods).map(([k, o]) => ({ ...o, label: per[k], when: per[k] }));
+  gaBars($("sg-chart"), items, 280, { parts: SG_PARTS, labelIf: yr ? (a => a.year % (E.years.length > 30 ? 10 : 5) === 0) : null, tip: a => sgTip(name, a), aria: `Contributions of sectors to GDP growth, ${name}` });
+  $("sg-legend").innerHTML = sgLegend(sgUsed(items), true);
+  const gaps = E.years.filter(r => r.gap).map(r => r.year), lv = E.years.filter(r => r.level === "industry" && !r.gap), rs = E.years.filter(r => r.level === "rest"), sr = E.years.filter(r => r.srv_rest);
+  const span = a => a.length > 1 ? `${a[0].year}–${a[a.length - 1].year}` : a[0].year;
+  $("sg-note").textContent = `${name}: data ${span(E.years)}.` + (lv.length ? ` Manufacturing cannot be separated from other industry in ${span(lv)}.` : "") + (rs.length ? ` Only agriculture and manufacturing have real growth data in ${span(rs)}.` : "") +
+    (sr.length ? ` Services are not reported in ${span(sr)} and are taken as what is left of GDP growth.` : "") + (gaps.length ? ` ${gaps.join(", ")} is left out of the averages: the sectors do not fit GDP growth that year, a sign of a break in the source series.` : "") +
+    (code === "TLS" ? " Oil output swings so much that the sectors and GDP do not add up closely; read Timor-Leste with care." : code === "BRN" ? " Oil and gas extraction is in other industry; refining, petrochemicals and gas liquefaction may be counted in manufacturing." : "");
+  // comparison
+  const pk = $("sg-period").value, econ = S.cat.countries.filter(c => D.economies[c.code]), comp = econ.filter(c => D.economies[c.code].periods[pk]).map(c => ({ ...D.economies[c.code].periods[pk], label: sgShort(c), title: c.name, code: c.code, when: per[pk] }));
+  gaBars($("sg-compare"), comp, 260, { parts: SG_PARTS, tip: a => sgTip(a.title, a), aria: `Contributions of sectors to GDP growth by economy, ${per[pk]}` });
+  $("sg-compare-legend").innerHTML = sgLegend(sgUsed(comp), true);
+  const pct = (a, k) => a.g < 1 || a[k] == null ? "–" : `${Math.round(100 * a[k] / a.g)}%`.replace("-", "−"), dif = (a, k) => a.growth[k] == null ? "–" : gsS(a.growth[k] - a.g);
+  const lead = a => ["agr", "man", "oth", "ind", "srv", "rest"].filter(k => a[k] != null).sort((x, y) => a[y] - a[x])[0];
+  $("sg-table").innerHTML = `<thead><tr><th>Economy</th><th>GDP growth, %</th><th>Agriculture</th><th>Manufacturing</th><th>Other industry</th><th>Services</th><th>Manufacturing growth minus GDP growth, pp</th><th>Services growth minus GDP growth, pp</th><th>Largest contributor</th></tr></thead><tbody>` +
+    comp.map(a => `<tr${a.code === code ? ' class="on"' : ""}><td>${esc(a.title)}</td><td class="num">${gsS(a.g).replace("+", "")}</td><td class="num">${pct(a, "agr")}</td><td class="num">${pct(a, "man")}</td><td class="num">${a.level === "industry" ? `${pct(a, "ind")} <span class="sub">(all industry)</span>` : pct(a, "oth")}</td><td class="num">${a.level === "rest" ? `${pct(a, "rest")} <span class="sub">(with other industry)</span>` : pct(a, "srv")}</td><td class="num">${dif(a, "man")}</td><td class="num">${dif(a, "srv")}</td><td>${a[lead(a)] > 0 ? SG_NAME[lead(a)] : "none positive"}</td></tr>`).join("") + "</tbody>";
+  const miss = econ.filter(c => !comp.some(a => a.code === c.code)).map(c => c.name);
+  $("sg-table-note").textContent = `Sector columns: share of the economy's GDP growth in ${per[pk]}, not shown where growth averaged below 1%. They add up to 100% with the residual. Services are the largest sector almost everywhere, so they usually contribute most; the growth columns show whether a sector is outpacing the economy.` + (miss.length ? ` Too little data for this period: ${miss.join(", ")}.` : "");
+  // speed
+  const w = $("sg-window").value, bs = $("sg-basis").value, sp = econ.filter(c => (D.economies[c.code].speed[w] || {})[bs]).map(c => { const o = D.economies[c.code].speed[w][bs]; return { ...o.pace, o, label: sgShort(c), title: c.name }; });
+  const sParts = (bs === "va" ? ["agr", "man", "oth", "srv"] : ["agr", "ind", "srv"]).map(k => { const p = SG_PARTS.find(q => q[0] === k); return k === "ind" ? [k, "Industry (with manufacturing)", p[2]] : p; });
+  gaBars($("sg-speed"), sp, 260, { parts: sParts, mark: "none", unit: `percentage points of ${bs === "va" ? "output" : "jobs"} per decade`, aria: "Change in sector shares per decade, by economy",
+    tip: a => `<b>${esc(a.title)}</b> <span class="sub">(${a.o.first}–${a.o.last})</span>` + sParts.map(([k, lab, col]) => `<br>${sgSwatch(col)} ${lab} ${gsS(a[k])} pp per decade <span class="sub">(${a.o.start[k].toFixed(1)}% to ${a.o.end[k].toFixed(1)}%)</span>`).join("") + `<br>Turnover ${a.o.turnover.toFixed(1)}% of ${bs === "va" ? "output" : "jobs"} per decade` });
+  $("sg-speed-legend").innerHTML = sgLegend(sParts, false);
+  const both = econ.map(c => ({ c, v: (D.economies[c.code].speed[w] || {}).va, j: (D.economies[c.code].speed[w] || {}).jobs })).filter(r => r.v || r.j).sort((a, b) => (b.v ? b.v.turnover : -1) - (a.v ? a.v.turnover : -1));
+  const se = o => o ? `${o.start.agr.toFixed(0)} → ${o.end.agr.toFixed(0)}` : "–", hv = o => !o ? "–" : o.start.agr < 2 ? "little left" : !o.halve ? "not falling" : o.halve > 100 ? "over 100" : o.halve.toFixed(0);
+  const gain = o => { if (!o) return "–"; const k = Object.keys(o.pace).sort((x, y) => o.pace[y] - o.pace[x])[0]; return `${SG_NAME[k]} (${gsS(o.pace[k])})`; };
+  $("sg-speed-table").innerHTML = `<thead><tr><th>Economy</th><th>Output years</th><th>Output turnover, % per decade</th><th>Gaining most output share, pp per decade</th><th>Farm share of output, %</th><th>Years to halve</th><th>Farm share of jobs, %</th><th>Years to halve</th><th>Gaining most jobs share, pp per decade</th></tr></thead><tbody>` +
+    both.map(({ c, v, j }) => `<tr${c.code === code ? ' class="on"' : ""}><td>${esc(c.name)}</td><td>${v ? `${v.first}–${String(v.last).slice(2)}` : "–"}</td><td class="num">${v ? v.turnover.toFixed(1) : "–"}</td><td>${gain(v)}</td><td class="num">${se(v)}</td><td class="num">${hv(v)}</td><td class="num">${se(j)}</td><td class="num">${hv(j)}</td><td>${gain(j)}</td></tr>`).join("") + "</tbody>";
+  const T = D.tiers || {}, tn = [["va_agr", "farm output"], ["va_man", "manufacturing output"], ["va_srv", "services output"], ["jobs_agr", "farm jobs"], ["jobs_ind", "industrial jobs"], ["jobs_srv", "services jobs"]].filter(t => T[t[0]]);
+  const byT = k => tn.filter(t => T[t[0]].tier === k).map(t => t[1]);
+  $("sg-speed-note").innerHTML = `Fastest-changing economies first. Turnover is the share of output that moves from one sector to another per decade. Years to halve is how long the farm share takes to halve at the pace of the period. Output shares are at current prices, so commodity prices move them too, above all in Brunei and Timor-Leste. ` +
+    (tn.length ? `On the site's common <a href="#" data-goto="breaks" data-anchor="sp-panel">speed scale</a>, the shares of ${["slow", "medium", "fast"].filter(k => byT(k).length).map(k => `${sgList(byT(k))} are ${k}`).join("; those of ")}.` : "");
+  bindGoto($("sg-speed-note"));
+  sgSummary();
+}
+function sgSummary() {
+  const D = S.sg; if (S.sgDone) return; S.sgDone = true;
+  const nm = c => c === "PHL" ? "the Philippines" : countryName(c), at = k => Object.entries(D.economies).map(([c, e]) => ({ c, ...(e.periods[k] || {}) })).filter(a => a.level === "full"), L = [];
+  const last = D.periods[D.periods.length - 1], lab = sgLabel(last), A = at("2011"), G = A.filter(a => a.g >= 1), B = at(String(last[0])).filter(a => a.g >= 1), sh = (a, k) => Math.round(100 * a[k] / a.g);
+  if (G.length) { const n = G.filter(a => a.srv > Math.max(a.agr, a.man, a.oth)).length, m = [...G].sort((a, b) => sh(b, "man") - sh(a, "man")), sv = [...G].sort((a, b) => sh(b, "srv") - sh(a, "srv"));
+    L.push(`<b>Services led growth.</b> In 2011–19 they contributed more than any other sector in ${n === G.length ? `all ${n}` : `${n} of the ${G.length}`} economies growing by at least 1% a year, most in ${sgList(sv.slice(0, 3).map(a => `${nm(a.c)} (${sh(a, "srv")}% of growth)`))}. Manufacturing's share of growth was largest in ${sgList(m.slice(0, 3).map(a => `${nm(a.c)} (${sh(a, "man")}%)`))}.`);
+    const f = G.filter(a => a.growth.man != null && a.man > 0.2), up = f.filter(a => a.growth.man > a.g + 0.5), dn = f.filter(a => a.growth.man < a.g);
+    if (up.length) L.push(`<b>Manufacturing pulled ahead of the economy in only a few places.</b> In 2011–19 it grew at least half a point a year faster than GDP in ${sgList(up.map(a => nm(a.c)))}${dn.length ? `, and more slowly than GDP in ${sgList(dn.map(a => nm(a.c)))}` : ""}.`); }
+  const M = B.filter(a => a.man > a.srv);
+  if (B.length) L.push(`<b>Since 2020</b>, manufacturing has contributed more than services ${M.length ? `in ${sgList(M.map(a => `${nm(a.c)} (${sh(a, "man")}% of growth against ${sh(a, "srv")}%)`))}` : "in none of the economies growing by at least 1% a year"}. These years include COVID-19, which hit tourism and other services hardest.`);
+  const w = D.windows[0].join("-"), V = Object.entries(D.economies).map(([c, e]) => ({ c, v: (e.speed[w] || {}).va, j: (e.speed[w] || {}).jobs })).filter(a => a.v && a.j);
+  const farm = V.filter(a => a.v.pace.agr <= -2 && a.c !== "TLS").sort((a, b) => a.v.pace.agr - b.v.pace.agr), top = a => ["man", "oth", "srv"].sort((x, y) => a.v.pace[y] - a.v.pace[x])[0];
+  if (farm.length) { const g = { man: [], oth: [], srv: [] }; farm.forEach(a => { const t = top(a), near = ["man", "oth", "srv"].filter(k => k !== t && a.v.pace[k] > 0 && a.v.pace[t] - a.v.pace[k] < 1); g[t].push(nm(a.c) + (near.length ? ` (with ${sgList(near.map(k => SG_NAME[k]))} close behind)` : "")); });
+    L.push(`<b>What replaces farming differs.</b> Since ${D.windows[0][0]} agriculture's share of output has fallen fastest in ${sgList(farm.slice(0, 3).map(a => `${nm(a.c)} (${Math.abs(a.v.pace.agr).toFixed(1)} points per decade)`))}. The sector gaining most was ${["man", "oth", "srv"].filter(k => g[k].length).map(k => `${SG_NAME[k]}${k === "oth" ? " (construction, mining, power)" : ""} in ${sgList(g[k])}`).join("; ")}.`); }
+  const de = V.filter(a => a.v.pace.man <= -2 && a.v.pace.srv >= 2);
+  if (de.length) L.push(`<b>Elsewhere services are replacing factories.</b> Manufacturing has lost at least 2 points of output per decade while services gained in ${sgList(de.map(a => nm(a.c)))}.`);
+  const jf = V.filter(a => a.j.start.agr >= 20 && a.v.pace.agr > a.j.pace.agr);
+  if (jf.length) { const f = [...V].filter(a => a.j.start.agr >= 20).sort((a, b) => a.j.pace.agr - b.j.pace.agr); L.push(`<b>Farm jobs are moving faster in some economies than others.</b> The farm share of jobs fell most in ${sgList(f.slice(0, 2).map(a => `${nm(a.c)} (${Math.abs(a.j.pace.agr).toFixed(0)} points per decade)`))} and least in ${sgList(f.slice(-2).map(a => `${nm(a.c)} (${Math.abs(a.j.pace.agr).toFixed(0)})`))}, among economies where farming employed at least a fifth of workers in ${D.windows[0][0]}.`); }
+  $("sg-sum").innerHTML = L.map(t => `<li>${t}</li>`).join("");
 }
 
 // ---- Growth accounting by driver speed (data/ga_speed.json, scripts/ga_speed.py) ----

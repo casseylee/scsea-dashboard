@@ -2,6 +2,12 @@
   "note": "What's new on the Home page, newest first. Add a line when a page or panel is added; data refreshes are added automatically from data/meta.json.",
   "updates": [
     {
+      "date": "2026-12-27",
+      "kind": "New",
+      "text": "Growth accounting: how much agriculture, manufacturing and services add to growth in each economy, and what is taking the place of farming",
+      "link": "#growth-accounting/sg-panel"
+    },
+    {
       "date": "2026-12-23",
       "kind": "New",
       "text": "Structural breaks: whether upgrades to growth forecasts come before stronger domestic investment or FDI, and how fragile the link is",
