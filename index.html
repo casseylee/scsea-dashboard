@@ -25,7 +25,7 @@
     ev_meta.json ev_plants.json ev_policy.json ev_cases.json sector_policy_ev.json ai_flows.json
     ai_indicators.json ai_dc.json ai_policy.json sector_policy_ai.json ai_malaysia.json min_trade.csv
     min_flows.json min_meta.json min_china.json min_production.json min_plants.json min_policy.json
-    sector_policy_minerals.json tech_flows.json disasters.json growth_breaks.json hf_breaks.json crisis.json
+    sector_policy_minerals.json tech_flows.json disasters.json growth_breaks.json hf_breaks.json crisis.json recessions.json
     growth_stress.json growth_stress_world.json expectations.json expectations_investment.json diagnostics.json policy_horizons.json
     policy_horizons_panel.csv
   `.trim().split(/\s+/).map(f => { const u = "data/" + f, p = fetch(u); p.catch(() => {}); return [u, p]; }));
@@ -81,6 +81,7 @@
   .te-heat .h0 { background: var(--seq-0); } .te-heat .h1 { background: var(--seq-1); } .te-heat .h2 { background: var(--seq-2); } .te-heat .h3 { background: var(--seq-3); color: var(--ink-s3); } .te-heat .h4 { background: var(--seq-4); color: var(--ink-s4); }
   .te-sw { display: inline-block; width: 14px; height: 10px; vertical-align: -1px; margin: 0 4px 0 10px; border-radius: 2px; }
   #view-semi .scroll { overflow-x: auto; } #view-semi table.sct { min-width: 720px; }
+  #view-recess .scroll { overflow-x: auto; } #view-recess table.sct { min-width: 640px; } #view-recess #rc-surv { min-width: 520px; }
   #view-evb .scroll { overflow-x: auto; } #view-evb table.sct { min-width: 720px; }
   #view-ai .scroll { overflow-x: auto; } #view-ai table.sct { min-width: 720px; }
   #fcx-panel .scroll { overflow-x: auto; } #fcx-panel table.sct { min-width: 720px; } #fcx-brk td:first-child { white-space: nowrap; }
@@ -1403,6 +1404,48 @@
     </div>
   </section>
 
+  <section id="view-recess" hidden>
+    <p class="lead">When output falls, does an economy also change shape? This page joins the recessions on the <a href="#crises">Crises</a> page to the shares of farming, industry and services. It starts from a lead: farming's share of jobs in Indonesia was falling before 1997, jumped in 1998 and took years to come back. <b>These are associations in a dozen recessions, nearly all in three regional shocks, and the job shares are modelled estimates.</b></p>
+    <div class="panel" id="rc-panel">
+      <h2 style="margin-top:0">The short answer</h2>
+      <p id="rc-lead" style="margin:0;max-width:90ch"></p>
+      <ul class="sct-list" id="rc-points" style="max-width:90ch"></ul>
+    </div>
+    <div class="panel" id="rc-econ">
+      <h2 style="margin-top:0">One economy: shares before and after each recession</h2>
+      <p class="meta">Shaded: years when real GDP fell. Dashed: the path the share was on in the five years before, carried forward. The distance between the lines is the gap from the old path.</p>
+      <div class="controls"><label>Economy <select id="rc-country"></select></label><label>Share <select id="rc-series"></select></label></div>
+      <svg id="rc-chart" role="img"></svg>
+      <div class="legend" id="rc-legend"></div>
+      <p id="rc-read" style="margin:10px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="rc-all">
+      <h2 style="margin-top:0">Every recession: did farming's share of jobs rise, and did it come back?</h2>
+      <p class="meta">Two yardsticks, and they can disagree. <b>Old level</b>: is the share below where it stood before the recession? <b>Old path</b>: is it back where its earlier trend pointed? A rise means at least half a point in the first two years. Points are percentage points of all jobs.</p>
+      <div class="scroll"><table class="sct" id="rc-tab"></table></div>
+      <p class="meta" id="rc-tabnote" style="margin-top:8px"></p>
+      <p><button class="dl" id="dl-rc">Download all recessions and shares (CSV)</button> <a class="dl" href="data/recessions.json" download>Results (JSON)</a></p>
+    </div>
+    <div class="panel" id="rc-test">
+      <h2 style="margin-top:0">Is it more than chance?</h2>
+      <p class="meta">Average gap from the old path, in percentage points, by years since the recession began (0 = first year). Grey band: where 90% of averages fall when the same recessions are moved to random years without a fall in GDP. A line outside the band is unlikely to be chance.</p>
+      <div class="cr-charts" id="rc-avg"></div>
+      <div class="legend"><span><i style="background:none;border:0;border-top:2px solid var(--ga-1);border-radius:0;height:0;vertical-align:3px"></i>Average gap after recessions</span><span><i style="background:var(--band)"></i>Range expected by chance (90%)</span></div>
+      <p id="rc-avg-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <h3 class="sub" style="margin-top:18px">Does the farm result survive other ways of measuring it?</h3>
+      <div class="scroll"><table class="sct" id="rc-chk"></table></div>
+      <p class="meta" style="margin-top:8px">Chance: how often randomly moved recessions give an average this far from normal. Below 5% is the usual mark. These p values are not adjusted for the number of tests on this page.</p>
+      <p id="rc-chk-read" style="margin:8px 0 0;max-width:90ch"></p>
+    </div>
+    <div class="panel" id="rc-trust">
+      <h2 style="margin-top:0">Do national surveys show the same thing in 1998?</h2>
+      <p class="meta">The job shares used here are ILO modelled estimates: survey results where they exist, filled in with a statistical model where they do not. The model uses economic growth among other things, so an estimated year could move with a recession by construction. The table sets them against changes in the number of jobs taken from national surveys at the time.</p>
+      <div class="scroll"><table class="sct" id="rc-surv"></table></div>
+      <p id="rc-surv-read" style="margin:10px 0 0;max-width:90ch"></p>
+      <p class="meta" style="margin-top:8px">Source: Betcherman and Islam (2001), table 1.4, <a href="https://webapps.ilo.org/public/libdoc/jobcrisis/download/eastasianlabormarketsandtheeconomiccrisis.pdf">from the country papers in that volume</a>. The Philippines compares January 1998 with January 1999.</p>
+    </div>
+  </section>
+
   <section id="view-shock" hidden>
     <p class="lead">Dated case studies of large external shocks, compared across Southeast Asia. Each case combines what the monthly data already show (prices, consumer inflation, trade) with <b>scenarios</b> built from the structure of each economy: energy trade, production networks, fuel subsidies, remittances and fiscal buffers. Annual national accounts for the shock year arrive a year or more later, so the scenario results are <b>exposure and first-round effects, not measured impacts</b>. The US–China trade conflict is followed as a persistent shift since 2018, past shocks (the Russia–Ukraine war of 2022, COVID-19, the Global Financial Crisis and the Asian Financial Crisis) use realised data to compare how each shock reached each economy, and <b>scenarios</b> (a crisis over Taiwan) size shocks that have not happened. Every entry is tagged by type.</p>
     <div id="sw-empty" class="banner" hidden>Shock watch data has not been loaded yet. It appears after the "Update shock watch" workflow runs.</div>
@@ -2538,7 +2581,7 @@
   <section id="view-methods" hidden>
     <div class="prose">
     <p class="lead">How each part of the observatory is built, what the data can and cannot show, and where it comes from. Data refresh automatically: World Bank indicators monthly, UN Comtrade monthly, external drivers (IMF, Federal Reserve, BIS, ND-GAIN, INFORM) monthly, quarterly and monthly fast indicators for the quarterly break tests (IMF, BIS) monthly, Penn World Table, UN population data and ADB input–output tables quarterly.</p>
-    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-sectorgrowth">Sources of growth by sector</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-growthbreaks">Growth breaks and duration</a> · <a href="#m-expect">Past IMF forecasts</a> · <a href="#m-expinv">Expectations and investment</a> · <a href="#m-crisis">Crises</a> · <a href="#m-stress">Growth stress gauge</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-min">Critical minerals</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
+    <p class="toc"><a href="#m-home">Home page dashboard</a> · <a href="#m-framework">Analytical framework</a> · <a href="#m-govchain">Governance chain</a> · <a href="#m-sources">Sources and licences</a> · <a href="#m-indicators">Indicators</a> · <a href="#m-trends">Structural Change Trends</a> · <a href="#m-tracker">Structural change tracker</a> · <a href="#m-sector">Sectoral composition</a> · <a href="#m-expenditure">GDP by expenditure</a> · <a href="#m-demand">Demand-side sources of growth</a> · <a href="#m-sectorgrowth">Sources of growth by sector</a> · <a href="#m-ga">Growth accounting</a> · <a href="#m-gaspeed">Growth by driver speed</a> · <a href="#m-potential">Economic potential</a> · <a href="#m-drivers">Which drivers matter, and when</a> · <a href="#m-scen">Scenarios by driver speed</a> · <a href="#m-diag">Growth diagnostics</a> · <a href="#m-policy">Policy horizons</a> · <a href="#m-trade">Trade linkages</a> · <a href="#m-bilateral">Bilateral linkages</a> · <a href="#m-agreements">Trade agreements</a> · <a href="#m-gvc">Global value chains</a> · <a href="#m-network">Production networks</a> · <a href="#m-external">External drivers</a> · <a href="#m-pop">Population</a> · <a href="#m-breaks">Structural breaks</a> · <a href="#m-hfbreaks">Quarterly breaks</a> · <a href="#m-turning">Speed and turning points</a> · <a href="#m-growthbreaks">Growth breaks and duration</a> · <a href="#m-expect">Past IMF forecasts</a> · <a href="#m-expinv">Expectations and investment</a> · <a href="#m-crisis">Crises</a> · <a href="#m-stress">Growth stress gauge</a> · <a href="#m-recess">Recessions and structure</a> · <a href="#m-shock">Shock watch</a> · <a href="#m-disaster">Natural disasters</a> · <a href="#m-tech">Technology</a> · <a href="#m-semi">Semiconductors</a> · <a href="#m-evb">EVs and batteries</a> · <a href="#m-min">Critical minerals</a> · <a href="#m-ai">Artificial intelligence</a> · <a href="#m-fx">Exchange rates</a> · <a href="#m-rpdyn">Risk premium dynamics</a> · <a href="#m-events">Event annotations</a></p>
 
     <h2 id="m-home">Home page dashboard</h2>
     <p>The Home page summarises growth, potential and resilience for the 11 economies, how fast different features of an economy change, and current developments. It shows results only; the tests behind them are on the theme pages. Every number on it is recomputed from the site's data at each refresh, and a table under <i>About the numbers on this page</i> lists each precise claim with its data file, calculation and method note.</p>
@@ -2600,7 +2643,7 @@
     <p>The central question for the larger ASEAN economies is whether each can sustain the productivity growth needed to reach high income or will stall at middle income (Gill and Kharas 2007; Eichengreen, Park and Shin 2013; Lee and Narjoko 2015; Hutchinson and Basu Das 2016; World Bank 2024; Ma et al. 2026). A cross-cutting issue is whether politics allows the long-horizon investment that transformation needs or tilts policy toward short-term consumption (Bates 1981; Jacobs 2011); the <a href="#" data-goto="policy">Policy horizons</a> tab tracks this balance. The programme takes a diagnostic approach (Hausmann, Rodrik and Velasco 2005; Rodrik 2010): the binding constraint on the next stage of structural change differs across economies, so it is identified country by country rather than through a common reform template (a first indicator screen is on the <a href="#" data-goto="diag">Growth diagnostics</a> tab), and country material is disciplined by a common frame in the analytic-narratives tradition (Bates et al. 1998). The diagnostic tree is extended to treat <b>resilience</b> as equal to growth, covering production-network structure, fiscal space and external balance sheets, concentration of state reach and climate exposure, because for several economies the binding question now is the ability to absorb shocks, and structural change can run in reverse where state capacity erodes (Bates 2008). This is why the site has no single overall score: it shows which constraint binds where, and which tracked variables are the evidence. So far the site's resilience index (Economic potential tab) covers export and market concentration, commodity dependence, growth volatility, recovery time after past crises, the domestic-demand share of growth, reserves, bank non-performing loans and government debt. It also covers production-network structure: network concentration and dependence on the largest foreign supplier (Production networks tab). State reach is not measured yet, and climate exposure is shown separately on the External drivers tab.</p>
 
     <h3 class="sub">How the framework maps to the site</h3>
-    <p><b>Also on the site, beyond the supply-side framework above:</b> a crisis look back and vulnerability check (Crises tab), which applies the stability side of the framework to 1997–98, 2008–09 and COVID-19; demand-side sources of growth (GDP by expenditure and contributions to growth), sources of growth by sector and the speed at which output and jobs move between sectors, bilateral and intra-ASEAN trade linkages, distribution (Gini index, top 10% income share), environment and transition (CO₂ per person, renewable energy), a backtest of the projection method, structural-break tests and dated event annotations.</p>
+    <p><b>Also on the site, beyond the supply-side framework above:</b> a crisis look back and vulnerability check (Crises tab), which applies the stability side of the framework to 1997–98, 2008–09 and COVID-19; a test of whether sector shares leave their path in recessions (Recessions &amp; structure page), which joins that side to sectoral reallocation; demand-side sources of growth (GDP by expenditure and contributions to growth), sources of growth by sector and the speed at which output and jobs move between sectors, bilateral and intra-ASEAN trade linkages, distribution (Gini index, top 10% income share), environment and transition (CO₂ per person, renewable energy), a backtest of the projection method, structural-break tests and dated event annotations.</p>
     <p><b>In the framework but not yet measured:</b> firm-level and listed-corporate data (size distribution, concentration, state and family ownership), state–business linkages, economic complexity and product-space measures, partner trade-policy and geoeconomic measures (Global Trade Alert needs a paid licence), the technology frontier beyond trade (partner R&amp;D, patents, AI and semiconductor investment; trade-based measures are on the Technology and Semiconductors pages), skilled migration, informality and trend–cycle decomposition. These boxes are drawn with a dashed grey outline in the diagram.</p>
 
     <details class="method"><summary>References</summary>
@@ -3145,6 +3188,29 @@
       <li><b>Not covered.</b> Contagion, banking weakness, currency mismatches, politics and pandemics. The gauge missed Thailand and Indonesia in 1997, and the Laos and Myanmar breaks of 2020 coincide with COVID-19.</li>
     </ul>
 
+    <h2 id="m-recess">Recessions and structure</h2>
+    <p>The Recessions &amp; structure page is produced by <code>scripts/recessions.py</code> (output <code>data/recessions.json</code>) in the monthly indicator update. It uses only series already on the site: real GDP growth, shares of employment (ILO modelled estimates, from 1991) and shares of GDP at current prices, all from WDI. It asks whether sector shares leave their earlier path when output falls, and whether they return.</p>
+    <p><b>Why it might happen.</b> Theory points both ways. Recessions can speed up change by clearing out weaker firms and jobs (Caballero and Hammour 1994; Jaimovich and Siu 2020; Kopytov, Roussanov and Taschereau-Dumouchel 2018). In economies with a large farm sector, farming can instead take back workers who lose jobs in towns, so that the move out of farming slows in recessions and quickens in booms (Storesletten, Zhao and Zilibotti 2019). The page measures which pattern the data show; it does not test the theories against each other.</p>
+    <ul>
+      <li><b>Recessions.</b> A year in which real GDP falls; falls up to three years apart are one episode, dated from the first. This differs from the <a href="#m-crisis">Crises</a> page, which uses fixed regional dates for every economy: here Thailand's recession starts in 1997 and Indonesia's in 1998. Brunei and Timor-Leste are left out because oil and gas drive their GDP. Cambodia in 1994 is a break in the source series, not a recession. Singapore is left out of the farming series.</li>
+      <li><b>Two yardsticks.</b> The <i>change</i> is the share minus its value in the year before the recession. The <i>gap</i> is the share minus its old path: the least-squares trend over the five years before, carried forward from the last year before the recession. At least four years of data are needed. Trends of a falling share cannot go on for ever, so the gap overstates effects at long horizons; a proportional trend is one of the checks.</li>
+      <li><b>Verdicts.</b> A rise is at least half a point in the first two years. "Came back" means below the pre-recession level within five years of the year before the recession. The half-point and five-year marks are SEASC's choice.</li>
+      <li><b>Chance.</b> Recessions come in regional waves, so economies are not independent. Each wave (Singapore 1964, 1984–85, 1991, 1997–98, 2009, 2020) is moved to a random year, and each of its economies takes a date within two years of it at which its GDP was not falling. The average gap is computed for 4,000 such draws. The p value is the share of draws at least as far from their own mean as the actual average. With three waves in the jobs data, even a small p value rests on very few independent events, and the p values are not adjusted for the number of tests.</li>
+      <li><b>Breaks in the output shares.</b> Paths are not drawn across years where two versions of the national accounts appear to be joined: Thailand 1993, Cambodia 1994 and Vietnam 2010, as in <a href="#m-sectorgrowth">Sources of growth by sector</a>, and Indonesia in 2000, 2001 and 2010, where farm or factory shares jump by about 4 to 8 points in a year. The Indonesian dates are SEASC's reading of the data. So Indonesia's output shares after 1998 can be followed for one more year only.</li>
+      <li><b>Modelled job shares.</b> The ILO series keep national survey results that pass its checks and fill the other years with models that use economic growth and other indicators (<a href="https://ilostat.ilo.org/methods/concepts-and-definitions/ilo-modelled-estimates/">ILOSTAT</a>). WDI does not say which years are filled in. For filled years a link between recessions and shares may be built in. The page therefore compares 1997–98 with survey figures in Betcherman and Islam (2001); Malaysia's modelled rise is not in those figures. The later recessions still need the same check.</li>
+      <li><b>What it cannot show.</b> These are associations. Other things happened at the same time as each recession, including the 1997–98 drought, currency collapses that raised farm prices, and lockdowns in 2020.</li>
+    </ul>
+    <details class="method"><summary>References for Recessions and structure</summary>
+    <ul class="refs">
+      <li>Betcherman, Gordon, and Rizwanul Islam, eds. 2001. East Asian Labor Markets and the Economic Crisis: Impacts, Responses, and Lessons. Washington, DC: World Bank and International Labour Office.</li>
+      <li>Caballero, Ricardo J., and Mohamad L. Hammour. 1994. “The Cleansing Effect of Recessions.” American Economic Review 84 (5): 1350–68.</li>
+      <li>Jaimovich, Nir, and Henry E. Siu. 2020. “Job Polarization and Jobless Recoveries.” Review of Economics and Statistics 102 (1): 129–47.</li>
+      <li>Kopytov, Alexandr, Nikolai Roussanov, and Mathieu Taschereau-Dumouchel. 2018. “Short-Run Pain, Long-Run Gain? Recessions and Technological Transformation.” Journal of Monetary Economics 97: 29–44.</li>
+      <li>Parjiono. 2001. The Role of Agricultural Sector to Absorb Employment in Response to the 1997 Economic Crisis in Indonesia. KDI School of Public Policy and Management.</li>
+      <li>Storesletten, Kjetil, Bo Zhao, and Fabrizio Zilibotti. 2019. “Business Cycle during Structural Change: Arthur Lewis’ Theory from a Neoclassical Perspective.” NBER Working Paper 26181.</li>
+    </ul>
+    </details>
+
     <h2 id="m-shock">Shock watch: case studies of external shocks</h2>
     <p>The Shock watch tab holds dated case studies of large external shocks: the current <b>Middle East conflict 2026</b> (US and Israeli strikes on Iran from 28 February 2026 and disruption of shipping through the Strait of Hormuz), the <b>US–China trade conflict</b> since 2018, four past shocks compared on realised data (including the <b>Russia–Ukraine war 2022</b>), and forward-looking <b>Taiwan crisis scenarios</b> (a blockade or quarantine, and a war). Each case is an entry in <code>scripts/shock_watch.py</code> (<code>CASES</code>), so later shocks (tariffs, a slowdown in China) can be added without changing the page. Data are rebuilt monthly by the "Update shock watch" workflow (<code>data/shock_watch.json</code>); the input-output components come from the ADB MRIO workflow (<code>data/shock_energy.csv</code>, <code>data/shock_energy_sectors.csv</code>). Results are <b>exposure and first-round scenario effects, not measured impacts</b>: annual national accounts for 2026 are not yet available.</p>
     <ul>
@@ -3479,6 +3545,7 @@ async function load() {
   S.fci = await fetch("data/expectations_investment.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.hf = await fetch("data/hf_breaks.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.cr = await fetch("data/crisis.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  S.rc = await fetch("data/recessions.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.gst = await fetch("data/growth_stress.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.gsw = await fetch("data/growth_stress_world.json").then(r => r.ok ? r.json() : null).catch(() => null);
   S.dg = await fetch("data/diagnostics.json").then(r => r.ok ? r.json() : null).catch(() => null);
@@ -3610,6 +3677,7 @@ function setup() {
   nwSetup(opts);
   geoSetup();
   crisisSetup();
+  rcSetup();
   dsSetup();
   fxSetup();
   teSetup();
@@ -3652,16 +3720,17 @@ const NAV = [
     ["ai", "Artificial intelligence", "AI hardware, data centres and power, use and jobs, US chip limits, ties to the major powers"]] },
   { name: "Shocks & resilience", pages: [
     ["crisis", "Crises", "What past crises cost; vulnerability now; growth stress gauge"],
+    ["recess", "Recessions & structure", "Whether sector shares leave their path when output falls, and come back"],
     ["shock", "Shock watch", "Case studies of live external shocks"],
     ["disaster", "Natural disasters", "Floods, storms, drought, haze, earthquakes: how long effects last"],
     ["fx", "Exchange rates & monetary policy", "Short and long swings, equilibrium, pass-through, the Fed, balance of payments"]] },
   { id: "methods", name: "Methods & sources", short: "Methods", desc: "Framework, methods, licences" },
   { id: "data", name: "Data & download", short: "Data", desc: "Indicator catalogue and CSV files" }];
 const SLUG = { home: "home", overview: "indicators", country: "country", growth: "growth-accounting", potential: "potential", diag: "diagnostics", policy: "policy-horizons",
-  trade: "trade", network: "networks", external: "external", geo: "geoeconomics", breaks: "breaks", crisis: "crises", shock: "shock-watch", disaster: "disasters", fx: "exchange-rates", tech: "technology", semi: "semiconductors", evb: "evs-batteries", ai: "ai", min: "critical-minerals", events: "timeline", methods: "methods", data: "data" };
+  trade: "trade", network: "networks", external: "external", geo: "geoeconomics", breaks: "breaks", crisis: "crises", recess: "recessions", shock: "shock-watch", disaster: "disasters", fx: "exchange-rates", tech: "technology", semi: "semiconductors", evb: "evs-batteries", ai: "ai", min: "critical-minerals", events: "timeline", methods: "methods", data: "data" };
 const VIEW_OF = Object.fromEntries(Object.entries(SLUG).map(([v, k]) => [k, v]));
 // Economy pickers kept in step: pick an economy once and every page opens on it (the event and break filters keep their own "All").
-const ECON_SEL = ["country-select", "ga-country", "gs-country", "sg-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "geo-country", "sp-country", "cr-country", "ds-country", "hf-country", "fx-country", "te-country", "sm-country", "eb-country", "ai-country", "cm-country"];
+const ECON_SEL = ["country-select", "ga-country", "gs-country", "sg-country", "dm-country", "ep-country", "dg-country", "ph-country", "ph-rf-country", "tr-country", "nw-country", "ex-country", "geo-country", "sp-country", "cr-country", "rc-country", "ds-country", "hf-country", "fx-country", "te-country", "sm-country", "eb-country", "ai-country", "cm-country"];
 function navGroupOf(view) { return NAV.find(g => g.id === view || (g.pages || []).some(p => p[0] === view)); }
 function navPage(view) { for (const g of NAV) { if (g.id === view) return [g.id, g.name, g.desc]; const p = (g.pages || []).find(p => p[0] === view); if (p) return p; } return [view, view, ""]; }
 function navSetup() {
@@ -3721,9 +3790,9 @@ function routeFromHash(first) {
 
 
 // ---- panel footers: link to the panel, its method, related pages ----
-const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", geo: "m-geo", breaks: "m-breaks", crisis: "m-crisis", shock: "m-shock", disaster: "m-disaster", fx: "m-fx", tech: "m-tech", semi: "m-semi", evb: "m-evb", ai: "m-ai", min: "m-min", events: "m-events" };
+const PF_METHOD = { overview: "m-indicators", growth: "m-ga", potential: "m-potential", diag: "m-diag", policy: "m-policy", trade: "m-trade", network: "m-network", external: "m-external", geo: "m-geo", breaks: "m-breaks", crisis: "m-crisis", recess: "m-recess", shock: "m-shock", disaster: "m-disaster", fx: "m-fx", tech: "m-tech", semi: "m-semi", evb: "m-evb", ai: "m-ai", min: "m-min", events: "m-events" };
 const PF_REL = { growth: ["potential", "diag"], potential: ["growth", "diag", "policy"], diag: ["potential", "policy"], policy: ["diag", "crisis", "disaster"], trade: ["network", "external", "geo"], network: ["trade", "shock"],
-  external: ["trade", "crisis", "geo"], geo: ["trade", "network", "shock", "external"], breaks: ["events", "overview"], crisis: ["shock", "potential"], shock: ["crisis", "policy"], disaster: ["crisis", "policy"], fx: ["crisis", "external", "shock"], evb: ["min", "semi", "tech", "geo"], min: ["evb", "semi", "geo", "shock"], ai: ["semi", "tech", "geo", "shock"], tech: ["semi", "evb", "ai", "trade", "network", "growth"], semi: ["ai", "tech", "network", "shock", "geo"] };
+  external: ["trade", "crisis", "geo"], geo: ["trade", "network", "shock", "external"], breaks: ["events", "overview"], crisis: ["recess", "shock", "potential"], recess: ["crisis", "growth", "breaks"], shock: ["crisis", "policy"], disaster: ["crisis", "policy"], fx: ["crisis", "external", "shock"], evb: ["min", "semi", "tech", "geo"], min: ["evb", "semi", "geo", "shock"], ai: ["semi", "tech", "geo", "shock"], tech: ["semi", "evb", "ai", "trade", "network", "growth"], semi: ["ai", "tech", "network", "shock", "geo"] };
 const slugify = t => t.toLowerCase().replace(/^\d+\.\s*/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
 function panelFooters() {
   for (const [view, m] of Object.entries(PF_METHOD)) {
@@ -4049,6 +4118,7 @@ function show(view, anchor, fromHash, noHash) {
   if (view === "external") drawExternal();
   if (view === "geo") drawGeo();
   if (view === "crisis") drawCrisis();
+  if (view === "recess") drawRecess();
   if (view === "shock") drawShock();
   if (view === "disaster") drawDisaster();
   if (view === "fx") drawFx();
@@ -5709,6 +5779,121 @@ function crisisSetup() {
       for (const [y, v] of e.hist) rows.push([c, m.id, m.label, m.unit, y, v, e.src, m.watch, m.high].map(q).join(",")); }
     download("seasc-crisis-vulnerability.csv", "country,measure,label,unit,year,value,source,watch_mark,high_mark\n" + rows.join("\n"));
   };
+}
+
+// ---- Recessions & structure (data/recessions.json, scripts/recessions.py) ----
+const rcList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+const rcYears = r => r.falls.length === 1 ? `${r.falls[0]}` : r.falls.length === r.falls[r.falls.length - 1] - r.falls[0] + 1 ? `${r.falls[0]}–${String(r.falls[r.falls.length - 1]).slice(2)}` : r.falls.join(", ");
+const rcP = p => p == null ? "–" : p < .01 ? "under 1%" : `${Math.round(p * 100)}%`;
+const rcAt = (id, h) => (S.rc.averages[id] || []).find(a => a && a.h === h);
+const RC_V = { stayed: ["st-r", "Rose, stayed up over 5 years"], reversed: ["st-a", "Rose, then came back"], none: ["st-g", "No rise"] };
+const rcVerdict = f => f.verdict === "stayed" && f.back == null && S.rc.last_year - f.T < 5 ? ["st-a", "Rose, not back yet"] : RC_V[f.verdict];
+function rcSetup() {
+  if (!S.rc) { $("view-recess").innerHTML = `<p>Recession data not available yet.</p>`; return; }
+  const D = S.rc;
+  $("rc-country").innerHTML = S.cat.countries.map(c => `<option value="${c.code}">${esc(c.name)}</option>`).join(""); $("rc-country").value = "IDN";
+  $("rc-series").innerHTML = D.series.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  ["rc-country", "rc-series"].forEach(id => $(id).onchange = drawRcEcon);
+  let w0 = 0;
+  new ResizeObserver(() => { const w = $("rc-econ").clientWidth; if (w && w !== w0) { w0 = w; drawRecess(); } }).observe($("rc-econ"));
+  $("dl-rc").onclick = () => {
+    const out = ["country,recession_start,years_gdp_fell,gdp_fall_pct,share,share_before,trend_points_a_year,years_since_start,change_points,gap_from_old_path_points"];
+    for (const r of D.episodes) for (const s of D.series) { const p = r.paths[s.id]; if (!p) continue;
+      p.gap.forEach((g, h) => { if (g != null) out.push([r.c, r.T, r.falls.join(" "), r.depth, `"${s.name}"`, p.base, p.slope, h, p.change[h], g].join(",")); }); }
+    download("seasc-recessions-structure.csv", out.join("\n"));
+  };
+}
+function drawRecess() {
+  if (!S.rc || $("view-recess").hidden) return;
+  drawRcSummary(); drawRcEcon(); drawRcTable(); drawRcTest(); drawRcSurvey();
+  bindTips($("view-recess"));
+}
+const rcFarm = () => S.rc.episodes.filter(r => r.farm);
+function drawRcSummary() {
+  const D = S.rc, F = rcFarm(), up = F.filter(r => r.farm.rose), stay = up.filter(r => r.farm.verdict === "stayed"), a = rcAt("agr_jobs", 1), a5 = rcAt("agr_jobs", 5);
+  const chk = n => D.checks.find(c => c.name === n), no97 = chk("Without 1997–98"), noI = chk("Without Indonesia"), only = chk("Only 1997–98");
+  const sig = p => p != null && p < .05, nm = r => `${countryName(r.c)} ${r.T}`, one = sig(a.p) && !sig(no97.h1.p);
+  $("rc-lead").innerHTML = (sig(a.p) ? (one ? `<b>Partly, and mostly in 1997–98.</b> ` : `<b>Yes, on average.</b> `) : `<b>Not clearly.</b> `) +
+    `A year after a recession began, farming's share of jobs was on average ${Math.abs(a.mean).toFixed(1)} points ${a.mean > 0 ? "above" : "below"} the path it had been on. ` +
+    (one ? `Take out the Asian Financial Crisis and the gap falls to ${no97.h1.mean.toFixed(1)} points, which could be chance.` : "");
+  const li = [];
+  li.push(`<b>Rises are more common in recessions.</b> The share rose by at least half a point in ${up.length} of ${F.length} recessions, against ${(100 * D.calm.rises / D.calm.n).toFixed(0)}% of other times (${D.calm.rises} of ${D.calm.n}).`);
+  if (stay.length) li.push(`<b>Most rises were undone.</b> The share was back below its earlier level within five years except in ${rcList(stay.map(r => `${nm(r)} (${r.farm.back ? `${r.farm.years} years, by ${r.farm.back}` : "not yet"})`))}.`);
+  li.push(`<b>One economy carries much of the result.</b> Without Indonesia the average gap after a year is ${noI.h1.mean.toFixed(1)} points, and the chance of seeing that at random is ${rcP(noI.h1.p)}.`);
+  li.push(`<b>The 1998 rise in Malaysia is doubtful.</b> National figures from the time show farm jobs falling faster than other jobs. Indonesia's rise is confirmed by its survey (<a href="#recessions/rc-trust">see below</a>).`);
+  $("rc-points").innerHTML = li.map(t => `<li>${t}</li>`).join("");
+}
+function drawRcEcon() {
+  if (!S.rc || $("view-recess").hidden) return;
+  const D = S.rc, code = $("rc-country").value, s = D.series.find(q => q.id === $("rc-series").value), svg = $("rc-chart"), nm = countryName(code);
+  const E = D.episodes.filter(r => r.c === code && r.paths[s.id]), first = s.kind === "jobs" ? 1991 : 1960;
+  const pts = serOf(code, s.ind).filter(p => p.y >= first);
+  const W = Math.max(280, $("rc-econ").clientWidth - 36), H = 300, m = { t: 14, r: 14, b: 26, l: 40 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+  svg.setAttribute("aria-label", `${s.name} in ${nm}, with recession years and earlier paths`);
+  if (!pts.length) { svg.innerHTML = ""; svg.setAttribute("height", 0); $("rc-legend").innerHTML = ""; $("rc-read").textContent = `No data on this share for ${nm}.`; return; }
+  const old = E.flatMap(r => { const p = r.paths[s.id]; return p.gap.map((g, h) => g == null ? null : { e: r.T, y: r.T + h, v: p.base + p.slope * (h + 1), g }).filter(Boolean); });
+  const vals = pts.map(p => p.v).concat(old.map(o => o.v)), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = Math.max(.3, (hi0 - lo0) * .07), lo = lo0 >= 0 ? Math.max(0, lo0 - pad) : lo0 - pad, hi = hi0 + pad;
+  const x0 = pts[0].y, x1 = pts[pts.length - 1].y, x = y => m.l + (y - x0) / Math.max(1, x1 - x0) * (W - m.l - m.r), y = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b), cw = (W - m.l - m.r) / Math.max(1, x1 - x0);
+  const step = [.1, .2, .5, 1, 2, 5, 10, 20].find(q => (hi - lo) / q <= 6) || 20;
+  let g = "";
+  const fallY = S.rc.left_out[code] ? [] : D.episodes.filter(r => r.c === code).flatMap(r => r.falls);
+  for (const f of new Set(fallY)) if (f >= x0 && f <= x1) { const a = Math.max(m.l, x(f - .5)), b = Math.min(W - m.r, x(f + .5)); g += `<rect x="${a}" y="${m.t}" width="${b - a}" height="${H - m.t - m.b}" fill="var(--band)"/>`; }
+  for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end">${+t.toFixed(1)}</text>`;
+  const ys = W < 520 ? 10 : 5;
+  for (let t = Math.ceil(x0 / ys) * ys; t <= x1; t += ys) g += `<text x="${x(t)}" y="${H - 8}" text-anchor="middle">${t}</text>`;
+  for (const r of E) { const p = r.paths[s.id], o = old.filter(q => q.e === r.T); if (!o.length) continue;
+    g += `<path d="M${x(r.T - 1).toFixed(1)},${y(p.base).toFixed(1)}L${o.map(q => `${x(q.y).toFixed(1)},${y(q.v).toFixed(1)}`).join("L")}" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" stroke-dasharray="5 4"/>`; }
+  g += `<path d="M${pts.map(p => `${x(p.y).toFixed(1)},${y(p.v).toFixed(1)}`).join("L")}" fill="none" stroke="var(--ga-1)" stroke-width="2" stroke-linejoin="round"/>`;
+  for (const p of pts) { const o = old.filter(q => q.y === p.y).pop(), gr = serOf(code, "NY.GDP.MKTP.KD.ZG").find(q => q.y === p.y);
+    g += `<rect class="hit" data-tip="${esc(`<b>${nm}, ${p.y}</b><br>${s.name}: ${p.v.toFixed(1)}%` + (o ? `<br>Old path ${o.v.toFixed(1)}%; gap ${crSign(o.g)} points` : "") + (gr ? `<br>GDP growth ${crSign(gr.v)}%` : ""))}" x="${x(p.y) - cw / 2}" y="${m.t}" width="${cw}" height="${H - m.t - m.b}" fill="transparent"/>`; }
+  svg.innerHTML = g; bindTips(svg);
+  $("rc-legend").innerHTML = `<span><i style="background:none;border:0;border-top:2px solid var(--ga-1);border-radius:0;height:0;vertical-align:3px"></i>${esc(s.name)}, %</span>` + (E.length ? `<span><i style="background:none;border:0;border-top:2px dashed var(--text-secondary);border-radius:0;height:0;vertical-align:3px"></i>Path before the recession</span>` : "") + (fallY.length ? `<span><i style="background:var(--band)"></i>GDP fell</span>` : "");
+  let t;
+  if (D.left_out[code]) t = `${nm} is not tested: ${D.left_out[code]}, so a fall in output often says little about the rest of the economy.`;
+  else if (D.no_fall.includes(code)) t = `${nm} has had no year of falling GDP since 1991, so there is no recession to test.`;
+  else if (code === "SGP" && s.id.startsWith("agr")) t = `Farming is well under 1% of Singapore's economy, so it is not tested here.`;
+  else if (!E.length) t = `No recession in ${nm} has enough data on this share before it.`;
+  else t = E.map(r => { const p = r.paths[s.id], h = p.gap[1] != null ? 1 : 0, h5 = p.gap[5] != null ? 5 : null;
+    return `<b>${rcYears(r)}</b> (GDP down ${Math.abs(r.depth).toFixed(1)}%): from ${p.base.toFixed(1)}% before, the share had ${p.change[h] >= 0 ? "risen" : "fallen"} ${Math.abs(p.change[h]).toFixed(1)} points by ${r.T + h}, ${Math.abs(p.gap[h]).toFixed(1)} ${p.gap[h] >= 0 ? "above" : "below"} its old path` + (h5 ? `; by ${r.T + 5} the gap was ${crSign(p.gap[5])}` : "") + "."; }).join(" ");
+  if (code === "THA" && s.id === "agr_jobs") t += ` The two yardsticks disagree for 1997–98: the share fell below its old level in 1999, but the very fast exit from farming of 1991–96 did not resume. The later rise in 2011–12 came without a recession.`;
+  if (s.kind === "output" && E.length && D.source_breaks[code]) t += ` <span class="meta">The source series jumps in ${rcList(D.source_breaks[code].map(String))}, apparently where two versions of the national accounts are joined; paths are not carried across those years.</span>`;
+  $("rc-read").innerHTML = t;
+}
+function drawRcTable() {
+  const num = v => v == null ? "–" : Math.abs(v) < .05 ? "0.0" : crSign(v), F = rcFarm().slice().sort((a, b) => a.T - b.T || a.depth - b.depth);
+  $("rc-tab").innerHTML = `<thead><tr><th>Recession</th><th class="num">GDP fall, %</th><th class="num">Farm share<br>before, %</th><th class="num">Trend before,<br>points a year</th><th class="num">Biggest change,<br>first two years</th><th>What happened</th><th class="num">Back below<br>old level</th><th class="num">Gap from old path<br>after 1 year</th><th class="num">Gap from old path<br>after 5 years</th></tr></thead><tbody>` +
+    F.map(r => { const p = r.paths.agr_jobs, v = rcVerdict({ ...r.farm, T: r.T });
+      return `<tr><td>${esc(countryName(r.c))} ${rcYears(r)}</td><td class="num">${crSign(r.depth)}</td><td class="num">${p.base.toFixed(1)}</td><td class="num">${num(p.slope)}</td><td class="num">${num(r.farm.rise)}</td><td><span class="chip ${v[0]}">${v[1]}</span></td><td class="num">${r.farm.rose ? r.farm.back || "not yet" : "–"}</td><td class="num">${num(p.gap[1])}</td><td class="num">${num(p.gap[5])}</td></tr>`; }).join("") + `</tbody>`;
+  const D = S.rc;
+  $("rc-tabnote").innerHTML = `Recession: a year in which real GDP fell; falls up to ${D.merge} years apart count as one. GDP fall: the largest cumulative fall within the episode. Farm jobs data start in 1991, so earlier recessions cannot be used. Singapore is left out here because farming is under 1% of its jobs; Brunei and Timor-Leste because oil and gas drive their GDP. ${rcList(D.no_fall.map(countryName))} had no recession. Figures for the latest years are the most likely to be model estimates.`;
+}
+function drawRcTest() {
+  const D = S.rc, box = $("rc-avg"), cols = box.clientWidth > 840 ? 3 : box.clientWidth > 560 ? 2 : 1, W = Math.max(240, Math.floor((box.clientWidth - 14 * (cols - 1)) / cols)), H = 170, m = { t: 10, r: 10, b: 22, l: 30 };
+  box.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+  const all = D.series.flatMap(s => D.averages[s.id].filter(a => a && a.h <= 5).flatMap(a => [a.mean, a.lo, a.hi])).filter(v => v != null), lo = Math.floor(Math.min(...all)), hi = Math.ceil(Math.max(...all));
+  const x = h => m.l + h / 5 * (W - m.l - m.r), y = v => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+  box.innerHTML = D.series.map(s => { const A = D.averages[s.id].filter(a => a && a.h <= 5), B = A.filter(a => a.lo != null);
+    let g = "";
+    for (let t = lo; t <= hi; t++) if (t % 2 === 0) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t ? "var(--grid)" : "var(--text-secondary)"}"${t ? "" : ' stroke-dasharray="2 3"'}/><text x="${m.l - 5}" y="${y(t) + 4}" text-anchor="end">${t > 0 ? "+" : t < 0 ? "−" : ""}${Math.abs(t)}</text>`;
+    g += `<path d="M${B.map(a => `${x(a.h)},${y(a.hi)}`).join("L")}L${B.slice().reverse().map(a => `${x(a.h)},${y(a.lo)}`).join("L")}Z" fill="var(--band)"/>`;
+    g += `<path d="M${A.map(a => `${x(a.h)},${y(a.mean)}`).join("L")}" fill="none" stroke="var(--ga-1)" stroke-width="2" stroke-linejoin="round"/>`;
+    for (const a of A) g += `<circle cx="${x(a.h)}" cy="${y(a.mean)}" r="4" fill="var(--ga-1)" stroke="var(--surface-1)" stroke-width="2"/><text x="${x(a.h)}" y="${H - 6}" text-anchor="middle">${a.h}</text><rect class="hit" data-tip="${esc(`<b>${s.name}</b><br>${a.h === 0 ? "First recession year" : a.h + (a.h === 1 ? " year on" : " years on")}: ${crSign(a.mean)} points on average<br>Above the old path in ${a.pos} of ${a.n}<br>By chance: ${crSign(a.lo)} to ${crSign(a.hi)}; chance of this average ${rcP(a.p)}`)}" x="${x(a.h) - (W - m.l - m.r) / 10}" y="${m.t}" width="${(W - m.l - m.r) / 5}" height="${H - m.t - m.b}" fill="transparent"/>`;
+    return `<div><h3>${esc(s.name)}</h3><div class="meta">${A[0].n} recessions</div><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Average gap from the old path: ${esc(s.name)}">${g}</svg></div>`; }).join("");
+  const say = id => { const s = D.series.find(q => q.id === id), a = rcAt(id, 1), b = rcAt(id, 3), z = q => q.p != null && q.p < .05;
+    return `<b>${s.name}</b>: ${crSign(a.mean)} points after a year (chance ${rcP(a.p)}), ${crSign(b.mean)} after three (${rcP(b.p)})${z(a) && !z(b) ? ", no longer distinguishable from chance" : !z(a) && !z(b) ? ", no clear effect" : ""}.`; };
+  $("rc-avg-read").innerHTML = D.series.map(s => say(s.id)).join(" ") + ` Farming's share of GDP is at current prices, so part of its rise is dearer food, not more farm output. ` + (D.depth.p < .05 ? `Deeper recessions moved the farm share of jobs more (rank correlation ${D.depth.rho.toFixed(2)}).` : `Deeper recessions did not clearly move the farm share of jobs more (rank correlation ${D.depth.rho.toFixed(2)}, chance ${rcP(D.depth.p)}).`);
+  $("rc-chk").innerHTML = `<thead><tr><th>Farming's share of jobs</th><th class="num">Recessions</th><th class="num">Average gap<br>after 1 year</th><th class="num">Above<br>old path</th><th class="num">Chance</th><th class="num">Average gap<br>after 5 years</th><th class="num">Above<br>old path</th><th class="num">Chance</th></tr></thead><tbody>` +
+    D.checks.map((c, i) => `<tr><td>${i ? esc(c.name) : `<b>${esc(c.name)}</b>`}</td><td class="num">${c.h1.n}</td>` + [c.h1, c.h5].map(q => `<td class="num">${crSign(q.mean)}</td><td class="num">${q.pos} of ${q.n}</td><td class="num">${q.p == null ? "not run" : rcP(q.p)}</td>`).join("") + `</tr>`).join("") + `</tbody>`;
+  const weak = D.checks.slice(1).filter(c => c.h1.p != null && c.h1.p >= .05);
+  $("rc-chk-read").innerHTML = weak.length ? `The one-year result does not depend on how the old path is drawn, but it does depend on which recessions are counted: it is no longer clear in the check${weak.length > 1 ? "s" : ""} ${rcList(weak.map(c => `“${c.name}”`))}. The five-year gap is less certain in general, because it assumes the old trend would have carried on for five more years.` : `The one-year result holds in every check. The five-year gap is less certain, because it assumes the old trend would have carried on for five more years.`;
+}
+function drawRcSurvey() {
+  const V = S.rc.survey, SH = { up: "Rose", down: "Fell", unclear: "Cannot tell" };
+  $("rc-surv").innerHTML = `<thead><tr><th>Economy</th><th class="num">Modelled farm share,<br>1997 → 1998, %</th><th class="num">Farm jobs,<br>survey, %</th><th class="num">Industry jobs,<br>survey, %</th><th class="num">Service jobs,<br>survey, %</th><th>Farm share<br>in the survey</th><th>Same direction?</th></tr></thead><tbody>` +
+    Object.entries(V).map(([c, v]) => { const d = v.modelled[1] - v.modelled[0], ok = v.share === "unclear" ? ["", "Cannot tell"] : (d > 0) === (v.share === "up") ? ["st-g", "Yes"] : ["st-r", "No"];
+      return `<tr><td>${esc(countryName(c))}</td><td class="num">${v.modelled[0].toFixed(1)} → ${v.modelled[1].toFixed(1)}</td><td class="num">${crSign(v.agr)}</td><td class="num">${crSign(v.ind)}</td><td class="num">${v.srv == null ? "–" : crSign(v.srv)}</td><td>${SH[v.share]}</td><td><span class="chip ${ok[0]}">${ok[1]}</span></td></tr>`; }).join("") + `</tbody>`;
+  $("rc-surv-read").innerHTML = `<b>Reading:</b> Indonesia's rise is in the survey itself: its labour force survey put farming at 40.7% of jobs in 1997 and 45.0% in 1998 (<a href="https://archives.kdischool.ac.kr/bitstream/11125/29963/1/The%20Role%20of%20agricultural%20sector%20to%20absorb%20employment%20in%20response%20to%20the%201997%20economic%20crisis%20in%20Indonesia.pdf">Parjiono 2001</a>). In Malaysia farm jobs fell by more than jobs in the other two sectors, so the share fell, against a modelled rise. For Thailand the source has no figure for services. Later recessions have not been checked against surveys yet.`;
 }
 
 // ---- Growth stress gauge (data/growth_stress.json, scripts/growth_stress.py) ----
