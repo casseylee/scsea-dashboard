@@ -79,9 +79,9 @@ except FileNotFoundError:
 # Series from other pipelines: UN WPP (fetch_wpp.py), UN Comtrade (fetch_comtrade.py),
 # climate exposure from ND-GAIN and INFORM (fetch_external.py), the Worldwide
 # Governance Indicators (fetch_wgi.py), the Corruption Perceptions Index (fetch_cpi.py)
-# and IMF WEO government debt (fetch_imf_debt.py)
+# IMF WEO government debt (fetch_imf_debt.py) and Penn World Table labour shares (fetch_pwt.py)
 for extra in ("data/wpp_series.csv", "data/trade_series.csv", "data/climate_series.csv", "data/wgi_series.csv", "data/cpi_series.csv",
-              "data/imf_series.csv", "data/tech_series.csv"):
+              "data/imf_series.csv", "data/tech_series.csv", "data/pwt_series.csv"):
     try:
         with open(extra) as f:
             ext = [r for r in csv.reader(f)][1:]

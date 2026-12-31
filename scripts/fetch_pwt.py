@@ -13,18 +13,38 @@ Decomposition (standard PWT-style, Törnqvist weights):
   alpha = labsh (labour share), averaged over t-1 and t; 0.65 where PWT has none
 Growth rates are log differences x 100, so contributions are in percentage points.
 Writes data/growth_accounting.csv (annual) and prints coverage.
+
+Also writes data/pwt_series.csv: the labour share as an indicator (PWT.LABSH, % of GDP),
+merged into data/series.csv by fetch_wdi.py. PWT fills years without national accounts
+data by holding the share constant or interpolating, and flags them in its labour detail
+file; those years are left out. No value
+is written where PWT has none; the assumed 0.65 is used in the growth accounting only.
 """
-import io, sys, urllib.request
+import io, json, sys, time, urllib.request
 import numpy as np
 import pandas as pd
 
 URL = "https://dataverse.nl/api/access/datafile/554105"   # PWT 11.0 Excel
+URL_LABOUR = "https://dataverse.nl/api/access/datafile/554028"   # PWT 11.0 labour detail (Stata)
 ALPHA_DEFAULT = 0.65
 CODES = ["BRN", "KHM", "IDN", "LAO", "MYS", "MMR", "PHL", "SGP", "THA", "TLS", "VNM"]
 
-req = urllib.request.Request(URL, headers={"User-Agent": "seasc-dashboard-bot"})
-with urllib.request.urlopen(req, timeout=300) as r:
-    raw = r.read()
+
+
+def fetch(url, tries=5):
+    """Download with a short socket timeout and retries: the server sometimes stalls."""
+    for k in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "seasc-dashboard-bot"})
+            with urllib.request.urlopen(req, timeout=45) as r:
+                return r.read()
+        except Exception as exc:
+            print(f"  retry {url}: {exc}", flush=True)
+            time.sleep(5 * (k + 1))
+    raise OSError(f"could not download {url}")
+
+
+raw = fetch(URL)
 print(f"downloaded {len(raw)/1e6:.1f} MB")
 book = pd.ExcelFile(io.BytesIO(raw))
 print("sheets:", book.sheet_names)
@@ -49,6 +69,19 @@ d = df[df[c_code].isin(CODES)].copy().sort_values([c_code, c_year])
 used = [c for c in [c_y, c_k, c_emp, c_avh, c_hc, c_ls, c_tfp] if c]
 print("non-missing years per economy:")
 print(d.groupby(c_code)[used].count().to_string())
+
+
+# Which labour shares are data: PWT's own flag in the labour detail file (i_labsh2):
+# 0 = held constant or interpolated, 1 = observed, 2 = employees' pay observed but the
+# split of self-employed income extrapolated. Only 1 and 2 are published as an indicator.
+try:
+    detail = pd.read_stata(io.BytesIO(fetch(URL_LABOUR)), convert_categoricals=False)
+    detail = detail[detail.countrycode.isin(CODES) & detail.labsh.notna() & detail.i_labsh2.isin([1, 2])].sort_values(["countrycode", "year"])
+except Exception as exc:
+    print("labour detail file not read; keeping previous pwt_series.csv:", exc)
+    detail = None
+METHOD = {1: "mixed income split like the rest of the economy", 2: "employees only", 3: "self-employed paid the average wage", 4: "farm value added counted as labour income"}
+
 out, meta = [], {}
 for code, g in d.groupby(c_code):
     g = g.set_index(c_year)
@@ -92,11 +125,29 @@ res = pd.DataFrame(out, columns=["country", "year", "gdp_growth", "capital", "la
 if res.empty:
     sys.exit("no growth-accounting rows produced; leaving files untouched")
 res.to_csv("data/growth_accounting.csv", index=False)
-import json
 for code in CODES:
     s = res[res.country == code]
     print(code, f"{s.year.min()}-{s.year.max()} ({len(s)} yrs)" if len(s) else "no data")
     m = meta.setdefault(code, {})
     m["first"], m["last"] = (int(s.year.min()), int(s.year.max())) if len(s) else (None, None)
+if detail is not None and len(detail):
+    ls = pd.DataFrame({"country": detail.countrycode, "indicator": "PWT.LABSH", "year": detail.year.astype(int), "value": (100 * detail.labsh.astype(float)).round(4),
+                       "basis": detail.i_labsh2.map({1: "observed", 2: "self-employed split extrapolated"})})
+    main = d.set_index([c_code, c_year])[c_ls]
+    bad = [(r.country, r.year) for r in ls.itertuples() if abs(100 * main.get((r.country, r.year), np.nan) - r.value) > 0.01]
+    if bad:
+        sys.exit(f"labour shares differ between the PWT main and detail files: {bad[:5]}")
+    ls.to_csv("data/pwt_series.csv", index=False)
+    for code, g in ls.groupby("country"):
+        meta[code]["labour_share_estimates"] = {"first": int(g.year.min()), "last": int(g.year.max()), "n": len(g),
+            "part_extrapolated": int((g.basis != "observed").sum()), "method": METHOD[int(detail[detail.countrycode == code].i_labsh.iloc[-1])]}
+        print("labour share", code, meta[code]["labour_share_estimates"])
+else:   # keep what the previous run recorded, like the CSV
+    try:
+        old = json.load(open("data/growth_accounting_meta.json"))["economies"]
+        for code in CODES:
+            if "labour_share_estimates" in old.get(code, {}): meta[code]["labour_share_estimates"] = old[code]["labour_share_estimates"]
+    except (FileNotFoundError, KeyError, ValueError):
+        pass
 json.dump({"source": "Penn World Table 11.0 (Feenstra, Inklaar & Timmer 2015), CC BY 4.0",
            "economies": meta}, open("data/growth_accounting_meta.json", "w"), indent=1)

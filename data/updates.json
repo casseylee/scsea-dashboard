@@ -2,6 +2,12 @@
   "note": "What's new on the Home page, newest first. Add a line when a page or panel is added; data refreshes are added automatically from data/meta.json.",
   "updates": [
     {
+      "date": "2026-12-31",
+      "kind": "New",
+      "text": "Country profiles and Indicators: unemployment for all 11 economies, and the labour share of income for the six with Penn World Table estimates",
+      "link": "#indicators/PWT.LABSH"
+    },
+    {
       "date": "2026-12-27",
       "kind": "New",
       "text": "Growth accounting: how much agriculture, manufacturing and services add to growth in each economy, and what is taking the place of farming",
