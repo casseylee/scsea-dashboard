@@ -1,0 +1,125 @@
+country,indicator,year,value,basis
+IDN,PWT.LABSH,2016,50.7035,observed
+IDN,PWT.LABSH,2017,52.8812,observed
+IDN,PWT.LABSH,2018,50.6813,observed
+IDN,PWT.LABSH,2019,50.9304,observed
+LAO,PWT.LABSH,2002,42.0998,observed
+LAO,PWT.LABSH,2003,41.225,observed
+LAO,PWT.LABSH,2004,40.7699,observed
+LAO,PWT.LABSH,2005,39.7631,observed
+MYS,PWT.LABSH,2006,30.4949,observed
+MYS,PWT.LABSH,2007,31.92,observed
+MYS,PWT.LABSH,2008,34.5656,observed
+MYS,PWT.LABSH,2009,36.0956,observed
+MYS,PWT.LABSH,2010,35.4232,observed
+MYS,PWT.LABSH,2011,35.7125,observed
+MYS,PWT.LABSH,2012,36.7092,observed
+MYS,PWT.LABSH,2013,37.5289,observed
+MYS,PWT.LABSH,2014,38.0443,observed
+MYS,PWT.LABSH,2015,39.6719,observed
+PHL,PWT.LABSH,1992,44.0351,observed
+PHL,PWT.LABSH,1993,44.1014,observed
+PHL,PWT.LABSH,1994,44.5394,observed
+PHL,PWT.LABSH,1995,44.2443,observed
+PHL,PWT.LABSH,1996,43.967,observed
+PHL,PWT.LABSH,1997,43.6515,observed
+PHL,PWT.LABSH,1998,42.9998,observed
+PHL,PWT.LABSH,1999,42.3244,observed
+PHL,PWT.LABSH,2000,39.5593,observed
+PHL,PWT.LABSH,2001,38.4596,observed
+PHL,PWT.LABSH,2002,38.2942,observed
+PHL,PWT.LABSH,2003,37.6014,observed
+PHL,PWT.LABSH,2004,41.6043,observed
+PHL,PWT.LABSH,2005,41.2133,observed
+PHL,PWT.LABSH,2006,41.1348,observed
+PHL,PWT.LABSH,2007,41.4457,observed
+PHL,PWT.LABSH,2008,42.3956,observed
+PHL,PWT.LABSH,2009,41.632,observed
+PHL,PWT.LABSH,2010,45.8257,observed
+PHL,PWT.LABSH,2011,46.919,observed
+PHL,PWT.LABSH,2012,46.0835,observed
+PHL,PWT.LABSH,2013,45.1426,observed
+PHL,PWT.LABSH,2014,44.9802,observed
+PHL,PWT.LABSH,2015,43.8357,observed
+PHL,PWT.LABSH,2016,44.0883,observed
+PHL,PWT.LABSH,2017,44.0419,observed
+PHL,PWT.LABSH,2018,44.126,observed
+PHL,PWT.LABSH,2019,43.2447,observed
+PHL,PWT.LABSH,2020,44.9647,observed
+PHL,PWT.LABSH,2021,46.7466,observed
+PHL,PWT.LABSH,2022,45.9679,observed
+PHL,PWT.LABSH,2023,44.9057,observed
+SGP,PWT.LABSH,1980,40.2062,observed
+SGP,PWT.LABSH,1981,41.415,observed
+SGP,PWT.LABSH,1982,45.1699,observed
+SGP,PWT.LABSH,1983,46.5938,observed
+SGP,PWT.LABSH,1984,47.7885,observed
+SGP,PWT.LABSH,1985,49.1038,observed
+SGP,PWT.LABSH,1986,44.8351,observed
+SGP,PWT.LABSH,1987,42.4182,observed
+SGP,PWT.LABSH,1988,41.5926,observed
+SGP,PWT.LABSH,1989,42.5719,observed
+SGP,PWT.LABSH,1990,42.9348,observed
+SGP,PWT.LABSH,1991,43.8174,observed
+SGP,PWT.LABSH,1992,44.7074,observed
+SGP,PWT.LABSH,1993,43.5851,observed
+SGP,PWT.LABSH,1994,43.9309,observed
+SGP,PWT.LABSH,1995,44.0195,observed
+SGP,PWT.LABSH,1996,44.173,observed
+SGP,PWT.LABSH,1997,43.7257,observed
+SGP,PWT.LABSH,1998,46.1978,observed
+SGP,PWT.LABSH,1999,45.5795,observed
+SGP,PWT.LABSH,2000,45.7592,observed
+SGP,PWT.LABSH,2001,48.9348,observed
+SGP,PWT.LABSH,2002,47.3076,observed
+SGP,PWT.LABSH,2003,46.4498,observed
+SGP,PWT.LABSH,2004,42.6252,observed
+SGP,PWT.LABSH,2005,42.1812,observed
+SGP,PWT.LABSH,2006,41.98,observed
+SGP,PWT.LABSH,2007,42.3756,observed
+SGP,PWT.LABSH,2008,44.7557,observed
+SGP,PWT.LABSH,2009,45.7446,observed
+SGP,PWT.LABSH,2010,43.9468,observed
+THA,PWT.LABSH,1980,42.4443,self-employed split extrapolated
+THA,PWT.LABSH,1981,42.3991,self-employed split extrapolated
+THA,PWT.LABSH,1982,44.1458,self-employed split extrapolated
+THA,PWT.LABSH,1983,44.226,self-employed split extrapolated
+THA,PWT.LABSH,1984,43.8337,self-employed split extrapolated
+THA,PWT.LABSH,1985,43.5859,self-employed split extrapolated
+THA,PWT.LABSH,1986,43.363,self-employed split extrapolated
+THA,PWT.LABSH,1987,42.5381,self-employed split extrapolated
+THA,PWT.LABSH,1988,41.313,self-employed split extrapolated
+THA,PWT.LABSH,1989,40.8679,self-employed split extrapolated
+THA,PWT.LABSH,1990,41.4042,self-employed split extrapolated
+THA,PWT.LABSH,1991,41.9669,self-employed split extrapolated
+THA,PWT.LABSH,1992,43.3137,self-employed split extrapolated
+THA,PWT.LABSH,1993,44.5046,self-employed split extrapolated
+THA,PWT.LABSH,1994,44.2166,self-employed split extrapolated
+THA,PWT.LABSH,1995,45.9138,self-employed split extrapolated
+THA,PWT.LABSH,1996,45.3349,self-employed split extrapolated
+THA,PWT.LABSH,1997,46.1802,self-employed split extrapolated
+THA,PWT.LABSH,1998,46.7612,self-employed split extrapolated
+THA,PWT.LABSH,1999,47.4519,self-employed split extrapolated
+THA,PWT.LABSH,2000,47.6223,self-employed split extrapolated
+THA,PWT.LABSH,2001,48.1099,self-employed split extrapolated
+THA,PWT.LABSH,2002,47.3993,self-employed split extrapolated
+THA,PWT.LABSH,2003,46.8789,self-employed split extrapolated
+THA,PWT.LABSH,2004,47.2137,self-employed split extrapolated
+THA,PWT.LABSH,2005,47.4058,observed
+THA,PWT.LABSH,2006,45.7642,observed
+THA,PWT.LABSH,2007,46.1848,observed
+THA,PWT.LABSH,2008,46.1702,observed
+THA,PWT.LABSH,2009,46.9663,observed
+THA,PWT.LABSH,2010,45.2918,observed
+THA,PWT.LABSH,2011,45.6616,observed
+THA,PWT.LABSH,2012,46.2373,observed
+THA,PWT.LABSH,2013,45.3929,observed
+THA,PWT.LABSH,2014,46.4686,observed
+THA,PWT.LABSH,2015,46.6806,observed
+THA,PWT.LABSH,2016,45.6344,observed
+THA,PWT.LABSH,2017,44.6189,observed
+THA,PWT.LABSH,2018,43.9728,observed
+THA,PWT.LABSH,2019,45.0043,observed
+THA,PWT.LABSH,2020,46.4021,observed
+THA,PWT.LABSH,2021,44.2391,observed
+THA,PWT.LABSH,2022,43.7844,observed

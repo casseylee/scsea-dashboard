@@ -352,6 +352,15 @@
    "source": "WDI"
   },
   {
+   "id": "SL.UEM.TOTL.ZS",
+   "name": "Unemployment rate",
+   "unit": "% of labour force",
+   "module": "Internal",
+   "submodule": "Macro-fiscal (6.6)",
+   "source": "WDI (ILO modelled)",
+   "note": "Modelled by the ILO in years without a survey"
+  },
+  {
    "id": "FP.CPI.TOTL.ZG",
    "name": "Consumer price inflation",
    "unit": "% per year",
@@ -574,6 +583,15 @@
    "module": "Internal",
    "submodule": "Domestic innovation (6.10)",
    "source": "WDI"
+  },
+  {
+   "id": "PWT.LABSH",
+   "name": "Labour share of income",
+   "unit": "% of GDP",
+   "module": "Internal",
+   "submodule": "Distributional outcomes (6.11)",
+   "source": "Penn World Table 11.0",
+   "note": "Years that the Penn World Table fills with a constant are left out; no estimate exists for Brunei, Cambodia, Myanmar, Timor-Leste and Vietnam. Thailand before 2005 is partly extrapolated"
   },
   {
    "id": "SI.POV.GINI",

@@ -4,6 +4,12 @@
     {
       "date": "2026-12-31",
       "kind": "New",
+      "text": "Country profiles and Indicators: unemployment for all 11 economies, and the labour share of income for the six with Penn World Table estimates",
+      "link": "#indicators/PWT.LABSH"
+    },
+    {
+      "date": "2026-12-31",
+      "kind": "New",
       "text": "Recessions & structure: whether farming, industry and services leave their earlier path when output falls, and whether they come back",
       "link": "#recessions"
     },
